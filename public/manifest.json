@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Clinical Box QBank",
+  "short_name": "ClinicalBox",
+  "description": "Offline-ready medical question bank with interactive MCQ practice, 3D written flashcards, and timed exams.",
+  "theme_color": "#092A4E",
+  "background_color": "#F8FAFC",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/",
+  "scope": "/",
+  "categories": ["education", "medical"],
+  "icons": [
+    {
+      "src": "/logo-light.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-light.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

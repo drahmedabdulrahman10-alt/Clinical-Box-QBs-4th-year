@@ -1,0 +1,857 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  AppScreen,
+  EnrichedQuestion,
+  ExamConfig,
+  ExamResultSummary,
+  ExamSession,
+  FilterState,
+  PersistedState,
+  Question,
+  SubjectData,
+  SubjectIndexEntry,
+  SubjectsIndex,
+  WorkspaceScope,
+  WrittenGrade,
+} from './types/qbank.ts';
+import {
+  buildExamPool,
+  computeSubjectStats,
+  DEFAULT_PERSISTED_STATE,
+  evaluateMcqAnswer,
+  formatQuestionForCopy,
+  formatTopicForCopy,
+  gradeExamSession,
+  normalizeKey,
+  sanitizePersistedState,
+} from './utils/qbankLogic.ts';
+import {
+  downloadStateAsJson,
+  fetchAllSubjectsData,
+  fetchSubjectData,
+  fetchSubjectsIndex,
+  isNoticeDismissed,
+  isOnboardingDone,
+  loadPersistedState,
+  markOnboardingDone,
+  savePersistedState,
+  setNoticeDismissed,
+} from './utils/storage.ts';
+import { ConfirmDialog } from './components/ConfirmDialog.tsx';
+import { ExamResults } from './components/ExamResults.tsx';
+import { ExamSetupModal } from './components/ExamSetupModal.tsx';
+import { OfflineIndicator } from './components/OfflineIndicator.tsx';
+import { OnboardingModal } from './components/OnboardingModal.tsx';
+import { SubjectsHub } from './components/SubjectsHub.tsx';
+import { TopBar } from './components/TopBar.tsx';
+import { WorkspaceView } from './components/WorkspaceView.tsx';
+
+const DEFAULT_FILTER: FilterState = {
+  lectureId: 'all',
+  section: 'all',
+  status: 'all',
+  search: '',
+  shuffledIds: null,
+};
+
+export default function App() {
+  const [persisted, setPersisted] = useState<PersistedState>(() => loadPersistedState());
+  const [screen, setScreen] = useState<AppScreen>('hub');
+  const [scope, setScope] = useState<WorkspaceScope | null>(null);
+
+  // Data loading & memory cache
+  const [subjectsIndex, setSubjectsIndex] = useState<SubjectsIndex | null>(null);
+  const [loadedSubjects, setLoadedSubjects] = useState<Record<string, SubjectData>>({});
+  const [isLoadingIndex, setIsLoadingIndex] = useState(true);
+  const [indexError, setIndexError] = useState<string | null>(null);
+  const [isLoadingWorkspace, setIsLoadingWorkspace] = useState(false);
+
+  // Workspace UI state
+  const [filter, setFilter] = useState<FilterState>(DEFAULT_FILTER);
+  const [selectedGlobalSubjectId, setSelectedGlobalSubjectId] = useState<string>('all');
+  const [copyWithAnswer, setCopyWithAnswer] = useState(true);
+
+  // Onboarding & Privacy notice
+  const [onboardingOpen, setOnboardingOpen] = useState(() => !isOnboardingDone());
+  const [showNoticeBanner, setShowNoticeBanner] = useState(() => !isNoticeDismissed());
+
+  // Exam Mode
+  const [examModalOpen, setExamModalOpen] = useState(false);
+  const [examSession, setExamSession] = useState<ExamSession | null>(null);
+  const [examResult, setExamResult] = useState<ExamResultSummary | null>(null);
+  const [reviewQuestionIds, setReviewQuestionIds] = useState<string[] | null>(null);
+  const [reviewBannerLabel, setReviewBannerLabel] = useState<string | null>(null);
+
+  // Confirm Dialog for Reset Progress
+  const [resetDialogOpen, setResetDialogOpen] = useState(false);
+
+  // Toast
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2600);
+  }, []);
+
+  // Persist to localStorage + sync theme attributes on <html>
+  useEffect(() => {
+    savePersistedState(persisted);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', persisted.theme);
+    root.classList.toggle('dark', persisted.theme === 'dark');
+  }, [persisted]);
+
+  // Fetch subjects.json on startup
+  const loadIndex = useCallback(async () => {
+    setIsLoadingIndex(true);
+    setIndexError(null);
+    try {
+      const idx = await fetchSubjectsIndex();
+      setSubjectsIndex(idx);
+    } catch (err) {
+      setIndexError(err instanceof Error ? err.message : 'Unable to load subjects.json');
+    } finally {
+      setIsLoadingIndex(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadIndex();
+  }, [loadIndex]);
+
+  // Lazy-load a single subject into state cache
+  const ensureSubjectLoaded = useCallback(
+    async (subjectId: string): Promise<SubjectData | null> => {
+      if (loadedSubjects[subjectId]) return loadedSubjects[subjectId];
+      setIsLoadingWorkspace(true);
+      try {
+        const entry = subjectsIndex?.subjects.find((s) => s.id === subjectId);
+        const data = await fetchSubjectData(subjectId, entry?.file);
+        setLoadedSubjects((prev) => ({ ...prev, [subjectId]: data }));
+        return data;
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to load subject');
+        return null;
+      } finally {
+        setIsLoadingWorkspace(false);
+      }
+    },
+    [loadedSubjects, subjectsIndex, showToast]
+  );
+
+  // Lazy-load ALL subjects for Global Wrong / Global Saved views
+  const ensureAllSubjectsLoaded = useCallback(async () => {
+    if (!subjectsIndex) return;
+    const allLoaded = subjectsIndex.subjects.every((s) => Boolean(loadedSubjects[s.id]));
+    if (allLoaded) return;
+    setIsLoadingWorkspace(true);
+    try {
+      const allMap = await fetchAllSubjectsData(subjectsIndex);
+      setLoadedSubjects((prev) => ({ ...prev, ...allMap }));
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to load all subjects');
+    } finally {
+      setIsLoadingWorkspace(false);
+    }
+  }, [subjectsIndex, loadedSubjects, showToast]);
+
+  // Open a single subject
+  const handleOpenSubject = useCallback(
+    async (subjectId: string, lectureId?: string) => {
+      setExamSession(null);
+      setReviewQuestionIds(null);
+      setReviewBannerLabel(null);
+      setScope({ kind: 'subject', subjectId });
+      setScreen('workspace');
+      setFilter({
+        ...DEFAULT_FILTER,
+        lectureId: lectureId || 'all',
+      });
+      setPersisted((prev) => ({
+        ...prev,
+        lastSubjectId: subjectId,
+        lastLectureId: lectureId || null,
+      }));
+      await ensureSubjectLoaded(subjectId);
+    },
+    [ensureSubjectLoaded]
+  );
+
+  // Open Global Wrong Bank or Global Saved Questions
+  const handleOpenGlobal = useCallback(
+    async (kind: 'global_wrong' | 'global_saved') => {
+      setExamSession(null);
+      setReviewQuestionIds(null);
+      setReviewBannerLabel(null);
+      setSelectedGlobalSubjectId('all');
+      setScope({ kind });
+      setScreen('workspace');
+      setFilter(DEFAULT_FILTER);
+      await ensureAllSubjectsLoaded();
+    },
+    [ensureAllSubjectsLoaded]
+  );
+
+  // Current subject data (if in subject scope)
+  const currentSubjectData =
+    scope?.kind === 'subject' ? loadedSubjects[scope.subjectId] || null : null;
+
+  // Build enriched global questions list for Global Wrong / Global Saved
+  const globalCollection = useMemo(() => {
+    if (!scope || scope.kind === 'subject') {
+      return { questions: [] as EnrichedQuestion[], countsBySubject: {} as Record<string, number> };
+    }
+    const list: EnrichedQuestion[] = [];
+    const countsBySubject: Record<string, number> = {};
+    const subjectsList = subjectsIndex?.subjects || [];
+
+    for (const entry of subjectsList) {
+      const data = loadedSubjects[entry.id];
+      if (!data) continue;
+      const lecMap = new Map(data.lectures.map((l) => [l.id, l]));
+      let count = 0;
+
+      for (const q of data.questions) {
+        const include =
+          scope.kind === 'global_wrong'
+            ? Boolean(persisted.wrongBank[q.id])
+            : Boolean(persisted.saved[q.id]);
+        if (!include) continue;
+        count++;
+        const lec = lecMap.get(q.lectureId);
+        list.push({
+          ...q,
+          subjectId: entry.id,
+          subjectCode: entry.code,
+          subjectName: entry.name,
+          lectureCode: lec?.code,
+          lectureTitle: lec?.shortTitle,
+        });
+      }
+      countsBySubject[entry.id] = count;
+    }
+
+    return { questions: list, countsBySubject };
+  }, [scope, subjectsIndex, loadedSubjects, persisted.wrongBank, persisted.saved]);
+
+  // All questions currently in the workspace scope
+  const workspaceQuestions = useMemo<(Question | EnrichedQuestion)[]>(() => {
+    if (!scope) return [];
+    if (scope.kind === 'subject') return currentSubjectData?.questions || [];
+    return globalCollection.questions;
+  }, [scope, currentSubjectData, globalCollection.questions]);
+
+  // Stats for Sidebar
+  const workspaceStats = useMemo(() => {
+    if (!scope) return { solved: 0, wrong: 0, saved: 0 };
+    if (scope.kind === 'subject') {
+      const s = computeSubjectStats(currentSubjectData?.questions || [], persisted);
+      return { solved: s.solved, wrong: s.wrong, saved: s.saved };
+    }
+    // Global stats across all persisted records
+    const allLoadedQs = Object.values(loadedSubjects).flatMap((d) => d.questions);
+    const s = computeSubjectStats(allLoadedQs, persisted);
+    return { solved: s.solved, wrong: s.wrong, saved: s.saved };
+  }, [scope, currentSubjectData, loadedSubjects, persisted]);
+
+  // Study Mode: select MCQ/TF option
+  const handleSelectStudyOption = useCallback(
+    (questionId: string, optionKey: string) => {
+      const normOpt = normalizeKey(optionKey);
+      if (!normOpt) return;
+
+      // Find question across loaded subjects
+      let found: Question | undefined;
+      for (const data of Object.values(loadedSubjects)) {
+        found = data.questions.find((q) => q.id === questionId);
+        if (found) break;
+      }
+
+      setPersisted((prev) => {
+        const nextAnswers = { ...prev.answers, [questionId]: normOpt };
+        const nextWrong = { ...prev.wrongBank };
+
+        if (found) {
+          const evalResult = evaluateMcqAnswer(found, normOpt, prev.customKeys);
+          if (evalResult === false) {
+            nextWrong[questionId] = true;
+          } else if (evalResult === true) {
+            delete nextWrong[questionId];
+          }
+        }
+
+        return {
+          ...prev,
+          answers: nextAnswers,
+          wrongBank: nextWrong,
+        };
+      });
+    },
+    [loadedSubjects]
+  );
+
+  // Clear single MCQ/TF pick so student can retry
+  const handleClearStudyOption = useCallback((questionId: string) => {
+    setPersisted((prev) => {
+      const nextAnswers = { ...prev.answers };
+      delete nextAnswers[questionId];
+      return { ...prev, answers: nextAnswers };
+    });
+  }, []);
+
+  // Written Flashcard self-grade
+  const handleGradeWritten = useCallback(
+    (questionId: string, grade: WrittenGrade) => {
+      setPersisted((prev) => {
+        const nextGrades = { ...prev.writtenGrades, [questionId]: grade };
+        const nextWrong = { ...prev.wrongBank };
+        if (grade === 'need_review') {
+          nextWrong[questionId] = true;
+        } else {
+          delete nextWrong[questionId];
+        }
+        return {
+          ...prev,
+          writtenGrades: nextGrades,
+          wrongBank: nextWrong,
+        };
+      });
+      showToast(grade === 'got_it' ? 'Marked mastered — أتقنته' : 'Added to Wrong Bank — محتاج مراجعة');
+    },
+    [showToast]
+  );
+
+  const handleChangeWrittenAnswer = useCallback((questionId: string, value: string) => {
+    setPersisted((prev) => {
+      const next = { ...prev.writtenAnswers };
+      if (value) next[questionId] = value;
+      else delete next[questionId];
+      return { ...prev, writtenAnswers: next };
+    });
+  }, []);
+
+  const handleToggleSave = useCallback((questionId: string) => {
+    setPersisted((prev) => {
+      const nextSaved = { ...prev.saved };
+      if (nextSaved[questionId]) delete nextSaved[questionId];
+      else nextSaved[questionId] = true;
+      return { ...prev, saved: nextSaved };
+    });
+  }, []);
+
+  const handleMarkMastered = useCallback(
+    (questionId: string) => {
+      setPersisted((prev) => {
+        const nextWrong = { ...prev.wrongBank };
+        delete nextWrong[questionId];
+        const nextGrades = { ...prev.writtenGrades };
+        if (nextGrades[questionId] === 'need_review') {
+          nextGrades[questionId] = 'got_it';
+        }
+        return { ...prev, wrongBank: nextWrong, writtenGrades: nextGrades };
+      });
+      showToast('Removed from Wrong Bank — أتقنته!');
+    },
+    [showToast]
+  );
+
+  const handleChangeNote = useCallback((questionId: string, value: string) => {
+    setPersisted((prev) => {
+      const nextNotes = { ...prev.notes };
+      if (value) nextNotes[questionId] = value;
+      else delete nextNotes[questionId];
+      return { ...prev, notes: nextNotes };
+    });
+  }, []);
+
+  const handleSetCustomKey = useCallback(
+    (questionId: string, key: string | null) => {
+      let found: Question | undefined;
+      for (const data of Object.values(loadedSubjects)) {
+        found = data.questions.find((q) => q.id === questionId);
+        if (found) break;
+      }
+
+      setPersisted((prev) => {
+        const nextCustom = { ...prev.customKeys };
+        const norm = normalizeKey(key);
+        if (norm) nextCustom[questionId] = norm;
+        else delete nextCustom[questionId];
+
+        // Re-evaluate wrong bank status if student already answered this question
+        const nextWrong = { ...prev.wrongBank };
+        if (found && prev.answers[questionId]) {
+          const evalRes = evaluateMcqAnswer(found, prev.answers[questionId], nextCustom);
+          if (evalRes === false) nextWrong[questionId] = true;
+          else if (evalRes === true) delete nextWrong[questionId];
+        }
+
+        return { ...prev, customKeys: nextCustom, wrongBank: nextWrong };
+      });
+      showToast(key ? `Saved custom answer key: ${key.toUpperCase()}` : 'Restored default answer key');
+    },
+    [loadedSubjects, showToast]
+  );
+
+  // Copy helpers
+  const copyTextToClipboard = useCallback(
+    async (text: string, successMessage: string) => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(successMessage);
+      } catch {
+        showToast('Could not copy to clipboard');
+      }
+    },
+    [showToast]
+  );
+
+  const handleCopySingle = useCallback(
+    (q: Question) => {
+      const text = formatQuestionForCopy(
+        q,
+        copyWithAnswer,
+        persisted.customKeys,
+        persisted.writtenAnswers
+      );
+      void copyTextToClipboard(
+        text,
+        copyWithAnswer ? `Copied ${q.num} with answer` : `Copied ${q.num} (no answer)`
+      );
+    },
+    [copyWithAnswer, persisted.customKeys, persisted.writtenAnswers, copyTextToClipboard]
+  );
+
+  const handleCopyTopic = useCallback(
+    (label: string, qs: Question[]) => {
+      if (qs.length === 0) return;
+      const text = formatTopicForCopy(
+        label,
+        qs,
+        copyWithAnswer,
+        persisted.customKeys,
+        persisted.writtenAnswers
+      );
+      void copyTextToClipboard(
+        text,
+        `Copied ${qs.length} questions ${copyWithAnswer ? 'with answers' : '(without answers)'}`
+      );
+    },
+    [copyWithAnswer, persisted.customKeys, persisted.writtenAnswers, copyTextToClipboard]
+  );
+
+  // Exam Mode handlers
+  const handleStartExam = useCallback(
+    (config: ExamConfig) => {
+      if (!currentSubjectData) return;
+      const pool = buildExamPool(currentSubjectData.questions, config);
+      if (pool.length === 0) {
+        showToast('No questions match your exam criteria');
+        return;
+      }
+      const durationSec = config.durationMinutes * 60;
+      setExamSession({
+        subjectId: currentSubjectData.subject.id,
+        subjectName: currentSubjectData.subject.name,
+        questionIds: pool.map((q) => q.id),
+        examAnswers: {},
+        examWrittenGrades: {},
+        timed: config.timed,
+        durationSeconds: durationSec,
+        remainingSeconds: durationSec,
+        startedAt: Date.now(),
+      });
+      setExamModalOpen(false);
+      setReviewQuestionIds(null);
+      setReviewBannerLabel(null);
+      setScreen('workspace');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Exam started — ${pool.length} questions`);
+    },
+    [currentSubjectData, showToast]
+  );
+
+  const handleSubmitExam = useCallback(() => {
+    if (!examSession) return;
+    const data = loadedSubjects[examSession.subjectId];
+    if (!data) return;
+
+    const qMap = new Map(data.questions.map((q) => [q.id, q]));
+    const examQs = examSession.questionIds
+      .map((id) => qMap.get(id))
+      .filter((q): q is Question => Boolean(q));
+
+    const elapsedSeconds = Math.max(1, Math.round((Date.now() - examSession.startedAt) / 1000));
+    const summary = gradeExamSession(
+      examSession.subjectId,
+      examSession.subjectName,
+      examQs,
+      data.lectures,
+      examSession.examAnswers,
+      examSession.examWrittenGrades,
+      persisted.customKeys,
+      elapsedSeconds
+    );
+
+    // Sync exam answers & mistakes into persistent Study progress + Wrong Bank
+    setPersisted((prev) => {
+      const nextAnswers = { ...prev.answers, ...examSession.examAnswers };
+      const nextWrittenGrades = { ...prev.writtenGrades, ...examSession.examWrittenGrades };
+      const nextWrong = { ...prev.wrongBank };
+
+      for (const qId of summary.wrongQuestionIds) {
+        nextWrong[qId] = true;
+      }
+      for (const q of examQs) {
+        if (!summary.wrongQuestionIds.includes(q.id)) {
+          if (q.type === 'written' && examSession.examWrittenGrades[q.id] === 'got_it') {
+            delete nextWrong[q.id];
+          } else if (q.type !== 'written' && examSession.examAnswers[q.id]) {
+            const evalRes = evaluateMcqAnswer(q, examSession.examAnswers[q.id], prev.customKeys);
+            if (evalRes === true) delete nextWrong[q.id];
+          }
+        }
+      }
+
+      return {
+        ...prev,
+        answers: nextAnswers,
+        writtenGrades: nextWrittenGrades,
+        wrongBank: nextWrong,
+      };
+    });
+
+    setExamResult(summary);
+    setExamSession(null);
+    setScreen('results');
+    showToast(`Exam submitted — Score: ${summary.accuracy}%`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [examSession, loadedSubjects, persisted.customKeys, showToast]);
+
+  // Countdown tick for timed exam
+  useEffect(() => {
+    if (!examSession || !examSession.timed) return;
+    const timer = window.setInterval(() => {
+      setExamSession((prev) => {
+        if (!prev || !prev.timed) return prev;
+        if (prev.remainingSeconds <= 1) {
+          return { ...prev, remainingSeconds: 0 };
+        }
+        return { ...prev, remainingSeconds: prev.remainingSeconds - 1 };
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [examSession?.startedAt, examSession?.timed]);
+
+  // Auto-submit when countdown hits 0
+  useEffect(() => {
+    if (examSession && examSession.timed && examSession.remainingSeconds === 0) {
+      showToast('Time is up — submitting exam automatically');
+      handleSubmitExam();
+    }
+  }, [examSession, handleSubmitExam, showToast]);
+
+  // Export & Import JSON
+  const handleExport = useCallback(() => {
+    downloadStateAsJson(persisted);
+    showToast('Exported progress backup (.json)');
+  }, [persisted, showToast]);
+
+  const handleImportFileChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const cleaned = sanitizePersistedState(parsed);
+          if (!cleaned) {
+            showToast('Invalid Clinical Box backup JSON file');
+            return;
+          }
+          setPersisted(cleaned);
+          showToast('Imported progress backup successfully!');
+        } catch {
+          showToast('Could not parse JSON file');
+        }
+      };
+      reader.readAsText(file);
+    },
+    [showToast]
+  );
+
+  // Separate Reset Progress (confirmed via modal)
+  const handleConfirmResetProgress = useCallback(() => {
+    if (scope?.kind === 'subject' && currentSubjectData) {
+      const subjectQIds = new Set(currentSubjectData.questions.map((q) => q.id));
+      setPersisted((prev) => {
+        const prune = <T,>(rec: Record<string, T>): Record<string, T> => {
+          const out: Record<string, T> = {};
+          for (const [k, v] of Object.entries(rec)) {
+            if (!subjectQIds.has(k)) out[k] = v;
+          }
+          return out;
+        };
+        return {
+          ...prev,
+          answers: prune(prev.answers),
+          writtenGrades: prune(prev.writtenGrades),
+          writtenAnswers: prune(prev.writtenAnswers),
+          saved: prune(prev.saved),
+          wrongBank: prune(prev.wrongBank),
+          notes: prune(prev.notes),
+          customKeys: prune(prev.customKeys),
+        };
+      });
+      showToast(`Reset all progress for ${currentSubjectData.subject.name}`);
+    } else {
+      setPersisted((prev) => ({
+        ...DEFAULT_PERSISTED_STATE,
+        theme: prev.theme,
+      }));
+      showToast('Reset all local study progress');
+    }
+    setResetDialogOpen(false);
+  }, [scope, currentSubjectData, showToast]);
+
+  const subjectsList: SubjectIndexEntry[] = subjectsIndex?.subjects || [];
+
+  return (
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-body)]">
+      {/* Hidden Import File Input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json,application/json"
+        className="hidden"
+        onChange={handleImportFileChange}
+      />
+
+      {/* Top Navigation Bar */}
+      <TopBar
+        screen={screen}
+        theme={persisted.theme}
+        onToggleTheme={() =>
+          setPersisted((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }))
+        }
+        onGoHub={() => {
+          setExamSession(null);
+          setScreen('hub');
+          window.scrollTo({ top: 0 });
+        }}
+        onOpenOnboarding={() => setOnboardingOpen(true)}
+        onExport={handleExport}
+        onTriggerImport={() => fileInputRef.current?.click()}
+        scope={scope}
+        studyOrExam={examSession ? 'exam' : 'study'}
+        onSwitchMode={(mode) => {
+          if (mode === 'exam') {
+            if (!examSession) setExamModalOpen(true);
+          } else {
+            setExamSession(null);
+          }
+        }}
+        onPrint={() => window.print()}
+      />
+
+      {/* Screen 1: Subjects Hub */}
+      {screen === 'hub' && (
+        <SubjectsHub
+          subjects={subjectsList}
+          loadedSubjects={loadedSubjects}
+          persisted={persisted}
+          showNoticeBanner={showNoticeBanner}
+          onDismissNotice={() => {
+            setShowNoticeBanner(false);
+            setNoticeDismissed(true);
+          }}
+          onExport={handleExport}
+          onTriggerImport={() => fileInputRef.current?.click()}
+          onOpenSubject={(id, lecId) => void handleOpenSubject(id, lecId)}
+          onOpenGlobalWrong={() => void handleOpenGlobal('global_wrong')}
+          onOpenGlobalSaved={() => void handleOpenGlobal('global_saved')}
+          isLoadingIndex={isLoadingIndex}
+          loadError={indexError}
+          onRetryLoad={() => void loadIndex()}
+        />
+      )}
+
+      {/* Screen 2: Subject or Global Workspace */}
+      {screen === 'workspace' && scope && (
+        <WorkspaceView
+          scope={scope}
+          subjectMeta={currentSubjectData?.subject || null}
+          lectures={currentSubjectData?.lectures || []}
+          allQuestions={workspaceQuestions}
+          subjectsIndex={subjectsList}
+          persisted={persisted}
+          stats={workspaceStats}
+          isLoadingData={isLoadingWorkspace}
+          filter={filter}
+          onChangeFilter={(updater) => {
+            setFilter((prev) => {
+              const next = updater(prev);
+              if (scope.kind === 'subject' && next.lectureId !== prev.lectureId) {
+                setPersisted((p) => ({
+                  ...p,
+                  lastSubjectId: scope.subjectId,
+                  lastLectureId: next.lectureId === 'all' ? null : next.lectureId,
+                }));
+              }
+              return next;
+            });
+          }}
+          onResetFilters={() => {
+            setFilter(DEFAULT_FILTER);
+            setSelectedGlobalSubjectId('all');
+            setReviewQuestionIds(null);
+            setReviewBannerLabel(null);
+            showToast('Filters reset (your progress is untouched)');
+          }}
+          selectedGlobalSubjectId={selectedGlobalSubjectId}
+          onSelectGlobalSubject={setSelectedGlobalSubjectId}
+          globalSubjectCounts={globalCollection.countsBySubject}
+          reviewQuestionIds={reviewQuestionIds}
+          reviewBannerLabel={reviewBannerLabel}
+          onExitReviewFilter={() => {
+            setReviewQuestionIds(null);
+            setReviewBannerLabel(null);
+          }}
+          examSession={examSession}
+          onSelectExamOption={(qId, optKey) => {
+            const norm = normalizeKey(optKey);
+            if (!norm) return;
+            setExamSession((prev) =>
+              prev ? { ...prev, examAnswers: { ...prev.examAnswers, [qId]: norm } } : prev
+            );
+          }}
+          onGradeExamWritten={(qId, grade) => {
+            setExamSession((prev) =>
+              prev
+                ? { ...prev, examWrittenGrades: { ...prev.examWrittenGrades, [qId]: grade } }
+                : prev
+            );
+          }}
+          onSubmitExam={handleSubmitExam}
+          onSelectStudyOption={handleSelectStudyOption}
+          onClearStudyOption={handleClearStudyOption}
+          onGradeWritten={handleGradeWritten}
+          onChangeWrittenAnswer={handleChangeWrittenAnswer}
+          onToggleSave={handleToggleSave}
+          onMarkMastered={handleMarkMastered}
+          onChangeNote={handleChangeNote}
+          onSetCustomKey={handleSetCustomKey}
+          copyWithAnswer={copyWithAnswer}
+          onToggleCopyWithAnswer={setCopyWithAnswer}
+          onCopySingle={handleCopySingle}
+          onCopyTopic={handleCopyTopic}
+          onExport={handleExport}
+          onTriggerImport={() => fileInputRef.current?.click()}
+          onRequestResetProgress={() => setResetDialogOpen(true)}
+        />
+      )}
+
+      {/* Screen 3: Exam Results Summary */}
+      {screen === 'results' && examResult && (
+        <ExamResults
+          result={examResult}
+          onReviewWrong={() => {
+            setScope({ kind: 'subject', subjectId: examResult.subjectId });
+            setFilter(DEFAULT_FILTER);
+            setReviewQuestionIds(examResult.wrongQuestionIds);
+            setReviewBannerLabel('Reviewing Wrong Questions from Exam');
+            setScreen('workspace');
+          }}
+          onReviewAll={() => {
+            setScope({ kind: 'subject', subjectId: examResult.subjectId });
+            setFilter(DEFAULT_FILTER);
+            setReviewQuestionIds(examResult.questionIds);
+            setReviewBannerLabel('Reviewing All Exam Questions');
+            setScreen('workspace');
+          }}
+          onRetake={() => {
+            setScope({ kind: 'subject', subjectId: examResult.subjectId });
+            setScreen('workspace');
+            setExamModalOpen(true);
+          }}
+          onBackToStudy={() => {
+            setScope({ kind: 'subject', subjectId: examResult.subjectId });
+            setReviewQuestionIds(null);
+            setReviewBannerLabel(null);
+            setScreen('workspace');
+          }}
+        />
+      )}
+
+      {/* Exam Setup Builder Modal */}
+      {currentSubjectData && (
+        <ExamSetupModal
+          isOpen={examModalOpen}
+          subjectName={currentSubjectData.subject.name}
+          lectures={currentSubjectData.lectures}
+          questions={currentSubjectData.questions}
+          onClose={() => setExamModalOpen(false)}
+          onStartExam={handleStartExam}
+        />
+      )}
+
+      {/* First-Visit Quick Onboarding Tour & Local Storage Notice */}
+      <OnboardingModal
+        isOpen={onboardingOpen}
+        onComplete={() => {
+          setOnboardingOpen(false);
+          markOnboardingDone();
+        }}
+        onExport={handleExport}
+      />
+
+      {/* Reset Progress Confirmation Dialog */}
+      <ConfirmDialog
+        isOpen={resetDialogOpen}
+        title={
+          scope?.kind === 'subject' && currentSubjectData
+            ? `Reset ${currentSubjectData.subject.name} Progress?`
+            : 'Reset All Study Progress?'
+        }
+        description={
+          scope?.kind === 'subject' && currentSubjectData
+            ? `This will permanently clear your solved answers, written flashcard answers, wrong bank, saved stars, notes, and custom keys for ${currentSubjectData.subject.name}. Export JSON first if you want a backup.`
+            : 'This will permanently clear all solved answers, written flashcard answers, global wrong bank, saved stars, notes, and custom keys across every subject. Export JSON first if you want a backup.'
+        }
+        confirmLabel="Yes, Reset Progress"
+        onConfirm={handleConfirmResetProgress}
+        onCancel={() => setResetDialogOpen(false)}
+      />
+
+      {/* Offline Status Indicator */}
+      <OfflineIndicator />
+
+      {/* Toast Notification */}
+      {toastMsg && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="no-print fixed bottom-[72px] right-5 z-[100] rounded-[10px] bg-[var(--navy)] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[var(--shadow-lg)]"
+        >
+          {toastMsg}
+        </div>
+      )}
+    </div>
+  );
+}

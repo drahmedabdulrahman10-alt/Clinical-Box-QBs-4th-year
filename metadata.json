@@ -1,0 +1,8 @@
+{
+  "name": "Clinical Box QBank",
+  "description": "Offline-ready medical question bank with interactive MCQ practice, 3D written flashcards, timed exams, global wrong and saved banks, and local browser persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

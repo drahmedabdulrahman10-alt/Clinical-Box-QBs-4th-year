@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-hover: #F7F9FB;
+  --navy: #092A4E;
+  --navy-hover: #1B3552;
+  --blue: #0363E4;
+  --blue-hover: #0252C2;
+  --blue-soft: rgba(3, 99, 228, 0.08);
+  --ink-strong: #092A4E;
+  --ink-heading: #1B3552;
+  --ink-body: #3D5671;
+  --ink-muted: #68819A;
+  --emerald: #10B981;
+  --emerald-hover: #059669;
+  --emerald-soft: rgba(16, 185, 129, 0.10);
+  --crimson: #DC2626;
+  --crimson-soft: rgba(220, 38, 38, 0.10);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.12);
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --shadow-sm: 0 2px 10px rgba(9, 42, 78, 0.05);
+  --shadow-md: 0 12px 28px rgba(9, 42, 78, 0.08);
+  --shadow-lg: 0 18px 40px rgba(9, 42, 78, 0.12);
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #061325;
+  --bg-surface: #0C1F38;
+  --bg-subtle: #112947;
+  --bg-hover: #153154;
+  --navy: #0363E4;
+  --navy-hover: #257AF0;
+  --blue: #3B82F6;
+  --blue-hover: #60A5FA;
+  --blue-soft: rgba(59, 130, 246, 0.16);
+  --ink-strong: #F8FAFC;
+  --ink-heading: #E2E8F0;
+  --ink-body: #CBD5E1;
+  --ink-muted: #8CA2BA;
+  --emerald: #10B981;
+  --emerald-hover: #34D399;
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+  --crimson: #EF4444;
+  --crimson-soft: rgba(239, 68, 68, 0.16);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.18);
+  --border: #1D3554;
+  --border-strong: #2A466B;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--blue);
+}
+
+/* 3D Flashcard Flip */
+.flashcard-scene {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+}
+
+/* Continue Where You Left Off hero card gradient */
+.continue-card-bg {
+  background: linear-gradient(135deg, #092A4E 0%, #133B6B 100%);
+  border-color: #092A4E;
+}
+
+[data-theme="dark"] .continue-card-bg {
+  background: linear-gradient(135deg, #0D2D56 0%, #0363E4 100%);
+  border-color: #2563EB;
+}
+
+/* Subtle custom scrollbars for sidebar */
+.cb-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cb-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+
+/* Clean A4 Print Stylesheet */
+.print-only-header {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  :root,
+  [data-theme="dark"] {
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --ink-strong: #092A4E;
+    --ink-heading: #1B3552;
+    --ink-body: #3D5671;
+    --ink-muted: #68819A;
+    --border: #CBD5E1;
+    --border-strong: #94A3B8;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #092A4E !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #092A4E;
+  }
+
+  .print-workspace-grid {
+    display: block !important;
+  }
+
+  .print-workspace-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    background: #FFFFFF !important;
+    color: #092A4E !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+
+  .print-option {
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+  }
+
+  /* Show flashcard answer cleanly in print */
+  .flashcard-inner,
+  .flashcard-inner.is-flipped {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+  .flashcard-face {
+    position: static !important;
+    backface-visibility: visible !important;
+    transform: none !important;
+  }
+}

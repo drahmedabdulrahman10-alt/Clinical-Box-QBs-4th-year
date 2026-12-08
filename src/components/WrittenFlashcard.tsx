@@ -1,0 +1,397 @@
+import { useState } from 'react';
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  FileText,
+  RotateCw,
+  Star,
+  StickyNote,
+  AlertCircle,
+} from 'lucide-react';
+import type { EnrichedQuestion, Question, WrittenGrade } from '../types/qbank.ts';
+
+interface WrittenFlashcardProps {
+  question: Question | EnrichedQuestion;
+  displayIndex?: number;
+  showSubjectBadge?: boolean;
+  isFocused: boolean;
+  onFocus: () => void;
+  isFlipped: boolean;
+  onToggleFlip: (questionId: string) => void;
+  isExamMode?: boolean;
+  grade: WrittenGrade | null;
+  userModelAnswer: string;
+  isSaved: boolean;
+  isInWrongBank: boolean;
+  note: string;
+  onGrade: (questionId: string, grade: WrittenGrade) => void;
+  onChangeModelAnswer: (questionId: string, value: string) => void;
+  onToggleSave: (questionId: string) => void;
+  onMarkMastered: (questionId: string) => void;
+  onChangeNote: (questionId: string, value: string) => void;
+  onCopySingle: (question: Question) => void;
+  deckMode?: boolean;
+}
+
+export function WrittenFlashcard({
+  question,
+  displayIndex,
+  showSubjectBadge = false,
+  isFocused,
+  onFocus,
+  isFlipped,
+  onToggleFlip,
+  isExamMode = false,
+  grade,
+  userModelAnswer,
+  isSaved,
+  isInWrongBank,
+  note,
+  onGrade,
+  onChangeModelAnswer,
+  onToggleSave,
+  onMarkMastered,
+  onChangeNote,
+  onCopySingle,
+  deckMode = false,
+}: WrittenFlashcardProps) {
+  const [noteOpen, setNoteOpen] = useState(Boolean(note.trim()));
+  const enriched = question as EnrichedQuestion;
+
+  const hasOfficialModelAnswer = Boolean(question.modelAnswer && question.modelAnswer.trim());
+
+  return (
+    <article
+      id={`qcard-${question.id}`}
+      onClick={onFocus}
+      className={`flashcard-scene print-card w-full ${deckMode ? 'mx-auto max-w-[760px]' : ''}`}
+    >
+      <div
+        className={`flashcard-inner grid ${isFlipped ? 'is-flipped' : ''}`}
+      >
+        {/* ================= FRONT FACE ================= */}
+        <div
+          className={`flashcard-face col-start-1 row-start-1 flex flex-col justify-between rounded-[14px] border bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] transition-colors ${
+            isFocused ? 'border-[var(--blue)] ring-1 ring-[var(--blue)]/25' : 'border-[var(--border)]'
+          } ${deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''}`}
+        >
+          <div>
+            {/* Badges & Tools */}
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {displayIndex !== undefined && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-bold text-[var(--ink-heading)] tabular-nums">
+                    #{displayIndex}
+                  </span>
+                )}
+                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--navy)] px-2 text-[11px] font-bold text-white">
+                  {question.num}
+                </span>
+                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--emerald-soft)] px-2 text-[11px] font-bold text-[var(--emerald)]">
+                  Written Flashcard
+                </span>
+                {showSubjectBadge && enriched.subjectCode && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white">
+                    {enriched.subjectCode}
+                    {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
+                  </span>
+                )}
+                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
+                  {question.section}
+                </span>
+                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
+                  p.{question.page}
+                </span>
+                {question.repeated && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+                    {question.repeatCount > 1 ? `Repeated ×${question.repeatCount}` : 'Repeated'}
+                  </span>
+                )}
+              </div>
+
+              {!isExamMode && (
+                <div className="no-print flex items-center gap-1.5">
+                  {isInWrongBank && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onMarkMastered(question.id);
+                      }}
+                      className="inline-flex h-[30px] items-center gap-1 rounded-[7px] border border-[var(--emerald)] bg-[var(--emerald-soft)] px-2.5 text-[11.5px] font-bold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-white cursor-pointer"
+                      title="Mark mastered and remove from Wrong Bank"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      <span>أتقنته</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleSave(question.id);
+                    }}
+                    aria-label={isSaved ? `Unsave ${question.num}` : `Save ${question.num}`}
+                    className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border px-1.5 transition-colors cursor-pointer ${
+                      isSaved
+                        ? 'border-[var(--amber)] bg-[var(--amber-soft)] text-[var(--amber)]'
+                        : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)]'
+                    }`}
+                  >
+                    <Star className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setNoteOpen((o) => !o);
+                    }}
+                    aria-label={`Toggle note for ${question.num}`}
+                    className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border px-1.5 transition-colors cursor-pointer ${
+                      note.trim() || noteOpen
+                        ? 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue)]'
+                        : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)]'
+                    }`}
+                  >
+                    <StickyNote className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onCopySingle(question);
+                    }}
+                    aria-label={`Copy ${question.num}`}
+                    className="inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-canvas)] px-1.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)] cursor-pointer"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Optional Context Box */}
+            {question.context && (
+              <div className="mb-3.5 rounded-[10px] border border-[var(--border)] border-l-[3px] border-l-[var(--blue)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
+                <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.5px] text-[var(--blue)]">
+                  <FileText className="h-3.5 w-3.5" />
+                  <span>Case Scenario / Shared Options</span>
+                </div>
+                <p className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
+                  {question.context}
+                </p>
+              </div>
+            )}
+
+            {/* Question Stem */}
+            <h3
+              className={`whitespace-pre-line font-semibold leading-[1.6] text-[var(--ink-strong)] ${
+                deckMode ? 'text-[17px] my-3' : 'text-[15.5px] mb-4'
+              }`}
+            >
+              {question.stem}
+            </h3>
+
+            {/* Optional Note on Front */}
+            {!isExamMode && noteOpen && (
+              <div className="no-print mb-3" onClick={(e) => e.stopPropagation()}>
+                <label className="mb-1 block text-[11px] font-bold uppercase tracking-[0.4px] text-[var(--ink-muted)]">
+                  Personal Note (auto-saved locally)
+                </label>
+                <textarea
+                  value={note}
+                  onChange={(e) => onChangeNote(question.id, e.target.value)}
+                  placeholder="Add study note or mnemonic..."
+                  className="min-h-[60px] w-full resize-y rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] text-[var(--ink-strong)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue)] focus:bg-[var(--bg-surface)]"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Front Footer: Flip Button + Status */}
+          <div className="no-print mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-3.5">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onFocus();
+                onToggleFlip(question.id);
+              }}
+              className="inline-flex h-9 items-center gap-2 rounded-[10px] bg-[var(--navy)] px-4 text-xs font-semibold text-white transition-colors hover:bg-[var(--navy-hover)] cursor-pointer"
+            >
+              <RotateCw className="h-3.5 w-3.5" />
+              <span>Flip Card / اقلب الكارت</span>
+            </button>
+
+            <div className="flex items-center gap-2 text-xs font-semibold">
+              {grade === 'got_it' && (
+                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--emerald-soft)] px-2.5 py-1 text-[var(--emerald)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  أتقنته (Got it)
+                </span>
+              )}
+              {grade === 'need_review' && (
+                <span className="inline-flex items-center gap-1 rounded-md bg-[var(--crimson-soft)] px-2.5 py-1 text-[var(--crimson)]">
+                  <AlertCircle className="h-3.5 w-3.5" />
+                  محتاج مراجعة
+                </span>
+              )}
+              {!grade && (
+                <span className="text-[var(--ink-muted)]">
+                  Active Recall · Press Space to flip
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* ================= BACK FACE ================= */}
+        <div
+          className={`flashcard-face flashcard-back col-start-1 row-start-1 flex flex-col justify-between rounded-[14px] border border-[var(--blue)]/40 bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-md)] ${
+            deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''
+          }`}
+        >
+          <div>
+            {/* Back Header */}
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white">
+                  {question.num}
+                </span>
+                <span className="text-xs font-bold text-[var(--ink-strong)]">
+                  {hasOfficialModelAnswer
+                    ? 'Model Answer · الإجابة النموذجية'
+                    : 'My Model Answer / إجابتي النموذجية'}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleFlip(question.id);
+                }}
+                className="no-print inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 text-xs font-semibold text-[var(--ink-heading)] hover:border-[var(--blue)] hover:text-[var(--blue)] cursor-pointer"
+              >
+                <RotateCw className="h-3.5 w-3.5" />
+                <span>Flip Back / السؤال</span>
+              </button>
+            </div>
+
+            {/* Brief stem reminder */}
+            <p className="mb-3 line-clamp-2 text-xs font-medium text-[var(--ink-muted)]">
+              {question.stem}
+            </p>
+
+            {/* Official Model Answer OR Editable Personal Model Answer */}
+            {hasOfficialModelAnswer ? (
+              <div className="space-y-3">
+                <div className="rounded-[10px] border border-[var(--emerald)]/35 bg-[var(--emerald-soft)] p-3.5">
+                  <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.4px] text-[var(--emerald)]">
+                    Official Model Answer
+                  </div>
+                  <p className="whitespace-pre-line text-[13.5px] leading-[1.65] text-[var(--ink-strong)]">
+                    {question.modelAnswer}
+                  </p>
+                </div>
+
+                {!isExamMode && (
+                  <div className="no-print" onClick={(e) => e.stopPropagation()}>
+                    <div className="mb-1 flex items-center justify-between gap-2">
+                      <label
+                        htmlFor={`written-back-note-${question.id}`}
+                        className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-[var(--ink-heading)]"
+                      >
+                        <StickyNote className="h-3.5 w-3.5 text-[var(--blue)]" />
+                        <span>Personal Note / ملاحظتي الشخصية</span>
+                      </label>
+                      <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+                        {note.trim() ? 'Saved automatically' : 'Auto-saved locally'}
+                      </span>
+                    </div>
+                    <textarea
+                      id={`written-back-note-${question.id}`}
+                      value={note}
+                      onChange={(e) => onChangeNote(question.id, e.target.value)}
+                      placeholder="Add your own note, mnemonic, or extra points..."
+                      className="min-h-[68px] w-full resize-y rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] leading-relaxed text-[var(--ink-strong)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue)] focus:bg-[var(--bg-surface)]"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div onClick={(e) => e.stopPropagation()}>
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <label
+                    htmlFor={`written-ans-${question.id}`}
+                    className="text-xs font-semibold text-[var(--ink-heading)]"
+                  >
+                    My Model Answer / إجابتي النموذجية
+                  </label>
+                  <span className="text-[11px] font-medium text-[var(--ink-muted)]">
+                    {userModelAnswer.trim() ? 'Saved automatically' : 'Auto-saved to browser'}
+                  </span>
+                </div>
+                <textarea
+                  id={`written-ans-${question.id}`}
+                  value={userModelAnswer}
+                  onChange={(e) => onChangeModelAnswer(question.id, e.target.value)}
+                  placeholder="Write key bullet points, diagnosis, or your model answer here to revise next time..."
+                  className="min-h-[110px] w-full resize-y rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[var(--ink-strong)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue)] focus:bg-[var(--bg-surface)]"
+                />
+              </div>
+            )}
+
+            {question.explanation && (
+              <div className="mt-3 rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] text-[var(--ink-heading)]">
+                <span className="font-bold text-[var(--blue)]">Explanation: </span>
+                {question.explanation}
+              </div>
+            )}
+          </div>
+
+          {/* Self-grade buttons */}
+          <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-3.5">
+            <span className="text-xs font-semibold text-[var(--ink-muted)]">
+              Self-grade this card:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onGrade(question.id, 'got_it');
+                }}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-[10px] px-3.5 text-xs font-bold transition-colors cursor-pointer ${
+                  grade === 'got_it'
+                    ? 'bg-[var(--emerald)] text-white shadow-[var(--shadow-sm)]'
+                    : 'border border-[var(--emerald)] bg-[var(--emerald-soft)] text-[var(--emerald)] hover:bg-[var(--emerald)] hover:text-white'
+                }`}
+              >
+                <CheckCircle2 className="h-4 w-4" />
+                <span>أتقنته (Got it)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onGrade(question.id, 'need_review');
+                }}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-[10px] px-3.5 text-xs font-bold transition-colors cursor-pointer ${
+                  grade === 'need_review'
+                    ? 'bg-[var(--crimson)] text-white shadow-[var(--shadow-sm)]'
+                    : 'border border-[var(--crimson)] bg-[var(--crimson-soft)] text-[var(--crimson)] hover:bg-[var(--crimson)] hover:text-white'
+                }`}
+              >
+                <AlertCircle className="h-4 w-4" />
+                <span>محتاج مراجعة (Need Review)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

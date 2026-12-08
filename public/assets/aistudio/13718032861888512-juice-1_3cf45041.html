@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Box QBank — Medical Question Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #F7F9FB;
+      --navy: #092A4E;
+      --navy-hover: #1B3552;
+      --blue: #0363E4;
+      --blue-hover: #0252C2;
+      --blue-soft: rgba(3, 99, 228, 0.08);
+      --ink-strong: #092A4E;
+      --ink-heading: #1B3552;
+      --ink-body: #3D5671;
+      --ink-muted: #68819A;
+      --emerald: #10B981;
+      --emerald-hover: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.10);
+      --crimson: #DC2626;
+      --crimson-soft: rgba(220, 38, 38, 0.10);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 2px 10px rgba(9, 42, 78, 0.05);
+      --shadow-md: 0 12px 28px rgba(9, 42, 78, 0.08);
+      --shadow-lg: 0 18px 40px rgba(9, 42, 78, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #061325;
+      --bg-surface: #0C1F38;
+      --bg-subtle: #112947;
+      --bg-hover: #153154;
+      --navy: #0363E4;
+      --navy-hover: #257AF0;
+      --blue: #3B82F6;
+      --blue-hover: #60A5FA;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --ink-strong: #F8FAFC;
+      --ink-heading: #E2E8F0;
+      --ink-body: #CBD5E1;
+      --ink-muted: #8CA2BA;
+      --emerald: #10B981;
+      --emerald-hover: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --crimson: #EF4444;
+      --crimson-soft: rgba(239, 68, 68, 0.16);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --border: #1D3554;
+      --border-strong: #2A466B;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+
+    .icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 20px; height: 20px; }
+
+    /* Brand mark */
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.34px;
+      color: var(--ink-strong);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform 120ms ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--navy-hover); }
+    .btn-blue {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-heading);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover {
+      background: var(--bg-hover);
+      border-color: var(--ink-muted);
+    }
+    .btn-ghost {
+      color: var(--ink-body);
+      background: transparent;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-strong);
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+    .btn-sm { height: 32px; padding: 0 11px; font-size: 12px; border-radius: 8px; }
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--ink-body);
+    }
+    .btn-icon:hover {
+      background: var(--bg-hover);
+      color: var(--blue);
+      border-color: var(--border-strong);
+    }
+    .btn-icon-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 62px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-center {
+      flex: 1;
+      max-width: 440px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Search Input */
+    .search-wrap {
+      position: relative;
+      width: 100%;
+    }
+    .search-wrap .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-strong);
+      font-size: 13px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .search-input::placeholder { color: var(--ink-muted); }
+    .search-input:focus {
+      background: var(--bg-surface);
+      border-color: var(--blue);
+    }
+
+    /* Segmented Toggle */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+    .segmented button {
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-body);
+      transition: all var(--transition);
+    }
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--ink-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Screen Containers */
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 220ms ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SCREEN 1: HOME / SUBJECTS HUB ================= */
+    .hub-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .hub-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hub-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink-strong);
+      line-height: 1.2;
+    }
+    .hub-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Quick Access Strip */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .quick-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .quick-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .quick-card.continue-card {
+      background: linear-gradient(135deg, #092A4E 0%, #133B6B 100%);
+      border-color: #092A4E;
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] .quick-card.continue-card {
+      background: linear-gradient(135deg, #0D2D56 0%, #0363E4 100%);
+      border-color: #2563EB;
+    }
+    .quick-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .continue-card .quick-label { color: rgba(255, 255, 255, 0.72); }
+    .quick-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+    .continue-card .quick-title { color: #FFFFFF; }
+    .quick-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .continue-card .quick-sub { color: rgba(255, 255, 255, 0.8); }
+    .quick-count {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .count-crimson { color: var(--crimson); }
+    .count-amber { color: var(--amber); }
+    .count-emerald { color: var(--emerald); }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Subjects Grid */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .subject-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .subject-card:hover {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .subject-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .subject-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .subject-code {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--ink-heading);
+    }
+    .subject-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      letter-spacing: -0.2px;
+    }
+    .subject-counts {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-heading);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 99px;
+      transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .subject-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-emerald { background: var(--emerald); }
+    .dot-crimson { background: var(--crimson); }
+    .dot-amber { background: var(--amber); }
+
+    /* ================= SCREEN 2: WORKSPACE ================= */
+    .workspace-shell {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: calc(100vh - 62px);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 62px);
+      position: sticky;
+      top: 62px;
+      overflow: hidden;
+    }
+    .sidebar-head {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-subject {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sidebar-subject-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.25;
+    }
+    .sidebar-subject-meta {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .stats-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-box-val {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .stat-box-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .lectures-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .lecture-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition);
+      border: 1px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+    .lecture-item:hover { background: var(--bg-hover); }
+    .lecture-item.active {
+      background: var(--blue-soft);
+      border-color: rgba(3, 99, 228, 0.25);
+    }
+    .lec-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lecture-item.active .lec-num { background: var(--blue); }
+    .lec-info { flex: 1; min-width: 0; }
+    .lec-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-heading);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lec-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+    .lec-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      color: var(--ink-body);
+      flex-shrink: 0;
+    }
+    .lec-done {
+      color: var(--emerald);
+      display: inline-flex;
+    }
+    .lec-video-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    .lec-video-btn:hover { background: var(--blue-soft); }
+
+    .sidebar-foot {
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Main Content Area */
+    .workspace-main {
+      padding: 20px 28px 96px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-top-row .search-wrap { flex: 1; min-width: 220px; }
+    .copy-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .ar-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-heading);
+      cursor: pointer;
+      user-select: none;
+    }
+    .ar-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-strong);
+    }
+    .pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .summary-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .summary-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Active Exam Header Banner */
+    .exam-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--blue);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .exam-banner.visible { display: flex; }
+    .exam-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .exam-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      font-variant-numeric: tabular-nums;
+      background: var(--bg-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+    }
+    .exam-timer.urgent { color: var(--crimson); background: var(--crimson-soft); }
+    .exam-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .exam-nav-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+    .exam-nav-btn.answered {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+    .exam-nav-btn.current {
+      box-shadow: 0 0 0 2px var(--navy);
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition);
+    }
+    .q-card.focused { border-color: var(--blue); }
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-num { background: var(--navy); color: #FFFFFF; }
+    .badge-section { background: var(--blue-soft); color: var(--blue); }
+    .badge-page { background: var(--bg-subtle); color: var(--ink-muted); font-weight: 600; }
+    .badge-repeated { background: var(--amber-soft); color: #B45309; }
+    [data-theme="dark"] .badge-repeated { color: var(--amber); }
+    .badge-written { background: var(--emerald-soft); color: var(--emerald); }
+
+    .q-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .q-tool-btn {
+      height: 30px;
+      min-width: 30px;
+      padding: 0 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+    .q-tool-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-strong);
+    }
+    .q-tool-btn.saved {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .q-tool-btn.mastered-btn {
+      color: var(--emerald);
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .q-tool-btn.mastered-btn:hover {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .q-stem {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    /* MCQ Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-canvas);
+      text-align: left;
+      width: 100%;
+      transition: all var(--transition);
+    }
+    .option-card:hover {
+      border-color: var(--blue);
+      background: var(--bg-hover);
+    }
+    .option-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-heading);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text {
+      font-size: 13.5px;
+      color: var(--ink-heading);
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+    .option-card.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .option-card.selected .option-letter {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+    .option-card.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .option-card.correct .option-letter {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    .option-card.wrong {
+      border-color: var(--crimson);
+      background: var(--crimson-soft);
+    }
+    .option-card.wrong .option-letter {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    /* Written Question Box */
+    .written-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      padding: 14px;
+    }
+    .model-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-heading);
+      line-height: 1.6;
+    }
+    .self-grade-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Explanation & Note */
+    .q-explanation {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--blue-soft);
+      border-left: 3px solid var(--blue);
+      font-size: 13px;
+      color: var(--ink-heading);
+    }
+    .q-note-area {
+      margin-top: 12px;
+      display: none;
+    }
+    .q-note-area.open { display: block; }
+    .q-note-input {
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-strong);
+      font-size: 13px;
+      resize: vertical;
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .empty-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      margin-bottom: 6px;
+    }
+    .empty-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ================= SCREEN 3: EXAM RESULTS ================= */
+    .results-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+    .results-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+    .results-hero {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      flex-shrink: 0;
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-pct {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      line-height: 1.1;
+    }
+    .ring-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-muted);
+    }
+    .results-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
+    }
+    .res-tile {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .res-tile-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+    .res-tile-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .breakdown-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 54px;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+    .results-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 42, 78, 0.52);
+      backdrop-filter: blur(2px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-heading);
+      margin-bottom: 7px;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-heading);
+      cursor: pointer;
+    }
+    .check-item input { accent-color: var(--blue); }
+    .count-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .count-chip {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-heading);
+    }
+    .count-chip.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+    .field-input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-strong);
+      font-size: 13px;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Bottom Bar & Drawer Overlay */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      z-index: 45;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+    .mobile-bar button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-body);
+      padding: 4px 10px;
+    }
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 42, 78, 0.45);
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      right: 24px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 200ms ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+      .quick-strip { grid-template-columns: 1fr 1fr; }
+      .quick-card.continue-card { grid-column: span 2; }
+    }
+    @media (max-width: 820px) {
+      .topbar { padding: 0 14px; }
+      .topbar-center { display: none; }
+      .workspace-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: 100vh;
+        width: 290px;
+        z-index: 60;
+        transform: translateX(-100%);
+        transition: transform 240ms ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .workspace-main { padding: 16px 14px 86px; }
+      .mobile-bar.visible { display: flex; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .quick-strip { grid-template-columns: 1fr; }
+      .quick-card.continue-card { grid-column: span 1; }
+      .results-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hide-mobile { display: none !important; }
+    }
+
+    /* Print A4 Clean Sheet */
+    .print-header { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #092A4E !important; }
+      .topbar, .sidebar, .filter-panel, .mobile-bar, .q-tools, .q-footer, .exam-banner, .toast, .modal-backdrop {
+        display: none !important;
+      }
+      .workspace-shell { display: block !important; }
+      .workspace-main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .print-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+        border-bottom: 2px solid #092A4E;
+      }
+      .q-card {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+        break-inside: avoid;
+        margin-bottom: 14px;
+      }
+      .option-card { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SCREEN 1: HOME / SUBJECTS HUB ================= -->
+  <div id="screen-hub" class="screen active">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand" onclick="showScreen('hub')">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <polygon points="14,2 25,8.2 14,14.4 3,8.2" fill="#0363E4"/>
+            <polygon points="3,8.2 14,14.4 14,26 3,19.8" fill="#092A4E"/>
+            <polygon points="25,8.2 14,14.4 14,26 25,19.8" fill="#133B6B"/>
+            <path d="M11 15.8L7.5 13.8V18.2L11 20.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 15.6L20.5 13.6V16.2L17 18.2M17 18.2L20.8 16.1V18.9L17 21" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="brand-title">Clinical Box</div>
+            <div class="brand-sub">QBank</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="global-search" class="search-input" type="text" placeholder="Search subjects or clinical questions..." />
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" onclick="exportProgress()" title="Export Progress JSON">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hide-mobile">Export / Import JSON</span>
+        </button>
+        <input id="import-file-input" type="file" accept=".json" style="display:none" onchange="importProgress(event)" />
+        <button class="btn-icon" onclick="toggleTheme()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hub-container">
+      <div class="hub-header">
+        <div>
+          <h1 class="hub-title">Subjects Hub</h1>
+          <div class="hub-meta" id="hub-overall-meta">6 clinical rotations · Offline-ready progress</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file-input').click()">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import JSON
+        </button>
+      </div>
+
+      <!-- Quick Access Strip -->
+      <section class="quick-strip">
+        <div class="quick-card continue-card" onclick="continueLastSubject()">
+          <div>
+            <div class="quick-label">Continue Where You Left Off</div>
+            <div class="quick-title" id="continue-title">OB/GYN · L1 Approach to Labor</div>
+            <div class="quick-sub" id="continue-sub">Resume Study Mode</div>
+          </div>
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+
+        <div class="quick-card" onclick="openGlobalFilter('wrong')">
+          <div>
+            <div class="quick-label">Global Wrong Bank</div>
+            <div class="quick-title">Review Mistakes</div>
+            <div class="quick-sub">Mark mastered when ready</div>
+          </div>
+          <div class="quick-count count-crimson" id="global-wrong-count">0</div>
+        </div>
+
+        <div class="quick-card" onclick="openGlobalFilter('saved')">
+          <div>
+            <div class="quick-label">Global Saved Questions</div>
+            <div class="quick-title">Starred High-Yield</div>
+            <div class="quick-sub">Quick revision queue</div>
+          </div>
+          <div class="quick-count count-amber" id="global-saved-count">0</div>
+        </div>
+      </section>
+
+      <div class="section-label">Medical Subjects</div>
+      <section class="subjects-grid" id="subjects-grid"></section>
+    </main>
+  </div>
+
+  <!-- ================= SCREEN 2: SUBJECT QBANK WORKSPACE ================= -->
+  <div id="screen-workspace" class="screen">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-outline btn-sm" onclick="showScreen('hub')">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Subjects</span>
+        </button>
+        <div class="segmented" role="tablist">
+          <button id="mode-study-btn" class="active" onclick="switchMode('study')">Study Mode</button>
+          <button id="mode-exam-btn" onclick="switchMode('exam')">Exam Mode</button>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" onclick="window.print()">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span class="hide-mobile">Print A4</span>
+        </button>
+        <button class="btn-icon" onclick="toggleTheme()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+
+    <div class="workspace-shell">
+      <!-- Left Sidebar -->
+      <aside class="sidebar" id="workspace-sidebar">
+        <div class="sidebar-head">
+          <div class="sidebar-subject">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <polygon points="14,2 25,8.2 14,14.4 3,8.2" fill="#0363E4"/>
+              <polygon points="3,8.2 14,14.4 14,26 3,19.8" fill="#092A4E"/>
+              <polygon points="25,8.2 14,14.4 14,26 25,19.8" fill="#133B6B"/>
+            </svg>
+            <div>
+              <div class="sidebar-subject-title" id="sb-subject-title">OB/GYN</div>
+              <div class="sidebar-subject-meta" id="sb-subject-meta">7 Lectures · 14 Questions</div>
+            </div>
+          </div>
+
+          <div class="stats-3col">
+            <div class="stat-box">
+              <div class="stat-box-val count-emerald" id="sb-solved">0</div>
+              <div class="stat-box-lbl">Solved</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-val count-crimson" id="sb-wrong">0</div>
+              <div class="stat-box-lbl">Wrong</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-val count-amber" id="sb-saved">0</div>
+              <div class="stat-box-lbl">Saved</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lectures-list" id="lectures-list"></div>
+
+        <div class="sidebar-foot">
+          <button class="btn btn-outline btn-sm" onclick="exportProgress()">Export JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file-input').click()">Import JSON</button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="workspace-main">
+        <!-- Print-only Header -->
+        <div class="print-header">
+          <div>
+            <strong style="font-size:18px;">Clinical Box QBank</strong>
+            <div id="print-subtitle" style="font-size:12px;color:#3D5671;">Revision Sheet</div>
+          </div>
+          <div style="font-size:12px;color:#68819A;">A4 Clean Print</div>
+        </div>
+
+        <!-- Active Exam Header -->
+        <section class="exam-banner" id="exam-banner">
+          <div class="exam-banner-top">
+            <div>
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--blue);">Active Exam Session</div>
+              <div id="exam-progress-label" style="font-size:14px;font-weight:700;color:var(--ink-strong);margin-top:2px;">0 of 0 answered</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="exam-timer" id="exam-timer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <span id="exam-timer-text">20:00</span>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="submitExam()">Finish &amp; Submit Exam</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="exam-progress-bar" style="width:0%"></div>
+          </div>
+          <div class="exam-nav-grid" id="exam-nav-grid"></div>
+        </section>
+
+        <!-- Search & Filter Panel -->
+        <section class="filter-panel" id="filter-panel">
+          <div class="filter-top-row">
+            <div class="search-wrap">
+              <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="q-search" class="search-input" type="text" placeholder="Search questions, options, page (e.g. p.14), or notes... (/)" />
+            </div>
+            <div class="copy-controls">
+              <button class="btn btn-outline btn-sm" onclick="copyCurrentTopic()">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Topic
+              </button>
+              <label class="ar-check">
+                <input type="checkbox" id="copy-with-answer" checked />
+                <span>نسخ بالإجابة</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="pills-row" id="section-pills"></div>
+          <div class="pills-row" id="status-pills"></div>
+
+          <div class="summary-bar">
+            <div class="summary-text" id="summary-text">Showing 0 Qs</div>
+            <div class="summary-actions">
+              <button class="btn btn-outline btn-sm" id="toggle-all-ans-btn" onclick="toggleAllAnswers()">Show Answers</button>
+              <button class="btn btn-outline btn-sm" onclick="shuffleQuestions()">Shuffle</button>
+              <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Questions Container -->
+        <section class="questions-list" id="questions-list"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Action Bar -->
+    <nav class="mobile-bar" id="mobile-bar">
+      <button onclick="scrollQuestion(-1)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>Prev</span>
+      </button>
+      <button onclick="scrollQuestion(1)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <span>Next</span>
+      </button>
+      <button onclick="toggleFocusedAnswer()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Answer</span>
+      </button>
+      <button onclick="toggleFocusedSave()">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Save</span>
+      </button>
+      <button onclick="toggleDrawer(true)">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>Lectures</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= SCREEN 3: EXAM RESULTS SUMMARY ================= -->
+  <div id="screen-results" class="screen">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-outline btn-sm" onclick="showScreen('workspace')">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back to Workspace</span>
+        </button>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-icon" onclick="toggleTheme()" title="Toggle Dark / Light Mode">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="results-container">
+      <div class="results-card">
+        <div class="results-hero">
+          <div class="ring-wrap">
+            <svg width="116" height="116" viewBox="0 0 116 116">
+              <circle cx="58" cy="58" r="50" fill="none" stroke="var(--border)" stroke-width="8"/>
+              <circle id="results-ring-arc" cx="58" cy="58" r="50" fill="none" stroke="var(--blue)" stroke-width="8" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 58 58)" style="transition: stroke-dashoffset 600ms ease;"/>
+            </svg>
+            <div class="ring-center">
+              <div class="ring-pct" id="res-score-pct">0%</div>
+              <div class="ring-lbl">Score</div>
+            </div>
+          </div>
+
+          <div class="results-stats-grid">
+            <div class="res-tile">
+              <div class="res-tile-val count-emerald" id="res-correct">0</div>
+              <div class="res-tile-lbl">Correct</div>
+            </div>
+            <div class="res-tile">
+              <div class="res-tile-val count-crimson" id="res-wrong">0</div>
+              <div class="res-tile-lbl">Wrong</div>
+            </div>
+            <div class="res-tile">
+              <div class="res-tile-val" id="res-skipped">0</div>
+              <div class="res-tile-lbl">Skipped</div>
+            </div>
+            <div class="res-tile">
+              <div class="res-tile-val" id="res-time">00:00</div>
+              <div class="res-tile-lbl">Time Taken</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;">
+          <div class="section-label">Per-Lecture Accuracy</div>
+          <div class="breakdown-list" id="res-breakdown"></div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn btn-primary" onclick="reviewExam('wrong')">Review Wrong Questions</button>
+          <button class="btn btn-outline" onclick="reviewExam('all')">Review All</button>
+          <button class="btn btn-blue" onclick="openExamModal()">Retake Exam</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= EXAM SETUP MODAL ================= -->
+  <div class="modal-backdrop" id="exam-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exam-modal-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="exam-modal-title">Exam Mode Builder</h2>
+        <button class="btn-icon btn-icon-sm" onclick="closeExamModal()" aria-label="Close">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Select Lectures</label>
+        <div class="check-grid" id="exam-lectures-grid"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Question Count</label>
+        <div class="count-chips" id="exam-count-chips">
+          <button class="count-chip" data-count="20" onclick="selectExamCount(20)">20</button>
+          <button class="count-chip" data-count="50" onclick="selectExamCount(50)">50</button>
+          <button class="count-chip active" data-count="all" onclick="selectExamCount('all')">All</button>
+          <button class="count-chip" data-count="custom" onclick="selectExamCount('custom')">Custom</button>
+        </div>
+        <input id="exam-custom-count" class="field-input" type="number" min="1" max="200" value="10" style="margin-top:8px;width:120px;display:none;" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Section Filter</label>
+        <select id="exam-section-select" class="field-input" style="width:100%;">
+          <option value="all">All Sections</option>
+          <option value="Quizzes">Quizzes</option>
+          <option value="Formatives">Formatives</option>
+          <option value="Previous Exams">Previous Exams</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="check-item" style="font-weight:700;">
+          <input type="checkbox" id="exam-timer-toggle" checked />
+          <span>Enable Countdown Timer</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+          <input id="exam-duration-input" class="field-input" type="number" min="1" max="180" value="15" style="width:90px;" />
+          <span style="font-size:12.5px;color:var(--ink-muted);">minutes</span>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="closeExamModal()">Cancel</button>
+        <button class="btn btn-blue" onclick="startExam()">Start Exam</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    /* ================= DATA ================= */
+    const SUBJECTS = [
+      {
+        id: 'obgyn',
+        code: 'OS2',
+        name: 'OB/GYN',
+        lectures: [
+          { id: 'l1', num: 'L1', title: 'Approach to Labor', video: 'https://example.com/video/l1' },
+          { id: 'l2', num: 'L2', title: 'Normal Labor', video: null },
+          { id: 'l3', num: 'L3', title: 'Labor Dystocia', video: 'https://example.com/video/l3' },
+          { id: 'l4', num: 'L4', title: 'Cesarean Section', video: null },
+          { id: 'l5', num: 'L5', title: 'Postpartum Hemorrhage', video: 'https://example.com/video/l5' },
+          { id: 'l6', num: 'L6', title: 'Pre-eclampsia', video: null }
+        ]
+      },
+      {
+        id: 'family',
+        code: 'FM1',
+        name: 'Family Medicine',
+        lectures: [
+          { id: 'f1', num: 'L1', title: 'Preventive Screening', video: 'https://example.com/video/f1' },
+          { id: 'f2', num: 'L2', title: 'Hypertension in Primary Care', video: null },
+          { id: 'f3', num: 'L3', title: 'Type 2 Diabetes Management', video: 'https://example.com/video/f3' }
+        ]
+      },
+      {
+        id: 'peds',
+        code: 'PD2',
+        name: 'Pediatrics',
+        lectures: [
+          { id: 'p1', num: 'L1', title: 'Neonatal Resuscitation', video: 'https://example.com/video/p1' },
+          { id: 'p2', num: 'L2', title: 'Pediatric Respiratory Infections', video: null },
+          { id: 'p3', num: 'L3', title: 'Immunization Schedule', video: null }
+        ]
+      },
+      {
+        id: 'psych',
+        code: 'PS1',
+        name: 'Psychiatry',
+        lectures: [
+          { id: 'ps1', num: 'L1', title: 'Mood Disorders', video: 'https://example.com/video/ps1' },
+          { id: 'ps2', num: 'L2', title: 'Psychotic Disorders', video: null }
+        ]
+      },
+      {
+        id: 'internal',
+        code: 'IM3',
+        name: 'Internal Medicine',
+        lectures: [
+          { id: 'im1', num: 'L1', title: 'Acute Coronary Syndromes', video: 'https://example.com/video/im1' },
+          { id: 'im2', num: 'L2', title: 'Heart Failure', video: null },
+          { id: 'im3', num: 'L3', title: 'Acid-Base Disorders', video: 'https://example.com/video/im3' }
+        ]
+      },
+      {
+        id: 'anesthesia',
+        code: 'AN1',
+        name: 'Anesthesia',
+        lectures: [
+          { id: 'an1', num: 'L1', title: 'Airway Assessment', video: 'https://example.com/video/an1' },
+          { id: 'an2', num: 'L2', title: 'Inhalational Anesthetics', video: null }
+        ]
+      }
+    ];
+
+    const QUESTIONS = [
+      // OB/GYN
+      { id: 1, subjectId: 'obgyn', lectureId: 'l6', num: '#30 · Q1', section: 'Quizzes', page: 'p.2', repeated: true, type: 'MCQ',
+        stem: 'A 32-week pregnant woman presents with a blood pressure of 160/110 mmHg and 2+ proteinuria on dipstick. What is the most likely diagnosis?',
+        options: ['Normal physiological changes', 'Pre-eclampsia with severe features', 'Gestational hypertension', 'Chronic hypertension', 'Eclampsia'],
+        correct: 1, explanation: 'BP ≥160/110 mmHg with proteinuria after 20 weeks gestation defines pre-eclampsia with severe features.' },
+      { id: 2, subjectId: 'obgyn', lectureId: 'l5', num: '#31 · Q2', section: 'Previous Exams', page: 'p.7', repeated: true, type: 'MCQ',
+        stem: 'What is the most common cause of primary postpartum hemorrhage?',
+        options: ['Uterine atony', 'Retained products of conception', 'Cervical laceration', 'Placenta accreta', 'Thrombocytopenia'],
+        correct: 0, explanation: 'Uterine atony accounts for approximately 70–80% of all primary postpartum hemorrhage cases.' },
+      { id: 3, subjectId: 'obgyn', lectureId: 'l4', num: '#32 · Q3', section: 'Formatives', page: 'p.14', repeated: false, type: 'MCQ',
+        stem: 'Which of the following fetal presentations is an absolute contraindication to vaginal delivery?',
+        options: ['Face presentation (mentum anterior)', 'Frank breech presentation', 'Transverse lie', 'Occiput posterior', 'Vertex presentation'],
+        correct: 2, explanation: 'A persistent transverse lie cannot deliver vaginally and requires cesarean delivery.' },
+      { id: 4, subjectId: 'obgyn', lectureId: 'l1', num: '#33 · Q4', section: 'Quizzes', page: 'p.5', repeated: false, type: 'Written',
+        stem: 'Describe the initial management of a patient at 34 weeks gestation presenting with painless vaginal bleeding and confirmed placenta previa.',
+        modelAnswer: '1. Admit and stabilize: two large-bore IV lines, CBC, type and crossmatch, and continuous fetal monitoring.\n2. Avoid digital vaginal examination (strict pelvic rest).\n3. Administer antenatal corticosteroids (betamethasone) for fetal lung maturity and Rh(D) immune globulin if Rh-negative.\n4. Proceed to urgent cesarean delivery if maternal hemodynamic instability or persistent heavy bleeding occurs.' },
+      { id: 5, subjectId: 'obgyn', lectureId: 'l3', num: '#34 · Q5', section: 'Previous Exams', page: 'p.11', repeated: true, type: 'MCQ',
+        stem: 'What is the most common cause of active-phase labor dystocia in a nulliparous patient?',
+        options: ['Cephalopelvic disproportion', 'Ineffective uterine contractions (hypocontractility)', 'Cervical stenosis', 'Occiput anterior position', 'Polyhydramnios'],
+        correct: 1, explanation: 'Inadequate uterine contractions (<200 Montevideo units) are the most frequent cause of active-phase arrest.' },
+      { id: 6, subjectId: 'obgyn', lectureId: 'l2', num: '#35 · Q6', section: 'Formatives', page: 'p.9', repeated: false, type: 'MCQ',
+        stem: 'During the cardinal movements of normal labor, which movement immediately follows engagement and descent?',
+        options: ['Extension', 'External rotation', 'Flexion', 'Expulsion', 'Internal rotation'],
+        correct: 2, explanation: 'The classic sequence is Engagement, Descent, Flexion, Internal rotation, Extension, External rotation, Expulsion.' },
+      { id: 7, subjectId: 'obgyn', lectureId: 'l3', num: '#36 · Q7', section: 'Quizzes', page: 'p.16', repeated: false, type: 'Written',
+        stem: 'Outline the immediate bedside steps for managing acute fetal bradycardia due to suspected umbilical cord prolapse.',
+        modelAnswer: '1. Call for immediate obstetric and anesthesia assistance for emergent cesarean delivery.\n2. Elevate the presenting fetal part off the cord with a sterile gloved hand in the vagina until delivery.\n3. Place the mother in knee-chest or steep Trendelenburg position and administer supplemental oxygen.' },
+
+      // Family Medicine
+      { id: 8, subjectId: 'family', lectureId: 'f1', num: '#10 · Q1', section: 'Quizzes', page: 'p.4', repeated: true, type: 'MCQ',
+        stem: 'At what age should routine colorectal cancer screening begin for an average-risk adult according to USPSTF guidelines?',
+        options: ['35 years', '40 years', '45 years', '50 years', '55 years'],
+        correct: 2, explanation: 'USPSTF recommends starting colorectal cancer screening at age 45 for average-risk adults.' },
+      { id: 9, subjectId: 'family', lectureId: 'f2', num: '#11 · Q2', section: 'Previous Exams', page: 'p.8', repeated: false, type: 'MCQ',
+        stem: 'Which antihypertensive class is first-line for a 54-year-old patient with hypertension and diabetic albuminuria?',
+        options: ['Beta-blocker', 'ACE inhibitor', 'Alpha-blocker', 'Loop diuretic', 'Hydralazine'],
+        correct: 1, explanation: 'ACE inhibitors or ARBs reduce intraglomerular pressure and slow progression of diabetic nephropathy.' },
+      { id: 10, subjectId: 'family', lectureId: 'f3', num: '#12 · Q3', section: 'Formatives', page: 'p.12', repeated: false, type: 'Written',
+        stem: 'List three lifestyle interventions recommended at diagnosis of Type 2 Diabetes Mellitus.',
+        modelAnswer: '1. Structured weight loss (5–7% of body weight if overweight).\n2. At least 150 minutes/week of moderate-intensity aerobic exercise.\n3. Medical nutrition therapy emphasizing high fiber, low refined carbohydrates, and reduced saturated fat.' },
+
+      // Pediatrics
+      { id: 11, subjectId: 'peds', lectureId: 'p1', num: '#20 · Q1', section: 'Quizzes', page: 'p.3', repeated: true, type: 'MCQ',
+        stem: 'A term newborn is apneic with a heart rate of 80/min after initial drying and stimulation. What is the next immediate step?',
+        options: ['Chest compressions', 'Positive-pressure ventilation (PPV)', 'IV epinephrine', 'Endotracheal intubation immediately', 'Blow-by oxygen only'],
+        correct: 1, explanation: 'PPV is indicated for apnea, gasping, or heart rate <100/min after initial steps.' },
+      { id: 12, subjectId: 'peds', lectureId: 'p2', num: '#21 · Q2', section: 'Previous Exams', page: 'p.6', repeated: false, type: 'MCQ',
+        stem: 'A 2-year-old presents with a barking cough, inspiratory stridor at rest, and low-grade fever. What is the first-line pharmacologic treatment?',
+        options: ['Oral amoxicillin', 'Single-dose oral dexamethasone + nebulized epinephrine', 'Albuterol nebulizer', 'Azithromycin', 'IV vancomycin'],
+        correct: 1, explanation: 'Moderate-to-severe croup (stridor at rest) is treated with systemic dexamethasone and nebulized racemic epinephrine.' },
+
+      // Psychiatry
+      { id: 13, subjectId: 'psych', lectureId: 'ps1', num: '#40 · Q1', section: 'Quizzes', page: 'p.5', repeated: false, type: 'MCQ',
+        stem: 'What is the minimum duration of symptoms required to diagnose Major Depressive Disorder?',
+        options: ['4 days', '1 week', '2 weeks', '1 month', '6 months'],
+        correct: 2, explanation: 'DSM-5 requires ≥5 symptoms including depressed mood or anhedonia for at least 2 consecutive weeks.' },
+      { id: 14, subjectId: 'psych', lectureId: 'ps2', num: '#41 · Q2', section: 'Previous Exams', page: 'p.9', repeated: true, type: 'MCQ',
+        stem: 'Which laboratory test must be monitored regularly in a patient initiated on clozapine?',
+        options: ['Serum amylase', 'Absolute neutrophil count (ANC)', 'Serum copper', 'Urine porphyrins', 'Serum cortisol'],
+        correct: 1, explanation: 'Clozapine carries a risk of severe neutropenia/agranulocytosis, requiring regular ANC monitoring.' },
+
+      // Internal Medicine
+      { id: 15, subjectId: 'internal', lectureId: 'im1', num: '#50 · Q1', section: 'Previous Exams', page: 'p.10', repeated: true, type: 'MCQ',
+        stem: 'Which ECG finding confirms an inferior wall ST-elevation myocardial infarction (STEMI)?',
+        options: ['ST elevation in V1–V4', 'ST elevation in II, III, and aVF', 'ST elevation in I and aVL', 'Deep Q waves in V5–V6 only', 'PR elevation in aVR'],
+        correct: 1, explanation: 'Leads II, III, and aVF reflect the inferior wall, typically supplied by the right coronary artery.' },
+      { id: 16, subjectId: 'internal', lectureId: 'im3', num: '#51 · Q2', section: 'Formatives', page: 'p.14', repeated: false, type: 'Written',
+        stem: 'State Winter’s formula for expected respiratory compensation in metabolic acidosis.',
+        modelAnswer: 'Expected PaCO2 = (1.5 × [HCO3-]) + 8 ± 2 mmHg.' },
+
+      // Anesthesia
+      { id: 17, subjectId: 'anesthesia', lectureId: 'an1', num: '#60 · Q1', section: 'Quizzes', page: 'p.2', repeated: false, type: 'MCQ',
+        stem: 'In the Mallampati airway classification, Class III indicates visibility of which structures?',
+        options: ['Soft palate, fauces, uvula, and pillars', 'Soft palate, fauces, and uvula', 'Soft palate and base of uvula only', 'Hard palate only', 'Epiglottis only'],
+        correct: 2, explanation: 'Mallampati Class III shows only the soft palate and the base of the uvula.' }
+    ];
+
+    /* ================= STATE ================= */
+    const STORAGE_KEY = 'clinical_box_qbank_v1';
+    let state = loadState();
+    let currentScreen = 'hub';
+    let currentSubjectId = state.lastSubjectId || 'obgyn';
+    let currentLectureId = 'all';
+    let currentSection = 'All Sections';
+    let currentStatus = 'All Types';
+    let searchQuery = '';
+    let showAllAnswers = false;
+    let revealedIds = new Set();
+    let openNoteIds = new Set();
+    let shuffledOrder = null;
+    let focusedQIndex = 0;
+
+    // Exam State
+    let isExamMode = false;
+    let examQuestions = [];
+    let examAnswers = {};
+    let examTimerInterval = null;
+    let examSecondsLeft = 0;
+    let examTotalSeconds = 0;
+    let examCountSelection = 'all';
+    let lastExamResults = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        theme: 'light',
+        lastSubjectId: 'obgyn',
+        answers: { 1: 1, 2: 0, 3: 1 }, // sample initial progress
+        writtenGrades: {},
+        saved: { 1: true, 4: true },
+        notes: { 2: 'Remember the 4 Ts: Tone, Trauma, Tissue, Thrombin.' }
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* ================= THEME ================= */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    /* ================= NAVIGATION ================= */
+    function showScreen(name) {
+      currentScreen = name;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + name).classList.add('active');
+      document.getElementById('mobile-bar').classList.toggle('visible', name === 'workspace');
+      if (name === 'hub') {
+        stopExamTimer();
+        renderHub();
+      } else if (name === 'workspace') {
+        renderWorkspace();
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openSubject(subjectId, statusFilter = 'All Types') {
+      currentSubjectId = subjectId;
+      state.lastSubjectId = subjectId;
+      saveState();
+      currentLectureId = 'all';
+      currentSection = 'All Sections';
+      currentStatus = statusFilter;
+      searchQuery = '';
+      document.getElementById('q-search').value = '';
+      isExamMode = false;
+      shuffledOrder = null;
+      revealedIds.clear();
+      showAllAnswers = false;
+      showScreen('workspace');
+    }
+
+    function continueLastSubject() {
+      openSubject(state.lastSubjectId || 'obgyn');
+    }
+
+    function openGlobalFilter(type) {
+      const target = type === 'wrong' ? 'Wrong ✗' : 'Saved ★';
+      openSubject(state.lastSubjectId || 'obgyn', target);
+    }
+
+    /* ================= HELPERS ================= */
+    function isQuestionSolved(q) {
+      if (q.type === 'MCQ') return state.answers[q.id] !== undefined;
+      return state.writtenGrades[q.id] !== undefined;
+    }
+    function isQuestionCorrect(q) {
+      if (q.type === 'MCQ') return state.answers[q.id] === q.correct;
+      return state.writtenGrades[q.id] === 'right';
+    }
+    function isQuestionWrong(q) {
+      if (q.type === 'MCQ') return state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct;
+      return state.writtenGrades[q.id] === 'review';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    /* ================= RENDER SCREEN 1: HUB ================= */
+    function renderHub() {
+      const qFilter = (document.getElementById('global-search').value || '').trim().toLowerCase();
+      let totalWrong = 0, totalSaved = 0;
+      QUESTIONS.forEach(q => {
+        if (isQuestionWrong(q)) totalWrong++;
+        if (state.saved[q.id]) totalSaved++;
+      });
+      document.getElementById('global-wrong-count').textContent = totalWrong;
+      document.getElementById('global-saved-count').textContent = totalSaved;
+
+      const lastSub = SUBJECTS.find(s => s.id === (state.lastSubjectId || 'obgyn')) || SUBJECTS[0];
+      document.getElementById('continue-title').textContent = `${lastSub.name} · ${lastSub.lectures[0].num} ${lastSub.lectures[0].title}`;
+
+      const grid = document.getElementById('subjects-grid');
+      const filteredSubjects = SUBJECTS.filter(s => {
+        if (!qFilter) return true;
+        if (s.name.toLowerCase().includes(qFilter) || s.code.toLowerCase().includes(qFilter)) return true;
+        return QUESTIONS.some(q => q.subjectId === s.id && q.stem.toLowerCase().includes(qFilter));
+      });
+
+      grid.innerHTML = filteredSubjects.map(s => {
+        const sqs = QUESTIONS.filter(q => q.subjectId === s.id);
+        const mcqCount = sqs.filter(q => q.type === 'MCQ').length;
+        const writCount = sqs.filter(q => q.type === 'Written').length;
+        const solved = sqs.filter(isQuestionSolved).length;
+        const wrong = sqs.filter(isQuestionWrong).length;
+        const saved = sqs.filter(q => state.saved[q.id]).length;
+        const pct = sqs.length ? Math.round((solved / sqs.length) * 100) : 0;
+
+        return `
+          <article class="subject-card" onclick="openSubject('${s.id}')">
+            <div class="subject-top">
+              <div class="subject-badge">
+                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <span class="subject-code">${s.code}</span>
+            </div>
+            <div>
+              <h2 class="subject-name">${s.name}</h2>
+              <div class="subject-counts">${s.lectures.length} Lectures · ${sqs.length} Qs (${mcqCount} MCQ, ${writCount} Written)</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-row">
+                <span>Progress</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="subject-stats">
+              <span class="stat-pill"><span class="dot dot-emerald"></span>${solved} Solved</span>
+              <span class="stat-pill"><span class="dot dot-crimson"></span>${wrong} Wrong</span>
+              <span class="stat-pill"><span class="dot dot-amber"></span>${saved} Saved</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ================= RENDER SCREEN 2: WORKSPACE ================= */
+    function getSubject() {
+      return SUBJECTS.find(s => s.id === currentSubjectId) || SUBJECTS[0];
+    }
+
+    function getFilteredQuestions() {
+      if (isExamMode) return examQuestions;
+      let list = QUESTIONS.filter(q => q.subjectId === currentSubjectId);
+      if (currentLectureId !== 'all') list = list.filter(q => q.lectureId === currentLectureId);
+      if (currentSection !== 'All Sections') list = list.filter(q => q.section === currentSection);
+
+      if (currentStatus === 'MCQ') list = list.filter(q => q.type === 'MCQ');
+      else if (currentStatus === 'Written') list = list.filter(q => q.type === 'Written');
+      else if (currentStatus === 'Repeated') list = list.filter(q => q.repeated);
+      else if (currentStatus === 'Saved ★') list = list.filter(q => state.saved[q.id]);
+      else if (currentStatus === 'Wrong ✗') list = list.filter(isQuestionWrong);
+      else if (currentStatus === 'Unanswered') list = list.filter(q => !isQuestionSolved(q));
+      else if (currentStatus === 'Notes') list = list.filter(q => (state.notes[q.id] || '').trim().length > 0);
+
+      if (searchQuery) {
+        const s = searchQuery.toLowerCase();
+        list = list.filter(q =>
+          q.stem.toLowerCase().includes(s) ||
+          q.page.toLowerCase().includes(s) ||
+          (q.options && q.options.some(o => o.toLowerCase().includes(s))) ||
+          ((state.notes[q.id] || '').toLowerCase().includes(s))
+        );
+      }
+
+      if (shuffledOrder) {
+        const map = new Map(shuffledOrder.map((id, idx) => [id, idx]));
+        list = [...list].sort((a, b) => (map.get(a.id) ?? 999) - (map.get(b.id) ?? 999));
+      }
+      return list;
+    }
+
+    function renderWorkspace() {
+      const sub = getSubject();
+      const subQs = QUESTIONS.filter(q => q.subjectId === sub.id);
+
+      document.getElementById('sb-subject-title').textContent = sub.name;
+      document.getElementById('sb-subject-meta').textContent = `${sub.lectures.length} Lectures · ${subQs.length} Questions`;
+      document.getElementById('sb-solved').textContent = subQs.filter(isQuestionSolved).length;
+      document.getElementById('sb-wrong').textContent = subQs.filter(isQuestionWrong).length;
+      document.getElementById('sb-saved').textContent = subQs.filter(q => state.saved[q.id]).length;
+      document.getElementById('print-subtitle').textContent = `${sub.name} (${sub.code}) — Revision Sheet`;
+
+      document.getElementById('mode-study-btn').classList.toggle('active', !isExamMode);
+      document.getElementById('mode-exam-btn').classList.toggle('active', isExamMode);
+      document.getElementById('exam-banner').classList.toggle('visible', isExamMode);
+      document.getElementById('filter-panel').style.display = isExamMode ? 'none' : 'flex';
+
+      // Lectures list
+      const lecEl = document.getElementById('lectures-list');
+      let lecHtml = `
+        <button class="lecture-item ${currentLectureId === 'all' ? 'active' : ''}" onclick="selectLecture('all')">
+          <span class="lec-num">All</span>
+          <div class="lec-info">
+            <div class="lec-title">All Lectures</div>
+            <div class="lec-sub">${subQs.length} total questions</div>
+          </div>
+          <span class="lec-pill">${subQs.length}</span>
+        </button>
+      `;
+      lecHtml += sub.lectures.map(l => {
+        const lqs = subQs.filter(q => q.lectureId === l.id);
+        const done = lqs.length > 0 && lqs.every(isQuestionSolved);
+        return `
+          <div class="lecture-item ${currentLectureId === l.id ? 'active' : ''}" onclick="selectLecture('${l.id}')">
+            <span class="lec-num">${l.num}</span>
+            <div class="lec-info">
+              <div class="lec-title">${l.title}</div>
+              <div class="lec-sub">
+                <span>${lqs.length} Qs</span>
+                ${done ? '<span class="lec-done">✓ Done</span>' : ''}
+              </div>
+            </div>
+            ${l.video ? `<button class="lec-video-btn" title="Watch Explainer Video" onclick="event.stopPropagation(); showToast('Opening lecture video for ${l.num}')"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>` : ''}
+            <span class="lec-pill">${lqs.length}</span>
+          </div>
+        `;
+      }).join('');
+      lecEl.innerHTML = lecHtml;
+
+      // Section & Status Pills
+      const sections = ['All Sections', 'Quizzes', 'Formatives', 'Previous Exams'];
+      document.getElementById('section-pills').innerHTML = sections.map(sec =>
+        `<button class="pill ${currentSection === sec ? 'active' : ''}" onclick="setSection('${sec}')">${sec}</button>`
+      ).join('');
+
+      const mcqCnt = subQs.filter(q => q.type === 'MCQ').length;
+      const writCnt = subQs.filter(q => q.type === 'Written').length;
+      const statuses = [
+        { key: 'All Types', label: 'All Types' },
+        { key: 'MCQ', label: `MCQ (${mcqCnt})` },
+        { key: 'Written', label: `Written (${writCnt})` },
+        { key: 'Repeated', label: 'Repeated' },
+        { key: 'Saved ★', label: 'Saved ★' },
+        { key: 'Wrong ✗', label: 'Wrong ✗' },
+        { key: 'Unanswered', label: 'Unanswered' },
+        { key: 'Notes', label: 'Notes' }
+      ];
+      document.getElementById('status-pills').innerHTML = statuses.map(st =>
+        `<button class="pill ${currentStatus === st.key ? 'active' : ''}" onclick="setStatus('${st.key}')">${st.label}</button>`
+      ).join('');
+
+      const list = getFilteredQuestions();
+      const solvedInList = list.filter(isQuestionSolved).length;
+      const pct = list.length ? Math.round((solvedInList / list.length) * 100) : 0;
+      const mCount = list.filter(q => q.type === 'MCQ').length;
+      const wCount = list.filter(q => q.type === 'Written').length;
+      document.getElementById('summary-text').textContent = `Showing ${list.length} Qs (${mCount} MCQ, ${wCount} Written) · ${pct}% solved`;
+      document.getElementById('toggle-all-ans-btn').textContent = showAllAnswers ? 'Hide Answers' : 'Show Answers';
+
+      if (isExamMode) renderExamBanner();
+      renderQuestionsList(list);
+    }
+
+    function renderQuestionsList(list) {
+      const container = document.getElementById('questions-list');
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-title">No matching questions</div>
+            <div class="empty-sub">Adjust your lecture, section, or status filters to see questions.</div>
+            <button class="btn btn-outline btn-sm" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      container.innerHTML = list.map((q, idx) => {
+        const isSaved = !!state.saved[q.id];
+        const hasNote = !!(state.notes[q.id] && state.notes[q.id].trim());
+        const noteOpen = openNoteIds.has(q.id);
+        const isWrong = !isExamMode && isQuestionWrong(q);
+        const ansVisible = !isExamMode && (showAllAnswers || revealedIds.has(q.id));
+        const userAns = isExamMode ? examAnswers[q.id] : state.answers[q.id];
+
+        let bodyHtml = '';
+        if (q.type === 'MCQ') {
+          bodyHtml = `<div class="options-list">` + q.options.map((opt, oi) => {
+            let cls = 'option-card';
+            if (isExamMode) {
+              if (userAns === oi) cls += ' selected';
+            } else {
+              if (userAns !== undefined || ansVisible) {
+                if (oi === q.correct && (ansVisible || userAns !== undefined)) cls += ' correct';
+                else if (userAns === oi && oi !== q.correct) cls += ' wrong';
+              }
+            }
+            return `
+              <button class="${cls}" onclick="selectOption(${q.id}, ${oi})">
+                <span class="option-letter">${letters[oi]}</span>
+                <span class="option-text">${opt}</span>
+              </button>
+            `;
+          }).join('') + `</div>`;
+          if (ansVisible && q.explanation) {
+            bodyHtml += `<div class="q-explanation"><strong>Clinical Pearl:</strong> ${q.explanation}</div>`;
+          }
+        } else {
+          const grade = state.writtenGrades[q.id];
+          bodyHtml = `
+            <div class="written-box">
+              <button class="btn btn-outline btn-sm" onclick="toggleSingleAnswer(${q.id})">
+                ${ansVisible ? 'Hide Model Answer' : 'Reveal Model Answer'}
+              </button>
+              ${ansVisible ? `
+                <div class="model-answer">${q.modelAnswer.replace(/\n/g, '<br/>')}</div>
+                <div class="self-grade-row">
+                  <button class="btn btn-sm ${grade === 'right' ? 'btn-emerald' : 'btn-outline'}" onclick="gradeWritten(${q.id}, 'right')">Got it Right</button>
+                  <button class="btn btn-sm ${grade === 'review' ? 'btn-amber' : 'btn-outline'}" onclick="gradeWritten(${q.id}, 'review')">Need Review</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="q-card" id="qcard-${q.id}" data-qindex="${idx}">
+            <div class="q-header">
+              <div class="q-badges">
+                <span class="badge badge-num">${q.num}</span>
+                <span class="badge badge-section">${q.section}</span>
+                <span class="badge badge-page">${q.page}</span>
+                ${q.repeated ? '<span class="badge badge-repeated">Repeated</span>' : ''}
+                ${q.type === 'Written' ? '<span class="badge badge-written">Written</span>' : ''}
+              </div>
+              <div class="q-tools">
+                ${isWrong ? `<button class="q-tool-btn mastered-btn" onclick="markMastered(${q.id})">أتقنته</button>` : ''}
+                <button class="q-tool-btn ${isSaved ? 'saved' : ''}" title="Save Question" onclick="toggleSave(${q.id})">★</button>
+                <button class="q-tool-btn" title="Personal Note" onclick="toggleNote(${q.id})" style="${hasNote ? 'color:var(--blue);border-color:var(--blue);' : ''}">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button class="q-tool-btn" title="Copy Question" onclick="copySingleQuestion(${q.id})">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                ${!isExamMode ? `<button class="q-tool-btn" title="Show/Hide Answer" onclick="toggleSingleAnswer(${q.id})">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>` : ''}
+              </div>
+            </div>
+
+            <div class="q-stem">${q.stem}</div>
+            ${bodyHtml}
+
+            <div class="q-note-area ${noteOpen ? 'open' : ''}">
+              <textarea class="q-note-input" placeholder="Add personal clinical note..." oninput="saveNote(${q.id}, this.value)">${state.notes[q.id] || ''}</textarea>
+            </div>
+
+            ${!isExamMode ? `
+              <div class="q-footer">
+                <button class="btn btn-outline btn-sm" onclick="toggleSingleAnswer(${q.id})">
+                  ${ansVisible ? 'Hide Answer' : 'Show Answer'}
+                </button>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ================= INTERACTIONS ================= */
+    function selectLecture(id) {
+      currentLectureId = id;
+      shuffledOrder = null;
+      toggleDrawer(false);
+      renderWorkspace();
+    }
+    function setSection(sec) { currentSection = sec; renderWorkspace(); }
+    function setStatus(st) { currentStatus = st; renderWorkspace(); }
+
+    function selectOption(qId, optIdx) {
+      if (isExamMode) {
+        examAnswers[qId] = optIdx;
+        renderWorkspace();
+        return;
+      }
+      state.answers[qId] = optIdx;
+      revealedIds.add(qId);
+      saveState();
+      renderWorkspace();
+    }
+
+    function gradeWritten(qId, grade) {
+      state.writtenGrades[qId] = grade;
+      saveState();
+      renderWorkspace();
+    }
+
+    function markMastered(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      if (q.type === 'MCQ') state.answers[qId] = q.correct;
+      else state.writtenGrades[qId] = 'right';
+      saveState();
+      showToast('Marked as mastered (أتقنته)');
+      renderWorkspace();
+    }
+
+    function toggleSave(qId) {
+      state.saved[qId] = !state.saved[qId];
+      if (!state.saved[qId]) delete state.saved[qId];
+      saveState();
+      renderWorkspace();
+    }
+
+    function toggleNote(qId) {
+      if (openNoteIds.has(qId)) openNoteIds.delete(qId);
+      else openNoteIds.add(qId);
+      renderWorkspace();
+    }
+
+    function saveNote(qId, val) {
+      state.notes[qId] = val;
+      saveState();
+    }
+
+    function toggleSingleAnswer(qId) {
+      if (revealedIds.has(qId)) revealedIds.delete(qId);
+      else revealedIds.add(qId);
+      renderWorkspace();
+    }
+
+    function toggleAllAnswers() {
+      showAllAnswers = !showAllAnswers;
+      renderWorkspace();
+    }
+
+    function shuffleQuestions() {
+      const list = getFilteredQuestions();
+      const ids = list.map(q => q.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      shuffledOrder = ids;
+      showToast('Questions shuffled');
+      renderWorkspace();
+    }
+
+    function resetFilters() {
+      currentLectureId = 'all';
+      currentSection = 'All Sections';
+      currentStatus = 'All Types';
+      searchQuery = '';
+      document.getElementById('q-search').value = '';
+      shuffledOrder = null;
+      showAllAnswers = false;
+      revealedIds.clear();
+      renderWorkspace();
+    }
+
+    function formatQuestionForCopy(q, withAnswer) {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      let txt = `${q.num} (${q.section}, ${q.page})\n${q.stem}\n`;
+      if (q.type === 'MCQ') {
+        txt += q.options.map((o, i) => `${letters[i]}. ${o}`).join('\n');
+        if (withAnswer) txt += `\nAnswer: ${letters[q.correct]}. ${q.options[q.correct]}`;
+      } else if (withAnswer) {
+        txt += `Model Answer:\n${q.modelAnswer}`;
+      }
+      return txt;
+    }
+
+    function copySingleQuestion(qId) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      const withAns = document.getElementById('copy-with-answer').checked;
+      navigator.clipboard?.writeText(formatQuestionForCopy(q, withAns));
+      showToast(withAns ? 'Copied with answer (نسخ بالإجابة)' : 'Question copied');
+    }
+
+    function copyCurrentTopic() {
+      const list = getFilteredQuestions();
+      const withAns = document.getElementById('copy-with-answer').checked;
+      const text = list.map(q => formatQuestionForCopy(q, withAns)).join('\n\n---\n\n');
+      navigator.clipboard?.writeText(text);
+      showToast(`Copied ${list.length} questions`);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('workspace-sidebar').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function scrollQuestion(dir) {
+      const cards = document.querySelectorAll('.q-card');
+      if (!cards.length) return;
+      focusedQIndex = Math.max(0, Math.min(cards.length - 1, focusedQIndex + dir));
+      cards[focusedQIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function toggleFocusedAnswer() {
+      const list = getFilteredQuestions();
+      if (list[focusedQIndex]) toggleSingleAnswer(list[focusedQIndex].id);
+    }
+    function toggleFocusedSave() {
+      const list = getFilteredQuestions();
+      if (list[focusedQIndex]) toggleSave(list[focusedQIndex].id);
+    }
+
+    /* ================= EXAM MODE (SCREEN 3) ================= */
+    function switchMode(mode) {
+      if (mode === 'study') {
+        isExamMode = false;
+        stopExamTimer();
+        renderWorkspace();
+      } else {
+        openExamModal();
+      }
+    }
+
+    function openExamModal() {
+      const sub = getSubject();
+      const grid = document.getElementById('exam-lectures-grid');
+      grid.innerHTML = sub.lectures.map(l => `
+        <label class="check-item">
+          <input type="checkbox" class="exam-lec-cb" value="${l.id}" checked />
+          <span>${l.num}: ${l.title}</span>
+        </label>
+      `).join('');
+      document.getElementById('exam-modal').classList.add('open');
+    }
+
+    function closeExamModal() {
+      document.getElementById('exam-modal').classList.remove('open');
+    }
+
+    function selectExamCount(val) {
+      examCountSelection = val;
+      document.querySelectorAll('#exam-count-chips .count-chip').forEach(c => {
+        c.classList.toggle('active', String(c.dataset.count) === String(val));
+      });
+      document.getElementById('exam-custom-count').style.display = val === 'custom' ? 'block' : 'none';
+    }
+
+    function startExam() {
+      const selectedLecs = Array.from(document.querySelectorAll('.exam-lec-cb:checked')).map(cb => cb.value);
+      const sec = document.getElementById('exam-section-select').value;
+      let pool = QUESTIONS.filter(q => q.subjectId === currentSubjectId && selectedLecs.includes(q.lectureId));
+      if (sec !== 'all') pool = pool.filter(q => q.section === sec);
+      if (!pool.length) {
+        showToast('No questions match your exam selection');
+        return;
+      }
+
+      let limit = pool.length;
+      if (examCountSelection === 'custom') {
+        limit = parseInt(document.getElementById('exam-custom-count').value, 10) || pool.length;
+      } else if (examCountSelection !== 'all') {
+        limit = Number(examCountSelection);
+      }
+
+      examQuestions = pool.slice(0, limit);
+      examAnswers = {};
+      isExamMode = true;
+      closeExamModal();
+
+      const timerEnabled = document.getElementById('exam-timer-toggle').checked;
+      const mins = parseInt(document.getElementById('exam-duration-input').value, 10) || 15;
+      stopExamTimer();
+      examTotalSeconds = mins * 60;
+      examSecondsLeft = examTotalSeconds;
+      document.getElementById('exam-timer').style.display = timerEnabled ? 'inline-flex' : 'none';
+      if (timerEnabled) {
+        updateTimerDisplay();
+        examTimerInterval = setInterval(() => {
+          examSecondsLeft--;
+          updateTimerDisplay();
+          if (examSecondsLeft <= 0) submitExam();
+        }, 1000);
+      }
+      showScreen('workspace');
+    }
+
+    function stopExamTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examTimerInterval = null;
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+      const s = Math.max(0, examSecondsLeft) % 60;
+      document.getElementById('exam-timer-text').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('exam-timer').classList.toggle('urgent', examSecondsLeft <= 60);
+    }
+
+    function renderExamBanner() {
+      const answeredCount = Object.keys(examAnswers).length;
+      const total = examQuestions.length;
+      document.getElementById('exam-progress-label').textContent = `${answeredCount} of ${total} answered`;
+      document.getElementById('exam-progress-bar').style.width = total ? `${Math.round((answeredCount / total) * 100)}%` : '0%';
+      document.getElementById('exam-nav-grid').innerHTML = examQuestions.map((q, i) => `
+        <button class="exam-nav-btn ${examAnswers[q.id] !== undefined ? 'answered' : ''}" onclick="document.getElementById('qcard-${q.id}')?.scrollIntoView({behavior:'smooth',block:'center'})">${i + 1}</button>
+      `).join('');
+    }
+
+    function submitExam() {
+      stopExamTimer();
+      let correct = 0, wrong = 0, skipped = 0;
+      const lecStats = {};
+
+      examQuestions.forEach(q => {
+        if (!lecStats[q.lectureId]) lecStats[q.lectureId] = { total: 0, correct: 0 };
+        lecStats[q.lectureId].total++;
+        const ans = examAnswers[q.id];
+        if (q.type === 'MCQ') {
+          if (ans === undefined) skipped++;
+          else {
+            state.answers[q.id] = ans;
+            if (ans === q.correct) { correct++; lecStats[q.lectureId].correct++; }
+            else wrong++;
+          }
+        } else {
+          skipped++;
+        }
+      });
+      saveState();
+
+      const total = examQuestions.length || 1;
+      const pct = Math.round((correct / total) * 100);
+      const taken = Math.max(0, examTotalSeconds - examSecondsLeft);
+      const tm = `${String(Math.floor(taken / 60)).padStart(2, '0')}:${String(taken % 60).padStart(2, '0')}`;
+
+      document.getElementById('res-score-pct').textContent = `${pct}%`;
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-skipped').textContent = skipped;
+      document.getElementById('res-time').textContent = tm;
+
+      const circ = 314.16;
+      setTimeout(() => {
+        document.getElementById('results-ring-arc').style.strokeDashoffset = circ * (1 - pct / 100);
+      }, 60);
+
+      const sub = getSubject();
+      document.getElementById('res-breakdown').innerHTML = Object.entries(lecStats).map(([lid, st]) => {
+        const lec = sub.lectures.find(l => l.id === lid);
+        const lpct = Math.round((st.correct / st.total) * 100);
+        return `
+          <div class="breakdown-row">
+            <span style="font-weight:600;color:var(--ink-heading);">${lec ? `${lec.num} ${lec.title}` : lid}</span>
+            <div class="progress-track"><div class="progress-fill" style="width:${lpct}%"></div></div>
+            <span style="font-weight:700;text-align:right;color:var(--ink-strong);">${lpct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      isExamMode = false;
+      showScreen('results');
+    }
+
+    function reviewExam(mode) {
+      currentStatus = mode === 'wrong' ? 'Wrong ✗' : 'All Types';
+      showAllAnswers = true;
+      showScreen('workspace');
+    }
+
+    /* ================= EXPORT / IMPORT JSON ================= */
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'clinical-box-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON');
+    }
+
+    function importProgress(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = Object.assign(state, parsed);
+          saveState();
+          applyTheme();
+          if (currentScreen === 'hub') renderHub();
+          else renderWorkspace();
+          showToast('Progress imported');
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    /* ================= EVENTS & INIT ================= */
+    document.getElementById('global-search').addEventListener('input', renderHub);
+    document.getElementById('q-search').addEventListener('input', e => {
+      searchQuery = e.target.value.trim();
+      renderWorkspace();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && currentScreen === 'workspace' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.getElementById('q-search').focus();
+      }
+    });
+
+    applyTheme();
+    renderHub();
+  </script>
+</body>
+</html>
