@@ -2,18 +2,22 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildExamPool,
+  cleanLectureNoteText,
   computeSubjectStats,
   computeSubjectStatsByPrefix,
   DEFAULT_PERSISTED_STATE,
   evaluateMcqAnswer,
   filterQuestions,
   formatQuestionForCopy,
+  formatQuestionNum,
   formatTimer,
   formatTopicForCopy,
   getEffectiveAnswerKey,
+  getLectureDivisions,
   getUniqueSections,
   gradeExamSession,
   paginateItems,
+  resolveValidLastSession,
   sanitizePersistedState,
 } from './qbankLogic.ts';
 import type { FilterState, Lecture, PersistedState, Question } from '../types/qbank.ts';
@@ -143,6 +147,7 @@ describe('Clinical Box QBank pure logic', () => {
     };
 
     const baseFilter: FilterState = {
+      division: 'all',
       lectureId: 'all',
       section: 'all',
       status: 'all',
@@ -269,5 +274,180 @@ describe('Clinical Box QBank pure logic', () => {
     assert.deepEqual(cleaned.writtenGrades, { fm_q_2: 'got_it' });
     assert.deepEqual(cleaned.saved, { fm_q_1: true });
     assert.deepEqual(cleaned.customKeys, { fm_q_4: 'b' });
+  });
+
+  it('groups custom divisions, formats numeric question numbers, filters by division, and excludes incomplete MCQs from exams', () => {
+    const imLectures: Lecture[] = [
+      { id: 'im_1', group: 'Endocrine & Rheumatology', code: 'L1', title: 'DM', shortTitle: 'DM', startPage: 1, videoUrl: null },
+      { id: 'im_2', group: 'GIT', code: 'GIT-1', title: 'GERD', shortTitle: 'GERD', startPage: 20, videoUrl: null },
+      { id: 'im_3', group: 'Tropical Medicine', code: 'TROP-1', title: 'Fever', shortTitle: 'Fever', startPage: 40, videoUrl: null },
+    ];
+    const imQuestions: Question[] = [
+      {
+        id: 'im_q_1',
+        num: 'Q1',
+        lectureId: 'im_1',
+        section: 'Previous exams',
+        page: 1,
+        type: 'mcq',
+        repeated: false,
+        repeatCount: 1,
+        examTag: 'Mid 61',
+        context: null,
+        stem: 'Thyroid storm case',
+        options: [{ key: 'a', text: 'PTU' }, { key: 'b', text: 'Levothyroxine' }],
+        answerKey: 'a',
+        modelAnswer: null,
+        explanation: null,
+      },
+      {
+        id: 'im_q_2',
+        num: 2,
+        lectureId: 'im_2',
+        section: 'GIT MCQ',
+        page: 21,
+        type: 'mcq',
+        repeated: false,
+        repeatCount: 1,
+        context: null,
+        stem: 'Barrett esophagus metaplasia',
+        options: [{ key: 'a', text: 'Columnar' }, { key: 'b', text: 'Squamous' }],
+        answerKey: 'a',
+        modelAnswer: null,
+        explanation: null,
+      },
+      {
+        id: 'im_q_3',
+        num: 3,
+        lectureId: 'im_3',
+        section: 'Tropical',
+        page: 41,
+        type: 'mcq',
+        repeated: false,
+        repeatCount: 1,
+        incomplete: true,
+        context: null,
+        stem: 'Incomplete source question',
+        options: [],
+        answerKey: null,
+        modelAnswer: null,
+        explanation: null,
+      },
+    ];
+
+    assert.equal(formatQuestionNum('Q12'), 'Q12');
+    assert.equal(formatQuestionNum(5), 'Q5');
+    assert.equal(formatQuestionNum('42'), 'Q42');
+    assert.equal(cleanLectureNoteText('(cid:127) Item A\r\n(cid:127) Item B'), '• Item A\n• Item B');
+
+    const divs = getLectureDivisions(imLectures, imQuestions, ['Endocrine & Rheumatology', 'GIT', 'Tropical Medicine']);
+    assert.equal(divs.length, 3);
+    assert.equal(divs[0].label, 'Endocrine & Rheumatology');
+    assert.equal(divs[1].questionCount, 1);
+
+    const gitOnly = filterQuestions(
+      imQuestions,
+      { division: 'GIT', lectureId: 'all', section: 'all', status: 'all', search: '', shuffledIds: null },
+      DEFAULT_PERSISTED_STATE,
+      imLectures
+    );
+    assert.deepEqual(gitOnly.map((q) => q.id), ['im_q_2']);
+
+    // Search works safely on numeric num and examTag
+    const byNum = filterQuestions(
+      imQuestions,
+      { division: 'all', lectureId: 'all', section: 'all', status: 'all', search: 'q2', shuffledIds: null },
+      DEFAULT_PERSISTED_STATE,
+      imLectures
+    );
+    assert.deepEqual(byNum.map((q) => q.id), ['im_q_2']);
+
+    const byTag = filterQuestions(
+      imQuestions,
+      { division: 'all', lectureId: 'all', section: 'all', status: 'all', search: 'mid 61', shuffledIds: null },
+      DEFAULT_PERSISTED_STATE,
+      imLectures
+    );
+    assert.deepEqual(byTag.map((q) => q.id), ['im_q_1']);
+
+    // Incomplete MCQ with no options excluded from exam pool
+    const examPool = buildExamPool(
+      imQuestions,
+      { lectureIds: ['im_1', 'im_2', 'im_3'], questionCount: 'all', section: 'all', includeWritten: false, timed: false, durationMinutes: 10 },
+      () => 0.5
+    );
+    assert.equal(examPool.length, 2);
+    assert.ok(!examPool.some((q) => q.id === 'im_q_3'));
+
+    // Internal Medicine prefix mapping
+    const imStats = computeSubjectStatsByPrefix('internal_medicine', 1639, {
+      answers: { im_q_1: 'a', fm_q_1: 'b' },
+      writtenGrades: { im_q_9: 'got_it' },
+      wrongBank: { im_q_2: true },
+      saved: { im_q_1: true },
+    });
+    assert.equal(imStats.solved, 2);
+    assert.equal(imStats.wrong, 1);
+    assert.equal(imStats.saved, 1);
+  });
+
+  it('resolves valid lastSession strictly without falling back to the first subject', () => {
+    const subjects = [
+      {
+        id: 'family_medicine',
+        code: 'FM',
+        name: 'Family Medicine',
+        subtitle: 'FM',
+        file: 'data/family_medicine.json',
+        totalLectures: 16,
+        totalQuestions: 346,
+        mcqCount: 290,
+        writtenCount: 56,
+      },
+      {
+        id: 'internal_medicine',
+        code: 'IM',
+        name: 'Internal Medicine',
+        subtitle: 'IM',
+        file: 'data/internal_medicine.json',
+        totalLectures: 55,
+        totalQuestions: 1639,
+        mcqCount: 1368,
+        writtenCount: 271,
+      },
+    ];
+
+    assert.equal(resolveValidLastSession(null, subjects), null);
+    assert.equal(
+      resolveValidLastSession(
+        { subjectId: 'deleted_subject', lectureId: null, mode: 'study', timestamp: 123 },
+        subjects
+      ),
+      null
+    );
+
+    const valid = resolveValidLastSession(
+      { subjectId: 'internal_medicine', lectureId: 'im_lec_2', mode: 'exam', timestamp: 999 },
+      subjects
+    );
+    assert.ok(valid);
+    assert.equal(valid.subject.id, 'internal_medicine');
+    assert.equal(valid.session.lectureId, 'im_lec_2');
+    assert.equal(valid.session.mode, 'exam');
+
+    const freshSanitized = sanitizePersistedState({});
+    assert.ok(freshSanitized);
+    assert.equal(freshSanitized.lastSession, null);
+
+    const savedSanitized = sanitizePersistedState({
+      lastSession: { subjectId: 'internal_medicine', lectureId: 'im_lec_2', mode: 'exam', timestamp: 1700000000000 },
+    });
+    assert.ok(savedSanitized);
+    assert.deepEqual(savedSanitized.lastSession, {
+      subjectId: 'internal_medicine',
+      lectureId: 'im_lec_2',
+      mode: 'exam',
+      timestamp: 1700000000000,
+    });
   });
 });

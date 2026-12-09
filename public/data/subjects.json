@@ -23,6 +23,17 @@
       "totalQuestions": 1800,
       "mcqCount": 1530,
       "writtenCount": 270
+    },
+    {
+      "id": "internal_medicine",
+      "code": "IM",
+      "name": "Internal Medicine",
+      "subtitle": "Endocrine & Rheumatology · GIT · Tropical Medicine",
+      "file": "data/internal_medicine.json",
+      "totalLectures": 55,
+      "totalQuestions": 1639,
+      "mcqCount": 1368,
+      "writtenCount": 271
     }
   ]
 }

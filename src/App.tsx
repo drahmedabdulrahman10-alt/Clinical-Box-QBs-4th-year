@@ -20,6 +20,7 @@ import {
   DEFAULT_PERSISTED_STATE,
   evaluateMcqAnswer,
   formatQuestionForCopy,
+  formatQuestionNum,
   formatTopicForCopy,
   gradeExamSession,
   normalizeKey,
@@ -47,6 +48,7 @@ import { TopBar } from './components/TopBar.tsx';
 import { WorkspaceView } from './components/WorkspaceView.tsx';
 
 const DEFAULT_FILTER: FilterState = {
+  division: 'all',
   lectureId: 'all',
   section: 'all',
   status: 'all',
@@ -170,10 +172,17 @@ export default function App() {
         ...DEFAULT_FILTER,
         lectureId: lectureId || 'all',
       });
+      const resolvedLectureId = lectureId || null;
       setPersisted((prev) => ({
         ...prev,
         lastSubjectId: subjectId,
-        lastLectureId: lectureId || null,
+        lastLectureId: resolvedLectureId,
+        lastSession: {
+          subjectId,
+          lectureId: resolvedLectureId,
+          mode: 'study',
+          timestamp: Date.now(),
+        },
       }));
       await ensureSubjectLoaded(subjectId);
     },
@@ -257,18 +266,58 @@ export default function App() {
     return { solved: s.solved, wrong: s.wrong, saved: s.saved };
   }, [scope, currentSubjectData, loadedSubjects, persisted]);
 
+  // Helper: locate question & owning subject to keep lastSession accurate on any question interaction
+  const findQuestionContext = useCallback(
+    (questionId: string): { question: Question; subjectId: string } | null => {
+      for (const [subjId, data] of Object.entries(loadedSubjects)) {
+        const q = data.questions.find((item) => item.id === questionId);
+        if (q) return { question: q, subjectId: subjId };
+      }
+      return null;
+    },
+    [loadedSubjects]
+  );
+
+  const buildSessionPatch = useCallback(
+    (
+      prev: PersistedState,
+      questionId: string,
+      mode: 'study' | 'exam' = 'study'
+    ): Pick<PersistedState, 'lastSubjectId' | 'lastLectureId' | 'lastSession'> => {
+      const ctx = findQuestionContext(questionId);
+      const subjectId = ctx?.subjectId || (scope?.kind === 'subject' ? scope.subjectId : null);
+      if (!subjectId) {
+        return {
+          lastSubjectId: prev.lastSubjectId,
+          lastLectureId: prev.lastLectureId,
+          lastSession: prev.lastSession,
+        };
+      }
+      const lectureId =
+        ctx?.question.lectureId ||
+        (scope?.kind === 'subject' && filter.lectureId !== 'all' ? filter.lectureId : null);
+      return {
+        lastSubjectId: subjectId,
+        lastLectureId: lectureId,
+        lastSession: {
+          subjectId,
+          lectureId,
+          mode,
+          timestamp: Date.now(),
+        },
+      };
+    },
+    [findQuestionContext, scope, filter.lectureId]
+  );
+
   // Study Mode: select MCQ/TF option
   const handleSelectStudyOption = useCallback(
     (questionId: string, optionKey: string) => {
       const normOpt = normalizeKey(optionKey);
       if (!normOpt) return;
 
-      // Find question across loaded subjects
-      let found: Question | undefined;
-      for (const data of Object.values(loadedSubjects)) {
-        found = data.questions.find((q) => q.id === questionId);
-        if (found) break;
-      }
+      const ctx = findQuestionContext(questionId);
+      const found = ctx?.question;
 
       setPersisted((prev) => {
         const nextAnswers = { ...prev.answers, [questionId]: normOpt };
@@ -285,12 +334,13 @@ export default function App() {
 
         return {
           ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
           answers: nextAnswers,
           wrongBank: nextWrong,
         };
       });
     },
-    [loadedSubjects]
+    [findQuestionContext, buildSessionPatch]
   );
 
   // Clear single MCQ/TF pick so student can retry
@@ -315,32 +365,47 @@ export default function App() {
         }
         return {
           ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
           writtenGrades: nextGrades,
           wrongBank: nextWrong,
         };
       });
       showToast(grade === 'got_it' ? 'Marked mastered — أتقنته' : 'Added to Wrong Bank — محتاج مراجعة');
     },
-    [showToast]
+    [buildSessionPatch, showToast]
   );
 
-  const handleChangeWrittenAnswer = useCallback((questionId: string, value: string) => {
-    setPersisted((prev) => {
-      const next = { ...prev.writtenAnswers };
-      if (value) next[questionId] = value;
-      else delete next[questionId];
-      return { ...prev, writtenAnswers: next };
-    });
-  }, []);
+  const handleChangeWrittenAnswer = useCallback(
+    (questionId: string, value: string) => {
+      setPersisted((prev) => {
+        const next = { ...prev.writtenAnswers };
+        if (value) next[questionId] = value;
+        else delete next[questionId];
+        return {
+          ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
+          writtenAnswers: next,
+        };
+      });
+    },
+    [buildSessionPatch]
+  );
 
-  const handleToggleSave = useCallback((questionId: string) => {
-    setPersisted((prev) => {
-      const nextSaved = { ...prev.saved };
-      if (nextSaved[questionId]) delete nextSaved[questionId];
-      else nextSaved[questionId] = true;
-      return { ...prev, saved: nextSaved };
-    });
-  }, []);
+  const handleToggleSave = useCallback(
+    (questionId: string) => {
+      setPersisted((prev) => {
+        const nextSaved = { ...prev.saved };
+        if (nextSaved[questionId]) delete nextSaved[questionId];
+        else nextSaved[questionId] = true;
+        return {
+          ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
+          saved: nextSaved,
+        };
+      });
+    },
+    [buildSessionPatch]
+  );
 
   const handleMarkMastered = useCallback(
     (questionId: string) => {
@@ -351,29 +416,38 @@ export default function App() {
         if (nextGrades[questionId] === 'need_review') {
           nextGrades[questionId] = 'got_it';
         }
-        return { ...prev, wrongBank: nextWrong, writtenGrades: nextGrades };
+        return {
+          ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
+          wrongBank: nextWrong,
+          writtenGrades: nextGrades,
+        };
       });
       showToast('Removed from Wrong Bank — أتقنته!');
     },
-    [showToast]
+    [buildSessionPatch, showToast]
   );
 
-  const handleChangeNote = useCallback((questionId: string, value: string) => {
-    setPersisted((prev) => {
-      const nextNotes = { ...prev.notes };
-      if (value) nextNotes[questionId] = value;
-      else delete nextNotes[questionId];
-      return { ...prev, notes: nextNotes };
-    });
-  }, []);
+  const handleChangeNote = useCallback(
+    (questionId: string, value: string) => {
+      setPersisted((prev) => {
+        const nextNotes = { ...prev.notes };
+        if (value) nextNotes[questionId] = value;
+        else delete nextNotes[questionId];
+        return {
+          ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
+          notes: nextNotes,
+        };
+      });
+    },
+    [buildSessionPatch]
+  );
 
   const handleSetCustomKey = useCallback(
     (questionId: string, key: string | null) => {
-      let found: Question | undefined;
-      for (const data of Object.values(loadedSubjects)) {
-        found = data.questions.find((q) => q.id === questionId);
-        if (found) break;
-      }
+      const ctx = findQuestionContext(questionId);
+      const found = ctx?.question;
 
       setPersisted((prev) => {
         const nextCustom = { ...prev.customKeys };
@@ -389,11 +463,16 @@ export default function App() {
           else if (evalRes === true) delete nextWrong[questionId];
         }
 
-        return { ...prev, customKeys: nextCustom, wrongBank: nextWrong };
+        return {
+          ...prev,
+          ...buildSessionPatch(prev, questionId, 'study'),
+          customKeys: nextCustom,
+          wrongBank: nextWrong,
+        };
       });
       showToast(key ? `Saved custom answer key: ${key.toUpperCase()}` : 'Restored default answer key');
     },
-    [loadedSubjects, showToast]
+    [findQuestionContext, buildSessionPatch, showToast]
   );
 
   // Copy helpers
@@ -428,9 +507,10 @@ export default function App() {
         persisted.customKeys,
         persisted.writtenAnswers
       );
+      const label = formatQuestionNum(q.num);
       void copyTextToClipboard(
         text,
-        copyWithAnswer ? `Copied ${q.num} with answer` : `Copied ${q.num} (no answer)`
+        copyWithAnswer ? `Copied ${label} with answer` : `Copied ${label} (no answer)`
       );
     },
     [copyWithAnswer, persisted.customKeys, persisted.writtenAnswers, copyTextToClipboard]
@@ -474,6 +554,20 @@ export default function App() {
         durationSeconds: durationSec,
         remainingSeconds: durationSec,
         startedAt: Date.now(),
+      });
+      setPersisted((prev) => {
+        const lectureId = config.lectureIds.length === 1 ? config.lectureIds[0] : null;
+        return {
+          ...prev,
+          lastSubjectId: currentSubjectData.subject.id,
+          lastLectureId: lectureId,
+          lastSession: {
+            subjectId: currentSubjectData.subject.id,
+            lectureId,
+            mode: 'exam',
+            timestamp: Date.now(),
+          },
+        };
       });
       setExamModalOpen(false);
       setReviewQuestionIds(null);
@@ -608,8 +702,12 @@ export default function App() {
           }
           return out;
         };
+        const clearSession = prev.lastSession?.subjectId === currentSubjectData.subject.id;
         return {
           ...prev,
+          lastSubjectId: clearSession ? null : prev.lastSubjectId,
+          lastLectureId: clearSession ? null : prev.lastLectureId,
+          lastSession: clearSession ? null : prev.lastSession,
           answers: prune(prev.answers),
           writtenGrades: prune(prev.writtenGrades),
           writtenAnswers: prune(prev.writtenAnswers),
@@ -708,10 +806,17 @@ export default function App() {
             setFilter((prev) => {
               const next = updater(prev);
               if (scope.kind === 'subject' && next.lectureId !== prev.lectureId) {
+                const resolvedLectureId = next.lectureId === 'all' ? null : next.lectureId;
                 setPersisted((p) => ({
                   ...p,
                   lastSubjectId: scope.subjectId,
-                  lastLectureId: next.lectureId === 'all' ? null : next.lectureId,
+                  lastLectureId: resolvedLectureId,
+                  lastSession: {
+                    subjectId: scope.subjectId,
+                    lectureId: resolvedLectureId,
+                    mode: examSession ? 'exam' : 'study',
+                    timestamp: Date.now(),
+                  },
                 }));
               }
               return next;
@@ -740,6 +845,10 @@ export default function App() {
             setExamSession((prev) =>
               prev ? { ...prev, examAnswers: { ...prev.examAnswers, [qId]: norm } } : prev
             );
+            setPersisted((prev) => ({
+              ...prev,
+              ...buildSessionPatch(prev, qId, 'exam'),
+            }));
           }}
           onGradeExamWritten={(qId, grade) => {
             setExamSession((prev) =>
@@ -747,6 +856,10 @@ export default function App() {
                 ? { ...prev, examWrittenGrades: { ...prev.examWrittenGrades, [qId]: grade } }
                 : prev
             );
+            setPersisted((prev) => ({
+              ...prev,
+              ...buildSessionPatch(prev, qId, 'exam'),
+            }));
           }}
           onSubmitExam={handleSubmitExam}
           onSelectStudyOption={handleSelectStudyOption}
@@ -804,6 +917,8 @@ export default function App() {
         <ExamSetupModal
           isOpen={examModalOpen}
           subjectName={currentSubjectData.subject.name}
+          subjectDivisions={currentSubjectData.subject.divisions}
+          initialDivision={filter.division}
           lectures={currentSubjectData.lectures}
           questions={currentSubjectData.questions}
           onClose={() => setExamModalOpen(false)}

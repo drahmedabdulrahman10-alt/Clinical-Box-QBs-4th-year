@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  AlertTriangle,
   Check,
   CheckCircle2,
   Copy,
@@ -13,7 +14,8 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { EnrichedQuestion, Question } from '../types/qbank.ts';
-import { getEffectiveAnswerKey, normalizeKey } from '../utils/qbankLogic.ts';
+import { formatQuestionNum, getEffectiveAnswerKey, normalizeKey } from '../utils/qbankLogic.ts';
+import { QuestionMedia } from './QuestionMedia.tsx';
 
 interface QuestionCardProps {
   question: Question | EnrichedQuestion;
@@ -73,6 +75,8 @@ export function QuestionCard({
   const isWrongChoice = Boolean(normSelected && effectiveKey && normSelected !== effectiveKey);
 
   const enriched = question as EnrichedQuestion;
+  const displayNum = formatQuestionNum(question.num);
+  const isIncompleteNoOptions = Boolean(question.incomplete && question.options.length === 0);
 
   return (
     <article
@@ -91,7 +95,7 @@ export function QuestionCard({
             </span>
           )}
           <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--navy)] px-2 text-[11px] font-bold text-white">
-            {question.num}
+            {displayNum}
           </span>
           {showSubjectBadge && enriched.subjectCode && (
             <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white">
@@ -102,6 +106,16 @@ export function QuestionCard({
           <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
             {question.section}
           </span>
+          {question.subsection && (
+            <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
+              {question.subsection}
+            </span>
+          )}
+          {question.examTag && (
+            <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+              {question.examTag}
+            </span>
+          )}
           <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
             p.{question.page}
           </span>
@@ -113,6 +127,12 @@ export function QuestionCard({
           {question.repeated && (
             <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
               {question.repeatCount > 1 ? `Repeated ×${question.repeatCount}` : 'Repeated'}
+            </span>
+          )}
+          {question.incomplete && (
+            <span className="inline-flex h-[22px] items-center gap-1 rounded-[6px] border border-[var(--amber)]/40 bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+              <AlertTriangle className="h-3 w-3" />
+              Incomplete in source
             </span>
           )}
           {customKeyOverride && !isExamMode && (
@@ -147,7 +167,7 @@ export function QuestionCard({
                 e.stopPropagation();
                 onToggleSave(question.id);
               }}
-              aria-label={isSaved ? `Unsave ${question.num}` : `Save ${question.num}`}
+              aria-label={isSaved ? `Unsave ${displayNum}` : `Save ${displayNum}`}
               title={isSaved ? 'Remove from Saved' : 'Save High-Yield (★)'}
               className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border px-1.5 transition-colors cursor-pointer ${
                 isSaved
@@ -164,7 +184,7 @@ export function QuestionCard({
                 e.stopPropagation();
                 setNoteOpen((o) => !o);
               }}
-              aria-label={`Toggle note for ${question.num}`}
+              aria-label={`Toggle note for ${displayNum}`}
               title="Personal Note"
               className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border px-1.5 transition-colors cursor-pointer ${
                 note.trim() || noteOpen
@@ -175,25 +195,27 @@ export function QuestionCard({
               <StickyNote className="h-3.5 w-3.5" />
             </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setKeyEditorOpen((o) => !o);
-              }}
-              aria-label={`Override answer key for ${question.num}`}
-              title={!effectiveKey ? 'Set Answer Key' : 'Override Answer Key'}
-              className={`inline-flex h-[30px] items-center justify-center gap-1 rounded-[7px] border px-2 text-[11px] font-semibold transition-colors cursor-pointer ${
-                !effectiveKey
-                  ? 'border-[var(--amber)] bg-[var(--amber-soft)] text-[#B45309] dark:text-[var(--amber)]'
-                  : keyEditorOpen || customKeyOverride
-                    ? 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue)]'
-                    : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)]'
-              }`}
-            >
-              <KeyRound className="h-3.5 w-3.5" />
-              {!effectiveKey && <span>Set Key</span>}
-            </button>
+            {!isIncompleteNoOptions && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setKeyEditorOpen((o) => !o);
+                }}
+                aria-label={`Override answer key for ${displayNum}`}
+                title={!effectiveKey ? 'Set Answer Key' : 'Override Answer Key'}
+                className={`inline-flex h-[30px] items-center justify-center gap-1 rounded-[7px] border px-2 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  !effectiveKey
+                    ? 'border-[var(--amber)] bg-[var(--amber-soft)] text-[#B45309] dark:text-[var(--amber)]'
+                    : keyEditorOpen || customKeyOverride
+                      ? 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue)]'
+                      : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)]'
+                }`}
+              >
+                <KeyRound className="h-3.5 w-3.5" />
+                {!effectiveKey && <span>Set Key</span>}
+              </button>
+            )}
 
             <button
               type="button"
@@ -201,7 +223,7 @@ export function QuestionCard({
                 e.stopPropagation();
                 onCopySingle(question);
               }}
-              aria-label={`Copy ${question.num}`}
+              aria-label={`Copy ${displayNum}`}
               title="Copy question"
               className="inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-canvas)] px-1.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)] cursor-pointer"
             >
@@ -278,8 +300,23 @@ export function QuestionCard({
         {question.stem}
       </h3>
 
-      {/* Options */}
-      <div className="flex flex-col gap-2" role="group" aria-label={`Options for ${question.num}`}>
+      {/* Clinical Image & Data Table */}
+      <QuestionMedia
+        questionLabel={displayNum}
+        image={question.image}
+        table={question.table}
+      />
+
+      {/* Incomplete Question Notice OR Options */}
+      {isIncompleteNoOptions ? (
+        <div className="flex items-start gap-2.5 rounded-[10px] border border-[var(--amber)]/35 bg-[var(--amber-soft)] px-3.5 py-2.5 text-xs leading-relaxed text-[#92400E] dark:text-[var(--amber)]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div>
+            <span className="font-bold">Incomplete in source file:</span> Options and answer key were not included in the original exam booklet. You can still star this case or attach a personal study note.
+          </div>
+        </div>
+      ) : (
+      <div className="flex flex-col gap-2" role="group" aria-label={`Options for ${displayNum}`}>
         {question.options.map((opt) => {
           const normOpt = normalizeKey(opt.key);
           const isPicked = Boolean(normSelected && normOpt === normSelected);
@@ -337,9 +374,10 @@ export function QuestionCard({
           );
         })}
       </div>
+      )}
 
       {/* Unkeyed Question Hint */}
-      {!isExamMode && showFeedback && !effectiveKey && (
+      {!isExamMode && !isIncompleteNoOptions && showFeedback && !effectiveKey && (
         <div className="mt-3 rounded-[10px] border border-[var(--amber)]/35 bg-[var(--amber-soft)] px-3.5 py-2 text-xs font-medium text-[#92400E] dark:text-[var(--amber)]">
           No official answer key is stored for this question yet. Use{' '}
           <button
@@ -357,8 +395,8 @@ export function QuestionCard({
       )}
 
       {/* Optional Explanation */}
-      {!isExamMode && showFeedback && question.explanation && (
-        <div className="mt-3 rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]">
+      {!isExamMode && (showFeedback || isIncompleteNoOptions) && question.explanation && (
+        <div className="mt-3 whitespace-pre-line rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]">
           <span className="font-bold text-[var(--blue)]">Explanation: </span>
           {question.explanation}
         </div>
@@ -380,7 +418,7 @@ export function QuestionCard({
       )}
 
       {/* Footer */}
-      {!isExamMode && (
+      {!isExamMode && !isIncompleteNoOptions && (
         <div className="no-print mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
           {normSelected && onClearOption ? (
             <button

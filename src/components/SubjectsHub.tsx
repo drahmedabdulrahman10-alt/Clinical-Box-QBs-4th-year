@@ -2,11 +2,16 @@ import {
   ArrowRight,
   BookOpen,
   Brain,
+  HeartPulse,
   Stethoscope,
   Upload,
 } from 'lucide-react';
 import type { PersistedState, SubjectData, SubjectIndexEntry } from '../types/qbank.ts';
-import { computeSubjectStats, computeSubjectStatsByPrefix } from '../utils/qbankLogic.ts';
+import {
+  computeSubjectStats,
+  computeSubjectStatsByPrefix,
+  resolveValidLastSession,
+} from '../utils/qbankLogic.ts';
 import { LocalStorageBanner } from './LocalStorageBanner.tsx';
 
 interface SubjectsHubProps {
@@ -29,6 +34,7 @@ function SubjectIcon({ code }: { code: string }) {
   const c = code.toUpperCase();
   if (c === 'FM') return <Stethoscope className="h-5 w-5" />;
   if (c === 'PSY') return <Brain className="h-5 w-5" />;
+  if (c === 'IM') return <HeartPulse className="h-5 w-5" />;
   return <BookOpen className="h-5 w-5" />;
 }
 
@@ -51,20 +57,21 @@ export function SubjectsHub({
   const totalWrongGlobal = Object.values(persisted.wrongBank).filter(Boolean).length;
   const totalSavedGlobal = Object.values(persisted.saved).filter(Boolean).length;
 
-  // Determine "Continue Where You Left Off" target
-  const lastSubject =
-    subjects.find((s) => s.id === persisted.lastSubjectId) || subjects[0] || null;
+  // Only show "Continue Where You Left Off" if actual user activity exists and matches a subject
+  const validLastSession = resolveValidLastSession(persisted.lastSession, subjects);
+  const lastSubject = validLastSession?.subject ?? null;
+  const lastSession = validLastSession?.session ?? null;
   const lastSubjectData = lastSubject ? loadedSubjects[lastSubject.id] : undefined;
   const lastLecture =
-    lastSubjectData && persisted.lastLectureId
-      ? lastSubjectData.lectures.find((l) => l.id === persisted.lastLectureId)
+    lastSubjectData && lastSession?.lectureId
+      ? lastSubjectData.lectures.find((l) => l.id === lastSession.lectureId)
       : null;
 
   const continueTitle = lastSubject
     ? lastLecture
       ? `${lastSubject.name} · ${lastLecture.code} ${lastLecture.shortTitle}`
       : `${lastSubject.name} · ${lastSubject.subtitle}`
-    : 'Select a Clinical Subject';
+    : '';
 
   return (
     <main className="mx-auto w-full max-w-[1200px] px-4 pb-16 pt-7 sm:px-6">
@@ -99,27 +106,30 @@ export function SubjectsHub({
       {/* Quick Access Strip */}
       <section
         aria-label="Quick Access"
-        className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]"
+        className={`mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 ${
+          lastSubject ? 'lg:grid-cols-[1.6fr_1fr_1fr]' : ''
+        }`}
       >
-        <button
-          type="button"
-          onClick={() => {
-            if (lastSubject) {
-              onOpenSubject(lastSubject.id, persisted.lastLectureId || undefined);
-            }
-          }}
-          disabled={!lastSubject}
-          className="continue-card-bg flex items-center justify-between gap-4 rounded-[14px] border p-[18px_20px] text-left text-white shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] disabled:opacity-60 md:col-span-2 lg:col-span-1 cursor-pointer"
-        >
-          <div className="min-w-0">
-            <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.5px] text-white/75">
-              Continue Where You Left Off
+        {lastSubject && lastSession && (
+          <button
+            type="button"
+            onClick={() => {
+              onOpenSubject(lastSubject.id, lastSession.lectureId || undefined);
+            }}
+            className="continue-card-bg flex items-center justify-between gap-4 rounded-[14px] border p-[18px_20px] text-left text-white shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] md:col-span-2 lg:col-span-1 cursor-pointer"
+          >
+            <div className="min-w-0">
+              <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.5px] text-white/75">
+                Continue Where You Left Off
+              </div>
+              <div className="truncate text-[15px] font-bold text-white">{continueTitle}</div>
+              <div className="mt-0.5 text-xs text-white/80">
+                {lastSession.mode === 'exam' ? 'Resume Exam Mode' : 'Resume Study Mode'}
+              </div>
             </div>
-            <div className="truncate text-[15px] font-bold text-white">{continueTitle}</div>
-            <div className="mt-0.5 text-xs text-white/80">Resume Study Mode</div>
-          </div>
-          <ArrowRight className="h-5 w-5 shrink-0 text-white" />
-        </button>
+            <ArrowRight className="h-5 w-5 shrink-0 text-white" />
+          </button>
+        )}
 
         <button
           type="button"

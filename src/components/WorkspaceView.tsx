@@ -1,10 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Copy,
   Eye,
   EyeOff,
+  FileText,
   FilterX,
   Layers,
   LayoutList,
@@ -28,7 +31,9 @@ import type {
   WrittenGrade,
 } from '../types/qbank.ts';
 import {
+  cleanLectureNoteText,
   filterQuestions,
+  getLectureDivisions,
   getUniqueSections,
   paginateItems,
   shuffleArray,
@@ -144,13 +149,36 @@ export function WorkspaceView({
   const [flippedMap, setFlippedMap] = useState<Record<string, boolean>>({});
   const [allAnswersRevealed, setAllAnswersRevealed] = useState(false);
   const [deckView, setDeckView] = useState(false);
+  const [notesExpanded, setNotesExpanded] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const isExamMode = Boolean(examSession);
   const isGlobalView = scope.kind !== 'subject';
 
-  // Sections dynamically derived from current question bank
-  const uniqueSections = useMemo(() => getUniqueSections(allQuestions), [allQuestions]);
+  // Divisions for multi-division subjects (e.g. Internal Medicine's 3 chapters)
+  const divisions = useMemo(
+    () =>
+      isGlobalView
+        ? []
+        : getLectureDivisions(lectures, allQuestions, subjectMeta?.divisions),
+    [isGlobalView, lectures, allQuestions, subjectMeta?.divisions]
+  );
+
+  // Sections dynamically derived from current division / lecture subset
+  const uniqueSections = useMemo(() => {
+    if (isGlobalView) return getUniqueSections(allQuestions);
+    let base = allQuestions;
+    if (filter.division !== 'all') {
+      const divLecIds = new Set(
+        lectures.filter((l) => l.group === filter.division).map((l) => l.id)
+      );
+      base = base.filter((q) => divLecIds.has(q.lectureId));
+    }
+    if (filter.lectureId !== 'all') {
+      base = base.filter((q) => q.lectureId === filter.lectureId);
+    }
+    return getUniqueSections(base);
+  }, [isGlobalView, allQuestions, lectures, filter.division, filter.lectureId]);
 
   // Base questions list (either Exam questions, Review subset, Global-filtered, or Full Subject)
   const scopedQuestions = useMemo(() => {
@@ -177,8 +205,8 @@ export function WorkspaceView({
 
   const filteredQuestions = useMemo(() => {
     if (examSession) return scopedQuestions;
-    return filterQuestions(scopedQuestions, filter, persisted);
-  }, [examSession, scopedQuestions, filter, persisted]);
+    return filterQuestions(scopedQuestions, filter, persisted, lectures);
+  }, [examSession, scopedQuestions, filter, persisted, lectures]);
 
   // Written questions in current filtered result (for Deck Mode)
   const writtenInFiltered = useMemo(
@@ -190,6 +218,7 @@ export function WorkspaceView({
   useEffect(() => {
     setPage(1);
   }, [
+    filter.division,
     filter.lectureId,
     filter.section,
     filter.status,
@@ -198,6 +227,11 @@ export function WorkspaceView({
     scope,
     reviewQuestionIds,
   ]);
+
+  // Reset long-notes collapse state when switching lectures
+  useEffect(() => {
+    setNotesExpanded(false);
+  }, [filter.lectureId, scope]);
 
   // Turn off Deck View if there are no written questions or entering exam mode
   useEffect(() => {
@@ -346,6 +380,25 @@ export function WorkspaceView({
       ? lectures.find((l) => l.id === filter.lectureId)
       : null;
 
+  const activeLectureNotes = useMemo(() => {
+    if (!activeLecture?.notes || activeLecture.notes.length === 0) return [];
+    return activeLecture.notes.map(cleanLectureNoteText).filter(Boolean);
+  }, [activeLecture]);
+
+  const activeLectureTotalQuestions = useMemo(() => {
+    if (!activeLecture) return 0;
+    return allQuestions.filter((q) => q.lectureId === activeLecture.id).length;
+  }, [activeLecture, allQuestions]);
+
+  const isNotesOnlyLecture = Boolean(
+    activeLecture && activeLectureNotes.length > 0 && activeLectureTotalQuestions === 0
+  );
+
+  const activeDivisionObj =
+    filter.division !== 'all'
+      ? divisions.find((d) => d.group === filter.division) || null
+      : null;
+
   const topicTitle = isExamMode
     ? `${examSession?.subjectName || 'Exam'} — Exam Session`
     : scope.kind === 'global_wrong'
@@ -354,7 +407,42 @@ export function WorkspaceView({
         ? 'Global Saved Questions'
         : activeLecture
           ? `${subjectMeta?.name || ''} · ${activeLecture.code} ${activeLecture.shortTitle}`
-          : `${subjectMeta?.name || 'Subject'} · All Lectures`;
+          : activeDivisionObj
+            ? `${subjectMeta?.name || ''} · ${activeDivisionObj.label}`
+            : `${subjectMeta?.name || 'Subject'} · All Lectures`;
+
+  const handleSelectDivisionPill = (divGroup: string) => {
+    onChangeFilter((prev) => {
+      let nextLectureId = prev.lectureId;
+      if (divGroup !== 'all' && prev.lectureId !== 'all') {
+        const lec = lectures.find((l) => l.id === prev.lectureId);
+        if (!lec || lec.group !== divGroup) {
+          nextLectureId = 'all';
+        }
+      }
+      return {
+        ...prev,
+        division: divGroup,
+        lectureId: nextLectureId,
+        section: 'all',
+        shuffledIds: null,
+      };
+    });
+  };
+
+  const handleSelectSidebarLecture = (lectureId: string) => {
+    onChangeFilter((prev) => {
+      if (lectureId === 'all') {
+        return { ...prev, division: 'all', lectureId: 'all', section: 'all' };
+      }
+      const lec = lectures.find((l) => l.id === lectureId);
+      const nextDivision =
+        prev.division !== 'all' && lec && lec.group !== prev.division
+          ? lec.group
+          : prev.division;
+      return { ...prev, division: nextDivision, lectureId, section: 'all' };
+    });
+  };
 
   const focusedQuestion = visibleQuestions.find((q) => q.id === focusedQuestionId) || visibleQuestions[0] || null;
 
@@ -370,8 +458,9 @@ export function WorkspaceView({
         globalSubjectCounts={globalSubjectCounts}
         selectedGlobalSubjectId={selectedGlobalSubjectId}
         onSelectGlobalSubject={onSelectGlobalSubject}
+        selectedDivision={filter.division}
         selectedLectureId={filter.lectureId}
-        onSelectLecture={(lectureId) => onChangeFilter((prev) => ({ ...prev, lectureId }))}
+        onSelectLecture={handleSelectSidebarLecture}
         persisted={persisted}
         stats={stats}
         isOpenMobile={drawerOpen}
@@ -429,6 +518,62 @@ export function WorkspaceView({
             aria-label="Search and Filters"
             className="no-print mb-4 flex flex-col gap-3 rounded-[14px] border border-[var(--border)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]"
           >
+            {/* Optional Division Filter Pills (when subject has multiple divisions/chapters) */}
+            {!isGlobalView && divisions.length > 1 && (
+              <div
+                className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border)] pb-3"
+                role="group"
+                aria-label="Division Filter"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleSelectDivisionPill('all')}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                    filter.division === 'all'
+                      ? 'border-[var(--blue)] bg-[var(--blue)] text-white shadow-[var(--shadow-sm)]'
+                      : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-heading)] hover:border-[var(--blue)] hover:text-[var(--blue)]'
+                  }`}
+                >
+                  <span>All</span>
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10.5px] font-bold tabular-nums ${
+                      filter.division === 'all'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[var(--bg-subtle)] text-[var(--ink-muted)]'
+                    }`}
+                  >
+                    {allQuestions.length.toLocaleString()}
+                  </span>
+                </button>
+                {divisions.map((div) => {
+                  const isActive = filter.division === div.group;
+                  return (
+                    <button
+                      key={div.group}
+                      type="button"
+                      onClick={() => handleSelectDivisionPill(div.group)}
+                      className={`inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                        isActive
+                          ? 'border-[var(--blue)] bg-[var(--blue)] text-white shadow-[var(--shadow-sm)]'
+                          : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-heading)] hover:border-[var(--blue)] hover:text-[var(--blue)]'
+                      }`}
+                    >
+                      <span>{div.label}</span>
+                      <span
+                        className={`rounded-full px-1.5 py-0.2 text-[10.5px] font-bold tabular-nums ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-muted)]'
+                        }`}
+                      >
+                        {div.questionCount.toLocaleString()}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {/* Row 1: Search + Copy Topic + نسخ بالإجابة */}
             <div className="flex flex-wrap items-center gap-2.5">
               <div className="relative min-w-[200px] flex-1">
@@ -584,6 +729,68 @@ export function WorkspaceView({
           </section>
         )}
 
+        {/* Lecture Notes Banner (when a lecture has study notes) */}
+        {!isExamMode && !isLoadingData && activeLecture && activeLectureNotes.length > 0 && (() => {
+          const totalLen = activeLectureNotes.reduce((sum, n) => sum + n.length, 0);
+          const isLong = totalLen > 450 && !isNotesOnlyLecture;
+          const showFull = !isLong || notesExpanded;
+          return (
+            <section
+              aria-label="Lecture Notes"
+              className="mb-4 rounded-[14px] border border-[var(--blue)]/30 border-l-[4px] border-l-[var(--blue)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] bg-[var(--blue-soft)] text-[var(--blue)]">
+                    <FileText className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-[0.45px] text-[var(--blue)]">
+                    {isNotesOnlyLecture
+                      ? `${activeLecture.code} · High-Yield Revision Notes`
+                      : `Lecture Notes · ${activeLecture.code} ${activeLecture.shortTitle}`}
+                  </span>
+                </div>
+                {isLong && (
+                  <button
+                    type="button"
+                    onClick={() => setNotesExpanded((e) => !e)}
+                    aria-expanded={notesExpanded}
+                    className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 text-xs font-semibold text-[var(--ink-heading)] hover:border-[var(--blue)] hover:text-[var(--blue)] cursor-pointer"
+                  >
+                    {notesExpanded ? (
+                      <>
+                        <ChevronUp className="h-3.5 w-3.5" />
+                        <span>Collapse Notes</span>
+                      </>
+                    ) : (
+                      <>
+                        <ChevronDown className="h-3.5 w-3.5" />
+                        <span>Expand Full Notes</span>
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+
+              <div
+                className={`mt-2.5 space-y-2 text-[13.5px] leading-[1.65] text-[var(--ink-heading)] ${
+                  isLong && notesExpanded ? 'cb-scroll max-h-[420px] overflow-y-auto pr-1.5' : ''
+                }`}
+              >
+                {activeLectureNotes.map((noteText, idx) => (
+                  <p
+                    key={idx}
+                    dir="auto"
+                    className={`whitespace-pre-line ${!showFull ? 'line-clamp-3' : ''}`}
+                  >
+                    {noteText}
+                  </p>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
+
         {/* Loading State */}
         {isLoadingData ? (
           <div className="space-y-4">
@@ -611,6 +818,11 @@ export function WorkspaceView({
             onExitDeckView={() => setDeckView(false)}
           />
         ) : filteredQuestions.length === 0 ? (
+          isNotesOnlyLecture ? (
+            <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] px-5 py-4 text-center text-xs font-medium text-[var(--ink-muted)]">
+              This high-yield section contains revision notes only (no MCQ or written questions).
+            </div>
+          ) : (
           <div className="rounded-[14px] border border-[var(--border)] bg-[var(--bg-surface)] px-6 py-12 text-center shadow-[var(--shadow-sm)]">
             <div className="text-base font-bold text-[var(--ink-strong)]">
               {scope.kind === 'global_wrong' && allQuestions.length === 0
@@ -637,6 +849,7 @@ export function WorkspaceView({
               </button>
             )}
           </div>
+          )
         ) : (
           <div className="space-y-4">
             {/* Top Pagination */}

@@ -1,4 +1,4 @@
-export type LectureGroup = 'lectures' | 'quizzes' | 'formatives' | 'exams';
+export type LectureGroup = string;
 
 export type QuestionType = 'mcq' | 'tf' | 'written';
 
@@ -7,6 +7,7 @@ export interface SubjectIndexEntry {
   code: string;
   name: string;
   subtitle: string;
+  divisions?: string[];
   file: string;
   totalLectures: number;
   totalQuestions: number;
@@ -28,6 +29,7 @@ export interface Lecture {
   shortTitle: string;
   startPage: number;
   videoUrl: string | null;
+  notes?: string[];
 }
 
 export interface QuestionOption {
@@ -37,19 +39,24 @@ export interface QuestionOption {
 
 export interface Question {
   id: string;
-  num: string;
+  num: string | number;
   lectureId: string;
   section: string;
+  subsection?: string | null;
   page: number;
   type: QuestionType;
   repeated: boolean;
   repeatCount: number;
+  examTag?: string | null;
+  incomplete?: boolean;
   context: string | null;
   stem: string;
   options: QuestionOption[];
   answerKey: string | null;
   modelAnswer: string | null;
   explanation: string | null;
+  image?: string | null;
+  table?: string[][] | null;
 }
 
 export interface SubjectMeta {
@@ -57,6 +64,7 @@ export interface SubjectMeta {
   code: string;
   name: string;
   subtitle: string;
+  divisions?: string[];
   totalLectures: number;
   totalQuestions: number;
   mcqCount: number;
@@ -82,11 +90,19 @@ export type WrittenGrade = 'got_it' | 'need_review';
 
 export type ThemeMode = 'light' | 'dark';
 
+export interface LastSession {
+  subjectId: string;
+  lectureId: string | null;
+  mode: 'study' | 'exam';
+  timestamp: number;
+}
+
 export interface PersistedState {
   version: number;
   theme: ThemeMode;
   lastSubjectId: string | null;
   lastLectureId: string | null;
+  lastSession: LastSession | null;
   /** question.id -> selected normalized option key (for mcq/tf) */
   answers: Record<string, string>;
   /** question.id -> self-grade for written flashcards */
@@ -116,6 +132,7 @@ export type StatusFilter =
 export type PageSizeOption = 25 | 50 | 'all';
 
 export interface FilterState {
+  division: string;  // 'all' or lecture.group
   lectureId: string; // 'all' or lecture.id
   section: string;   // 'all' or section name
   status: StatusFilter;

@@ -1,11 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { Clock, Play, X } from 'lucide-react';
 import type { ExamConfig, Lecture, Question } from '../types/qbank.ts';
-import { getUniqueSections } from '../utils/qbankLogic.ts';
+import { getLectureDivisions, getUniqueSections } from '../utils/qbankLogic.ts';
 
 interface ExamSetupModalProps {
   isOpen: boolean;
   subjectName: string;
+  subjectDivisions?: string[];
+  initialDivision?: string;
   lectures: Lecture[];
   questions: Question[];
   onClose: () => void;
@@ -15,13 +17,39 @@ interface ExamSetupModalProps {
 export function ExamSetupModal({
   isOpen,
   subjectName,
+  subjectDivisions,
+  initialDivision = 'all',
   lectures,
   questions,
   onClose,
   onStartExam,
 }: ExamSetupModalProps) {
+  const questionCountByLecture = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const q of questions) {
+      map.set(q.lectureId, (map.get(q.lectureId) || 0) + 1);
+    }
+    return map;
+  }, [questions]);
+
+  // Only show lectures that have at least 1 question in the exam builder
+  const examLectures = useMemo(
+    () => lectures.filter((l) => (questionCountByLecture.get(l.id) || 0) > 0),
+    [lectures, questionCountByLecture]
+  );
+
+  const divisions = useMemo(
+    () => getLectureDivisions(examLectures, questions, subjectDivisions),
+    [examLectures, questions, subjectDivisions]
+  );
+
+  const [activeDivision, setActiveDivision] = useState<string>(() =>
+    initialDivision !== 'all' && divisions.some((d) => d.group === initialDivision)
+      ? initialDivision
+      : 'all'
+  );
   const [selectedLectureIds, setSelectedLectureIds] = useState<string[]>(() =>
-    lectures.map((l) => l.id)
+    examLectures.map((l) => l.id)
   );
   const [countMode, setCountMode] = useState<'20' | '50' | 'all' | 'custom'>('20');
   const [customCount, setCustomCount] = useState<number>(30);
@@ -30,16 +58,59 @@ export function ExamSetupModal({
   const [timed, setTimed] = useState<boolean>(true);
   const [durationMinutes, setDurationMinutes] = useState<number>(25);
 
-  const sections = useMemo(() => getUniqueSections(questions), [questions]);
+  // Sync division & lecture selection synchronously before paint whenever the modal opens
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const matchedDiv =
+      initialDivision !== 'all' && divisions.some((d) => d.group === initialDivision)
+        ? initialDivision
+        : 'all';
+    setActiveDivision(matchedDiv);
+    setSection('all');
+    if (matchedDiv === 'all') {
+      setSelectedLectureIds(examLectures.map((l) => l.id));
+    } else {
+      const divObj = divisions.find((d) => d.group === matchedDiv);
+      setSelectedLectureIds(divObj ? divObj.lectures.map((l) => l.id) : examLectures.map((l) => l.id));
+    }
+  }, [isOpen, initialDivision, divisions, examLectures]);
+
+  const handleSelectDivision = (divGroup: string) => {
+    setActiveDivision(divGroup);
+    setSection('all');
+    if (divGroup === 'all') {
+      setSelectedLectureIds(examLectures.map((l) => l.id));
+    } else {
+      const divObj = divisions.find((d) => d.group === divGroup);
+      setSelectedLectureIds(divObj ? divObj.lectures.map((l) => l.id) : []);
+    }
+  };
 
   // Keep selected lectures synced if subject changes
   const validLectureIds = useMemo(() => {
-    const validSet = new Set(lectures.map((l) => l.id));
-    const filtered = selectedLectureIds.filter((id) => validSet.has(id));
-    return filtered.length > 0 || selectedLectureIds.length === 0
-      ? filtered
-      : lectures.map((l) => l.id);
-  }, [lectures, selectedLectureIds]);
+    const validSet = new Set(examLectures.map((l) => l.id));
+    return selectedLectureIds.filter((id) => validSet.has(id));
+  }, [examLectures, selectedLectureIds]);
+
+  const visibleDivisions = useMemo(
+    () =>
+      activeDivision === 'all'
+        ? divisions
+        : divisions.filter((d) => d.group === activeDivision),
+    [divisions, activeDivision]
+  );
+
+  const visibleLectureIds = useMemo(
+    () => visibleDivisions.flatMap((d) => d.lectures.map((l) => l.id)),
+    [visibleDivisions]
+  );
+
+  // Dynamic sections based on currently selected lectures
+  const sections = useMemo(() => {
+    if (validLectureIds.length === 0) return getUniqueSections(questions);
+    const lecSet = new Set(validLectureIds);
+    return getUniqueSections(questions.filter((q) => lecSet.has(q.lectureId)));
+  }, [questions, validLectureIds]);
 
   const matchingCount = useMemo(() => {
     if (validLectureIds.length === 0) return 0;
@@ -48,6 +119,7 @@ export function ExamSetupModal({
       if (!lecSet.has(q.lectureId)) return false;
       if (section !== 'all' && q.section !== section) return false;
       if (!includeWritten && q.type === 'written') return false;
+      if (q.incomplete && q.type !== 'written' && q.options.length === 0) return false;
       return true;
     }).length;
   }, [questions, validLectureIds, section, includeWritten]);
@@ -56,14 +128,14 @@ export function ExamSetupModal({
 
   const toggleLecture = (id: string) => {
     setSelectedLectureIds((prev) => {
-      const validSet = new Set(lectures.map((l) => l.id));
+      const validSet = new Set(examLectures.map((l) => l.id));
       const base = prev.filter((x) => validSet.has(x));
       if (base.includes(id)) return base.filter((x) => x !== id);
       return [...base, id];
     });
   };
 
-  const selectAllLectures = () => setSelectedLectureIds(lectures.map((l) => l.id));
+  const selectAllLectures = () => setSelectedLectureIds(visibleLectureIds);
   const clearAllLectures = () => setSelectedLectureIds([]);
 
   const handleStart = () => {
@@ -90,7 +162,7 @@ export function ExamSetupModal({
       aria-modal="true"
       aria-labelledby="exam-modal-title"
     >
-      <div className="flex max-h-[90vh] w-full max-w-[560px] flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--bg-surface)] shadow-[var(--shadow-lg)]">
+      <div className="flex max-h-[90vh] w-full max-w-[580px] flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--bg-surface)] shadow-[var(--shadow-lg)]">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
           <div>
@@ -111,11 +183,47 @@ export function ExamSetupModal({
 
         {/* Form Body */}
         <div className="cb-scroll flex-1 space-y-4 overflow-y-auto px-6 py-5">
+          {/* Optional Division Quick Filter Pills */}
+          {divisions.length > 1 && (
+            <div>
+              <span className="mb-1.5 block text-xs font-bold text-[var(--ink-heading)]">
+                Division / Chapter
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Exam Division Filter">
+                <button
+                  type="button"
+                  onClick={() => handleSelectDivision('all')}
+                  className={`h-7 rounded-[6px] border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    activeDivision === 'all'
+                      ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
+                      : 'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-body)] hover:border-[var(--blue)]'
+                  }`}
+                >
+                  All ({questions.length.toLocaleString()})
+                </button>
+                {divisions.map((div) => (
+                  <button
+                    key={div.group}
+                    type="button"
+                    onClick={() => handleSelectDivision(div.group)}
+                    className={`h-7 rounded-[6px] border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      activeDivision === div.group
+                        ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
+                        : 'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-body)] hover:border-[var(--blue)]'
+                    }`}
+                  >
+                    {div.label} ({div.questionCount.toLocaleString()})
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Lecture selection */}
           <div>
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-bold text-[var(--ink-heading)]">
-                Select Lectures ({validLectureIds.length} / {lectures.length})
+                Select Lectures ({validLectureIds.length} / {visibleLectureIds.length})
               </span>
               <div className="flex items-center gap-2 text-xs font-semibold">
                 <button
@@ -135,26 +243,37 @@ export function ExamSetupModal({
                 </button>
               </div>
             </div>
-            <div className="cb-scroll grid max-h-[175px] grid-cols-1 gap-2 overflow-y-auto rounded-[10px] border border-[var(--border)] bg-[var(--bg-canvas)] p-3 sm:grid-cols-2">
-              {lectures.map((lec) => {
-                const checked = validLectureIds.includes(lec.id);
-                return (
-                  <label
-                    key={lec.id}
-                    className="flex cursor-pointer items-center gap-2 text-xs text-[var(--ink-heading)]"
-                  >
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => toggleLecture(lec.id)}
-                      className="h-4 w-4 shrink-0 accent-[var(--blue)]"
-                    />
-                    <span className="truncate">
-                      <strong className="text-[var(--ink-strong)]">{lec.code}</strong> · {lec.shortTitle}
-                    </span>
-                  </label>
-                );
-              })}
+            <div className="cb-scroll max-h-[195px] space-y-3 overflow-y-auto rounded-[10px] border border-[var(--border)] bg-[var(--bg-canvas)] p-3">
+              {visibleDivisions.map((div) => (
+                <div key={div.group}>
+                  {visibleDivisions.length > 1 && (
+                    <div className="mb-1.5 text-[10.5px] font-bold uppercase tracking-[0.5px] text-[var(--ink-muted)]">
+                      {div.label} ({div.questionCount.toLocaleString()} Qs)
+                    </div>
+                  )}
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {div.lectures.map((lec) => {
+                      const checked = validLectureIds.includes(lec.id);
+                      return (
+                        <label
+                          key={lec.id}
+                          className="flex cursor-pointer items-center gap-2 text-xs text-[var(--ink-heading)]"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleLecture(lec.id)}
+                            className="h-4 w-4 shrink-0 accent-[var(--blue)]"
+                          />
+                          <span className="truncate">
+                            <strong className="text-[var(--ink-strong)]">{lec.code}</strong> · {lec.shortTitle}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 

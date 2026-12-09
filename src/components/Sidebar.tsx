@@ -1,7 +1,11 @@
+import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Download,
   ExternalLink,
+  FileText,
   Layers,
   Trash2,
   Upload,
@@ -9,14 +13,13 @@ import {
 } from 'lucide-react';
 import type {
   Lecture,
-  LectureGroup,
   PersistedState,
   Question,
   SubjectIndexEntry,
   SubjectMeta,
   WorkspaceScope,
 } from '../types/qbank.ts';
-import { isQuestionSolved } from '../utils/qbankLogic.ts';
+import { getLectureDivisions, isQuestionSolved } from '../utils/qbankLogic.ts';
 import { ClinicalBoxLogo } from './ClinicalBoxLogo.tsx';
 
 interface SidebarProps {
@@ -28,6 +31,7 @@ interface SidebarProps {
   globalSubjectCounts: Record<string, number>;
   selectedGlobalSubjectId: string; // 'all' or subjectId
   onSelectGlobalSubject: (subjectId: string) => void;
+  selectedDivision?: string; // 'all' or division group name
   selectedLectureId: string; // 'all' or lecture.id
   onSelectLecture: (lectureId: string) => void;
   persisted: PersistedState;
@@ -39,15 +43,6 @@ interface SidebarProps {
   onRequestResetProgress: () => void;
 }
 
-const GROUP_LABELS: Record<LectureGroup, string> = {
-  lectures: 'Lectures',
-  quizzes: 'Quizzes',
-  formatives: 'Formatives',
-  exams: 'Exams',
-};
-
-const GROUP_ORDER: LectureGroup[] = ['lectures', 'quizzes', 'formatives', 'exams'];
-
 export function Sidebar({
   scope,
   subjectMeta,
@@ -57,6 +52,7 @@ export function Sidebar({
   globalSubjectCounts,
   selectedGlobalSubjectId,
   onSelectGlobalSubject,
+  selectedDivision = 'all',
   selectedLectureId,
   onSelectLecture,
   persisted,
@@ -68,26 +64,53 @@ export function Sidebar({
   onRequestResetProgress,
 }: SidebarProps) {
   const isSubjectMode = scope.kind === 'subject';
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+
+  // Reset collapse state when switching subjects so all divisions start expanded
+  useEffect(() => {
+    setCollapsedGroups({});
+  }, [subjectMeta?.id]);
+
+  // Ensure the division containing the active lecture or selected division stays expanded
+  useEffect(() => {
+    if (selectedDivision !== 'all') {
+      setCollapsedGroups((prev) => (prev[selectedDivision] ? { ...prev, [selectedDivision]: false } : prev));
+    }
+  }, [selectedDivision]);
+
+  useEffect(() => {
+    if (selectedLectureId === 'all') return;
+    const lec = lectures.find((l) => l.id === selectedLectureId);
+    if (lec?.group) {
+      setCollapsedGroups((prev) => (prev[lec.group] ? { ...prev, [lec.group]: false } : prev));
+    }
+  }, [selectedLectureId, lectures]);
 
   // Precompute question counts and solved counts per lecture
-  const lecCounts = new Map<string, { total: number; solved: number }>();
-  if (isSubjectMode) {
-    for (const q of allQuestions) {
-      const entry = lecCounts.get(q.lectureId) || { total: 0, solved: 0 };
-      entry.total += 1;
-      if (isQuestionSolved(q, persisted)) entry.solved += 1;
-      lecCounts.set(q.lectureId, entry);
+  const lecCounts = useMemo(() => {
+    const map = new Map<string, { total: number; solved: number }>();
+    if (isSubjectMode) {
+      for (const q of allQuestions) {
+        const entry = map.get(q.lectureId) || { total: 0, solved: 0 };
+        entry.total += 1;
+        if (isQuestionSolved(q, persisted)) entry.solved += 1;
+        map.set(q.lectureId, entry);
+      }
     }
-  }
+    return map;
+  }, [isSubjectMode, allQuestions, persisted]);
 
-  // Group lectures by group property
-  const groupedLectures = GROUP_ORDER.map((group) => ({
-    group,
-    label: GROUP_LABELS[group],
-    items: lectures.filter((l) => l.group === group),
-  })).filter((g) => g.items.length > 0);
+  // Dynamically group lectures by their `group` property
+  const groupedLectures = useMemo(
+    () => getLectureDivisions(lectures, allQuestions, subjectMeta?.divisions),
+    [lectures, allQuestions, subjectMeta?.divisions]
+  );
 
   const showGroupHeadings = groupedLectures.length > 1;
+
+  const toggleGroup = (group: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [group]: !prev[group] }));
+  };
 
   return (
     <>
@@ -176,14 +199,16 @@ export function Sidebar({
                   onCloseMobile();
                 }}
                 className={`flex w-full items-center gap-2.5 rounded-[10px] border px-2.5 py-2 text-left transition-colors cursor-pointer ${
-                  selectedLectureId === 'all'
+                  selectedLectureId === 'all' && selectedDivision === 'all'
                     ? 'border-[var(--blue)]/30 bg-[var(--blue-soft)]'
                     : 'border-transparent hover:bg-[var(--bg-hover)]'
                 }`}
               >
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] text-[11px] font-bold text-white ${
-                    selectedLectureId === 'all' ? 'bg-[var(--blue)]' : 'bg-[var(--navy)]'
+                    selectedLectureId === 'all' && selectedDivision === 'all'
+                      ? 'bg-[var(--blue)]'
+                      : 'bg-[var(--navy)]'
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
@@ -201,81 +226,126 @@ export function Sidebar({
                 </span>
               </button>
 
-              {groupedLectures.map(({ group, label, items }) => (
-                <div key={group} className="mt-2">
-                  {showGroupHeadings && (
-                    <div className="mb-1 px-2 text-[10.5px] font-bold uppercase tracking-[0.6px] text-[var(--ink-muted)]">
-                      {label} ({items.length})
-                    </div>
-                  )}
-                  <div className="flex flex-col gap-0.5">
-                    {items.map((lec) => {
-                      const c = lecCounts.get(lec.id) || { total: 0, solved: 0 };
-                      const isDone = c.total > 0 && c.solved >= c.total;
-                      const isActive = selectedLectureId === lec.id;
-                      return (
-                        <div key={lec.id} className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onSelectLecture(lec.id);
-                              onCloseMobile();
-                            }}
-                            className={`flex min-w-0 flex-1 items-center gap-2 rounded-[10px] border px-2.5 py-2 text-left transition-colors cursor-pointer ${
-                              isActive
-                                ? 'border-[var(--blue)]/30 bg-[var(--blue-soft)]'
-                                : 'border-transparent hover:bg-[var(--bg-hover)]'
-                            }`}
-                          >
-                            <span
-                              className={`flex h-6 min-w-[26px] shrink-0 items-center justify-center rounded-[6px] px-1 text-[10.5px] font-bold text-white ${
-                                isActive ? 'bg-[var(--blue)]' : 'bg-[var(--navy)]'
-                              }`}
-                            >
-                              {lec.code}
-                            </span>
-                            <div className="min-w-0 flex-1">
-                              <div
-                                className="truncate text-[12.5px] font-semibold text-[var(--ink-heading)]"
-                                title={lec.title}
-                              >
-                                {lec.shortTitle}
-                              </div>
-                              <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
-                                <span>
-                                  {c.solved}/{c.total} solved
-                                </span>
-                                {isDone && (
-                                  <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--emerald)]">
-                                    <CheckCircle2 className="h-3 w-3" />
-                                    Done
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            <span className="shrink-0 rounded-full bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--ink-body)] tabular-nums">
-                              {c.total}
-                            </span>
-                          </button>
+              {groupedLectures.map(({ group, label, lectures: items, questionCount }) => {
+                const isCollapsed = showGroupHeadings && Boolean(collapsedGroups[group]);
+                const isDivisionActive = selectedDivision === group;
 
-                          {lec.videoUrl && (
-                            <a
-                              href={lec.videoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--blue)] hover:bg-[var(--blue-soft)]"
-                              title={`Watch video for ${lec.shortTitle}`}
-                              aria-label={`Watch video for ${lec.shortTitle}`}
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" />
-                            </a>
+                return (
+                  <div key={group} className="mt-2">
+                    {showGroupHeadings && (
+                      <button
+                        type="button"
+                        onClick={() => toggleGroup(group)}
+                        aria-expanded={!isCollapsed}
+                        className={`mb-1 flex w-full items-center justify-between gap-2 rounded-[8px] px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                          isDivisionActive
+                            ? 'bg-[var(--blue-soft)] text-[var(--blue)]'
+                            : 'text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-heading)]'
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          {isCollapsed ? (
+                            <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5 shrink-0" />
                           )}
-                        </div>
-                      );
-                    })}
+                          <span className="truncate text-[11px] font-bold uppercase tracking-[0.5px]">
+                            {label}
+                          </span>
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                            isDivisionActive
+                              ? 'bg-[var(--blue)] text-white'
+                              : 'bg-[var(--bg-subtle)] text-[var(--ink-body)]'
+                          }`}
+                        >
+                          {questionCount.toLocaleString()} Qs
+                        </span>
+                      </button>
+                    )}
+
+                    {!isCollapsed && (
+                      <div className="flex flex-col gap-0.5">
+                        {items.map((lec) => {
+                          const c = lecCounts.get(lec.id) || { total: 0, solved: 0 };
+                          const isNotesOnly = c.total === 0 && Boolean(lec.notes && lec.notes.length > 0);
+                          const isDone = c.total > 0 && c.solved >= c.total;
+                          const isActive = selectedLectureId === lec.id;
+                          return (
+                            <div key={lec.id} className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onSelectLecture(lec.id);
+                                  onCloseMobile();
+                                }}
+                                className={`flex min-w-0 flex-1 items-center gap-2 rounded-[10px] border px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                                  isActive
+                                    ? 'border-[var(--blue)]/30 bg-[var(--blue-soft)]'
+                                    : 'border-transparent hover:bg-[var(--bg-hover)]'
+                                }`}
+                              >
+                                <span
+                                  className={`flex h-6 min-w-[26px] shrink-0 items-center justify-center rounded-[6px] px-1.5 text-[10px] font-bold whitespace-nowrap text-white ${
+                                    isActive ? 'bg-[var(--blue)]' : 'bg-[var(--navy)]'
+                                  }`}
+                                >
+                                  {lec.code}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <div
+                                    className="truncate text-[12.5px] font-semibold text-[var(--ink-heading)]"
+                                    title={lec.title}
+                                  >
+                                    {lec.shortTitle}
+                                  </div>
+                                  <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
+                                    {isNotesOnly ? (
+                                      <span className="inline-flex items-center gap-1 text-[var(--blue)] font-medium">
+                                        <FileText className="h-3 w-3" />
+                                        High-Yield Notes
+                                      </span>
+                                    ) : (
+                                      <>
+                                        <span>
+                                          {c.solved}/{c.total} solved
+                                        </span>
+                                        {isDone && (
+                                          <span className="inline-flex items-center gap-0.5 font-semibold text-[var(--emerald)]">
+                                            <CheckCircle2 className="h-3 w-3" />
+                                            Done
+                                          </span>
+                                        )}
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
+                                <span className="shrink-0 rounded-full bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--ink-body)] tabular-nums">
+                                  {isNotesOnly ? 'Notes' : c.total}
+                                </span>
+                              </button>
+
+                              {lec.videoUrl && (
+                                <a
+                                  href={lec.videoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--blue)] hover:bg-[var(--blue-soft)]"
+                                  title={`Watch video for ${lec.shortTitle}`}
+                                  aria-label={`Watch video for ${lec.shortTitle}`}
+                                >
+                                  <ExternalLink className="h-3.5 w-3.5" />
+                                </a>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           ) : (
             <div className="flex flex-col gap-1">

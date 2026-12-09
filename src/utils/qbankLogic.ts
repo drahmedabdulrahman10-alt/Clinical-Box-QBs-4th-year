@@ -2,11 +2,13 @@ import type {
   ExamConfig,
   ExamResultSummary,
   FilterState,
+  LastSession,
   Lecture,
   LectureBreakdown,
   PageSizeOption,
   PersistedState,
   Question,
+  SubjectIndexEntry,
   WrittenGrade,
 } from '../types/qbank.ts';
 
@@ -15,6 +17,7 @@ export const DEFAULT_PERSISTED_STATE: PersistedState = {
   theme: 'light',
   lastSubjectId: null,
   lastLectureId: null,
+  lastSession: null,
   answers: {},
   writtenGrades: {},
   writtenAnswers: {},
@@ -24,10 +27,133 @@ export const DEFAULT_PERSISTED_STATE: PersistedState = {
   customKeys: {},
 };
 
+/**
+ * Resolves a valid persisted lastSession against the available subjects index.
+ * Returns null if there is no recorded session or if the subject no longer exists
+ * (never falls back to subjects[0]).
+ */
+export function resolveValidLastSession(
+  lastSession: LastSession | null | undefined,
+  subjects: SubjectIndexEntry[]
+): { session: LastSession; subject: SubjectIndexEntry } | null {
+  if (!lastSession || typeof lastSession.subjectId !== 'string' || !lastSession.subjectId.trim()) {
+    return null;
+  }
+  const subject = subjects.find((s) => s.id === lastSession.subjectId);
+  if (!subject) return null;
+  return { session: lastSession, subject };
+}
+
 export function normalizeKey(key: string | null | undefined): string | null {
   if (key == null) return null;
   const trimmed = String(key).trim().toLowerCase();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+/**
+ * Formats a question number safely whether stored as string ("Q12") or number (12).
+ */
+export function formatQuestionNum(num: string | number | null | undefined): string {
+  if (num == null) return 'Q';
+  if (typeof num === 'number') return `Q${num}`;
+  const trimmed = String(num).trim();
+  if (!trimmed) return 'Q';
+  return /^\d+$/.test(trimmed) ? `Q${trimmed}` : trimmed;
+}
+
+const LEGACY_GROUP_LABELS: Record<string, string> = {
+  lectures: 'Lectures',
+  quizzes: 'Quizzes',
+  formatives: 'Formatives',
+  exams: 'Exams',
+};
+
+const LEGACY_GROUP_ORDER = ['lectures', 'quizzes', 'formatives', 'exams'];
+
+export function formatDivisionLabel(group: string): string {
+  return LEGACY_GROUP_LABELS[group] || group;
+}
+
+export interface LectureDivisionGroup {
+  group: string;
+  label: string;
+  lectures: Lecture[];
+  questionCount: number;
+}
+
+/**
+ * Groups lectures by their `group` property (division/chapter), preserving preferred division order
+ * or canonical legacy order, with per-division total question counts.
+ */
+export function getLectureDivisions(
+  lectures: Lecture[],
+  questions: Pick<Question, 'lectureId'>[],
+  preferredOrder?: string[]
+): LectureDivisionGroup[] {
+  if (lectures.length === 0) return [];
+
+  const qCountByLecture = new Map<string, number>();
+  for (const q of questions) {
+    qCountByLecture.set(q.lectureId, (qCountByLecture.get(q.lectureId) || 0) + 1);
+  }
+
+  const byGroup = new Map<string, Lecture[]>();
+  for (const lec of lectures) {
+    const g = (lec.group || 'lectures').trim() || 'lectures';
+    const arr = byGroup.get(g);
+    if (arr) arr.push(lec);
+    else byGroup.set(g, [lec]);
+  }
+
+  const orderedGroups: string[] = [];
+  const seen = new Set<string>();
+
+  if (preferredOrder && preferredOrder.length > 0) {
+    for (const g of preferredOrder) {
+      if (byGroup.has(g) && !seen.has(g)) {
+        seen.add(g);
+        orderedGroups.push(g);
+      }
+    }
+  }
+
+  for (const g of LEGACY_GROUP_ORDER) {
+    if (byGroup.has(g) && !seen.has(g)) {
+      seen.add(g);
+      orderedGroups.push(g);
+    }
+  }
+
+  for (const g of byGroup.keys()) {
+    if (!seen.has(g)) {
+      seen.add(g);
+      orderedGroups.push(g);
+    }
+  }
+
+  return orderedGroups.map((group) => {
+    const groupLectures = byGroup.get(group) || [];
+    const questionCount = groupLectures.reduce(
+      (sum, l) => sum + (qCountByLecture.get(l.id) || 0),
+      0
+    );
+    return {
+      group,
+      label: formatDivisionLabel(group),
+      lectures: groupLectures,
+      questionCount,
+    };
+  });
+}
+
+/**
+ * Cleans PDF extraction artifacts (e.g. `(cid:127)` bullets and CRLF) for lecture notes display.
+ */
+export function cleanLectureNoteText(raw: string): string {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/\(cid:127\)\s*/g, '• ')
+    .trim();
 }
 
 /**
@@ -102,7 +228,14 @@ export function computeSubjectStatsByPrefix(
   totalQuestions: number,
   state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
 ): { solved: number; wrong: number; saved: number; total: number; pct: number } {
-  const prefix = subjectId === 'family_medicine' ? 'fm_' : subjectId === 'psychiatry' ? 'psy_' : `${subjectId}_`;
+  const prefix =
+    subjectId === 'family_medicine'
+      ? 'fm_'
+      : subjectId === 'psychiatry'
+        ? 'psy_'
+        : subjectId === 'internal_medicine'
+          ? 'im_'
+          : `${subjectId}_`;
   const solvedIds = new Set<string>();
   for (const id of Object.keys(state.answers)) {
     if (id.startsWith(prefix) && state.answers[id]) solvedIds.add(id);
@@ -145,12 +278,21 @@ export function getUniqueSections(questions: Pick<Question, 'section'>[]): strin
 export function filterQuestions<T extends Question>(
   questions: T[],
   filter: FilterState,
-  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'saved' | 'wrongBank' | 'notes' | 'writtenAnswers'>
+  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'saved' | 'wrongBank' | 'notes' | 'writtenAnswers'>,
+  lectures?: Pick<Lecture, 'id' | 'group'>[]
 ): T[] {
   const query = filter.search.trim().toLowerCase();
   const pageMatch = query.match(/^p\.?\s*(\d+)$/i);
 
+  let divisionLectureIds: Set<string> | null = null;
+  if (filter.division && filter.division !== 'all' && lectures && lectures.length > 0) {
+    divisionLectureIds = new Set(
+      lectures.filter((l) => l.group === filter.division).map((l) => l.id)
+    );
+  }
+
   const matched = questions.filter((q) => {
+    if (divisionLectureIds && !divisionLectureIds.has(q.lectureId)) return false;
     if (filter.lectureId !== 'all' && q.lectureId !== filter.lectureId) return false;
     if (filter.section !== 'all' && q.section !== filter.section) return false;
 
@@ -185,9 +327,13 @@ export function filterQuestions<T extends Question>(
       if (pageMatch) {
         return String(q.page) === pageMatch[1];
       }
+      const formattedNum = formatQuestionNum(q.num).toLowerCase();
+      const rawNum = String(q.num).toLowerCase();
       const inStem = q.stem.toLowerCase().includes(query);
-      const inNum = q.num.toLowerCase().includes(query);
+      const inNum = formattedNum.includes(query) || rawNum.includes(query);
       const inSection = q.section.toLowerCase().includes(query);
+      const inSubsection = q.subsection ? q.subsection.toLowerCase().includes(query) : false;
+      const inExamTag = q.examTag ? q.examTag.toLowerCase().includes(query) : false;
       const inPage = `p.${q.page}`.includes(query) || `p ${q.page}`.includes(query);
       const inContext = q.context ? q.context.toLowerCase().includes(query) : false;
       const inOptions = q.options.some(
@@ -196,16 +342,20 @@ export function filterQuestions<T extends Question>(
       const inNote = (state.notes[q.id] || '').toLowerCase().includes(query);
       const inWritten = (state.writtenAnswers[q.id] || '').toLowerCase().includes(query);
       const inModel = (q.modelAnswer || '').toLowerCase().includes(query);
+      const inExplanation = (q.explanation || '').toLowerCase().includes(query);
       if (
         !inStem &&
         !inNum &&
         !inSection &&
+        !inSubsection &&
+        !inExamTag &&
         !inPage &&
         !inContext &&
         !inOptions &&
         !inNote &&
         !inWritten &&
-        !inModel
+        !inModel &&
+        !inExplanation
       ) {
         return false;
       }
@@ -273,9 +423,15 @@ export function formatQuestionForCopy(
   writtenAnswers: Record<string, string>
 ): string {
   const lines: string[] = [];
-  const headerParts = [q.num, q.section, `p.${q.page}`];
+  const headerParts = [formatQuestionNum(q.num), q.section, `p.${q.page}`];
+  if (q.examTag) {
+    headerParts.push(q.examTag);
+  }
   if (q.repeated) {
     headerParts.push(q.repeatCount > 1 ? `Repeated ×${q.repeatCount}` : 'Repeated');
+  }
+  if (q.incomplete) {
+    headerParts.push('Incomplete in source');
   }
   lines.push(`[${headerParts.join(' · ')}]`);
 
@@ -353,6 +509,7 @@ export function buildExamPool(
     if (lecSet.size > 0 && !lecSet.has(q.lectureId)) return false;
     if (config.section !== 'all' && q.section !== config.section) return false;
     if (!config.includeWritten && q.type === 'written') return false;
+    if (q.incomplete && q.type !== 'written' && q.options.length === 0) return false;
     return true;
   });
 
@@ -513,12 +670,47 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
   };
 
   const theme = obj.theme === 'dark' ? 'dark' : 'light';
+  const legacySubjectId =
+    typeof obj.lastSubjectId === 'string' && obj.lastSubjectId.trim().length > 0
+      ? obj.lastSubjectId.trim()
+      : null;
+  const legacyLectureId =
+    typeof obj.lastLectureId === 'string' && obj.lastLectureId.trim().length > 0
+      ? obj.lastLectureId.trim()
+      : null;
+
+  let lastSession: LastSession | null = null;
+  if (obj.lastSession && typeof obj.lastSession === 'object' && !Array.isArray(obj.lastSession)) {
+    const ls = obj.lastSession as Record<string, unknown>;
+    if (typeof ls.subjectId === 'string' && ls.subjectId.trim().length > 0) {
+      lastSession = {
+        subjectId: ls.subjectId.trim(),
+        lectureId:
+          typeof ls.lectureId === 'string' && ls.lectureId.trim().length > 0
+            ? ls.lectureId.trim()
+            : null,
+        mode: ls.mode === 'exam' ? 'exam' : 'study',
+        timestamp:
+          typeof ls.timestamp === 'number' && Number.isFinite(ls.timestamp)
+            ? ls.timestamp
+            : Date.now(),
+      };
+    }
+  } else if (legacySubjectId) {
+    lastSession = {
+      subjectId: legacySubjectId,
+      lectureId: legacyLectureId,
+      mode: 'study',
+      timestamp: Date.now(),
+    };
+  }
 
   return {
     version: 1,
     theme,
-    lastSubjectId: typeof obj.lastSubjectId === 'string' ? obj.lastSubjectId : null,
-    lastLectureId: typeof obj.lastLectureId === 'string' ? obj.lastLectureId : null,
+    lastSubjectId: lastSession?.subjectId ?? null,
+    lastLectureId: lastSession?.lectureId ?? null,
+    lastSession,
     answers: sanitizeStringMap(obj.answers),
     writtenGrades: sanitizeWrittenGrades(obj.writtenGrades),
     writtenAnswers: sanitizeStringMap(obj.writtenAnswers),

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  AlertTriangle,
   Check,
   CheckCircle2,
   Copy,
@@ -10,6 +11,8 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import type { EnrichedQuestion, Question, WrittenGrade } from '../types/qbank.ts';
+import { formatQuestionNum } from '../utils/qbankLogic.ts';
+import { QuestionMedia } from './QuestionMedia.tsx';
 
 interface WrittenFlashcardProps {
   question: Question | EnrichedQuestion;
@@ -58,6 +61,7 @@ export function WrittenFlashcard({
 }: WrittenFlashcardProps) {
   const [noteOpen, setNoteOpen] = useState(Boolean(note.trim()));
   const enriched = question as EnrichedQuestion;
+  const displayNum = formatQuestionNum(question.num);
 
   const hasOfficialModelAnswer = Boolean(question.modelAnswer && question.modelAnswer.trim());
 
@@ -86,7 +90,7 @@ export function WrittenFlashcard({
                   </span>
                 )}
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--navy)] px-2 text-[11px] font-bold text-white">
-                  {question.num}
+                  {displayNum}
                 </span>
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--emerald-soft)] px-2 text-[11px] font-bold text-[var(--emerald)]">
                   Written Flashcard
@@ -100,12 +104,28 @@ export function WrittenFlashcard({
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
                   {question.section}
                 </span>
+                {question.subsection && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
+                    {question.subsection}
+                  </span>
+                )}
+                {question.examTag && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                    {question.examTag}
+                  </span>
+                )}
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
                   p.{question.page}
                 </span>
                 {question.repeated && (
                   <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
                     {question.repeatCount > 1 ? `Repeated ×${question.repeatCount}` : 'Repeated'}
+                  </span>
+                )}
+                {question.incomplete && (
+                  <span className="inline-flex h-[22px] items-center gap-1 rounded-[6px] border border-[var(--amber)]/40 bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+                    <AlertTriangle className="h-3 w-3" />
+                    Incomplete in source
                   </span>
                 )}
               </div>
@@ -132,7 +152,7 @@ export function WrittenFlashcard({
                       e.stopPropagation();
                       onToggleSave(question.id);
                     }}
-                    aria-label={isSaved ? `Unsave ${question.num}` : `Save ${question.num}`}
+                    aria-label={isSaved ? `Unsave ${displayNum}` : `Save ${displayNum}`}
                     className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border px-1.5 transition-colors cursor-pointer ${
                       isSaved
                         ? 'border-[var(--amber)] bg-[var(--amber-soft)] text-[var(--amber)]'
@@ -147,7 +167,7 @@ export function WrittenFlashcard({
                       e.stopPropagation();
                       setNoteOpen((o) => !o);
                     }}
-                    aria-label={`Toggle note for ${question.num}`}
+                    aria-label={`Toggle note for ${displayNum}`}
                     className={`inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border px-1.5 transition-colors cursor-pointer ${
                       note.trim() || noteOpen
                         ? 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue)]'
@@ -162,7 +182,7 @@ export function WrittenFlashcard({
                       e.stopPropagation();
                       onCopySingle(question);
                     }}
-                    aria-label={`Copy ${question.num}`}
+                    aria-label={`Copy ${displayNum}`}
                     className="inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-canvas)] px-1.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)] cursor-pointer"
                   >
                     <Copy className="h-3.5 w-3.5" />
@@ -192,6 +212,13 @@ export function WrittenFlashcard({
             >
               {question.stem}
             </h3>
+
+            {/* Clinical Image & Data Table */}
+            <QuestionMedia
+              questionLabel={displayNum}
+              image={question.image}
+              table={question.table}
+            />
 
             {/* Optional Note on Front */}
             {!isExamMode && noteOpen && (
@@ -257,7 +284,7 @@ export function WrittenFlashcard({
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white">
-                  {question.num}
+                  {displayNum}
                 </span>
                 <span className="text-xs font-bold text-[var(--ink-strong)]">
                   {hasOfficialModelAnswer
@@ -344,7 +371,7 @@ export function WrittenFlashcard({
             )}
 
             {question.explanation && (
-              <div className="mt-3 rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] text-[var(--ink-heading)]">
+              <div className="mt-3 whitespace-pre-line rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]">
                 <span className="font-bold text-[var(--blue)]">Explanation: </span>
                 {question.explanation}
               </div>
