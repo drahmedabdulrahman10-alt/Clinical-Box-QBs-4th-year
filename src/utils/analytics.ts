@@ -141,11 +141,13 @@ export function buildWeb3FormsPayload(params: {
   category: ReportCategory;
   questionRefText: string;
   message: string;
+  botcheck?: string;
 }): {
   access_key: string;
   subject: string;
   from_name: string;
   message: string;
+  botcheck: string;
 } {
   const cleanName = params.studentName.trim() || 'Clinical Box Student';
   const cleanRef = params.questionRefText.trim();
@@ -165,6 +167,7 @@ export function buildWeb3FormsPayload(params: {
     subject: `[Clinical Box QBank] ${params.category}`,
     from_name: cleanName,
     message: lines.join('\n'),
+    botcheck: params.botcheck ? params.botcheck.trim() : '',
   };
 }
 
@@ -324,10 +327,12 @@ export function recordQuestionAnswered(params: {
 // Web3Forms Contact / Report Submission
 // ============================================================
 export interface SubmitReportInput {
+  reportId?: string;
   studentName: string;
   category: ReportCategory;
   questionRefText: string;
   message: string;
+  botcheck?: string;
   questionContext?: QuestionReportContext | null;
 }
 
@@ -342,8 +347,13 @@ export async function submitContactReport(
   input: SubmitReportInput
 ): Promise<SubmitReportResult> {
   const now = Date.now();
+  const existingReports = loadAdminReports();
+  const isRetry = Boolean(input.reportId && existingReports.some((r) => r.id === input.reportId));
+  const resolvedId =
+    input.reportId || `rep_${now.toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+
   const baseReport: AdminReport = {
-    id: `rep_${now.toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+    id: resolvedId,
     createdAt: now,
     studentName: input.studentName.trim() || 'Clinical Box Student',
     category: input.category,
@@ -362,15 +372,30 @@ export async function submitContactReport(
     stemPreview: input.questionContext?.stemPreview,
   };
 
+  // Honeypot spam protection: silently discard automated bot submissions
+  if (input.botcheck && input.botcheck.trim().length > 0) {
+    return {
+      ok: true,
+      offline: false,
+      report: { ...baseReport, deliveryStatus: 'sent' },
+    };
+  }
+
+  const logReportOnce = (rep: AdminReport) => {
+    if (!isRetry) {
+      logAnalyticsEvent('report_submitted', {
+        subjectId: rep.subjectId,
+        lectureId: rep.lectureId,
+        questionId: rep.questionId,
+        category: rep.category,
+      });
+    }
+  };
+
   // Offline fast-path: save locally so admin inbox still records it, and inform user cleanly
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     prependAdminReport(baseReport);
-    logAnalyticsEvent('report_submitted', {
-      subjectId: baseReport.subjectId,
-      lectureId: baseReport.lectureId,
-      questionId: baseReport.questionId,
-      category: baseReport.category,
-    });
+    logReportOnce(baseReport);
     return {
       ok: false,
       offline: true,
@@ -385,6 +410,7 @@ export async function submitContactReport(
     category: input.category,
     questionRefText: input.questionRefText,
     message: input.message,
+    botcheck: input.botcheck,
   });
 
   try {
@@ -400,6 +426,7 @@ export async function submitContactReport(
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data?.success === false) {
       prependAdminReport(baseReport);
+      logReportOnce(baseReport);
       return {
         ok: false,
         offline: false,
@@ -413,12 +440,7 @@ export async function submitContactReport(
 
     const sentReport: AdminReport = { ...baseReport, deliveryStatus: 'sent' };
     prependAdminReport(sentReport);
-    logAnalyticsEvent('report_submitted', {
-      subjectId: sentReport.subjectId,
-      lectureId: sentReport.lectureId,
-      questionId: sentReport.questionId,
-      category: sentReport.category,
-    });
+    logReportOnce(sentReport);
 
     void syncToSupabaseTable('qbank_reports', {
       report_id: sentReport.id,
@@ -440,12 +462,7 @@ export async function submitContactReport(
     };
   } catch {
     prependAdminReport(baseReport);
-    logAnalyticsEvent('report_submitted', {
-      subjectId: baseReport.subjectId,
-      lectureId: baseReport.lectureId,
-      questionId: baseReport.questionId,
-      category: baseReport.category,
-    });
+    logReportOnce(baseReport);
     return {
       ok: false,
       offline: true,

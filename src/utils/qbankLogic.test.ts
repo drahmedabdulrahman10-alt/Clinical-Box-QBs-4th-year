@@ -16,9 +16,12 @@ import {
   getLectureDivisions,
   getUniqueSections,
   gradeExamSession,
+  mergePersistedStates,
   paginateItems,
   resolveValidLastSession,
   sanitizePersistedState,
+  summarizeBackupCounts,
+  validateImportedBackup,
 } from './qbankLogic.ts';
 import type { FilterState, Lecture, PersistedState, Question } from '../types/qbank.ts';
 
@@ -257,9 +260,19 @@ describe('Clinical Box QBank pure logic', () => {
     assert.deepEqual(prefixStats, { solved: 2, wrong: 1, saved: 1, total: 4, pct: 50 });
   });
 
-  it('sanitizes imported JSON backups safely', () => {
+  it('sanitizes imported JSON backups safely and rejects foreign JSON schemas', () => {
     assert.equal(sanitizePersistedState(null), null);
-    const cleaned = sanitizePersistedState({
+    assert.equal(sanitizePersistedState([]), null);
+    assert.equal(validateImportedBackup([]), null);
+    assert.equal(validateImportedBackup({}), null);
+    assert.equal(validateImportedBackup({ brand: 'Clinical Box', subjects: [] }), null);
+    assert.equal(validateImportedBackup({ subject: {}, lectures: [], questions: [] }), null);
+    assert.equal(
+      validateImportedBackup({ exportedAt: '2026-12-10T00:00:00Z', overview: { totalSubjects: 6 } }),
+      null
+    );
+
+    const cleaned = validateImportedBackup({
       theme: 'dark',
       answers: { fm_q_1: 'a', bad: 123 },
       writtenGrades: { fm_q_2: 'got_it', bad: 'invalid' },
@@ -274,6 +287,28 @@ describe('Clinical Box QBank pure logic', () => {
     assert.deepEqual(cleaned.writtenGrades, { fm_q_2: 'got_it' });
     assert.deepEqual(cleaned.saved, { fm_q_1: true });
     assert.deepEqual(cleaned.customKeys, { fm_q_4: 'b' });
+
+    const current: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      theme: 'light',
+      answers: { im_q_1: 'c' },
+      saved: { im_q_1: true },
+      wrongBank: { fm_q_2: true },
+      notes: { im_q_1: 'Keep local note' },
+    };
+    const merged = mergePersistedStates(current, cleaned);
+    assert.equal(merged.theme, 'light');
+    assert.deepEqual(merged.answers, { im_q_1: 'c', fm_q_1: 'a' });
+    assert.deepEqual(merged.saved, { im_q_1: true, fm_q_1: true });
+    // fm_q_2 was marked got_it in imported backup, so it is cleared from wrongBank
+    assert.deepEqual(merged.wrongBank, { fm_q_3: true });
+    assert.deepEqual(merged.notes, { im_q_1: 'Keep local note', fm_q_1: 'Note' });
+    assert.deepEqual(summarizeBackupCounts(merged), {
+      solvedCount: 3,
+      savedCount: 2,
+      wrongCount: 1,
+      notesCount: 2,
+    });
   });
 
   it('groups custom divisions, formats numeric question numbers, filters by division, and excludes incomplete MCQs from exams', () => {

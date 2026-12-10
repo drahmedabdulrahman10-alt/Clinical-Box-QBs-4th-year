@@ -79,9 +79,12 @@ export function WrittenFlashcard({
       >
         {/* ================= FRONT FACE ================= */}
         <div
+          inert={isFlipped || undefined}
           className={`flashcard-face col-start-1 row-start-1 flex flex-col justify-between rounded-[14px] border bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] transition-colors ${
             isFocused ? 'border-[var(--blue)] ring-1 ring-[var(--blue)]/25' : 'border-[var(--border)]'
-          } ${deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''}`}
+          } ${isFlipped ? 'pointer-events-none print:pointer-events-auto' : ''} ${
+            deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''
+          }`}
         >
           <div>
             {/* Badges & Tools */}
@@ -221,7 +224,7 @@ export function WrittenFlashcard({
                   <FileText className="h-3.5 w-3.5 shrink-0" />
                   <span>{question.subsection || 'Case Scenario / Shared Options'}</span>
                 </div>
-                <p className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
+                <p dir="auto" className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
                   {question.context}
                 </p>
               </div>
@@ -229,6 +232,7 @@ export function WrittenFlashcard({
 
             {/* Question Stem */}
             <h3
+              dir="auto"
               className={`whitespace-pre-line font-semibold leading-[1.6] text-[var(--ink-strong)] ${
                 deckMode ? 'text-[17px] my-3' : 'text-[15.5px] mb-4'
               }`}
@@ -250,6 +254,7 @@ export function WrittenFlashcard({
                   Personal Note (auto-saved locally)
                 </label>
                 <textarea
+                  dir="auto"
                   value={note}
                   onChange={(e) => onChangeNote(question.id, e.target.value)}
                   placeholder="Add study note or mnemonic..."
@@ -298,9 +303,10 @@ export function WrittenFlashcard({
 
         {/* ================= BACK FACE ================= */}
         <div
+          inert={!isFlipped || undefined}
           className={`flashcard-face flashcard-back col-start-1 row-start-1 flex flex-col justify-between rounded-[14px] border border-[var(--blue)]/40 bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-md)] ${
-            deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''
-          }`}
+            !isFlipped ? 'pointer-events-none print:pointer-events-auto' : ''
+          } ${deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''}`}
         >
           <div>
             {/* Back Header */}
@@ -330,7 +336,7 @@ export function WrittenFlashcard({
             </div>
 
             {/* Brief stem reminder */}
-            <p className="mb-3 line-clamp-2 text-xs font-medium text-[var(--ink-muted)]">
+            <p dir="auto" className="mb-3 line-clamp-2 text-xs font-medium text-[var(--ink-muted)]">
               {question.stem}
             </p>
 
@@ -341,7 +347,7 @@ export function WrittenFlashcard({
                   <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.4px] text-[var(--emerald)]">
                     Official Model Answer
                   </div>
-                  <p className="whitespace-pre-line text-[13.5px] leading-[1.65] text-[var(--ink-strong)]">
+                  <p dir="auto" className="whitespace-pre-line text-[13.5px] leading-[1.65] text-[var(--ink-strong)]">
                     {question.modelAnswer}
                   </p>
                 </div>
@@ -362,6 +368,7 @@ export function WrittenFlashcard({
                     </div>
                     <textarea
                       id={`written-back-note-${question.id}`}
+                      dir="auto"
                       value={note}
                       onChange={(e) => onChangeNote(question.id, e.target.value)}
                       placeholder="Add your own note, mnemonic, or extra points..."
@@ -385,6 +392,7 @@ export function WrittenFlashcard({
                 </div>
                 <textarea
                   id={`written-ans-${question.id}`}
+                  dir="auto"
                   value={userModelAnswer}
                   onChange={(e) => onChangeModelAnswer(question.id, e.target.value)}
                   placeholder="Write key bullet points, diagnosis, or your model answer here to revise next time..."
@@ -394,7 +402,10 @@ export function WrittenFlashcard({
             )}
 
             {question.explanation && (
-              <div className="mt-3 whitespace-pre-line rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]">
+              <div
+                dir="auto"
+                className="mt-3 whitespace-pre-line rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]"
+              >
                 <span className="font-bold text-[var(--blue)]">Explanation: </span>
                 {question.explanation}
               </div>
@@ -415,8 +426,8 @@ export function WrittenFlashcard({
                 }}
                 className={`inline-flex h-9 items-center gap-1.5 rounded-[10px] px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                   grade === 'got_it'
-                    ? 'bg-[var(--emerald)] text-white shadow-[var(--shadow-sm)]'
-                    : 'border border-[var(--emerald)] bg-[var(--emerald-soft)] text-[var(--emerald)] hover:bg-[var(--emerald)] hover:text-white'
+                    ? 'bg-[#047857] text-white shadow-[var(--shadow-sm)]'
+                    : 'border border-[var(--emerald)] bg-[var(--emerald-soft)] text-[var(--emerald)] hover:bg-[#047857] hover:text-white'
                 }`}
               >
                 <CheckCircle2 className="h-4 w-4" />

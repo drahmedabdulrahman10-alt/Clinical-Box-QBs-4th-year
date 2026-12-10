@@ -38,16 +38,21 @@ test('getExamCalendarPhase transitions cleanly across all 2026/2027 academic mil
   assert.equal(getExamCalendarPhase(Date.parse('2027-03-25T10:00:00+02:00')), 'midterm_in_progress');
   assert.equal(getExamCalendarPhase(MIDTERM_END_MS), 'midterm_in_progress');
 
-  // After Apr 1, 2027 and before Aug 15, 2027 09:00 +02:00
+  // Mar 14, 2027 09:00 Cairo EET (UTC+2) === 07:00 UTC
+  assert.equal(MIDTERM_START_MS, Date.parse('2027-03-14T07:00:00Z'));
+  // Aug 15, 2027 09:00 Cairo EEST Summer Time (UTC+3) === 06:00 UTC
+  assert.equal(FINAL_START_MS, Date.parse('2027-08-15T06:00:00Z'));
+
+  // After Apr 1, 2027 and before Aug 15, 2027 09:00 +03:00
   assert.equal(getExamCalendarPhase(MIDTERM_END_MS + 1), 'post_midterm');
-  assert.equal(getExamCalendarPhase(Date.parse('2027-06-01T09:00:00+02:00')), 'post_midterm');
+  assert.equal(getExamCalendarPhase(Date.parse('2027-06-01T09:00:00+03:00')), 'post_midterm');
   assert.equal(getExamCalendarPhase(FINAL_START_MS - 1), 'post_midterm');
 
-  // Aug 15 – Oct 7, 2027 (Finals in progress)
+  // Aug 15 – Oct 7, 2027 (Finals in progress, Cairo EEST +03:00)
   assert.equal(getExamCalendarPhase(FINAL_START_MS), 'finals_in_progress');
   assert.equal(getExamCalendarPhase(FINAL_END_MS), 'finals_in_progress');
 
-  // After Oct 7, 2027
+  // After Oct 7, 2027 23:59:59 +03:00
   assert.equal(getExamCalendarPhase(FINAL_END_MS + 1), 'post_finals');
 });
 

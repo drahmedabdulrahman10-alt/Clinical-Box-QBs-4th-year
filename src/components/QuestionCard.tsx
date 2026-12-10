@@ -261,12 +261,12 @@ export function QuestionCard({
             <span className="text-xs font-bold text-[var(--ink-strong)]">
               Local Answer Key Override:
             </span>
-            {question.options.map((opt) => {
+            {question.options.map((opt, optIdx) => {
               const normOpt = normalizeKey(opt.key);
               const isSelectedOverride = effectiveKey === normOpt;
               return (
                 <button
-                  key={opt.key}
+                  key={`${opt.key}-${optIdx}`}
                   type="button"
                   onClick={() => {
                     if (normOpt) onSetCustomKey(question.id, normOpt);
@@ -313,14 +313,14 @@ export function QuestionCard({
             <FileText className="h-3.5 w-3.5 shrink-0" />
             <span>{question.subsection || 'Case Scenario / Shared Context'}</span>
           </div>
-          <p className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
+          <p dir="auto" className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
             {question.context}
           </p>
         </div>
       )}
 
       {/* Stem */}
-      <h3 className="mb-4 whitespace-pre-line text-[15.5px] font-semibold leading-[1.55] text-[var(--ink-strong)]">
+      <h3 dir="auto" className="mb-4 whitespace-pre-line text-[15.5px] font-semibold leading-[1.55] text-[var(--ink-strong)]">
         {question.stem}
       </h3>
 
@@ -341,7 +341,7 @@ export function QuestionCard({
         </div>
       ) : (
       <div className="flex flex-col gap-2" role="group" aria-label={`Options for ${displayNum}`}>
-        {question.options.map((opt) => {
+        {question.options.map((opt, optIdx) => {
           const normOpt = normalizeKey(opt.key);
           const isPicked = Boolean(normSelected && normOpt === normSelected);
           const isKeyOpt = Boolean(effectiveKey && normOpt === effectiveKey);
@@ -371,7 +371,7 @@ export function QuestionCard({
 
           return (
             <button
-              key={opt.key}
+              key={`${opt.key}-${optIdx}`}
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -385,7 +385,7 @@ export function QuestionCard({
               >
                 {opt.key}
               </span>
-              <span className="flex-1 pt-0.5 text-[13.5px] leading-[1.45] text-[var(--ink-heading)]">
+              <span dir="auto" className="flex-1 pt-0.5 text-[13.5px] leading-[1.45] text-[var(--ink-heading)]">
                 {opt.text}
               </span>
               {!isExamMode && showFeedback && isKeyOpt && (
@@ -420,7 +420,10 @@ export function QuestionCard({
 
       {/* Optional Explanation */}
       {!isExamMode && (showFeedback || isIncompleteNoOptions) && question.explanation && (
-        <div className="mt-3 whitespace-pre-line rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]">
+        <div
+          dir="auto"
+          className="mt-3 whitespace-pre-line rounded-[10px] border-l-[3px] border-l-[var(--blue)] bg-[var(--blue-soft)] px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--ink-heading)]"
+        >
           <span className="font-bold text-[var(--blue)]">Explanation: </span>
           {question.explanation}
         </div>
@@ -433,6 +436,7 @@ export function QuestionCard({
             Personal Note (auto-saved locally)
           </label>
           <textarea
+            dir="auto"
             value={note}
             onChange={(e) => onChangeNote(question.id, e.target.value)}
             placeholder="Add high-yield mnemonic, textbook page note, or pearl..."

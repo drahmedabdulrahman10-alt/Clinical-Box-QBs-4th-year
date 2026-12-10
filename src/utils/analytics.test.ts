@@ -224,6 +224,7 @@ test('buildQuestionReferenceText & buildWeb3FormsPayload format clean report pay
   assert.equal(payload.from_name, 'Clinical Box Student');
   assert.equal(payload.subject, '[Clinical Box QBank] Report Error in Question');
   assert.match(payload.message, /Option B typo/);
+  assert.equal(payload.botcheck, '');
   assert.ok(payload.access_key.length > 10);
 });
 

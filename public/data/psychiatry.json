@@ -6,8 +6,8 @@
     "subtitle": "Psychiatry Collective QBank",
     "totalLectures": 37,
     "totalQuestions": 1800,
-    "mcqCount": 1530,
-    "writtenCount": 270
+    "mcqCount": 1529,
+    "writtenCount": 271
   },
   "lectures": [
     {
@@ -19776,43 +19776,14 @@
       "lectureId": "psy_sec_4",
       "section": "Previous Exams",
       "page": 96,
-      "type": "mcq",
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
       "context": null,
       "stem": "Q11. Mention 4 indications of ECT in major depressive episode (any 4 of the following):",
-      "options": [
-        {
-          "key": "a",
-          "text": "Acute suicidality"
-        },
-        {
-          "key": "b",
-          "text": "Psychotic features"
-        },
-        {
-          "key": "c",
-          "text": "Rapidly deteriorating physical status"
-        },
-        {
-          "key": "d",
-          "text": "History of good response to ECT"
-        },
-        {
-          "key": "e",
-          "text": "Poor response to medications"
-        },
-        {
-          "key": "f",
-          "text": "Medication side effects"
-        },
-        {
-          "key": "g",
-          "text": "Patient preference"
-        }
-      ],
+      "options": [],
       "answerKey": null,
-      "modelAnswer": null,
+      "modelAnswer": "Any 4 of the following:\n• Acute suicidality\n• Psychotic features\n• Rapidly deteriorating physical status\n• History of good response to ECT\n• Poor response to medications\n• Medication side effects\n• Patient preference",
       "explanation": null
     },
     {

@@ -22,7 +22,7 @@ export function OfflineIndicator() {
   return (
     <div
       role="status"
-      className="no-print fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--amber)] px-4 py-1.5 text-xs font-semibold text-white shadow-[var(--shadow-md)] md:bottom-5"
+      className="no-print fixed bottom-16 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#B45309] px-4 py-1.5 text-xs font-semibold text-white shadow-[var(--shadow-md)] md:bottom-5"
     >
       <WifiOff className="h-3.5 w-3.5 shrink-0" />
       <span>Offline Mode — cached subjects &amp; local progress remain active</span>

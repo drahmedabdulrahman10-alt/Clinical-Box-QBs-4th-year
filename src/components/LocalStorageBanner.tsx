@@ -22,7 +22,7 @@ export function LocalStorageBanner({ onDismiss, onExport, compact = false }: Loc
         <div className="min-w-0 flex-1">
           <p
             dir="rtl"
-            className="text-right text-[13px] font-semibold leading-relaxed text-[var(--ink-strong)] sm:text-left"
+            className="text-right text-[13px] font-semibold leading-relaxed text-[var(--ink-strong)]"
             style={{ unicodeBidi: 'plaintext' }}
           >
             حفظك محلي على متصفحك فقط لضمان الخدمة المجانية والخصوصية الكاملة — استخدم متصفح واحد واعمل Export JSON للنسخ الاحتياطي

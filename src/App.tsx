@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Upload, X } from 'lucide-react';
 import type {
   AdminReport,
   AnalyticsStore,
@@ -34,8 +35,10 @@ import {
   formatQuestionNum,
   formatTopicForCopy,
   gradeExamSession,
+  mergePersistedStates,
   normalizeKey,
-  sanitizePersistedState,
+  summarizeBackupCounts,
+  validateImportedBackup,
 } from './utils/qbankLogic.ts';
 import {
   downloadStateAsJson,
@@ -44,12 +47,14 @@ import {
   fetchSubjectsIndex,
   isNoticeDismissed,
   isOnboardingDone,
+  loadActiveExamSession,
   loadPersistedState,
   markOnboardingDone,
+  prefetchAllSubjectsInBackground,
+  saveActiveExamSession,
   savePersistedState,
   setNoticeDismissed,
 } from './utils/storage.ts';
-import { AdminDashboard } from './components/AdminDashboard.tsx';
 import { ConfirmDialog } from './components/ConfirmDialog.tsx';
 import { ContactReportModal } from './components/ContactReportModal.tsx';
 import { ExamResults } from './components/ExamResults.tsx';
@@ -59,6 +64,10 @@ import { OnboardingModal } from './components/OnboardingModal.tsx';
 import { SubjectsHub } from './components/SubjectsHub.tsx';
 import { TopBar } from './components/TopBar.tsx';
 import { WorkspaceView } from './components/WorkspaceView.tsx';
+
+const AdminDashboard = lazy(() =>
+  import('./components/AdminDashboard.tsx').then((m) => ({ default: m.AdminDashboard }))
+);
 
 const DEFAULT_FILTER: FilterState = {
   division: 'all',
@@ -71,10 +80,15 @@ const DEFAULT_FILTER: FilterState = {
 
 export default function App() {
   const [persisted, setPersisted] = useState<PersistedState>(() => loadPersistedState());
-  const [screen, setScreen] = useState<AppScreen>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#/admin' ? 'admin' : 'hub'
-  );
-  const [scope, setScope] = useState<WorkspaceScope | null>(null);
+  const [examSession, setExamSession] = useState<ExamSession | null>(() => loadActiveExamSession());
+  const [screen, setScreen] = useState<AppScreen>(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#/admin') return 'admin';
+    return loadActiveExamSession() ? 'workspace' : 'hub';
+  });
+  const [scope, setScope] = useState<WorkspaceScope | null>(() => {
+    const restored = loadActiveExamSession();
+    return restored ? { kind: 'subject', subjectId: restored.subjectId } : null;
+  });
 
   // Data loading & memory cache
   const [subjectsIndex, setSubjectsIndex] = useState<SubjectsIndex | null>(null);
@@ -94,13 +108,16 @@ export default function App() {
 
   // Exam Mode
   const [examModalOpen, setExamModalOpen] = useState(false);
-  const [examSession, setExamSession] = useState<ExamSession | null>(null);
   const [examResult, setExamResult] = useState<ExamResultSummary | null>(null);
   const [reviewQuestionIds, setReviewQuestionIds] = useState<string[] | null>(null);
   const [reviewBannerLabel, setReviewBannerLabel] = useState<string | null>(null);
 
-  // Confirm Dialog for Reset Progress
+  // Confirm Dialog for Reset Progress & Pending JSON Import
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
+  const [pendingImport, setPendingImport] = useState<{
+    fileName: string;
+    state: PersistedState;
+  } | null>(null);
 
   // Contact / Question Issue Report Modal
   const [contactOpen, setContactOpen] = useState(false);
@@ -109,10 +126,17 @@ export default function App() {
   const [contactQuestionCtx, setContactQuestionCtx] =
     useState<QuestionReportContext | null>(null);
 
-  // Admin Reports & Telemetry state
-  const [adminReports, setAdminReports] = useState<AdminReport[]>(() => loadAdminReports());
-  const [analyticsStore, setAnalyticsStore] = useState<AnalyticsStore>(() => loadAnalyticsStore());
+  // Admin Reports & Telemetry state (only refreshed when Admin Dashboard is active)
+  const [adminReports, setAdminReports] = useState<AdminReport[]>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#/admin' ? loadAdminReports() : []
+  );
+  const [analyticsStore, setAnalyticsStore] = useState<AnalyticsStore>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#/admin'
+      ? loadAnalyticsStore()
+      : { version: 1, events: [] }
+  );
   const logoClicksRef = useRef<number[]>([]);
+  const quotaWarnedRef = useRef(false);
 
   // Toast
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -132,7 +156,6 @@ export default function App() {
   }, []);
 
   const openAdminDashboard = useCallback(() => {
-    setExamSession(null);
     setScreen('admin');
     if (typeof window !== 'undefined' && window.location.hash !== '#/admin') {
       window.history.replaceState(
@@ -150,7 +173,6 @@ export default function App() {
   useEffect(() => {
     const syncFromHash = () => {
       if (window.location.hash === '#/admin') {
-        setExamSession(null);
         setScreen('admin');
         setAdminReports(loadAdminReports());
         setAnalyticsStore(loadAnalyticsStore());
@@ -172,21 +194,42 @@ export default function App() {
     }
   }, [openAdminDashboard]);
 
-  // Persist to localStorage + sync theme attributes on <html>
+  // Persist to localStorage + sync theme attributes & mobile status-bar theme-color
   useEffect(() => {
-    savePersistedState(persisted);
+    const savedOk = savePersistedState(persisted);
+    if (!savedOk && !quotaWarnedRef.current) {
+      quotaWarnedRef.current = true;
+      showToast('Browser storage is full — export a JSON backup to safeguard your progress');
+    }
     const root = document.documentElement;
     root.setAttribute('data-theme', persisted.theme);
     root.classList.toggle('dark', persisted.theme === 'dark');
-  }, [persisted]);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', persisted.theme === 'dark' ? '#061325' : '#092A4E');
+    }
+  }, [persisted, showToast]);
 
-  // Fetch subjects.json on startup
+  // Persist active Exam session to sessionStorage + guard against accidental mid-exam close
+  useEffect(() => {
+    saveActiveExamSession(examSession);
+    if (!examSession) return;
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [examSession]);
+
+  // Fetch subjects.json on startup & trigger idle offline cache warmup for all 6 subjects
   const loadIndex = useCallback(async () => {
     setIsLoadingIndex(true);
     setIndexError(null);
     try {
       const idx = await fetchSubjectsIndex();
       setSubjectsIndex(idx);
+      prefetchAllSubjectsInBackground(idx);
     } catch (err) {
       setIndexError(err instanceof Error ? err.message : 'Unable to load subjects.json');
     } finally {
@@ -218,17 +261,29 @@ export default function App() {
     [loadedSubjects, subjectsIndex, showToast]
   );
 
-  // Lazy-load ALL subjects for Global Wrong / Global Saved views
+  // Ensure restored active Exam subject JSON is loaded on reload
+  useEffect(() => {
+    if (examSession && subjectsIndex && !loadedSubjects[examSession.subjectId]) {
+      void ensureSubjectLoaded(examSession.subjectId);
+    }
+  }, [examSession, subjectsIndex, loadedSubjects, ensureSubjectLoaded]);
+
+  // Lazy-load ALL subjects resiliently for Global Wrong / Global Saved / Admin views
   const ensureAllSubjectsLoaded = useCallback(async () => {
     if (!subjectsIndex) return;
     const allLoaded = subjectsIndex.subjects.every((s) => Boolean(loadedSubjects[s.id]));
     if (allLoaded) return;
     setIsLoadingWorkspace(true);
     try {
-      const allMap = await fetchAllSubjectsData(subjectsIndex);
-      setLoadedSubjects((prev) => ({ ...prev, ...allMap }));
+      const { loaded, failedIds } = await fetchAllSubjectsData(subjectsIndex);
+      setLoadedSubjects((prev) => ({ ...prev, ...loaded }));
+      if (failedIds.length > 0) {
+        showToast(
+          `Offline mode — showing ${Object.keys(loaded).length} of ${subjectsIndex.subjects.length} cached subjects`
+        );
+      }
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load all subjects');
+      showToast(err instanceof Error ? err.message : 'Failed to load subjects');
     } finally {
       setIsLoadingWorkspace(false);
     }
@@ -241,7 +296,7 @@ export default function App() {
     }
   }, [screen, subjectsIndex, ensureAllSubjectsLoaded]);
 
-  // Open a single subject
+  // Open a single subject in Study Mode
   const handleOpenSubject = useCallback(
     async (subjectId: string, lectureId?: string) => {
       clearAdminHashIfPresent();
@@ -267,11 +322,21 @@ export default function App() {
         },
       }));
       recordSessionStarted(subjectId, 'study');
-      setAnalyticsStore(loadAnalyticsStore());
       await ensureSubjectLoaded(subjectId);
     },
     [clearAdminHashIfPresent, ensureSubjectLoaded]
   );
+
+  // Resume an active in-progress Exam Session from Subjects Hub
+  const handleResumeActiveExam = useCallback(async () => {
+    if (!examSession) return;
+    clearAdminHashIfPresent();
+    setReviewQuestionIds(null);
+    setReviewBannerLabel(null);
+    setScope({ kind: 'subject', subjectId: examSession.subjectId });
+    setScreen('workspace');
+    await ensureSubjectLoaded(examSession.subjectId);
+  }, [examSession, clearAdminHashIfPresent, ensureSubjectLoaded]);
 
   // One-click jump from Admin Inbox / Hardest Questions straight to a specific question
   const handleJumpToReportedQuestion = useCallback(
@@ -363,7 +428,6 @@ export default function App() {
       const s = computeSubjectStats(currentSubjectData?.questions || [], persisted);
       return { solved: s.solved, wrong: s.wrong, saved: s.saved };
     }
-    // Global stats across all persisted records
     const allLoadedQs = Object.values(loadedSubjects).flatMap((d) => d.questions);
     const s = computeSubjectStats(allLoadedQs, persisted);
     return { solved: s.solved, wrong: s.wrong, saved: s.saved };
@@ -458,7 +522,6 @@ export default function App() {
           isCorrect,
           mode: 'study',
         });
-        setAnalyticsStore(loadAnalyticsStore());
       }
     },
     [findQuestionContext, buildSessionPatch, persisted.customKeys]
@@ -501,7 +564,6 @@ export default function App() {
           isCorrect: grade === 'got_it',
           mode: 'study',
         });
-        setAnalyticsStore(loadAnalyticsStore());
       }
       showToast(grade === 'got_it' ? 'Marked mastered — أتقنته' : 'Added to Wrong Bank — محتاج مراجعة');
     },
@@ -588,7 +650,6 @@ export default function App() {
         if (norm) nextCustom[questionId] = norm;
         else delete nextCustom[questionId];
 
-        // Re-evaluate wrong bank status if student already answered this question
         const nextWrong = { ...prev.wrongBank };
         if (found && prev.answers[questionId]) {
           const evalRes = evaluateMcqAnswer(found, prev.answers[questionId], nextCustom);
@@ -703,7 +764,6 @@ export default function App() {
         };
       });
       recordSessionStarted(currentSubjectData.subject.id, 'exam');
-      setAnalyticsStore(loadAnalyticsStore());
       setExamModalOpen(false);
       setReviewQuestionIds(null);
       setReviewBannerLabel(null);
@@ -765,7 +825,6 @@ export default function App() {
         }
       }
     }
-    setAnalyticsStore(loadAnalyticsStore());
 
     // Sync exam answers & mistakes into persistent Study progress + Wrong Bank
     setPersisted((prev) => {
@@ -787,8 +846,13 @@ export default function App() {
         }
       }
 
+      const nextSession = prev.lastSession
+        ? { ...prev.lastSession, mode: 'study' as const, timestamp: Date.now() }
+        : null;
+
       return {
         ...prev,
+        lastSession: nextSession,
         answers: nextAnswers,
         writtenGrades: nextWrittenGrades,
         wrongBank: nextWrong,
@@ -802,30 +866,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [examSession, loadedSubjects, persisted.customKeys, showToast]);
 
-  // Countdown tick for timed exam
+  // Countdown tick for timed exam (derived from wall-clock startedAt to prevent background tab drift)
   useEffect(() => {
     if (!examSession || !examSession.timed) return;
     const timer = window.setInterval(() => {
       setExamSession((prev) => {
         if (!prev || !prev.timed) return prev;
-        if (prev.remainingSeconds <= 1) {
-          return { ...prev, remainingSeconds: 0 };
-        }
-        return { ...prev, remainingSeconds: prev.remainingSeconds - 1 };
+        const elapsed = Math.max(0, Math.floor((Date.now() - prev.startedAt) / 1000));
+        const nextRemaining = Math.max(0, prev.durationSeconds - elapsed);
+        if (nextRemaining === prev.remainingSeconds) return prev;
+        return { ...prev, remainingSeconds: nextRemaining };
       });
     }, 1000);
     return () => window.clearInterval(timer);
   }, [examSession?.startedAt, examSession?.timed]);
 
-  // Auto-submit when countdown hits 0
+  // Auto-submit when countdown hits 0 (once subject data is loaded)
   useEffect(() => {
-    if (examSession && examSession.timed && examSession.remainingSeconds === 0) {
+    if (
+      examSession &&
+      examSession.timed &&
+      examSession.remainingSeconds === 0 &&
+      loadedSubjects[examSession.subjectId]
+    ) {
       showToast('Time is up — submitting exam automatically');
       handleSubmitExam();
     }
-  }, [examSession, handleSubmitExam, showToast]);
+  }, [examSession, loadedSubjects, handleSubmitExam, showToast]);
 
-  // Export & Import JSON
+  // Export & Safe Validated Import JSON (with Merge vs Replace confirmation)
   const handleExport = useCallback(() => {
     downloadStateAsJson(persisted);
     showToast('Exported progress backup (.json)');
@@ -840,13 +909,12 @@ export default function App() {
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
-          const cleaned = sanitizePersistedState(parsed);
-          if (!cleaned) {
-            showToast('Invalid Clinical Box backup JSON file');
+          const validated = validateImportedBackup(parsed);
+          if (!validated) {
+            showToast('Invalid file — please select a Clinical Box QBank backup (.json)');
             return;
           }
-          setPersisted(cleaned);
-          showToast('Imported progress backup successfully!');
+          setPendingImport({ fileName: file.name, state: validated });
         } catch {
           showToast('Could not parse JSON file');
         }
@@ -854,6 +922,21 @@ export default function App() {
       reader.readAsText(file);
     },
     [showToast]
+  );
+
+  const handleApplyImport = useCallback(
+    (mode: 'merge' | 'replace') => {
+      if (!pendingImport) return;
+      if (mode === 'merge') {
+        setPersisted((prev) => mergePersistedStates(prev, pendingImport.state));
+        showToast('Merged backup with your current progress!');
+      } else {
+        setPersisted(pendingImport.state);
+        showToast('Restored progress backup (replaced local progress)');
+      }
+      setPendingImport(null);
+    },
+    [pendingImport, showToast]
   );
 
   // Separate Reset Progress (confirmed via modal)
@@ -935,12 +1018,12 @@ export default function App() {
 
   const handleExitToHub = useCallback(() => {
     clearAdminHashIfPresent();
-    setExamSession(null);
     setScreen('hub');
     window.scrollTo({ top: 0 });
   }, [clearAdminHashIfPresent]);
 
   const subjectsList: SubjectIndexEntry[] = subjectsIndex?.subjects || [];
+  const pendingImportStats = pendingImport ? summarizeBackupCounts(pendingImport.state) : null;
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--ink-body)]">
@@ -984,6 +1067,8 @@ export default function App() {
           subjects={subjectsList}
           loadedSubjects={loadedSubjects}
           persisted={persisted}
+          activeExamSubjectId={examSession?.subjectId || null}
+          onResumeExam={() => void handleResumeActiveExam()}
           showNoticeBanner={showNoticeBanner}
           onDismissNotice={() => {
             setShowNoticeBanner(false);
@@ -1125,25 +1210,33 @@ export default function App() {
         />
       )}
 
-      {/* Screen 4: Hidden Passcode-Protected Admin Analytics Dashboard */}
+      {/* Screen 4: Hidden Passcode-Protected Admin Analytics Dashboard (Lazy-Split Chunk) */}
       {screen === 'admin' && (
-        <AdminDashboard
-          subjectsIndex={subjectsList}
-          loadedSubjects={loadedSubjects}
-          isLoadingAllSubjects={isLoadingWorkspace}
-          persisted={persisted}
-          analytics={analyticsStore}
-          reports={adminReports}
-          onToggleReportStatus={(reportId) => {
-            const next = toggleAdminReportStatus(reportId);
-            setAdminReports(next);
-          }}
-          onJumpToQuestion={(subjectId, lectureId, questionId) => {
-            void handleJumpToReportedQuestion(subjectId, lectureId, questionId);
-          }}
-          onExitAdmin={handleExitToHub}
-          onNotify={showToast}
-        />
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-[1240px] px-4 py-12 text-center text-xs font-semibold text-[var(--ink-muted)]">
+              Loading Admin Analytics...
+            </div>
+          }
+        >
+          <AdminDashboard
+            subjectsIndex={subjectsList}
+            loadedSubjects={loadedSubjects}
+            isLoadingAllSubjects={isLoadingWorkspace}
+            persisted={persisted}
+            analytics={analyticsStore}
+            reports={adminReports}
+            onToggleReportStatus={(reportId) => {
+              const next = toggleAdminReportStatus(reportId);
+              setAdminReports(next);
+            }}
+            onJumpToQuestion={(subjectId, lectureId, questionId) => {
+              void handleJumpToReportedQuestion(subjectId, lectureId, questionId);
+            }}
+            onExitAdmin={handleExitToHub}
+            onNotify={showToast}
+          />
+        </Suspense>
       )}
 
       {/* Exam Setup Builder Modal */}
@@ -1177,13 +1270,96 @@ export default function App() {
         questionContext={contactQuestionCtx}
         onClose={() => setContactOpen(false)}
         onSubmitted={(_report, deliveredOnline) => {
-          setAdminReports(loadAdminReports());
-          setAnalyticsStore(loadAnalyticsStore());
+          if (screen === 'admin') {
+            setAdminReports(loadAdminReports());
+            setAnalyticsStore(loadAnalyticsStore());
+          }
           if (deliveredOnline) {
             showToast('تم إرسال رسالتك بنجاح — شكراً لمساهمتك!');
           }
         }}
       />
+
+      {/* Safe Import Backup Confirmation Dialog (Merge vs Replace) */}
+      {pendingImport && pendingImportStats && (
+        <div
+          className="no-print fixed inset-0 z-[95] flex items-center justify-center bg-[#092A4E]/55 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="import-backup-title"
+          onClick={() => setPendingImport(null)}
+        >
+          <div
+            className="w-full max-w-[480px] rounded-[18px] border border-[var(--border)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-lg)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--blue-soft)] text-[var(--blue)]">
+                  <Upload className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 id="import-backup-title" className="text-base font-bold text-[var(--ink-strong)]">
+                    Import Progress Backup
+                  </h2>
+                  <p className="mt-0.5 truncate text-xs text-[var(--ink-muted)]">
+                    {pendingImport.fileName}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPendingImport(null)}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-strong)] cursor-pointer"
+                aria-label="Close import dialog"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 rounded-[12px] border border-[var(--border)] bg-[var(--bg-canvas)] p-3.5 text-xs">
+              <div className="font-semibold text-[var(--ink-heading)]">Backup summary:</div>
+              <div className="mt-1.5 flex flex-wrap gap-3 font-semibold tabular-nums text-[var(--ink-strong)]">
+                <span>{pendingImportStats.solvedCount.toLocaleString()} Solved</span>
+                <span>·</span>
+                <span>{pendingImportStats.savedCount.toLocaleString()} Saved ★</span>
+                <span>·</span>
+                <span>{pendingImportStats.wrongCount.toLocaleString()} Wrong</span>
+                <span>·</span>
+                <span>{pendingImportStats.notesCount.toLocaleString()} Notes</span>
+              </div>
+            </div>
+
+            <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--ink-body)]">
+              Choose <strong className="text-[var(--ink-strong)]">Merge Progress</strong> to combine this backup with your existing answers and notes on this browser, or <strong className="text-[var(--ink-strong)]">Replace All</strong> to overwrite local progress completely.
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-[var(--border)] pt-4">
+              <button
+                type="button"
+                onClick={() => setPendingImport(null)}
+                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => handleApplyImport('replace')}
+                className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[var(--crimson)]/35 bg-[var(--crimson-soft)] px-3.5 text-xs font-semibold text-[var(--crimson)] hover:bg-[var(--crimson)] hover:text-white cursor-pointer"
+              >
+                Replace All
+              </button>
+              <button
+                type="button"
+                onClick={() => handleApplyImport('merge')}
+                className="inline-flex h-9 items-center justify-center rounded-[10px] bg-[var(--blue)] px-4 text-xs font-semibold text-white hover:bg-[var(--blue-hover)] cursor-pointer"
+              >
+                Merge Progress (دمج)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Reset Progress Confirmation Dialog */}
       <ConfirmDialog

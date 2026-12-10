@@ -1,10 +1,11 @@
 export const EXAM_COUNTDOWN_HIDE_KEY = 'cb_hide_exam_countdown';
 
-// Official Assiut National University 4th-Year 2026/2027 Academic Calendar (Cairo time, UTC+2)
+// Official Assiut National University 4th-Year 2026/2027 Academic Calendar (Africa/Cairo)
+// Note: Cairo is on EET (UTC+2) in Mar/Apr and EEST Daylight Saving Time (UTC+3) from late Apr to late Oct.
 export const MIDTERM_START_ISO = '2027-03-14T09:00:00+02:00';
 export const MIDTERM_END_ISO = '2027-04-01T23:59:59+02:00';
-export const FINAL_START_ISO = '2027-08-15T09:00:00+02:00';
-export const FINAL_END_ISO = '2027-10-07T23:59:59+02:00';
+export const FINAL_START_ISO = '2027-08-15T09:00:00+03:00';
+export const FINAL_END_ISO = '2027-10-07T23:59:59+03:00';
 
 export const MIDTERM_START_MS = Date.parse(MIDTERM_START_ISO);
 export const MIDTERM_END_MS = Date.parse(MIDTERM_END_ISO);

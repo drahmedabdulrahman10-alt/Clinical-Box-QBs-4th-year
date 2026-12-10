@@ -293,7 +293,9 @@ export function filterQuestions<T extends Question>(
   let divisionLectureIds: Set<string> | null = null;
   if (filter.division && filter.division !== 'all' && lectures && lectures.length > 0) {
     divisionLectureIds = new Set(
-      lectures.filter((l) => l.group === filter.division).map((l) => l.id)
+      lectures
+        .filter((l) => ((l.group || 'lectures').trim() || 'lectures') === filter.division)
+        .map((l) => l.id)
     );
   }
 
@@ -642,7 +644,7 @@ export function formatTimer(totalSeconds: number): string {
  * Validates and sanitizes an imported or stored PersistedState JSON object.
  */
 export function sanitizePersistedState(raw: unknown): PersistedState | null {
-  if (!raw || typeof raw !== 'object') return null;
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const obj = raw as Record<string, unknown>;
 
   const sanitizeStringMap = (val: unknown): Record<string, string> => {
@@ -730,5 +732,112 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     wrongBank: sanitizeBoolMap(obj.wrongBank),
     notes: sanitizeStringMap(obj.notes),
     customKeys: sanitizeStringMap(obj.customKeys),
+  };
+}
+
+const BACKUP_MAP_KEYS = [
+  'answers',
+  'writtenGrades',
+  'writtenAnswers',
+  'saved',
+  'wrongBank',
+  'notes',
+  'customKeys',
+] as const;
+
+/**
+ * Strictly validates an external JSON file imported by the student so unrelated JSON files
+ * (e.g. subjects.json, subject banks, admin analytics reports, or empty objects) are rejected
+ * instead of wiping existing study progress.
+ */
+export function validateImportedBackup(raw: unknown): PersistedState | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+
+  // Reject known non-backup JSON files (subjects index, subject question bank, admin report export)
+  if (Array.isArray(obj.subjects)) return null;
+  if (Array.isArray(obj.questions) || Array.isArray(obj.lectures)) return null;
+  if (typeof obj.exportedAt === 'string' && obj.overview && typeof obj.overview === 'object') {
+    return null;
+  }
+
+  const hasValidMapKey = BACKUP_MAP_KEYS.some(
+    (k) => k in obj && obj[k] !== null && typeof obj[k] === 'object' && !Array.isArray(obj[k])
+  );
+  const hasSessionKey =
+    ('lastSession' in obj &&
+      (obj.lastSession === null ||
+        (typeof obj.lastSession === 'object' && !Array.isArray(obj.lastSession)))) ||
+    (typeof obj.lastSubjectId === 'string' && obj.lastSubjectId.trim().length > 0);
+  const hasNumericVersion = typeof obj.version === 'number';
+
+  if (!hasValidMapKey && !hasSessionKey && !hasNumericVersion) {
+    return null;
+  }
+
+  return sanitizePersistedState(obj);
+}
+
+/**
+ * Merges an imported backup into current study progress non-destructively.
+ * Imported entries update matching question IDs while preserving all other local answers, stars, and notes.
+ */
+export function mergePersistedStates(
+  current: PersistedState,
+  imported: PersistedState
+): PersistedState {
+  const mergedWrittenGrades: Record<string, WrittenGrade> = {
+    ...current.writtenGrades,
+    ...imported.writtenGrades,
+  };
+  const mergedWrongBank: Record<string, boolean> = {
+    ...current.wrongBank,
+    ...imported.wrongBank,
+  };
+  for (const [qId, grade] of Object.entries(mergedWrittenGrades)) {
+    if (grade === 'got_it') {
+      delete mergedWrongBank[qId];
+    }
+  }
+
+  const pickSession = (() => {
+    if (!current.lastSession) return imported.lastSession;
+    if (!imported.lastSession) return current.lastSession;
+    return imported.lastSession.timestamp >= current.lastSession.timestamp
+      ? imported.lastSession
+      : current.lastSession;
+  })();
+
+  return {
+    version: 1,
+    theme: current.theme,
+    lastSubjectId: pickSession?.subjectId ?? current.lastSubjectId ?? imported.lastSubjectId,
+    lastLectureId: pickSession?.lectureId ?? current.lastLectureId ?? imported.lastLectureId,
+    lastSession: pickSession,
+    answers: { ...current.answers, ...imported.answers },
+    writtenGrades: mergedWrittenGrades,
+    writtenAnswers: { ...current.writtenAnswers, ...imported.writtenAnswers },
+    saved: { ...current.saved, ...imported.saved },
+    wrongBank: mergedWrongBank,
+    notes: { ...current.notes, ...imported.notes },
+    customKeys: { ...current.customKeys, ...imported.customKeys },
+  };
+}
+
+export function summarizeBackupCounts(state: PersistedState): {
+  solvedCount: number;
+  savedCount: number;
+  wrongCount: number;
+  notesCount: number;
+} {
+  const solvedIds = new Set<string>([
+    ...Object.keys(state.answers),
+    ...Object.keys(state.writtenGrades),
+  ]);
+  return {
+    solvedCount: solvedIds.size,
+    savedCount: Object.values(state.saved).filter(Boolean).length,
+    wrongCount: Object.values(state.wrongBank).filter(Boolean).length,
+    notesCount: Object.values(state.notes).filter((n) => Boolean(n && n.trim())).length,
   };
 }

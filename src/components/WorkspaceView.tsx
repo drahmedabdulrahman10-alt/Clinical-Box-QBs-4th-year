@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -207,10 +207,14 @@ export function WorkspaceView({
     return list;
   }, [examSession, allQuestions, reviewQuestionIds, isGlobalView, selectedGlobalSubjectId]);
 
+  const deferredSearch = useDeferredValue(filter.search);
+
   const filteredQuestions = useMemo(() => {
     if (examSession) return scopedQuestions;
-    return filterQuestions(scopedQuestions, filter, persisted, lectures);
-  }, [examSession, scopedQuestions, filter, persisted, lectures]);
+    const effectiveFilter =
+      deferredSearch === filter.search ? filter : { ...filter, search: deferredSearch };
+    return filterQuestions(scopedQuestions, effectiveFilter, persisted, lectures);
+  }, [examSession, scopedQuestions, filter, deferredSearch, persisted, lectures]);
 
   // Written questions in current filtered result (for Deck Mode)
   const writtenInFiltered = useMemo(
@@ -586,6 +590,7 @@ export function WorkspaceView({
                 <input
                   ref={searchInputRef}
                   type="search"
+                  dir="auto"
                   value={filter.search}
                   onChange={(e) => onChangeFilter((prev) => ({ ...prev, search: e.target.value }))}
                   placeholder="Search questions, options, page (e.g. p.14), or notes... (/)"

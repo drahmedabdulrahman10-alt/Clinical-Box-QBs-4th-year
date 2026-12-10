@@ -30689,7 +30689,7 @@
         },
         {
           "key": "E",
-          "text": "Dubin-Johnson syndrome Lecture Questions True or False 1 1. The serum alanine aminotransferase (ALT) concentration is: (cid:127) A. Derived from a microsomal enzyme specific to hepatocytes — False (neither ALT nor AST are specific to the liver) (cid:127) B. Typically more than six times normal in alcoholic hepatitis — False (rarely more than three times normal) (cid:127) C. Usually normal in both obstructive and haemolytic jaundice — False (may be elevated in either) (cid:127) D. Likely to rise and fall in parallel with the serum bilirubin in viral hepatitis — False (changes in serum ALT precede changes in the serum bilirubin) (cid:127) E. Likely to increase in response to the intake of enzyme-inducing drugs — False (only the gamma-glutamyl transferase levels increase) 2. The serum alkaline phosphatase concentration is: (cid:127) A. Derived from the liver, bone, small bowel and placenta — True (therefore not specific to liver disease) (cid:127) B. Typically increased to more than six times normal in viral hepatitis — False (not usually > 2.5 times normal) (cid:127) C. Derived mainly from hepatic sinusoidal and canalicular membranes — True (excess synthesis in cholestasis) (cid:127) D. Of particular prognostic value in chronic liver disease — False (no prognostic value) (cid:127) E. Increased more in extrahepatic than intrahepatic cholestasis — False (no site-specific pattern) 3. When monitoring serum liver function values in liver disease: (cid:127) A. The albumin concentration falls rapidly in acute liver failure — False (the half-life of serum albumin is about 20–26 days) (cid:127) B. Persistent hypergammaglobulinaemia indicates hepatocyte necrosis — False (may reflect bypass of hepatic immune mechanisms) (cid:127) C. An increased IgA concentration is typical of alcoholic hepatitis — True (but not completely specific) (cid:127) D. The prothrombin time increases rapidly in severe acute hepatitis — True (half-lives of clotting factors 2, 7, 9 and 10 are short: 5–72 hours) (cid:127) E. An increased IgG concentration suggests primary biliary cirrhosis — False (typically an increased IgM level)"
+          "text": "Dubin-Johnson syndrome"
         }
       ],
       "answerKey": "D",
@@ -47961,11 +47961,11 @@
           "text": "Supportive care"
         },
         {
-          "key": "B",
+          "key": "C",
           "text": "Stabilization"
         },
         {
-          "key": "C",
+          "key": "D",
           "text": "Treatment of the cause"
         }
       ],

@@ -129,7 +129,7 @@ export type StatusFilter =
   | 'unanswered'
   | 'notes';
 
-export type PageSizeOption = 25 | 50 | 'all';
+export type PageSizeOption = 25 | 50 | 100 | 'all';
 
 export interface FilterState {
   division: string;  // 'all' or lecture.group

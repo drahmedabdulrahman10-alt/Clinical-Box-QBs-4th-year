@@ -28,6 +28,8 @@ interface SubjectsHubProps {
   subjects: SubjectIndexEntry[];
   loadedSubjects: Record<string, SubjectData>;
   persisted: PersistedState;
+  activeExamSubjectId?: string | null;
+  onResumeExam?: () => void;
   showNoticeBanner: boolean;
   onDismissNotice: () => void;
   onExport: () => void;
@@ -56,6 +58,8 @@ export function SubjectsHub({
   subjects,
   loadedSubjects,
   persisted,
+  activeExamSubjectId = null,
+  onResumeExam,
   showNoticeBanner,
   onDismissNotice,
   onExport,
@@ -83,6 +87,9 @@ export function SubjectsHub({
   const validLastSession = resolveValidLastSession(persisted.lastSession, subjects);
   const lastSubject = validLastSession?.subject ?? null;
   const lastSession = validLastSession?.session ?? null;
+  const canResumeActiveExam = Boolean(
+    lastSubject && activeExamSubjectId === lastSubject.id && onResumeExam
+  );
   const lastSubjectData = lastSubject ? loadedSubjects[lastSubject.id] : undefined;
   const lastLecture =
     lastSubjectData && lastSession?.lectureId
@@ -142,7 +149,11 @@ export function SubjectsHub({
           <button
             type="button"
             onClick={() => {
-              onOpenSubject(lastSubject.id, lastSession.lectureId || undefined);
+              if (canResumeActiveExam && onResumeExam) {
+                onResumeExam();
+              } else {
+                onOpenSubject(lastSubject.id, lastSession.lectureId || undefined);
+              }
             }}
             className="continue-card-bg flex items-center justify-between gap-4 rounded-[14px] border p-[18px_20px] text-left text-white shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] md:col-span-2 lg:col-span-1 cursor-pointer"
           >
@@ -152,7 +163,7 @@ export function SubjectsHub({
               </div>
               <div className="truncate text-[15px] font-bold text-white">{continueTitle}</div>
               <div className="mt-0.5 text-xs text-white/80">
-                {lastSession.mode === 'exam' ? 'Resume Exam Mode' : 'Resume Study Mode'}
+                {canResumeActiveExam ? 'Resume Exam Mode' : 'Resume Study Mode'}
               </div>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-white" />

@@ -38,6 +38,8 @@ export function ContactReportModal({
   const [category, setCategory] = useState<ReportCategory>(initialCategory);
   const [questionRefText, setQuestionRefText] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState('');
+  const [draftReportId, setDraftReportId] = useState<string | undefined>(undefined);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isOfflineWarning, setIsOfflineWarning] = useState(false);
@@ -50,6 +52,8 @@ export function ContactReportModal({
     setCategory(questionContext ? 'Report Error in Question' : initialCategory);
     setQuestionRefText(questionContext ? buildQuestionReferenceText(questionContext) : '');
     setMessage('');
+    setBotcheck('');
+    setDraftReportId(undefined);
     setErrorMsg(null);
     setIsOfflineWarning(typeof navigator !== 'undefined' && navigator.onLine === false);
     const timer = window.setTimeout(() => {
@@ -96,18 +100,22 @@ export function ContactReportModal({
 
     try {
       const result = await submitContactReport({
+        reportId: draftReportId,
         studentName,
         category,
         questionRefText,
         message: trimmedMessage,
+        botcheck,
         questionContext,
       });
 
       if (result.ok) {
+        setDraftReportId(undefined);
         onSubmitted(result.report, true);
         onClose();
       } else {
-        // Saved locally in cb_admin_reports even if offline or API rejected
+        // Saved locally in cb_admin_reports; retain ID so retrying updates in-place instead of duplicating
+        setDraftReportId(result.report.id);
         onSubmitted(result.report, false);
         setIsOfflineWarning(result.offline);
         setErrorMsg(
@@ -176,6 +184,16 @@ export function ContactReportModal({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 px-5 py-4" noValidate>
+          <input
+            type="checkbox"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            checked={Boolean(botcheck)}
+            onChange={(e) => setBotcheck(e.target.checked ? '1' : '')}
+            className="hidden"
+          />
           {isOfflineWarning && (
             <div
               role="alert"

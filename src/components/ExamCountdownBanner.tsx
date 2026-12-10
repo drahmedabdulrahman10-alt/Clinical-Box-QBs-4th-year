@@ -191,7 +191,7 @@ export function ExamCountdownBanner({
           {/* Active Midterm Status Card */}
           <div className="flex items-center justify-between gap-3 rounded-[11px] border border-[var(--amber)]/40 bg-[var(--amber-soft)] px-4 py-3">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--amber)] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.4px] text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#B45309] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.4px] text-white">
                 <Flame className="h-3 w-3" />
                 <span>Midterm Exams In Progress</span>
               </span>
@@ -257,7 +257,7 @@ export function ExamCountdownBanner({
       {phase === 'finals_in_progress' && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-[11px] border border-[var(--amber)]/40 bg-[var(--amber-soft)] px-4 py-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[var(--amber)] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.4px] text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#B45309] px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.4px] text-white">
               <Flame className="h-3 w-3" />
               <span>Final Exams In Progress</span>
             </span>

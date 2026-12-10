@@ -21,14 +21,19 @@
       "file": "data/psychiatry.json",
       "totalLectures": 37,
       "totalQuestions": 1800,
-      "mcqCount": 1530,
-      "writtenCount": 270
+      "mcqCount": 1529,
+      "writtenCount": 271
     },
     {
       "id": "internal_medicine",
       "code": "IM",
       "name": "Internal Medicine",
       "subtitle": "Endocrine & Rheumatology · GIT · Tropical Medicine",
+      "divisions": [
+        "Endocrine & Rheumatology",
+        "GIT",
+        "Tropical Medicine"
+      ],
       "file": "data/internal_medicine.json",
       "totalLectures": 55,
       "totalQuestions": 1639,
@@ -51,6 +56,10 @@
       "code": "OBG",
       "name": "Obstetrics & Gynecology",
       "subtitle": "Obstetrics · Gynecology",
+      "divisions": [
+        "Obstetrics",
+        "Gynecology"
+      ],
       "file": "data/obgyn.json",
       "totalLectures": 28,
       "totalQuestions": 1353,

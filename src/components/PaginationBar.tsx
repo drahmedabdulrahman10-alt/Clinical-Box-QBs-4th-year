@@ -15,7 +15,7 @@ interface PaginationBarProps {
 const PAGE_SIZES: { value: PageSizeOption; label: string }[] = [
   { value: 25, label: '25' },
   { value: 50, label: '50' },
-  { value: 'all', label: 'All' },
+  { value: 100, label: '100' },
 ];
 
 export function PaginationBar({
