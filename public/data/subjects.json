@@ -34,6 +34,17 @@
       "totalQuestions": 1639,
       "mcqCount": 1368,
       "writtenCount": 271
+    },
+    {
+      "id": "pediatrics",
+      "code": "PEDS",
+      "name": "Pediatrics",
+      "subtitle": "Pediatrics MED 63 Archive QBank",
+      "file": "data/pediatrics.json",
+      "totalLectures": 14,
+      "totalQuestions": 581,
+      "mcqCount": 453,
+      "writtenCount": 128
     }
   ]
 }

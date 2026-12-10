@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Baby,
   BookOpen,
   Brain,
   HeartPulse,
@@ -35,6 +36,7 @@ function SubjectIcon({ code }: { code: string }) {
   if (c === 'FM') return <Stethoscope className="h-5 w-5" />;
   if (c === 'PSY') return <Brain className="h-5 w-5" />;
   if (c === 'IM') return <HeartPulse className="h-5 w-5" />;
+  if (c === 'PEDS') return <Baby className="h-5 w-5" />;
   return <BookOpen className="h-5 w-5" />;
 }
 

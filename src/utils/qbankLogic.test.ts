@@ -389,6 +389,17 @@ describe('Clinical Box QBank pure logic', () => {
     assert.equal(imStats.solved, 2);
     assert.equal(imStats.wrong, 1);
     assert.equal(imStats.saved, 1);
+
+    // Pediatrics prefix mapping
+    const pedsStats = computeSubjectStatsByPrefix('pediatrics', 581, {
+      answers: { peds_q_1: 'c', im_q_1: 'a' },
+      writtenGrades: { peds_q_22: 'got_it' },
+      wrongBank: { peds_q_2: true },
+      saved: { peds_q_3: true, peds_q_4: true },
+    });
+    assert.equal(pedsStats.solved, 2);
+    assert.equal(pedsStats.wrong, 1);
+    assert.equal(pedsStats.saved, 2);
   });
 
   it('resolves valid lastSession strictly without falling back to the first subject', () => {

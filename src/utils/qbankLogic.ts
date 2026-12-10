@@ -235,7 +235,9 @@ export function computeSubjectStatsByPrefix(
         ? 'psy_'
         : subjectId === 'internal_medicine'
           ? 'im_'
-          : `${subjectId}_`;
+          : subjectId === 'pediatrics'
+            ? 'peds_'
+            : `${subjectId}_`;
   const solvedIds = new Set<string>();
   for (const id of Object.keys(state.answers)) {
     if (id.startsWith(prefix) && state.answers[id]) solvedIds.add(id);
