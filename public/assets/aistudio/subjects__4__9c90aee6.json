@@ -1,0 +1,72 @@
+{
+  "brand": "Clinical Box",
+  "version": "1.0",
+  "subjects": [
+    {
+      "id": "family_medicine",
+      "code": "FM",
+      "name": "Family Medicine",
+      "subtitle": "FM Collective QBank",
+      "file": "data/family_medicine.json",
+      "totalLectures": 16,
+      "totalQuestions": 346,
+      "mcqCount": 290,
+      "writtenCount": 56
+    },
+    {
+      "id": "psychiatry",
+      "code": "PSY",
+      "name": "Psychiatry",
+      "subtitle": "Psychiatry Collective QBank",
+      "file": "data/psychiatry.json",
+      "totalLectures": 37,
+      "totalQuestions": 1800,
+      "mcqCount": 1530,
+      "writtenCount": 270
+    },
+    {
+      "id": "internal_medicine",
+      "code": "IM",
+      "name": "Internal Medicine",
+      "subtitle": "Endocrine & Rheumatology · GIT · Tropical Medicine",
+      "file": "data/internal_medicine.json",
+      "totalLectures": 55,
+      "totalQuestions": 1639,
+      "mcqCount": 1368,
+      "writtenCount": 271
+    },
+    {
+      "id": "pediatrics",
+      "code": "PEDS",
+      "name": "Pediatrics",
+      "subtitle": "Pediatrics MED 63 Archive QBank",
+      "file": "data/pediatrics.json",
+      "totalLectures": 14,
+      "totalQuestions": 581,
+      "mcqCount": 453,
+      "writtenCount": 128
+    },
+    {
+      "id": "obgyn",
+      "code": "OBG",
+      "name": "Obstetrics & Gynecology",
+      "subtitle": "Obstetrics · Gynecology",
+      "file": "data/obgyn.json",
+      "totalLectures": 28,
+      "totalQuestions": 1353,
+      "mcqCount": 1120,
+      "writtenCount": 233
+    },
+    {
+      "id": "anesthesia",
+      "code": "ANES",
+      "name": "Anesthesia",
+      "subtitle": "Anesthesia Collective QBank",
+      "file": "data/anesthesia.json",
+      "totalLectures": 6,
+      "totalQuestions": 331,
+      "mcqCount": 259,
+      "writtenCount": 72
+    }
+  ]
+}

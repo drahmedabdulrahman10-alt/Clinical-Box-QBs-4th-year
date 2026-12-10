@@ -400,6 +400,86 @@ describe('Clinical Box QBank pure logic', () => {
     assert.equal(pedsStats.solved, 2);
     assert.equal(pedsStats.wrong, 1);
     assert.equal(pedsStats.saved, 2);
+
+    // OB/GYN prefix mapping, divisions, and EMQ copy formatting
+    const obgStats = computeSubjectStatsByPrefix('obgyn', 1353, {
+      answers: { obg_q_1: 'a', obg_q_8: 'b', peds_q_1: 'c' },
+      writtenGrades: { obg_q_932: 'got_it' },
+      wrongBank: { obg_q_8: true },
+      saved: { obg_q_1: true, obg_q_932: true },
+    });
+    assert.equal(obgStats.solved, 3);
+    assert.equal(obgStats.wrong, 1);
+    assert.equal(obgStats.saved, 2);
+
+    const obgLectures: Lecture[] = [
+      { id: 'obg_obs_8', group: 'Obstetrics', code: 'OBS 8', title: 'Hypertensive Complications', shortTitle: 'Hypertensive Complications', startPage: 1, videoUrl: null },
+      { id: 'obg_gyn_1', group: 'Gynecology', code: 'GYN 1', title: 'Pelvic Anatomy', shortTitle: 'Pelvic Anatomy', startPage: 1, videoUrl: null },
+    ];
+    const obgQuestions: Question[] = [
+      {
+        id: 'obg_q_500',
+        num: 'EMQ 3.1',
+        lectureId: 'obg_obs_8',
+        section: "Professor's Bank",
+        subsection: 'Theme 3: Antihypertensive Drug Therapy',
+        examTag: 'EMQ',
+        page: 12,
+        type: 'mcq',
+        repeated: false,
+        repeatCount: 1,
+        context: 'Instruction: For each clinical scenario, choose the most appropriate drug.',
+        stem: 'Severe pre-eclampsia with acute severe hypertension.',
+        options: [{ key: 'a', text: 'Labetalol' }, { key: 'b', text: 'ACE inhibitor' }],
+        answerKey: 'a',
+        modelAnswer: null,
+        explanation: null,
+      },
+      {
+        id: 'obg_q_984',
+        num: 'Q13',
+        lectureId: 'obg_gyn_1',
+        section: 'MCQ',
+        page: 5,
+        type: 'mcq',
+        repeated: false,
+        repeatCount: 1,
+        context: null,
+        stem: 'Identify the uterine support ligament.',
+        options: [{ key: 'a', text: 'Cardinal ligament' }, { key: 'b', text: 'Round ligament' }],
+        answerKey: 'a',
+        modelAnswer: null,
+        explanation: null,
+      },
+    ];
+    const obgDivs = getLectureDivisions(obgLectures, obgQuestions, ['Obstetrics', 'Gynecology']);
+    assert.deepEqual(obgDivs.map((d) => [d.label, d.questionCount]), [
+      ['Obstetrics', 1],
+      ['Gynecology', 1],
+    ]);
+    const gynOnly = filterQuestions(
+      obgQuestions,
+      { division: 'Gynecology', lectureId: 'all', section: 'all', status: 'all', search: '', shuffledIds: null },
+      DEFAULT_PERSISTED_STATE,
+      obgLectures
+    );
+    assert.deepEqual(gynOnly.map((q) => q.id), ['obg_q_984']);
+
+    const copiedEmq = formatQuestionForCopy(obgQuestions[0], true, {}, {});
+    assert.ok(copiedEmq.includes('Theme 3: Antihypertensive Drug Therapy'));
+    assert.ok(copiedEmq.includes('Instruction: For each clinical scenario'));
+    assert.ok(copiedEmq.includes('EMQ'));
+
+    // Anesthesia prefix mapping
+    const anesStats = computeSubjectStatsByPrefix('anesthesia', 331, {
+      answers: { anes_q_10: 'b', obg_q_1: 'a' },
+      writtenGrades: { anes_q_1: 'got_it' },
+      wrongBank: { anes_q_11: true },
+      saved: { anes_q_1: true, anes_q_10: true },
+    });
+    assert.equal(anesStats.solved, 2);
+    assert.equal(anesStats.wrong, 1);
+    assert.equal(anesStats.saved, 2);
   });
 
   it('resolves valid lastSession strictly without falling back to the first subject', () => {

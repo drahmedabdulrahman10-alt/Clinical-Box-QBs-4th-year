@@ -341,12 +341,12 @@ export function WorkspaceView({
         return;
       }
 
-      // A-H or 1-8: Select MCQ/TF option
+      // A-I or 1-9: Select MCQ/TF/EMQ option
       if (focused.type !== 'written' && focused.options.length > 0 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const keyLower = e.key.toLowerCase();
-        const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+        const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
         let optionIdx = letters.indexOf(keyLower);
-        if (optionIdx === -1 && /^[1-8]$/.test(keyLower)) {
+        if (optionIdx === -1 && /^[1-9]$/.test(keyLower)) {
           optionIdx = Number(keyLower) - 1;
         }
         if (optionIdx >= 0 && optionIdx < focused.options.length) {

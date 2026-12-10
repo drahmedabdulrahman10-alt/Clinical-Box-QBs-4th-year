@@ -45,6 +45,28 @@
       "totalQuestions": 581,
       "mcqCount": 453,
       "writtenCount": 128
+    },
+    {
+      "id": "obgyn",
+      "code": "OBG",
+      "name": "Obstetrics & Gynecology",
+      "subtitle": "Obstetrics · Gynecology",
+      "file": "data/obgyn.json",
+      "totalLectures": 28,
+      "totalQuestions": 1353,
+      "mcqCount": 1120,
+      "writtenCount": 233
+    },
+    {
+      "id": "anesthesia",
+      "code": "ANES",
+      "name": "Anesthesia",
+      "subtitle": "Anesthesia Collective QBank",
+      "file": "data/anesthesia.json",
+      "totalLectures": 6,
+      "totalQuestions": 331,
+      "mcqCount": 259,
+      "writtenCount": 72
     }
   ]
 }

@@ -3,8 +3,10 @@ import {
   Baby,
   BookOpen,
   Brain,
+  HeartHandshake,
   HeartPulse,
   Stethoscope,
+  Syringe,
   Upload,
 } from 'lucide-react';
 import type { PersistedState, SubjectData, SubjectIndexEntry } from '../types/qbank.ts';
@@ -37,6 +39,8 @@ function SubjectIcon({ code }: { code: string }) {
   if (c === 'PSY') return <Brain className="h-5 w-5" />;
   if (c === 'IM') return <HeartPulse className="h-5 w-5" />;
   if (c === 'PEDS') return <Baby className="h-5 w-5" />;
+  if (c === 'OBG') return <HeartHandshake className="h-5 w-5" />;
+  if (c === 'ANES') return <Syringe className="h-5 w-5" />;
   return <BookOpen className="h-5 w-5" />;
 }
 

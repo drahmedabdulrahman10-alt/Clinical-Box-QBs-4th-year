@@ -237,7 +237,11 @@ export function computeSubjectStatsByPrefix(
           ? 'im_'
           : subjectId === 'pediatrics'
             ? 'peds_'
-            : `${subjectId}_`;
+            : subjectId === 'obgyn'
+              ? 'obg_'
+              : subjectId === 'anesthesia'
+                ? 'anes_'
+                : `${subjectId}_`;
   const solvedIds = new Set<string>();
   for (const id of Object.keys(state.answers)) {
     if (id.startsWith(prefix) && state.answers[id]) solvedIds.add(id);
@@ -426,6 +430,9 @@ export function formatQuestionForCopy(
 ): string {
   const lines: string[] = [];
   const headerParts = [formatQuestionNum(q.num), q.section, `p.${q.page}`];
+  if (q.subsection && !q.context) {
+    headerParts.push(q.subsection);
+  }
   if (q.examTag) {
     headerParts.push(q.examTag);
   }
@@ -438,6 +445,9 @@ export function formatQuestionForCopy(
   lines.push(`[${headerParts.join(' · ')}]`);
 
   if (q.context) {
+    if (q.subsection) {
+      lines.push(q.subsection);
+    }
     lines.push(q.context);
   }
 

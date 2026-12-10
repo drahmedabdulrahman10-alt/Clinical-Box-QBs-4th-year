@@ -104,7 +104,7 @@ export function WrittenFlashcard({
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
                   {question.section}
                 </span>
-                {question.subsection && (
+                {question.subsection && !question.context && (
                   <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
                     {question.subsection}
                   </span>
@@ -194,9 +194,15 @@ export function WrittenFlashcard({
             {/* Optional Context Box */}
             {question.context && (
               <div className="mb-3.5 rounded-[10px] border border-[var(--border)] border-l-[3px] border-l-[var(--blue)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
-                <div className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.5px] text-[var(--blue)]">
-                  <FileText className="h-3.5 w-3.5" />
-                  <span>Case Scenario / Shared Options</span>
+                <div
+                  className={`mb-1 flex items-center gap-1.5 font-bold text-[var(--blue)] ${
+                    question.subsection
+                      ? 'text-[12px] tracking-[0.1px]'
+                      : 'text-[11px] uppercase tracking-[0.5px]'
+                  }`}
+                >
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
+                  <span>{question.subsection || 'Case Scenario / Shared Options'}</span>
                 </div>
                 <p className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
                   {question.context}
