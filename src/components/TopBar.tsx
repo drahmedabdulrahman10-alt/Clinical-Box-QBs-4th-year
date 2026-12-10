@@ -1,13 +1,21 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpen,
   Download,
   HelpCircle,
+  MessageSquare,
   Moon,
   Printer,
   Sun,
   Upload,
 } from 'lucide-react';
-import type { AppScreen, ThemeMode, WorkspaceScope } from '../types/qbank.ts';
+import type {
+  AppScreen,
+  ReportCategory,
+  ThemeMode,
+  WorkspaceScope,
+} from '../types/qbank.ts';
 import { ClinicalBoxLogo } from './ClinicalBoxLogo.tsx';
 import { PWAInstallButton } from './PWAInstallButton.tsx';
 
@@ -16,7 +24,9 @@ interface TopBarProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onGoHub: () => void;
+  onLogoClick?: () => void;
   onOpenOnboarding: () => void;
+  onOpenContact: (category?: ReportCategory) => void;
   onExport: () => void;
   onTriggerImport: () => void;
   // Workspace props
@@ -31,7 +41,9 @@ export function TopBar({
   theme,
   onToggleTheme,
   onGoHub,
+  onLogoClick,
   onOpenOnboarding,
+  onOpenContact,
   onExport,
   onTriggerImport,
   scope,
@@ -39,6 +51,27 @@ export function TopBar({
   onSwitchMode,
   onPrint,
 }: TopBarProps) {
+  const [helpMenuOpen, setHelpMenuOpen] = useState(false);
+  const helpMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!helpMenuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (helpMenuRef.current && !helpMenuRef.current.contains(e.target as Node)) {
+        setHelpMenuOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHelpMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [helpMenuOpen]);
+
   return (
     <header className="no-print sticky top-0 z-40 flex h-[62px] items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-surface)] px-4 sm:px-6">
       {/* Left */}
@@ -46,7 +79,9 @@ export function TopBar({
         {screen === 'hub' ? (
           <button
             type="button"
-            onClick={onGoHub}
+            onClick={() => {
+              onLogoClick?.();
+            }}
             className="inline-flex items-center gap-2.5 text-left cursor-pointer"
             aria-label="Clinical Box QBank Home"
           >
@@ -119,9 +154,20 @@ export function TopBar({
             )}
 
             {screen === 'results' && (
-              <div className="hidden items-center gap-2 sm:flex">
+              <button
+                type="button"
+                onClick={onLogoClick}
+                className="hidden items-center gap-2 sm:flex cursor-pointer"
+              >
                 <ClinicalBoxLogo size={26} />
                 <span className="text-sm font-bold text-[var(--ink-strong)]">Exam Results Summary</span>
+              </button>
+            )}
+
+            {screen === 'admin' && (
+              <div className="hidden items-center gap-2 sm:flex">
+                <ClinicalBoxLogo size={26} />
+                <span className="text-sm font-bold text-[var(--ink-strong)]">Clinical Box Admin</span>
               </div>
             )}
           </>
@@ -130,7 +176,7 @@ export function TopBar({
 
       {/* Right */}
       <div className="flex items-center gap-2 shrink-0">
-        <PWAInstallButton />
+        {screen !== 'admin' && <PWAInstallButton />}
 
         {screen === 'hub' && (
           <>
@@ -170,15 +216,68 @@ export function TopBar({
           </button>
         )}
 
-        <button
-          type="button"
-          onClick={onOpenOnboarding}
-          className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--bg-surface)] text-[var(--ink-body)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--blue)] cursor-pointer"
-          title="Quick Guide & Local Storage Info"
-          aria-label="Open Quick Guide"
-        >
-          <HelpCircle className="h-[18px] w-[18px]" />
-        </button>
+        {/* Help Menu Dropdown (Quick Guide + Contact / Feedback) */}
+        <div ref={helpMenuRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setHelpMenuOpen((o) => !o)}
+            aria-expanded={helpMenuOpen}
+            aria-haspopup="menu"
+            className={`flex h-9 w-9 items-center justify-center rounded-[10px] border transition-colors cursor-pointer ${
+              helpMenuOpen
+                ? 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue)]'
+                : 'border-[var(--border)] bg-[var(--bg-surface)] text-[var(--ink-body)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--blue)]'
+            }`}
+            title="Help & Feedback"
+            aria-label="Help Menu"
+          >
+            <HelpCircle className="h-[18px] w-[18px]" />
+          </button>
+
+          {helpMenuOpen && (
+            <div
+              role="menu"
+              aria-label="Help and Feedback Options"
+              className="absolute right-0 mt-2 w-56 overflow-hidden rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] p-1.5 shadow-[var(--shadow-lg)] z-50"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setHelpMenuOpen(false);
+                  onOpenOnboarding();
+                }}
+                className="flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-xs font-semibold text-[var(--ink-heading)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--blue)] cursor-pointer"
+              >
+                <BookOpen className="h-4 w-4 shrink-0 text-[var(--blue)]" />
+                <div>
+                  <div>Quick Guide &amp; Storage</div>
+                  <div className="text-[10.5px] font-normal text-[var(--ink-muted)]">
+                    Shortcuts &amp; local backup info
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setHelpMenuOpen(false);
+                  onOpenContact('General Message');
+                }}
+                className="mt-0.5 flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-xs font-semibold text-[var(--ink-heading)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--blue)] cursor-pointer"
+              >
+                <MessageSquare className="h-4 w-4 shrink-0 text-[var(--blue)]" />
+                <div>
+                  <div>Contact / Feedback</div>
+                  <div className="text-[10.5px] font-normal text-[var(--ink-muted)]">
+                    Report an error or send a note
+                  </div>
+                </div>
+              </button>
+            </div>
+          )}
+        </div>
 
         <button
           type="button"
@@ -193,3 +292,4 @@ export function TopBar({
     </header>
   );
 }
+

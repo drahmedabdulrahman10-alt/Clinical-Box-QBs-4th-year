@@ -145,7 +145,7 @@ export type WorkspaceScope =
   | { kind: 'global_wrong' }
   | { kind: 'global_saved' };
 
-export type AppScreen = 'hub' | 'workspace' | 'results';
+export type AppScreen = 'hub' | 'workspace' | 'results' | 'admin';
 
 export interface ExamConfig {
   lectureIds: string[];
@@ -192,3 +192,148 @@ export interface ExamResultSummary {
   timeTakenSeconds: number;
   breakdown: LectureBreakdown[];
 }
+
+export type ReportCategory =
+  | 'Report Error in Question'
+  | 'Missing/Unclear Answer'
+  | 'Suggestion / Feature Request'
+  | 'General Message';
+
+export type ReportStatus = 'open' | 'resolved';
+
+export interface QuestionReportContext {
+  subjectId: string;
+  subjectCode: string;
+  subjectName: string;
+  lectureId: string;
+  lectureCode: string;
+  lectureTitle: string;
+  questionId: string;
+  questionNum: string;
+  stemPreview: string;
+}
+
+export interface AdminReport {
+  id: string;
+  createdAt: number;
+  studentName: string;
+  category: ReportCategory;
+  questionRefText: string;
+  message: string;
+  status: ReportStatus;
+  deliveryStatus: 'sent' | 'saved_offline';
+  subjectId?: string;
+  subjectCode?: string;
+  subjectName?: string;
+  lectureId?: string;
+  lectureCode?: string;
+  lectureTitle?: string;
+  questionId?: string;
+  questionNum?: string;
+  stemPreview?: string;
+}
+
+export type AnalyticsEventType =
+  | 'session_started'
+  | 'question_answered'
+  | 'report_submitted';
+
+export interface AnalyticsEvent {
+  id: string;
+  type: AnalyticsEventType;
+  timestamp: number;
+  dateKey: string; // YYYY-MM-DD (local date)
+  sessionId: string;
+  subjectId?: string;
+  lectureId?: string;
+  questionId?: string;
+  questionType?: QuestionType;
+  isCorrect?: boolean | null;
+  mode?: 'study' | 'exam';
+  category?: ReportCategory;
+}
+
+export interface AnalyticsStore {
+  version: number;
+  events: AnalyticsEvent[];
+}
+
+export interface AdminOverviewMetrics {
+  totalSubjects: number;
+  totalLectures: number;
+  totalQuestions: number;
+  mcqCount: number;
+  writtenCount: number;
+  repeatedCount: number;
+  embeddedImagesCount: number;
+  activeSessions: number;
+  totalAttempts: number;
+  correctAttempts: number;
+  overallAccuracy: number | null;
+  openReportsCount: number;
+  totalReportsCount: number;
+}
+
+export interface DivisionBreakdownRow {
+  group: string;
+  label: string;
+  lectureCount: number;
+  totalQuestions: number;
+  mcqCount: number;
+  writtenCount: number;
+  repeatedCount: number;
+  imagesCount: number;
+  attempts: number;
+  correct: number;
+  accuracy: number | null;
+}
+
+export interface SubjectBreakdownRow {
+  subjectId: string;
+  code: string;
+  name: string;
+  lectureCount: number;
+  totalQuestions: number;
+  mcqCount: number;
+  writtenCount: number;
+  repeatedCount: number;
+  imagesCount: number;
+  attempts: number;
+  correct: number;
+  accuracy: number | null;
+  divisions: DivisionBreakdownRow[];
+}
+
+export interface HardestQuestionRow {
+  questionId: string;
+  questionNum: string;
+  subjectId: string;
+  subjectCode: string;
+  subjectName: string;
+  lectureId: string;
+  lectureCode: string;
+  lectureTitle: string;
+  stemPreview: string;
+  wrongCount: number;
+  attemptCount: number;
+  wrongRate: number; // 0-100
+}
+
+export interface StudiedRankRow {
+  id: string;
+  code: string;
+  label: string;
+  sublabel?: string;
+  subjectId: string;
+  studyCount: number;
+  accuracy: number | null;
+}
+
+export interface DailyActivityPoint {
+  dateKey: string;
+  label: string;
+  answers: number;
+  sessions: number;
+  reports: number;
+}
+

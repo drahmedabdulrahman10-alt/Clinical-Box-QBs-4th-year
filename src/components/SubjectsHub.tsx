@@ -9,12 +9,18 @@ import {
   Syringe,
   Upload,
 } from 'lucide-react';
-import type { PersistedState, SubjectData, SubjectIndexEntry } from '../types/qbank.ts';
+import type {
+  PersistedState,
+  ReportCategory,
+  SubjectData,
+  SubjectIndexEntry,
+} from '../types/qbank.ts';
 import {
   computeSubjectStats,
   computeSubjectStatsByPrefix,
   resolveValidLastSession,
 } from '../utils/qbankLogic.ts';
+import { AppFooter } from './AppFooter.tsx';
 import { LocalStorageBanner } from './LocalStorageBanner.tsx';
 
 interface SubjectsHubProps {
@@ -31,6 +37,7 @@ interface SubjectsHubProps {
   isLoadingIndex: boolean;
   loadError: string | null;
   onRetryLoad: () => void;
+  onOpenContact: (category?: ReportCategory) => void;
 }
 
 function SubjectIcon({ code }: { code: string }) {
@@ -58,6 +65,7 @@ export function SubjectsHub({
   isLoadingIndex,
   loadError,
   onRetryLoad,
+  onOpenContact,
 }: SubjectsHubProps) {
   const totalQuestionsAll = subjects.reduce((sum, s) => sum + s.totalQuestions, 0);
   const totalWrongGlobal = Object.values(persisted.wrongBank).filter(Boolean).length;
@@ -282,6 +290,8 @@ export function SubjectsHub({
           })}
         </section>
       )}
+
+      <AppFooter onOpenContact={onOpenContact} />
     </main>
   );
 }

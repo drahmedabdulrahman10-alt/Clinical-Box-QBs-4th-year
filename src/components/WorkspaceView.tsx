@@ -86,10 +86,12 @@ interface WorkspaceViewProps {
   onToggleCopyWithAnswer: (val: boolean) => void;
   onCopySingle: (q: Question) => void;
   onCopyTopic: (label: string, qs: Question[]) => void;
-  // Sidebar footer
+  // Sidebar footer & reporting
   onExport: () => void;
   onTriggerImport: () => void;
   onRequestResetProgress: () => void;
+  onReportIssue?: (q: Question) => void;
+  onLogoClick?: () => void;
 }
 
 const STATUS_PILLS: { id: StatusFilter; label: string }[] = [
@@ -140,6 +142,8 @@ export function WorkspaceView({
   onExport,
   onTriggerImport,
   onRequestResetProgress,
+  onReportIssue,
+  onLogoClick,
 }: WorkspaceViewProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [page, setPage] = useState(1);
@@ -468,6 +472,7 @@ export function WorkspaceView({
         onExport={onExport}
         onTriggerImport={onTriggerImport}
         onRequestResetProgress={onRequestResetProgress}
+        onLogoClick={onLogoClick}
       />
 
       {/* Main Column */}
@@ -814,6 +819,7 @@ export function WorkspaceView({
             onMarkMastered={onMarkMastered}
             onChangeNote={onChangeNote}
             onCopySingle={onCopySingle}
+            onReportIssue={onReportIssue}
             onShuffle={handleShuffle}
             onExitDeckView={() => setDeckView(false)}
           />
@@ -903,6 +909,7 @@ export function WorkspaceView({
                       onMarkMastered={onMarkMastered}
                       onChangeNote={onChangeNote}
                       onCopySingle={onCopySingle}
+                      onReportIssue={onReportIssue}
                     />
                   );
                 }
@@ -934,6 +941,7 @@ export function WorkspaceView({
                     onChangeNote={onChangeNote}
                     onSetCustomKey={onSetCustomKey}
                     onCopySingle={onCopySingle}
+                    onReportIssue={onReportIssue}
                   />
                 );
               })}

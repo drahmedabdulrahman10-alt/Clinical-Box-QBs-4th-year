@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
+  AdminReport,
+  AnalyticsStore,
   AppScreen,
   EnrichedQuestion,
   ExamConfig,
@@ -8,12 +10,21 @@ import type {
   FilterState,
   PersistedState,
   Question,
+  QuestionReportContext,
+  ReportCategory,
   SubjectData,
   SubjectIndexEntry,
   SubjectsIndex,
   WorkspaceScope,
   WrittenGrade,
 } from './types/qbank.ts';
+import {
+  loadAdminReports,
+  loadAnalyticsStore,
+  recordQuestionAnswered,
+  recordSessionStarted,
+  toggleAdminReportStatus,
+} from './utils/analytics.ts';
 import {
   buildExamPool,
   computeSubjectStats,
@@ -38,7 +49,9 @@ import {
   savePersistedState,
   setNoticeDismissed,
 } from './utils/storage.ts';
+import { AdminDashboard } from './components/AdminDashboard.tsx';
 import { ConfirmDialog } from './components/ConfirmDialog.tsx';
+import { ContactReportModal } from './components/ContactReportModal.tsx';
 import { ExamResults } from './components/ExamResults.tsx';
 import { ExamSetupModal } from './components/ExamSetupModal.tsx';
 import { OfflineIndicator } from './components/OfflineIndicator.tsx';
@@ -58,7 +71,9 @@ const DEFAULT_FILTER: FilterState = {
 
 export default function App() {
   const [persisted, setPersisted] = useState<PersistedState>(() => loadPersistedState());
-  const [screen, setScreen] = useState<AppScreen>('hub');
+  const [screen, setScreen] = useState<AppScreen>(() =>
+    typeof window !== 'undefined' && window.location.hash === '#/admin' ? 'admin' : 'hub'
+  );
   const [scope, setScope] = useState<WorkspaceScope | null>(null);
 
   // Data loading & memory cache
@@ -87,6 +102,18 @@ export default function App() {
   // Confirm Dialog for Reset Progress
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
 
+  // Contact / Question Issue Report Modal
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactInitialCategory, setContactInitialCategory] =
+    useState<ReportCategory>('General Message');
+  const [contactQuestionCtx, setContactQuestionCtx] =
+    useState<QuestionReportContext | null>(null);
+
+  // Admin Reports & Telemetry state
+  const [adminReports, setAdminReports] = useState<AdminReport[]>(() => loadAdminReports());
+  const [analyticsStore, setAnalyticsStore] = useState<AnalyticsStore>(() => loadAnalyticsStore());
+  const logoClicksRef = useRef<number[]>([]);
+
   // Toast
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
@@ -95,8 +122,55 @@ export default function App() {
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2600);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 3200);
   }, []);
+
+  const clearAdminHashIfPresent = useCallback(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#/admin') {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+  }, []);
+
+  const openAdminDashboard = useCallback(() => {
+    setExamSession(null);
+    setScreen('admin');
+    if (typeof window !== 'undefined' && window.location.hash !== '#/admin') {
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${window.location.search}#/admin`
+      );
+    }
+    setAdminReports(loadAdminReports());
+    setAnalyticsStore(loadAnalyticsStore());
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  // Hidden Admin trigger #1: Hash route #/admin
+  useEffect(() => {
+    const syncFromHash = () => {
+      if (window.location.hash === '#/admin') {
+        setExamSession(null);
+        setScreen('admin');
+        setAdminReports(loadAdminReports());
+        setAnalyticsStore(loadAnalyticsStore());
+      }
+    };
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  // Hidden Admin trigger #2: Clicking Clinical Box logo 5 times within 3 seconds
+  const handleLogoClick = useCallback(() => {
+    const now = Date.now();
+    const recent = logoClicksRef.current.filter((t) => now - t <= 3000);
+    recent.push(now);
+    logoClicksRef.current = recent;
+    if (recent.length >= 5) {
+      logoClicksRef.current = [];
+      openAdminDashboard();
+    }
+  }, [openAdminDashboard]);
 
   // Persist to localStorage + sync theme attributes on <html>
   useEffect(() => {
@@ -160,9 +234,17 @@ export default function App() {
     }
   }, [subjectsIndex, loadedSubjects, showToast]);
 
+  // Lazy-load ALL subjects when entering Admin Dashboard so KPIs & division metrics are 100% exact
+  useEffect(() => {
+    if (screen === 'admin' && subjectsIndex) {
+      void ensureAllSubjectsLoaded();
+    }
+  }, [screen, subjectsIndex, ensureAllSubjectsLoaded]);
+
   // Open a single subject
   const handleOpenSubject = useCallback(
     async (subjectId: string, lectureId?: string) => {
+      clearAdminHashIfPresent();
       setExamSession(null);
       setReviewQuestionIds(null);
       setReviewBannerLabel(null);
@@ -184,9 +266,30 @@ export default function App() {
           timestamp: Date.now(),
         },
       }));
+      recordSessionStarted(subjectId, 'study');
+      setAnalyticsStore(loadAnalyticsStore());
       await ensureSubjectLoaded(subjectId);
     },
-    [ensureSubjectLoaded]
+    [clearAdminHashIfPresent, ensureSubjectLoaded]
+  );
+
+  // One-click jump from Admin Inbox / Hardest Questions straight to a specific question
+  const handleJumpToReportedQuestion = useCallback(
+    async (subjectId: string, lectureId: string | undefined, questionId: string) => {
+      clearAdminHashIfPresent();
+      setExamSession(null);
+      setScope({ kind: 'subject', subjectId });
+      setFilter({
+        ...DEFAULT_FILTER,
+        lectureId: lectureId || 'all',
+      });
+      setReviewQuestionIds([questionId]);
+      setReviewBannerLabel('Inspecting Reported Question');
+      setScreen('workspace');
+      window.scrollTo({ top: 0 });
+      await ensureSubjectLoaded(subjectId);
+    },
+    [clearAdminHashIfPresent, ensureSubjectLoaded]
   );
 
   // Open Global Wrong Bank or Global Saved Questions
@@ -319,12 +422,14 @@ export default function App() {
       const ctx = findQuestionContext(questionId);
       const found = ctx?.question;
 
+      let evaluated: boolean | null = null;
       setPersisted((prev) => {
         const nextAnswers = { ...prev.answers, [questionId]: normOpt };
         const nextWrong = { ...prev.wrongBank };
 
         if (found) {
           const evalResult = evaluateMcqAnswer(found, normOpt, prev.customKeys);
+          evaluated = evalResult;
           if (evalResult === false) {
             nextWrong[questionId] = true;
           } else if (evalResult === true) {
@@ -339,8 +444,24 @@ export default function App() {
           wrongBank: nextWrong,
         };
       });
+
+      if (ctx && found) {
+        const isCorrect =
+          evaluated !== null
+            ? evaluated
+            : evaluateMcqAnswer(found, normOpt, persisted.customKeys);
+        recordQuestionAnswered({
+          questionId,
+          subjectId: ctx.subjectId,
+          lectureId: found.lectureId,
+          questionType: found.type,
+          isCorrect,
+          mode: 'study',
+        });
+        setAnalyticsStore(loadAnalyticsStore());
+      }
     },
-    [findQuestionContext, buildSessionPatch]
+    [findQuestionContext, buildSessionPatch, persisted.customKeys]
   );
 
   // Clear single MCQ/TF pick so student can retry
@@ -355,6 +476,7 @@ export default function App() {
   // Written Flashcard self-grade
   const handleGradeWritten = useCallback(
     (questionId: string, grade: WrittenGrade) => {
+      const ctx = findQuestionContext(questionId);
       setPersisted((prev) => {
         const nextGrades = { ...prev.writtenGrades, [questionId]: grade };
         const nextWrong = { ...prev.wrongBank };
@@ -370,9 +492,20 @@ export default function App() {
           wrongBank: nextWrong,
         };
       });
+      if (ctx) {
+        recordQuestionAnswered({
+          questionId,
+          subjectId: ctx.subjectId,
+          lectureId: ctx.question.lectureId,
+          questionType: ctx.question.type,
+          isCorrect: grade === 'got_it',
+          mode: 'study',
+        });
+        setAnalyticsStore(loadAnalyticsStore());
+      }
       showToast(grade === 'got_it' ? 'Marked mastered — أتقنته' : 'Added to Wrong Bank — محتاج مراجعة');
     },
-    [buildSessionPatch, showToast]
+    [findQuestionContext, buildSessionPatch, showToast]
   );
 
   const handleChangeWrittenAnswer = useCallback(
@@ -569,6 +702,8 @@ export default function App() {
           },
         };
       });
+      recordSessionStarted(currentSubjectData.subject.id, 'exam');
+      setAnalyticsStore(loadAnalyticsStore());
       setExamModalOpen(false);
       setReviewQuestionIds(null);
       setReviewBannerLabel(null);
@@ -600,6 +735,37 @@ export default function App() {
       persisted.customKeys,
       elapsedSeconds
     );
+
+    // Log anonymized telemetry for each answered question in the exam
+    for (const q of examQs) {
+      if (q.type === 'written') {
+        const grade = examSession.examWrittenGrades[q.id];
+        if (grade) {
+          recordQuestionAnswered({
+            questionId: q.id,
+            subjectId: examSession.subjectId,
+            lectureId: q.lectureId,
+            questionType: q.type,
+            isCorrect: grade === 'got_it',
+            mode: 'exam',
+          });
+        }
+      } else {
+        const picked = examSession.examAnswers[q.id];
+        if (picked) {
+          const evalRes = evaluateMcqAnswer(q, picked, persisted.customKeys);
+          recordQuestionAnswered({
+            questionId: q.id,
+            subjectId: examSession.subjectId,
+            lectureId: q.lectureId,
+            questionType: q.type,
+            isCorrect: evalRes,
+            mode: 'exam',
+          });
+        }
+      }
+    }
+    setAnalyticsStore(loadAnalyticsStore());
 
     // Sync exam answers & mistakes into persistent Study progress + Wrong Bank
     setPersisted((prev) => {
@@ -728,6 +894,52 @@ export default function App() {
     setResetDialogOpen(false);
   }, [scope, currentSubjectData, showToast]);
 
+  const handleOpenContact = useCallback((category: ReportCategory = 'General Message') => {
+    setContactQuestionCtx(null);
+    setContactInitialCategory(category);
+    setContactOpen(true);
+  }, []);
+
+  const handleReportIssue = useCallback(
+    (question: Question) => {
+      const enriched = question as EnrichedQuestion;
+      const ctxMatch = findQuestionContext(question.id);
+      const subjectId =
+        enriched.subjectId ||
+        ctxMatch?.subjectId ||
+        (scope?.kind === 'subject' ? scope.subjectId : '');
+      const subjectData = subjectId ? loadedSubjects[subjectId] : undefined;
+      const indexEntry = subjectsIndex?.subjects.find((s) => s.id === subjectId);
+      const lecture = subjectData?.lectures.find((l) => l.id === question.lectureId);
+
+      const reportCtx: QuestionReportContext = {
+        subjectId,
+        subjectCode: enriched.subjectCode || subjectData?.subject.code || indexEntry?.code || '',
+        subjectName:
+          enriched.subjectName || subjectData?.subject.name || indexEntry?.name || 'Unknown Subject',
+        lectureId: question.lectureId,
+        lectureCode: enriched.lectureCode || lecture?.code || '',
+        lectureTitle:
+          enriched.lectureTitle || lecture?.shortTitle || lecture?.title || question.lectureId,
+        questionId: question.id,
+        questionNum: formatQuestionNum(question.num),
+        stemPreview: question.stem.replace(/\s+/g, ' ').trim().slice(0, 100),
+      };
+
+      setContactQuestionCtx(reportCtx);
+      setContactInitialCategory('Report Error in Question');
+      setContactOpen(true);
+    },
+    [findQuestionContext, scope, loadedSubjects, subjectsIndex]
+  );
+
+  const handleExitToHub = useCallback(() => {
+    clearAdminHashIfPresent();
+    setExamSession(null);
+    setScreen('hub');
+    window.scrollTo({ top: 0 });
+  }, [clearAdminHashIfPresent]);
+
   const subjectsList: SubjectIndexEntry[] = subjectsIndex?.subjects || [];
 
   return (
@@ -748,12 +960,10 @@ export default function App() {
         onToggleTheme={() =>
           setPersisted((prev) => ({ ...prev, theme: prev.theme === 'dark' ? 'light' : 'dark' }))
         }
-        onGoHub={() => {
-          setExamSession(null);
-          setScreen('hub');
-          window.scrollTo({ top: 0 });
-        }}
+        onGoHub={handleExitToHub}
+        onLogoClick={handleLogoClick}
         onOpenOnboarding={() => setOnboardingOpen(true)}
+        onOpenContact={handleOpenContact}
         onExport={handleExport}
         onTriggerImport={() => fileInputRef.current?.click()}
         scope={scope}
@@ -787,6 +997,7 @@ export default function App() {
           isLoadingIndex={isLoadingIndex}
           loadError={indexError}
           onRetryLoad={() => void loadIndex()}
+          onOpenContact={handleOpenContact}
         />
       )}
 
@@ -877,6 +1088,8 @@ export default function App() {
           onExport={handleExport}
           onTriggerImport={() => fileInputRef.current?.click()}
           onRequestResetProgress={() => setResetDialogOpen(true)}
+          onReportIssue={handleReportIssue}
+          onLogoClick={handleLogoClick}
         />
       )}
 
@@ -912,6 +1125,27 @@ export default function App() {
         />
       )}
 
+      {/* Screen 4: Hidden Passcode-Protected Admin Analytics Dashboard */}
+      {screen === 'admin' && (
+        <AdminDashboard
+          subjectsIndex={subjectsList}
+          loadedSubjects={loadedSubjects}
+          isLoadingAllSubjects={isLoadingWorkspace}
+          persisted={persisted}
+          analytics={analyticsStore}
+          reports={adminReports}
+          onToggleReportStatus={(reportId) => {
+            const next = toggleAdminReportStatus(reportId);
+            setAdminReports(next);
+          }}
+          onJumpToQuestion={(subjectId, lectureId, questionId) => {
+            void handleJumpToReportedQuestion(subjectId, lectureId, questionId);
+          }}
+          onExitAdmin={handleExitToHub}
+          onNotify={showToast}
+        />
+      )}
+
       {/* Exam Setup Builder Modal */}
       {currentSubjectData && (
         <ExamSetupModal
@@ -934,6 +1168,21 @@ export default function App() {
           markOnboardingDone();
         }}
         onExport={handleExport}
+      />
+
+      {/* Student Contact & Question Issue Report Modal */}
+      <ContactReportModal
+        isOpen={contactOpen}
+        initialCategory={contactInitialCategory}
+        questionContext={contactQuestionCtx}
+        onClose={() => setContactOpen(false)}
+        onSubmitted={(_report, deliveredOnline) => {
+          setAdminReports(loadAdminReports());
+          setAnalyticsStore(loadAnalyticsStore());
+          if (deliveredOnline) {
+            showToast('تم إرسال رسالتك بنجاح — شكراً لمساهمتك!');
+          }
+        }}
       />
 
       {/* Reset Progress Confirmation Dialog */}
@@ -962,6 +1211,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
+          dir="auto"
           className="no-print fixed bottom-[72px] right-5 z-[100] rounded-[10px] bg-[var(--navy)] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[var(--shadow-lg)]"
         >
           {toastMsg}

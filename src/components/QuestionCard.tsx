@@ -7,6 +7,7 @@ import {
   Eye,
   EyeOff,
   FileText,
+  Flag,
   KeyRound,
   RotateCcw,
   Star,
@@ -38,6 +39,7 @@ interface QuestionCardProps {
   onChangeNote: (questionId: string, note: string) => void;
   onSetCustomKey: (questionId: string, key: string | null) => void;
   onCopySingle: (question: Question) => void;
+  onReportIssue?: (question: Question) => void;
 }
 
 export function QuestionCard({
@@ -61,6 +63,7 @@ export function QuestionCard({
   onChangeNote,
   onSetCustomKey,
   onCopySingle,
+  onReportIssue,
 }: QuestionCardProps) {
   const [noteOpen, setNoteOpen] = useState(Boolean(note.trim()));
   const [keyEditorOpen, setKeyEditorOpen] = useState(false);
@@ -229,6 +232,21 @@ export function QuestionCard({
             >
               <Copy className="h-3.5 w-3.5" />
             </button>
+
+            {onReportIssue && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onReportIssue(question);
+                }}
+                aria-label={`Report issue for ${displayNum}`}
+                title="Report Issue"
+                className="inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-canvas)] px-1.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--crimson)]/50 hover:text-[var(--crimson)] cursor-pointer"
+              >
+                <Flag className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         )}
       </div>

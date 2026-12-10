@@ -41,6 +41,7 @@ interface SidebarProps {
   onExport: () => void;
   onTriggerImport: () => void;
   onRequestResetProgress: () => void;
+  onLogoClick?: () => void;
 }
 
 export function Sidebar({
@@ -62,6 +63,7 @@ export function Sidebar({
   onExport,
   onTriggerImport,
   onRequestResetProgress,
+  onLogoClick,
 }: SidebarProps) {
   const isSubjectMode = scope.kind === 'subject';
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
@@ -133,7 +135,14 @@ export function Sidebar({
         <div className="border-b border-[var(--border)] px-4 pb-3.5 pt-4">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              <ClinicalBoxLogo size={26} />
+              <button
+                type="button"
+                onClick={onLogoClick}
+                className="shrink-0 cursor-pointer"
+                aria-label="Clinical Box Logo"
+              >
+                <ClinicalBoxLogo size={26} />
+              </button>
               <div className="min-w-0">
                 <div className="truncate text-[15px] font-bold leading-snug text-[var(--ink-strong)]">
                   {isSubjectMode

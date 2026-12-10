@@ -21,6 +21,7 @@ interface FlashcardDeckViewProps {
   onMarkMastered: (questionId: string) => void;
   onChangeNote: (questionId: string, value: string) => void;
   onCopySingle: (question: Question) => void;
+  onReportIssue?: (question: Question) => void;
   onShuffle: () => void;
   onExitDeckView: () => void;
 }
@@ -37,6 +38,7 @@ export function FlashcardDeckView({
   onMarkMastered,
   onChangeNote,
   onCopySingle,
+  onReportIssue,
   onShuffle,
   onExitDeckView,
 }: FlashcardDeckViewProps) {
@@ -166,6 +168,7 @@ export function FlashcardDeckView({
         onMarkMastered={onMarkMastered}
         onChangeNote={onChangeNote}
         onCopySingle={onCopySingle}
+        onReportIssue={onReportIssue}
         deckMode={true}
       />
 
