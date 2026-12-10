@@ -21,6 +21,7 @@ import {
   resolveValidLastSession,
 } from '../utils/qbankLogic.ts';
 import { AppFooter } from './AppFooter.tsx';
+import { ExamCountdownBanner } from './ExamCountdownBanner.tsx';
 import { LocalStorageBanner } from './LocalStorageBanner.tsx';
 
 interface SubjectsHubProps {
@@ -68,6 +69,13 @@ export function SubjectsHub({
   onOpenContact,
 }: SubjectsHubProps) {
   const totalQuestionsAll = subjects.reduce((sum, s) => sum + s.totalQuestions, 0);
+  const totalSolvedAll = subjects.reduce((sum, subj) => {
+    const loaded = loadedSubjects[subj.id];
+    const st = loaded
+      ? computeSubjectStats(loaded.questions, persisted)
+      : computeSubjectStatsByPrefix(subj.id, subj.totalQuestions, persisted);
+    return sum + st.solved;
+  }, 0);
   const totalWrongGlobal = Object.values(persisted.wrongBank).filter(Boolean).length;
   const totalSavedGlobal = Object.values(persisted.saved).filter(Boolean).length;
 
@@ -116,6 +124,12 @@ export function SubjectsHub({
       {showNoticeBanner && (
         <LocalStorageBanner onDismiss={onDismissNotice} onExport={onExport} />
       )}
+
+      {/* Compact Exam Countdown & Daily Pace Banner */}
+      <ExamCountdownBanner
+        totalQuestions={totalQuestionsAll}
+        solvedQuestions={totalSolvedAll}
+      />
 
       {/* Quick Access Strip */}
       <section
