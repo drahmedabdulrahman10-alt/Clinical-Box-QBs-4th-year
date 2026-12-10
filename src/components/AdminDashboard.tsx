@@ -11,6 +11,8 @@ import {
   Database,
   Download,
   ExternalLink,
+  Eye,
+  EyeOff,
   FileSpreadsheet,
   Image as ImageIcon,
   Inbox,
@@ -73,6 +75,7 @@ export function AdminDashboard({
 }: AdminDashboardProps) {
   const [unlocked, setUnlocked] = useState<boolean>(() => isAdminUnlocked());
   const [passcodeInput, setPasscodeInput] = useState('');
+  const [showPasscode, setShowPasscode] = useState(false);
   const [passcodeError, setPasscodeError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
 
@@ -195,19 +198,33 @@ export function AdminDashboard({
               >
                 Admin Passcode
               </label>
-              <input
-                id="cb-admin-passcode"
-                type="password"
-                autoComplete="current-password"
-                autoFocus
-                value={passcodeInput}
-                onChange={(e) => {
-                  setPasscodeInput(e.target.value);
-                  if (passcodeError) setPasscodeError(null);
-                }}
-                placeholder="Enter admin passcode..."
-                className="h-10 w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 text-sm font-medium text-[var(--ink-strong)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue)] focus:bg-[var(--bg-surface)]"
-              />
+              <div className="relative">
+                <input
+                  id="cb-admin-passcode"
+                  type={showPasscode ? 'text' : 'password'}
+                  dir="ltr"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  autoFocus
+                  value={passcodeInput}
+                  onChange={(e) => {
+                    setPasscodeInput(e.target.value);
+                    if (passcodeError) setPasscodeError(null);
+                  }}
+                  placeholder="Enter admin passcode..."
+                  className="h-10 w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] pl-3.5 pr-10 text-sm font-medium text-[var(--ink-strong)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue)] focus:bg-[var(--bg-surface)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasscode((v) => !v)}
+                  aria-label={showPasscode ? 'Hide passcode' : 'Show passcode'}
+                  className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-strong)] cursor-pointer"
+                >
+                  {showPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
 
             {passcodeError && (

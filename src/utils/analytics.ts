@@ -23,20 +23,25 @@ import {
   getLectureDivisions,
 } from './qbankLogic.ts';
 
-const safeEnv: Record<string, string | undefined> =
-  typeof import.meta !== 'undefined' &&
-  (import.meta as unknown as { env?: Record<string, string | undefined> }).env
-    ? (import.meta as unknown as { env: Record<string, string | undefined> }).env
-    : {};
+function readViteEnv(getter: () => string | undefined): string {
+  try {
+    const val = getter();
+    return typeof val === 'string' ? val.trim() : '';
+  } catch {
+    return '';
+  }
+}
 
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 export const WEB3FORMS_ACCESS_KEY =
-  safeEnv.VITE_WEB3FORMS_ACCESS_KEY || '3026d0a8-431d-4cd2-923c-3c0d3e96d26a';
+  readViteEnv(() => import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) ||
+  '3026d0a8-431d-4cd2-923c-3c0d3e96d26a';
 
-export const ADMIN_PASSCODE = safeEnv.VITE_ADMIN_PASSCODE || 'CB2026';
+export const ADMIN_PASSCODE =
+  readViteEnv(() => import.meta.env.VITE_ADMIN_PASSCODE) || 'CB2026';
 
-export const SUPABASE_URL = (safeEnv.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
-export const SUPABASE_ANON_KEY = (safeEnv.VITE_SUPABASE_ANON_KEY || '').trim();
+export const SUPABASE_URL = readViteEnv(() => import.meta.env.VITE_SUPABASE_URL).replace(/\/+$/, '');
+export const SUPABASE_ANON_KEY = readViteEnv(() => import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 export const ADMIN_REPORTS_STORAGE_KEY = 'cb_admin_reports';
 export const ADMIN_ANALYTICS_STORAGE_KEY = 'cb_admin_analytics_v1';
@@ -77,8 +82,19 @@ export function setAdminUnlocked(unlocked: boolean): void {
   }
 }
 
-export function verifyAdminPasscode(input: string): boolean {
-  return input.trim() === ADMIN_PASSCODE;
+export function normalizePasscodeInput(raw: string): string {
+  return raw
+    .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .trim();
+}
+
+export function verifyAdminPasscode(input: string, expected: string = ADMIN_PASSCODE): boolean {
+  const cleanInput = normalizePasscodeInput(input);
+  const cleanExpected = normalizePasscodeInput(expected);
+  if (!cleanInput || !cleanExpected) return false;
+  return cleanInput === cleanExpected || cleanInput.toUpperCase() === cleanExpected.toUpperCase();
 }
 
 export function toLocalDateKey(timestamp: number): string {
