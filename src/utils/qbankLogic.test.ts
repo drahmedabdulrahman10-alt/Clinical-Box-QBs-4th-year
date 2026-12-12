@@ -1,10 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  applyMcqAnswer,
+  applyWrittenGrade,
   buildExamPool,
   cleanLectureNoteText,
   computeSubjectStats,
   computeSubjectStatsByPrefix,
+  countLectureProgress,
   DEFAULT_PERSISTED_STATE,
   evaluateMcqAnswer,
   filterQuestions,
@@ -18,6 +21,7 @@ import {
   gradeExamSession,
   mergePersistedStates,
   paginateItems,
+  resetLectureProgress,
   resolveValidLastSession,
   sanitizePersistedState,
   summarizeBackupCounts,
@@ -575,5 +579,118 @@ describe('Clinical Box QBank pure logic', () => {
       mode: 'exam',
       timestamp: 1700000000000,
     });
+  });
+
+  it('resetLectureProgress clears only target lecture answers & written mastery while preserving Wrong Bank, Saved, Notes, and other lectures/subjects', () => {
+    const initialState: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      theme: 'dark',
+      lastSubjectId: 'family_medicine',
+      lastLectureId: 'lec_1',
+      lastSession: {
+        subjectId: 'family_medicine',
+        lectureId: 'lec_1',
+        mode: 'study',
+        timestamp: 1700000000000,
+      },
+      // lec_1: fm_q_1 (mcq), fm_q_2 (written); lec_2: fm_q_3 (tf); other subject: psy_q_1
+      answers: { fm_q_1: 'b', fm_q_3: 'a', psy_q_1: 'c' },
+      writtenGrades: { fm_q_2: 'got_it', psy_q_2: 'need_review' },
+      writtenAnswers: { fm_q_2: 'My custom written model answer' },
+      wrongBank: { fm_q_1: true, fm_q_3: true, psy_q_2: true },
+      saved: { fm_q_1: true, fm_q_2: true, fm_q_3: true },
+      notes: { fm_q_1: 'High yield principle', fm_q_2: 'Remember 3 pillars', fm_q_3: 'Secondary prev' },
+      customKeys: { fm_q_1: 'a', fm_q_4: 'b' },
+    };
+
+    assert.equal(countLectureProgress(sampleQuestions, 'lec_1', initialState), 2);
+    assert.equal(countLectureProgress(sampleQuestions, 'lec_2', initialState), 1);
+
+    const afterReset = resetLectureProgress(initialState, sampleQuestions, 'lec_1');
+
+    // Target lecture (lec_1) MCQ answers & Written grades are cleared
+    assert.equal(afterReset.answers.fm_q_1, undefined);
+    assert.equal(afterReset.writtenGrades.fm_q_2, undefined);
+    assert.equal(countLectureProgress(sampleQuestions, 'lec_1', afterReset), 0);
+
+    // Other lecture (lec_2) and other subject (psy) answers & written grades remain untouched
+    assert.deepEqual(afterReset.answers, { fm_q_3: 'a', psy_q_1: 'c' });
+    assert.deepEqual(afterReset.writtenGrades, { psy_q_2: 'need_review' });
+    assert.equal(countLectureProgress(sampleQuestions, 'lec_2', afterReset), 1);
+
+    // Wrong Bank, Saved, Notes, custom writtenAnswers, customKeys, and session metadata remain untouched
+    assert.deepEqual(afterReset.wrongBank, initialState.wrongBank);
+    assert.deepEqual(afterReset.saved, initialState.saved);
+    assert.deepEqual(afterReset.notes, initialState.notes);
+    assert.deepEqual(afterReset.writtenAnswers, initialState.writtenAnswers);
+    assert.deepEqual(afterReset.customKeys, initialState.customKeys);
+    assert.deepEqual(afterReset.lastSession, initialState.lastSession);
+    assert.equal(afterReset.theme, 'dark');
+
+    // Subject stats reflect the reset immediately (solved drops from 3 to 1; wrong & saved stay unchanged)
+    const statsAfter = computeSubjectStats(sampleQuestions, afterReset);
+    assert.deepEqual(statsAfter, { solved: 1, wrong: 2, saved: 3, total: 4, pct: 25 });
+
+    // No-op when resetting a lecture with no recorded progress
+    assert.equal(resetLectureProgress(afterReset, sampleQuestions, 'lec_1'), afterReset);
+    assert.equal(resetLectureProgress(afterReset, sampleQuestions, 'nonexistent_lec'), afterReset);
+  });
+
+  it('synchronizes Wrong Bank transitions accurately when re-solving questions after resetting a lecture', () => {
+    const mcqCorrectInitially = sampleQuestions[0]; // fm_q_1, lec_1, answerKey 'a'
+    const writtenQ = sampleQuestions[1]; // fm_q_2, lec_1, written
+    const tfWrongInitially = sampleQuestions[2]; // fm_q_3, lec_2, answerKey 'A'
+
+    // Start with fm_q_1 answered correctly (not in wrongBank), fm_q_2 marked need_review (in wrongBank),
+    // and fm_q_3 answered wrong (in wrongBank).
+    let state: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      answers: { fm_q_1: 'a', fm_q_3: 'b' },
+      writtenGrades: { fm_q_2: 'need_review' },
+      wrongBank: { fm_q_2: true, fm_q_3: true },
+    };
+
+    // Reset both lectures — Wrong Bank entries must stay intact
+    state = resetLectureProgress(state, sampleQuestions, 'lec_1');
+    state = resetLectureProgress(state, sampleQuestions, 'lec_2');
+    assert.deepEqual(state.answers, {});
+    assert.deepEqual(state.writtenGrades, {});
+    assert.deepEqual(state.wrongBank, { fm_q_2: true, fm_q_3: true });
+
+    // Case (b): Previously in Wrong Bank -> answered WRONG again -> kept in Wrong Bank as-is (no duplicates)
+    const wrongAgain = applyMcqAnswer(state, tfWrongInitially, 'b');
+    assert.equal(wrongAgain.isCorrect, false);
+    state = wrongAgain.state;
+    assert.equal(state.wrongBank.fm_q_3, true);
+    assert.deepEqual(Object.keys(state.wrongBank).sort(), ['fm_q_2', 'fm_q_3']);
+
+    // Same for written flashcard: previously in Wrong Bank -> graded need_review again -> kept without duplicates
+    state = applyWrittenGrade(state, writtenQ.id, 'need_review');
+    assert.equal(state.wrongBank.fm_q_2, true);
+    assert.deepEqual(Object.keys(state.wrongBank).sort(), ['fm_q_2', 'fm_q_3']);
+
+    // Case (a): Previously in Wrong Bank -> answered CORRECTLY now -> automatically removed from Wrong Bank
+    const fixedMcq = applyMcqAnswer(state, tfWrongInitially, 'a');
+    assert.equal(fixedMcq.isCorrect, true);
+    state = fixedMcq.state;
+    assert.equal(state.wrongBank.fm_q_3, undefined);
+    assert.deepEqual(Object.keys(state.wrongBank), ['fm_q_2']);
+
+    // Same for written flashcard: previously in Wrong Bank -> graded got_it -> automatically removed
+    state = applyWrittenGrade(state, writtenQ.id, 'got_it');
+    assert.equal(state.wrongBank.fm_q_2, undefined);
+    assert.deepEqual(state.wrongBank, {});
+
+    // Case (c): Previously answered correctly (not in Wrong Bank) -> answered WRONG now -> added to Wrong Bank
+    const nowWrong = applyMcqAnswer(state, mcqCorrectInitially, 'b');
+    assert.equal(nowWrong.isCorrect, false);
+    state = nowWrong.state;
+    assert.equal(state.wrongBank.fm_q_1, true);
+    assert.deepEqual(state.wrongBank, { fm_q_1: true });
+
+    // Same for written flashcard: previously mastered (not in Wrong Bank) -> reset -> graded need_review -> added
+    state = resetLectureProgress(state, sampleQuestions, 'lec_1');
+    state = applyWrittenGrade(state, writtenQ.id, 'need_review');
+    assert.deepEqual(state.wrongBank, { fm_q_1: true, fm_q_2: true });
   });
 });

@@ -27,8 +27,11 @@ import {
   toggleAdminReportStatus,
 } from './utils/analytics.ts';
 import {
+  applyMcqAnswer,
+  applyWrittenGrade,
   buildExamPool,
   computeSubjectStats,
+  countLectureProgress,
   DEFAULT_PERSISTED_STATE,
   evaluateMcqAnswer,
   formatQuestionForCopy,
@@ -37,6 +40,7 @@ import {
   gradeExamSession,
   mergePersistedStates,
   normalizeKey,
+  resetLectureProgress,
   summarizeBackupCounts,
   validateImportedBackup,
 } from './utils/qbankLogic.ts';
@@ -488,24 +492,19 @@ export default function App() {
 
       let evaluated: boolean | null = null;
       setPersisted((prev) => {
-        const nextAnswers = { ...prev.answers, [questionId]: normOpt };
-        const nextWrong = { ...prev.wrongBank };
-
         if (found) {
-          const evalResult = evaluateMcqAnswer(found, normOpt, prev.customKeys);
-          evaluated = evalResult;
-          if (evalResult === false) {
-            nextWrong[questionId] = true;
-          } else if (evalResult === true) {
-            delete nextWrong[questionId];
-          }
+          const { state: answeredState, isCorrect } = applyMcqAnswer(prev, found, normOpt);
+          evaluated = isCorrect;
+          return {
+            ...answeredState,
+            ...buildSessionPatch(prev, questionId, 'study'),
+          };
         }
 
         return {
           ...prev,
           ...buildSessionPatch(prev, questionId, 'study'),
-          answers: nextAnswers,
-          wrongBank: nextWrong,
+          answers: { ...prev.answers, [questionId]: normOpt },
         };
       });
 
@@ -540,21 +539,10 @@ export default function App() {
   const handleGradeWritten = useCallback(
     (questionId: string, grade: WrittenGrade) => {
       const ctx = findQuestionContext(questionId);
-      setPersisted((prev) => {
-        const nextGrades = { ...prev.writtenGrades, [questionId]: grade };
-        const nextWrong = { ...prev.wrongBank };
-        if (grade === 'need_review') {
-          nextWrong[questionId] = true;
-        } else {
-          delete nextWrong[questionId];
-        }
-        return {
-          ...prev,
-          ...buildSessionPatch(prev, questionId, 'study'),
-          writtenGrades: nextGrades,
-          wrongBank: nextWrong,
-        };
-      });
+      setPersisted((prev) => ({
+        ...applyWrittenGrade(prev, questionId, grade),
+        ...buildSessionPatch(prev, questionId, 'study'),
+      }));
       if (ctx) {
         recordQuestionAnswered({
           questionId,
@@ -977,6 +965,21 @@ export default function App() {
     setResetDialogOpen(false);
   }, [scope, currentSubjectData, showToast]);
 
+  // Per-lecture reset (clears ONLY MCQ/TF answers & Written mastery for that lecture)
+  const handleResetLecture = useCallback(
+    (lectureId: string) => {
+      if (scope?.kind !== 'subject' || !currentSubjectData) return;
+      const lec = currentSubjectData.lectures.find((l) => l.id === lectureId);
+      const resetCount = countLectureProgress(currentSubjectData.questions, lectureId, persisted);
+      setPersisted((prev) => resetLectureProgress(prev, currentSubjectData.questions, lectureId));
+      const label = lec ? `${lec.code} ${lec.shortTitle}` : 'lecture';
+      showToast(
+        `Reset ${resetCount} ${resetCount === 1 ? 'question' : 'questions'} in ${label} (Wrong Bank, Saved & Notes kept)`
+      );
+    },
+    [scope, currentSubjectData, persisted, showToast]
+  );
+
   const handleOpenContact = useCallback((category: ReportCategory = 'General Message') => {
     setContactQuestionCtx(null);
     setContactInitialCategory(category);
@@ -1173,6 +1176,7 @@ export default function App() {
           onExport={handleExport}
           onTriggerImport={() => fileInputRef.current?.click()}
           onRequestResetProgress={() => setResetDialogOpen(true)}
+          onResetLecture={handleResetLecture}
           onReportIssue={handleReportIssue}
           onLogoClick={handleLogoClick}
         />

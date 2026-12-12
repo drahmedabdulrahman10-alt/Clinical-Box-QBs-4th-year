@@ -198,6 +198,136 @@ export function evaluateMcqAnswer(
 }
 
 /**
+ * Applies a student's MCQ/T&F answer to persisted state and synchronizes Wrong Bank:
+ * - Correct answer: automatically removes the question from Wrong Bank if present.
+ * - Wrong answer: adds/keeps the question in Wrong Bank without duplicates.
+ * - Unkeyed question (evaluation === null): records answer without modifying Wrong Bank.
+ */
+export function applyMcqAnswer(
+  state: PersistedState,
+  question: Pick<Question, 'id' | 'type' | 'answerKey'>,
+  selectedKey: string
+): { state: PersistedState; isCorrect: boolean | null } {
+  const normOpt = normalizeKey(selectedKey);
+  if (!normOpt) {
+    return { state, isCorrect: null };
+  }
+
+  const nextAnswers = { ...state.answers, [question.id]: normOpt };
+  const nextWrong = { ...state.wrongBank };
+  const isCorrect = evaluateMcqAnswer(question, normOpt, state.customKeys);
+
+  if (isCorrect === false) {
+    nextWrong[question.id] = true;
+  } else if (isCorrect === true) {
+    delete nextWrong[question.id];
+  }
+
+  return {
+    state: {
+      ...state,
+      answers: nextAnswers,
+      wrongBank: nextWrong,
+    },
+    isCorrect,
+  };
+}
+
+/**
+ * Applies a student's Written flashcard self-grade to persisted state and synchronizes Wrong Bank:
+ * - 'got_it': automatically removes the question from Wrong Bank if present.
+ * - 'need_review': adds/keeps the question in Wrong Bank without duplicates.
+ */
+export function applyWrittenGrade(
+  state: PersistedState,
+  questionId: string,
+  grade: WrittenGrade
+): PersistedState {
+  const nextGrades = { ...state.writtenGrades, [questionId]: grade };
+  const nextWrong = { ...state.wrongBank };
+  if (grade === 'need_review') {
+    nextWrong[questionId] = true;
+  } else {
+    delete nextWrong[questionId];
+  }
+
+  return {
+    ...state,
+    writtenGrades: nextGrades,
+    wrongBank: nextWrong,
+  };
+}
+
+/**
+ * Counts how many questions belonging to a specific lecture have recorded progress
+ * (an answered MCQ/T&F question or a studied/mastered Written flashcard).
+ */
+export function countLectureProgress(
+  questions: Pick<Question, 'id' | 'lectureId' | 'type'>[],
+  lectureId: string,
+  state: Pick<PersistedState, 'answers' | 'writtenGrades'>
+): number {
+  let count = 0;
+  for (const q of questions) {
+    if (q.lectureId === lectureId && isQuestionSolved(q, state)) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+/**
+ * Clears ONLY MCQ/T&F answers and Written flashcard mastery/progress for questions
+ * belonging to `lectureId`. Preserves Wrong Bank, Starred/Saved bookmarks, personal Notes,
+ * custom model answers, custom keys, and all other lectures/subjects untouched.
+ */
+export function resetLectureProgress(
+  state: PersistedState,
+  questions: Pick<Question, 'id' | 'lectureId'>[],
+  lectureId: string
+): PersistedState {
+  const lectureQuestionIds = new Set<string>();
+  for (const q of questions) {
+    if (q.lectureId === lectureId) {
+      lectureQuestionIds.add(q.id);
+    }
+  }
+
+  if (lectureQuestionIds.size === 0) {
+    return state;
+  }
+
+  let changed = false;
+  const nextAnswers: Record<string, string> = {};
+  for (const [qId, val] of Object.entries(state.answers)) {
+    if (lectureQuestionIds.has(qId)) {
+      changed = true;
+    } else {
+      nextAnswers[qId] = val;
+    }
+  }
+
+  const nextWrittenGrades: Record<string, WrittenGrade> = {};
+  for (const [qId, val] of Object.entries(state.writtenGrades)) {
+    if (lectureQuestionIds.has(qId)) {
+      changed = true;
+    } else {
+      nextWrittenGrades[qId] = val;
+    }
+  }
+
+  if (!changed) {
+    return state;
+  }
+
+  return {
+    ...state,
+    answers: nextAnswers,
+    writtenGrades: nextWrittenGrades,
+  };
+}
+
+/**
  * Computes subject-level counts (solved, wrong, saved) from a list of questions and persisted state.
  */
 export function computeSubjectStats(

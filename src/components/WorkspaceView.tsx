@@ -12,6 +12,7 @@ import {
   Layers,
   LayoutList,
   Menu,
+  RotateCcw,
   Search,
   Shuffle,
   Star,
@@ -32,6 +33,7 @@ import type {
 } from '../types/qbank.ts';
 import {
   cleanLectureNoteText,
+  countLectureProgress,
   filterQuestions,
   getLectureDivisions,
   getUniqueSections,
@@ -39,6 +41,7 @@ import {
   shuffleArray,
 } from '../utils/qbankLogic.ts';
 import { ClinicalBoxLogo } from './ClinicalBoxLogo.tsx';
+import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { ExamBanner } from './ExamBanner.tsx';
 import { FlashcardDeckView } from './FlashcardDeckView.tsx';
 import { PaginationBar } from './PaginationBar.tsx';
@@ -90,6 +93,7 @@ interface WorkspaceViewProps {
   onExport: () => void;
   onTriggerImport: () => void;
   onRequestResetProgress: () => void;
+  onResetLecture: (lectureId: string) => void;
   onReportIssue?: (q: Question) => void;
   onLogoClick?: () => void;
 }
@@ -142,6 +146,7 @@ export function WorkspaceView({
   onExport,
   onTriggerImport,
   onRequestResetProgress,
+  onResetLecture,
   onReportIssue,
   onLogoClick,
 }: WorkspaceViewProps) {
@@ -154,6 +159,7 @@ export function WorkspaceView({
   const [allAnswersRevealed, setAllAnswersRevealed] = useState(false);
   const [deckView, setDeckView] = useState(false);
   const [notesExpanded, setNotesExpanded] = useState(false);
+  const [resetLectureDialogOpen, setResetLectureDialogOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const isExamMode = Boolean(examSession);
@@ -236,9 +242,10 @@ export function WorkspaceView({
     reviewQuestionIds,
   ]);
 
-  // Reset long-notes collapse state when switching lectures
+  // Reset long-notes collapse state and lecture reset dialog when switching lectures
   useEffect(() => {
     setNotesExpanded(false);
+    setResetLectureDialogOpen(false);
   }, [filter.lectureId, scope]);
 
   // Turn off Deck View if there are no written questions or entering exam mode
@@ -326,6 +333,8 @@ export function WorkspaceView({
           target.tagName === 'SELECT' ||
           target.isContentEditable);
 
+      if (resetLectureDialogOpen) return;
+
       if (e.key === '/' && !inInput && !isExamMode) {
         e.preventDefault();
         searchInputRef.current?.focus();
@@ -374,6 +383,7 @@ export function WorkspaceView({
   }, [
     isExamMode,
     deckView,
+    resetLectureDialogOpen,
     visibleQuestions,
     focusedQuestionId,
     toggleFlipSingle,
@@ -397,6 +407,35 @@ export function WorkspaceView({
     if (!activeLecture) return 0;
     return allQuestions.filter((q) => q.lectureId === activeLecture.id).length;
   }, [activeLecture, allQuestions]);
+
+  const activeLectureProgressCount = useMemo(() => {
+    if (!activeLecture) return 0;
+    return countLectureProgress(allQuestions, activeLecture.id, persisted);
+  }, [activeLecture, allQuestions, persisted]);
+
+  const handleConfirmResetLecture = () => {
+    if (!activeLecture) return;
+    const lectureQIds = new Set(
+      allQuestions.filter((q) => q.lectureId === activeLecture.id).map((q) => q.id)
+    );
+    setRevealedMap((prev) => {
+      const next: Record<string, boolean> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (!lectureQIds.has(k)) next[k] = v;
+      }
+      return next;
+    });
+    setFlippedMap((prev) => {
+      const next: Record<string, boolean> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (!lectureQIds.has(k)) next[k] = v;
+      }
+      return next;
+    });
+    setAllAnswersRevealed(false);
+    setResetLectureDialogOpen(false);
+    onResetLecture(activeLecture.id);
+  };
 
   const isNotesOnlyLecture = Boolean(
     activeLecture && activeLectureNotes.length > 0 && activeLectureTotalQuestions === 0
@@ -734,6 +773,21 @@ export function WorkspaceView({
                   <FilterX className="h-3.5 w-3.5" />
                   <span>Reset Filters</span>
                 </button>
+
+                {activeLecture && !reviewQuestionIds && activeLectureProgressCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setResetLectureDialogOpen(true)}
+                    className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--crimson)]/35 bg-[var(--crimson-soft)] px-2.5 text-xs font-semibold text-[var(--crimson)] transition-colors hover:bg-[var(--crimson)] hover:text-white cursor-pointer"
+                    title={`Reset ${activeLectureProgressCount} answered/studied ${
+                      activeLectureProgressCount === 1 ? 'question' : 'questions'
+                    } in this lecture (Wrong Bank, Saved, and Notes will NOT be deleted)`}
+                    aria-label={`Reset Lecture ${activeLecture.code} ${activeLecture.shortTitle} (${activeLectureProgressCount} answered)`}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Reset Lecture</span>
+                  </button>
+                )}
               </div>
             </div>
           </section>
@@ -1039,6 +1093,20 @@ export function WorkspaceView({
           <span>{isGlobalView ? 'Subjects' : 'Lectures'}</span>
         </button>
       </nav>
+
+      {/* Safe Confirmation Dialog for Per-Lecture Reset */}
+      {activeLecture && (
+        <ConfirmDialog
+          isOpen={resetLectureDialogOpen}
+          title={`Reset ${activeLecture.code} ${activeLecture.shortTitle}?`}
+          description={`This will reset ${activeLectureProgressCount} answered/studied ${
+            activeLectureProgressCount === 1 ? 'question' : 'questions'
+          } in this lecture so you can redo it from scratch. Your Wrong Bank entries, Starred/Saved bookmarks, and personal Notes will NOT be deleted.`}
+          confirmLabel="Reset Lecture"
+          onConfirm={handleConfirmResetLecture}
+          onCancel={() => setResetLectureDialogOpen(false)}
+        />
+      )}
     </div>
   );
 }
