@@ -1,10 +1,14 @@
-import { ArrowLeft, Eye, RotateCcw, XCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, CheckCircle2, Eye, PlusCircle, RotateCcw, XCircle } from 'lucide-react';
 import type { ExamResultSummary } from '../types/qbank.ts';
-import { formatTimer } from '../utils/qbankLogic.ts';
+import { formatTimer, GLOBAL_WRONG_EXAM_ID } from '../utils/qbankLogic.ts';
 
 interface ExamResultsProps {
   result: ExamResultSummary;
   onReviewWrong: () => void;
+  onReviewWrongAndSkipped: () => void;
+  onReviewSkipped: () => void;
+  onAddSkippedToWrongBank: () => void;
   onReviewAll: () => void;
   onRetake: () => void;
   onBackToStudy: () => void;
@@ -13,10 +17,20 @@ interface ExamResultsProps {
 export function ExamResults({
   result,
   onReviewWrong,
+  onReviewWrongAndSkipped,
+  onReviewSkipped,
+  onAddSkippedToWrongBank,
   onReviewAll,
   onRetake,
   onBackToStudy,
 }: ExamResultsProps) {
+  const [skippedAdded, setSkippedAdded] = useState(false);
+
+  useEffect(() => {
+    setSkippedAdded(false);
+  }, [result]);
+
+  const isGlobalWrongQuiz = result.subjectId === GLOBAL_WRONG_EXAM_ID;
   const radius = 48;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference * (1 - result.accuracy / 100);
@@ -33,10 +47,10 @@ export function ExamResults({
       <div className="rounded-[18px] border border-[var(--border)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)] sm:p-7">
         <div className="mb-5">
           <div className="text-[11px] font-bold uppercase tracking-[0.5px] text-[var(--blue)]">
-            {result.subjectName} · Completed Exam
+            {result.subjectName} · {isGlobalWrongQuiz ? 'Completed Mistakes Quiz' : 'Completed Exam'}
           </div>
           <h1 className="mt-1 text-2xl font-bold tracking-[-0.5px] text-[var(--ink-strong)]">
-            Exam Performance Summary
+            {isGlobalWrongQuiz ? 'Mistakes Quiz Summary' : 'Exam Performance Summary'}
           </h1>
         </div>
 
@@ -163,6 +177,57 @@ export function ExamResults({
             </button>
           )}
 
+          {result.wrongQuestionIds.length > 0 && result.skippedQuestionIds.length > 0 && (
+            <button
+              type="button"
+              onClick={onReviewWrongAndSkipped}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[var(--crimson)]/40 bg-[var(--crimson-soft)] px-4 text-xs font-semibold text-[var(--crimson)] transition-colors hover:bg-[var(--crimson)] hover:text-white cursor-pointer"
+            >
+              <XCircle className="h-4 w-4" />
+              Review Wrong &amp; Skipped ({result.wrongQuestionIds.length + result.skippedQuestionIds.length})
+            </button>
+          )}
+
+          {result.wrongQuestionIds.length === 0 && result.skippedQuestionIds.length > 0 && (
+            <button
+              type="button"
+              onClick={onReviewSkipped}
+              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[var(--amber)]/50 bg-[var(--amber-soft)] px-4 text-xs font-semibold text-[#92400E] transition-colors hover:bg-[var(--amber)] hover:text-white dark:text-[var(--amber)] dark:hover:text-white cursor-pointer"
+            >
+              <Eye className="h-4 w-4" />
+              Review Skipped ({result.skippedQuestionIds.length})
+            </button>
+          )}
+
+          {result.skipped > 0 && (
+            <button
+              type="button"
+              disabled={skippedAdded}
+              onClick={() => {
+                if (skippedAdded) return;
+                onAddSkippedToWrongBank();
+                setSkippedAdded(true);
+              }}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-[10px] border px-4 text-xs font-semibold transition-colors ${
+                skippedAdded
+                  ? 'border-[var(--emerald)]/40 bg-[var(--emerald-soft)] text-[var(--emerald)] cursor-default'
+                  : 'border-[var(--amber)]/50 bg-[var(--amber-soft)] text-[#92400E] hover:bg-[var(--amber)] hover:text-white dark:text-[var(--amber)] dark:hover:text-white cursor-pointer'
+              }`}
+            >
+              {skippedAdded ? (
+                <>
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>Added to Wrong Bank ✓</span>
+                </>
+              ) : (
+                <>
+                  <PlusCircle className="h-4 w-4" />
+                  <span>Add Skipped ({result.skipped}) to Wrong Bank</span>
+                </>
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onReviewAll}
@@ -178,7 +243,7 @@ export function ExamResults({
             className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            New Exam
+            {isGlobalWrongQuiz ? 'New Mistakes Quiz' : 'New Exam'}
           </button>
 
           <button
@@ -187,7 +252,7 @@ export function ExamResults({
             className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Study Mode
+            {isGlobalWrongQuiz ? 'Back to Wrong Bank' : 'Back to Study Mode'}
           </button>
         </div>
       </div>

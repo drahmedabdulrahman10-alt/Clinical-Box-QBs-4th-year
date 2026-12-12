@@ -14,11 +14,13 @@ interface FlashcardDeckViewProps {
   showSubjectBadge?: boolean;
   persisted: PersistedState;
   flippedMap: Record<string, boolean>;
+  pinnedMasteredIds?: ReadonlySet<string>;
   onToggleFlip: (questionId: string) => void;
   onGrade: (questionId: string, grade: WrittenGrade) => void;
   onChangeModelAnswer: (questionId: string, value: string) => void;
   onToggleSave: (questionId: string) => void;
   onMarkMastered: (questionId: string) => void;
+  onUndoMastered?: (questionId: string) => void;
   onChangeNote: (questionId: string, value: string) => void;
   onCopySingle: (question: Question) => void;
   onReportIssue?: (question: Question) => void;
@@ -31,11 +33,13 @@ export function FlashcardDeckView({
   showSubjectBadge = false,
   persisted,
   flippedMap,
+  pinnedMasteredIds,
   onToggleFlip,
   onGrade,
   onChangeModelAnswer,
   onToggleSave,
   onMarkMastered,
+  onUndoMastered,
   onChangeNote,
   onCopySingle,
   onReportIssue,
@@ -159,6 +163,8 @@ export function FlashcardDeckView({
         userModelAnswer={persisted.writtenAnswers[current.id] || ''}
         isSaved={Boolean(persisted.saved[current.id])}
         isInWrongBank={Boolean(persisted.wrongBank[current.id])}
+        isPinnedMastered={Boolean(pinnedMasteredIds?.has(current.id))}
+        missedCount={persisted.wrongMeta?.[current.id]?.count ?? 0}
         note={persisted.notes[current.id] || ''}
         onGrade={(qId, g) => {
           onGrade(qId, g);
@@ -166,6 +172,7 @@ export function FlashcardDeckView({
         onChangeModelAnswer={onChangeModelAnswer}
         onToggleSave={onToggleSave}
         onMarkMastered={onMarkMastered}
+        onUndoMastered={onUndoMastered}
         onChangeNote={onChangeNote}
         onCopySingle={onCopySingle}
         onReportIssue={onReportIssue}

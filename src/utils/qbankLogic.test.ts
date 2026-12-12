@@ -1,10 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  addQuestionsToWrongBank,
+  applyExamResultsToState,
   applyMcqAnswer,
   applyWrittenGrade,
   buildExamPool,
   cleanLectureNoteText,
+  clearSavedQuestions,
+  clearWrongBank,
+  computeExamPoolCounts,
   computeSubjectStats,
   computeSubjectStatsByPrefix,
   countLectureProgress,
@@ -19,15 +24,17 @@ import {
   getLectureDivisions,
   getUniqueSections,
   gradeExamSession,
+  markQuestionMastered,
   mergePersistedStates,
   paginateItems,
   resetLectureProgress,
   resolveValidLastSession,
   sanitizePersistedState,
+  sortWrongQuestions,
   summarizeBackupCounts,
   validateImportedBackup,
 } from './qbankLogic.ts';
-import type { FilterState, Lecture, PersistedState, Question } from '../types/qbank.ts';
+import type { EnrichedQuestion, FilterState, Lecture, PersistedState, Question } from '../types/qbank.ts';
 
 const sampleLectures: Lecture[] = [
   {
@@ -692,5 +699,469 @@ describe('Clinical Box QBank pure logic', () => {
     state = resetLectureProgress(state, sampleQuestions, 'lec_1');
     state = applyWrittenGrade(state, writtenQ.id, 'need_review');
     assert.deepEqual(state.wrongBank, { fm_q_1: true, fm_q_2: true });
+  });
+
+  it('clearWrongBank and clearSavedQuestions clear scoped flags without touching answers, writtenGrades, notes, or customKeys', () => {
+    const richState: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      theme: 'dark',
+      answers: { fm_q_1: 'b', im_q_2: 'c', peds_q_1: 'a' },
+      writtenGrades: { fm_q_2: 'need_review', im_q_9: 'got_it' },
+      writtenAnswers: { fm_q_2: 'My custom answer' },
+      wrongBank: { fm_q_1: true, fm_q_2: true, im_q_2: true, peds_q_5: true },
+      saved: { fm_q_1: true, im_q_2: true, psy_q_1: true },
+      notes: { fm_q_1: 'Keep note', im_q_2: 'Keep IM note' },
+      customKeys: { fm_q_4: 'b' },
+    };
+
+    // Single-subject Wrong Bank clear (Internal Medicine)
+    const clearedIm = clearWrongBank(richState, 'internal_medicine', ['im_q_1', 'im_q_2']);
+    assert.equal(clearedIm.clearedCount, 1);
+    assert.deepEqual(clearedIm.state.wrongBank, { fm_q_1: true, fm_q_2: true, peds_q_5: true });
+    assert.deepEqual(clearedIm.state.answers, richState.answers);
+    assert.deepEqual(clearedIm.state.writtenGrades, richState.writtenGrades);
+    assert.deepEqual(clearedIm.state.writtenAnswers, richState.writtenAnswers);
+    assert.deepEqual(clearedIm.state.saved, richState.saved);
+    assert.deepEqual(clearedIm.state.notes, richState.notes);
+    assert.deepEqual(clearedIm.state.customKeys, richState.customKeys);
+
+    // Prefix fallback when subject question IDs are not passed
+    const clearedPeds = clearWrongBank(clearedIm.state, 'pediatrics');
+    assert.equal(clearedPeds.clearedCount, 1);
+    assert.deepEqual(clearedPeds.state.wrongBank, { fm_q_1: true, fm_q_2: true });
+
+    // All-subjects Wrong Bank clear
+    const clearedAllWrong = clearWrongBank(richState, 'all');
+    assert.equal(clearedAllWrong.clearedCount, 4);
+    assert.deepEqual(clearedAllWrong.state.wrongBank, {});
+    assert.deepEqual(clearedAllWrong.state.answers, richState.answers);
+    assert.deepEqual(clearedAllWrong.state.saved, richState.saved);
+    assert.deepEqual(clearedAllWrong.state.notes, richState.notes);
+
+    // No-op when clearing an already-empty scope
+    const noOp = clearWrongBank(clearedAllWrong.state, 'all');
+    assert.equal(noOp.clearedCount, 0);
+    assert.equal(noOp.state, clearedAllWrong.state);
+
+    // Scoped Saved Questions clear
+    const clearedSavedFm = clearSavedQuestions(richState, 'family_medicine');
+    assert.equal(clearedSavedFm.clearedCount, 1);
+    assert.deepEqual(clearedSavedFm.state.saved, { im_q_2: true, psy_q_1: true });
+    assert.deepEqual(clearedSavedFm.state.wrongBank, richState.wrongBank);
+    assert.deepEqual(clearedSavedFm.state.answers, richState.answers);
+    assert.deepEqual(clearedSavedFm.state.notes, richState.notes);
+  });
+
+  it('markQuestionMastered clears old wrong MCQ answer while grading Written flashcards got_it', () => {
+    const base: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      answers: { fm_q_1: 'b', fm_q_3: 'a' },
+      writtenGrades: { fm_q_2: 'need_review' },
+      wrongBank: { fm_q_1: true, fm_q_2: true },
+    };
+
+    const afterMcq = markQuestionMastered(base, 'fm_q_1', 'mcq');
+    assert.equal(afterMcq.wrongBank.fm_q_1, undefined);
+    assert.equal(afterMcq.answers.fm_q_1, undefined);
+    assert.equal(afterMcq.answers.fm_q_3, 'a');
+    assert.equal(afterMcq.wrongBank.fm_q_2, true);
+
+    const afterWritten = markQuestionMastered(afterMcq, 'fm_q_2', 'written');
+    assert.equal(afterWritten.wrongBank.fm_q_2, undefined);
+    assert.equal(afterWritten.writtenGrades.fm_q_2, 'got_it');
+  });
+
+  it('filterQuestions matches enriched lecture/subject/division metadata and respects pinnedWrongIds', () => {
+    const enrichedQuestions: EnrichedQuestion[] = [
+      {
+        ...sampleQuestions[0],
+        id: 'im_q_10',
+        lectureId: 'im_lec_4',
+        stem: 'First-line oral agent for T2DM',
+        subjectId: 'internal_medicine',
+        subjectCode: 'IM',
+        subjectShortName: 'IM',
+        subjectName: 'Internal Medicine',
+        lectureCode: 'L4',
+        lectureTitle: 'Management of DM',
+        lectureFullTitle: 'Lecture 4: Management of DM',
+        divisionTitle: 'Endocrine & Rheumatology',
+      },
+      {
+        ...sampleQuestions[2],
+        id: 'obg_q_20',
+        lectureId: 'obg_lec_2',
+        stem: 'Placenta previa painless bleeding',
+        subjectId: 'obgyn',
+        subjectCode: 'OBG',
+        subjectShortName: 'OBG',
+        subjectName: 'Obstetrics & Gynecology',
+        lectureCode: 'OBS 2',
+        lectureTitle: 'Antepartum Hemorrhage',
+        lectureFullTitle: 'OBS 2: Antepartum Hemorrhage',
+        divisionTitle: 'Obstetrics',
+      },
+    ];
+
+    const state: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      wrongBank: { obg_q_20: true },
+    };
+
+    const baseFilter: FilterState = {
+      division: 'all',
+      lectureId: 'all',
+      section: 'all',
+      status: 'all',
+      search: '',
+      shuffledIds: null,
+    };
+
+    assert.deepEqual(
+      filterQuestions(enrichedQuestions, { ...baseFilter, search: 'management of dm' }, state).map((q) => q.id),
+      ['im_q_10']
+    );
+    assert.deepEqual(
+      filterQuestions(enrichedQuestions, { ...baseFilter, search: 'obs 2' }, state).map((q) => q.id),
+      ['obg_q_20']
+    );
+    assert.deepEqual(
+      filterQuestions(enrichedQuestions, { ...baseFilter, search: 'internal medicine' }, state).map((q) => q.id),
+      ['im_q_10']
+    );
+    assert.deepEqual(
+      filterQuestions(enrichedQuestions, { ...baseFilter, search: 'endocrine' }, state).map((q) => q.id),
+      ['im_q_10']
+    );
+
+    // Keeps pinned mastered questions visible when status === 'wrong'
+    assert.deepEqual(
+      filterQuestions(
+        enrichedQuestions,
+        { ...baseFilter, status: 'wrong' },
+        state,
+        undefined,
+        new Set(['im_q_10'])
+      ).map((q) => q.id),
+      ['im_q_10', 'obg_q_20']
+    );
+  });
+
+  it('gradeExamSession exposes skippedQuestionIds and addQuestionsToWrongBank adds without duplicates', () => {
+    const summary = gradeExamSession(
+      'family_medicine',
+      'Family Medicine',
+      sampleQuestions,
+      sampleLectures,
+      { fm_q_1: 'b' }, // fm_q_1 wrong; fm_q_3 (tf) & fm_q_4 (mcq) skipped
+      {}, // fm_q_2 (written) skipped
+      {},
+      90
+    );
+
+    assert.equal(summary.wrong, 1);
+    assert.equal(summary.skipped, 3);
+    assert.deepEqual(summary.wrongQuestionIds, ['fm_q_1']);
+    assert.deepEqual(summary.skippedQuestionIds, ['fm_q_2', 'fm_q_3', 'fm_q_4']);
+
+    const initialState: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      wrongBank: { fm_q_1: true, fm_q_3: true },
+    };
+
+    const rescued = addQuestionsToWrongBank(initialState, summary.skippedQuestionIds);
+    assert.equal(rescued.addedCount, 2); // fm_q_3 already existed, fm_q_2 & fm_q_4 added
+    assert.deepEqual(Object.keys(rescued.state.wrongBank).sort(), [
+      'fm_q_1',
+      'fm_q_2',
+      'fm_q_3',
+      'fm_q_4',
+    ]);
+
+    const secondPass = addQuestionsToWrongBank(rescued.state, summary.skippedQuestionIds);
+    assert.equal(secondPass.addedCount, 0);
+    assert.equal(secondPass.state, rescued.state);
+  });
+
+  it('computes live Exam Question Pool counts and filters buildExamPool accordingly', () => {
+    const state: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      answers: { fm_q_1: 'b', fm_q_3: 'a' },
+      wrongBank: { fm_q_1: true },
+      saved: { fm_q_2: true, fm_q_4: true },
+    };
+
+    const allWithWritten = computeExamPoolCounts(
+      sampleQuestions,
+      { lectureIds: ['lec_1', 'lec_2'], section: 'all', includeWritten: true },
+      state
+    );
+    assert.deepEqual(allWithWritten, {
+      all: 4,
+      wrong: 1,
+      unanswered: 2,
+      saved: 2,
+    });
+
+    const mcqOnly = computeExamPoolCounts(
+      sampleQuestions,
+      { lectureIds: ['lec_1', 'lec_2'], section: 'all', includeWritten: false },
+      state
+    );
+    assert.deepEqual(mcqOnly, {
+      all: 3,
+      wrong: 1,
+      unanswered: 1,
+      saved: 1,
+    });
+
+    const noneSelected = computeExamPoolCounts(
+      sampleQuestions,
+      { lectureIds: [], section: 'all', includeWritten: true },
+      state
+    );
+    assert.deepEqual(noneSelected, { all: 0, wrong: 0, unanswered: 0, saved: 0 });
+
+    const baseExamConfig = {
+      lectureIds: ['lec_1', 'lec_2'],
+      questionCount: 'all' as const,
+      section: 'all',
+      includeWritten: false,
+      timed: false,
+      durationMinutes: 20,
+      shuffle: false,
+    };
+
+    assert.deepEqual(
+      buildExamPool(sampleQuestions, { ...baseExamConfig, questionPool: 'all' }, state).map(
+        (q) => q.id
+      ),
+      ['fm_q_1', 'fm_q_3', 'fm_q_4']
+    );
+    assert.deepEqual(
+      buildExamPool(sampleQuestions, { ...baseExamConfig, questionPool: 'wrong' }, state).map(
+        (q) => q.id
+      ),
+      ['fm_q_1']
+    );
+    assert.deepEqual(
+      buildExamPool(
+        sampleQuestions,
+        { ...baseExamConfig, questionPool: 'unanswered', includeWritten: true },
+        state
+      ).map((q) => q.id),
+      ['fm_q_2', 'fm_q_4']
+    );
+    assert.deepEqual(
+      buildExamPool(
+        sampleQuestions,
+        { ...baseExamConfig, questionPool: 'saved', includeWritten: true },
+        state
+      ).map((q) => q.id),
+      ['fm_q_2', 'fm_q_4']
+    );
+  });
+
+  it('tracks wrongMeta frequency/recency across Study, Blind Retry, Mastery/Relapse, Exam, and clearWrongBank', () => {
+    const q1 = sampleQuestions[0];
+    const q2 = sampleQuestions[1];
+    const q3 = sampleQuestions[2];
+
+    // 1. Initial wrong pick sets count = 1 + lastWrongKey
+    const s1 = applyMcqAnswer(DEFAULT_PERSISTED_STATE, q1, 'b', { now: 1000 });
+    assert.equal(s1.isCorrect, false);
+    assert.equal(s1.state.wrongBank.fm_q_1, true);
+    assert.deepEqual(s1.state.wrongMeta?.fm_q_1, {
+      count: 1,
+      lastWrongAt: 1000,
+      lastWrongKey: 'b',
+    });
+
+    // 2. Clicking the exact same wrong option without Blind Retry fresh flag avoids double-counting
+    const s2 = applyMcqAnswer(s1.state, q1, 'b', { now: 1500 });
+    assert.deepEqual(s2.state.wrongMeta?.fm_q_1, {
+      count: 1,
+      lastWrongAt: 1000,
+      lastWrongKey: 'b',
+    });
+
+    // 3. Blind Retry fresh attempt with same key still increments miss count
+    const s3 = applyMcqAnswer(s2.state, q1, 'b', {
+      now: 2000,
+      isFreshRetryAttempt: true,
+    });
+    assert.deepEqual(s3.state.wrongMeta?.fm_q_1, {
+      count: 2,
+      lastWrongAt: 2000,
+      lastWrongKey: 'b',
+    });
+
+    // 4. Mastering removes from wrongBank while retaining wrongMeta history
+    const s4 = markQuestionMastered(s3.state, 'fm_q_1', 'mcq');
+    assert.equal(s4.wrongBank.fm_q_1, undefined);
+    assert.equal(s4.answers.fm_q_1, undefined);
+    assert.equal(s4.wrongMeta?.fm_q_1.count, 2);
+
+    // 5. Missing again increments historical count (relapse => x3)
+    const s5 = applyMcqAnswer(s4, q1, 'b', { now: 3000 });
+    assert.equal(s5.state.wrongBank.fm_q_1, true);
+    assert.equal(s5.state.wrongMeta?.fm_q_1.count, 3);
+
+    // 6. Written flashcards increment on need_review (and respect allowRepeatIncrement)
+    const w1 = applyWrittenGrade(s5.state, q2.id, 'need_review', { now: 3100 });
+    assert.equal(w1.wrongBank.fm_q_2, true);
+    assert.equal(w1.wrongMeta?.fm_q_2.count, 1);
+    const w2 = applyWrittenGrade(w1, q2.id, 'need_review', { now: 3200 });
+    assert.equal(w2.wrongMeta?.fm_q_2.count, 1);
+    const w3 = applyWrittenGrade(w2, q2.id, 'need_review', {
+      now: 3300,
+      allowRepeatIncrement: true,
+    });
+    assert.equal(w3.wrongMeta?.fm_q_2.count, 2);
+
+    // 7. Exam/Mistakes Quiz submission clears mastered cards & increments wrong ones
+    const afterExam = applyExamResultsToState(
+      {
+        ...w3,
+        wrongBank: { ...w3.wrongBank, im_q_99: true },
+        wrongMeta: { ...w3.wrongMeta, im_q_99: { count: 2, lastWrongAt: 1000, lastWrongKey: 'c' } },
+      },
+      [q1, q2, q3],
+      { fm_q_1: 'a', fm_q_3: 'b' }, // q1 mastered, q3 wrong
+      { fm_q_2: 'got_it' }, // q2 mastered
+      ['fm_q_3'],
+      4000
+    );
+    assert.equal(afterExam.wrongBank.fm_q_1, undefined);
+    assert.equal(afterExam.wrongBank.fm_q_2, undefined);
+    assert.equal(afterExam.wrongBank.fm_q_3, true);
+    assert.equal(afterExam.wrongMeta?.fm_q_1.count, 3); // preserved
+    assert.equal(afterExam.wrongMeta?.fm_q_2.count, 2); // preserved
+    assert.deepEqual(afterExam.wrongMeta?.fm_q_3, {
+      count: 1,
+      lastWrongAt: 4000,
+      lastWrongKey: 'b',
+    });
+
+    // 8. Scoped clearWrongBank prunes wrongMeta only for cleared subject
+    const clearedFm = clearWrongBank(afterExam, 'family_medicine', ['fm_q_1', 'fm_q_2', 'fm_q_3']);
+    assert.equal(clearedFm.state.wrongBank.fm_q_3, undefined);
+    assert.equal(clearedFm.state.wrongMeta?.fm_q_1, undefined);
+    assert.equal(clearedFm.state.wrongMeta?.fm_q_3, undefined);
+    assert.equal(clearedFm.state.wrongBank.im_q_99, true);
+    assert.equal(clearedFm.state.wrongMeta?.im_q_99.count, 2);
+
+    const clearedAll = clearWrongBank(clearedFm.state, 'all');
+    assert.deepEqual(clearedAll.state.wrongBank, {});
+    assert.deepEqual(clearedAll.state.wrongMeta, {});
+  });
+
+  it('validates legacy backups without wrongMeta and merges wrongMeta safely without inflation', () => {
+    const legacyBackup = {
+      version: 1,
+      theme: 'light',
+      answers: { fm_q_1: 'b' },
+      wrongBank: { fm_q_1: true },
+      saved: {},
+      notes: {},
+    };
+    const validatedLegacy = validateImportedBackup(legacyBackup);
+    assert.ok(validatedLegacy);
+    assert.deepEqual(validatedLegacy.wrongMeta, {});
+
+    const modernBackup = {
+      version: 1,
+      theme: 'dark',
+      answers: { fm_q_1: 'b' },
+      wrongBank: { fm_q_1: true },
+      wrongMeta: {
+        fm_q_1: { count: 2, lastWrongAt: 5000, lastWrongKey: 'c' },
+        fm_q_2: { count: 4, lastWrongAt: 2000 },
+        bad_zero: { count: 0, lastWrongAt: 1000 },
+        bad_nan: 'corrupt',
+      },
+    };
+    const validatedModern = validateImportedBackup(modernBackup);
+    assert.ok(validatedModern);
+    assert.deepEqual(validatedModern.wrongMeta, {
+      fm_q_1: { count: 2, lastWrongAt: 5000, lastWrongKey: 'c' },
+      fm_q_2: { count: 4, lastWrongAt: 2000 },
+    });
+
+    const localState: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      wrongBank: { fm_q_1: true, fm_q_2: true },
+      wrongMeta: {
+        fm_q_1: { count: 3, lastWrongAt: 4000, lastWrongKey: 'b' },
+        fm_q_2: { count: 1, lastWrongAt: 6000 },
+      },
+    };
+
+    const merged = mergePersistedStates(localState, validatedModern);
+    assert.deepEqual(merged.wrongMeta, {
+      // max(3, 2) = 3; newer timestamp is 5000 ('c')
+      fm_q_1: { count: 3, lastWrongAt: 5000, lastWrongKey: 'c' },
+      // max(1, 4) = 4; newer timestamp is 6000
+      fm_q_2: { count: 4, lastWrongAt: 6000 },
+    });
+
+    // Re-importing the exact same backup must never inflate counts
+    const reMerged = mergePersistedStates(merged, validatedModern);
+    assert.deepEqual(reMerged.wrongMeta, merged.wrongMeta);
+  });
+
+  it('sorts wrong questions by lecture_order, most_missed, and recently_missed with shuffle precedence', () => {
+    const wrongMeta = {
+      fm_q_1: { count: 2, lastWrongAt: 1000 },
+      fm_q_3: { count: 4, lastWrongAt: 2000 },
+      fm_q_4: { count: 2, lastWrongAt: 5000 },
+    };
+
+    assert.deepEqual(
+      sortWrongQuestions(sampleQuestions, 'lecture_order', wrongMeta).map((q) => q.id),
+      ['fm_q_1', 'fm_q_2', 'fm_q_3', 'fm_q_4']
+    );
+
+    // most_missed: fm_q_3 (4), then tie between fm_q_4 (2, t=5000) & fm_q_1 (2, t=1000), then fm_q_2 (fallback 1)
+    assert.deepEqual(
+      sortWrongQuestions(sampleQuestions, 'most_missed', wrongMeta).map((q) => q.id),
+      ['fm_q_3', 'fm_q_4', 'fm_q_1', 'fm_q_2']
+    );
+
+    // recently_missed: fm_q_4 (5000), fm_q_3 (2000), fm_q_1 (1000), fm_q_2 (0)
+    assert.deepEqual(
+      sortWrongQuestions(sampleQuestions, 'recently_missed', wrongMeta).map((q) => q.id),
+      ['fm_q_4', 'fm_q_3', 'fm_q_1', 'fm_q_2']
+    );
+
+    const state: PersistedState = {
+      ...DEFAULT_PERSISTED_STATE,
+      wrongBank: { fm_q_1: true, fm_q_2: true, fm_q_3: true, fm_q_4: true },
+      wrongMeta,
+    };
+    const wrongFilter: FilterState = {
+      division: 'all',
+      lectureId: 'all',
+      section: 'all',
+      status: 'wrong',
+      search: '',
+      shuffledIds: null,
+      wrongSort: 'most_missed',
+    };
+
+    assert.deepEqual(
+      filterQuestions(sampleQuestions, wrongFilter, state).map((q) => q.id),
+      ['fm_q_3', 'fm_q_4', 'fm_q_1', 'fm_q_2']
+    );
+
+    // Shuffle takes precedence over wrongSort when active
+    assert.deepEqual(
+      filterQuestions(
+        sampleQuestions,
+        { ...wrongFilter, shuffledIds: ['fm_q_2', 'fm_q_1', 'fm_q_4', 'fm_q_3'] },
+        state
+      ).map((q) => q.id),
+      ['fm_q_2', 'fm_q_1', 'fm_q_4', 'fm_q_3']
+    );
   });
 });

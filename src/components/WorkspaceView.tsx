@@ -1,5 +1,6 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpDown,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -12,10 +13,12 @@ import {
   Layers,
   LayoutList,
   Menu,
+  Play,
   RotateCcw,
   Search,
   Shuffle,
   Star,
+  X,
 } from 'lucide-react';
 import type {
   EnrichedQuestion,
@@ -24,17 +27,21 @@ import type {
   Lecture,
   PageSizeOption,
   PersistedState,
+  PinnedMasteredEntry,
   Question,
   StatusFilter,
   SubjectIndexEntry,
   SubjectMeta,
   WorkspaceScope,
   WrittenGrade,
+  WrongQuestionMeta,
+  WrongSortOption,
 } from '../types/qbank.ts';
 import {
   cleanLectureNoteText,
   countLectureProgress,
   filterQuestions,
+  formatDivisionLabel,
   getLectureDivisions,
   getUniqueSections,
   paginateItems,
@@ -66,6 +73,12 @@ interface WorkspaceViewProps {
   selectedGlobalSubjectId: string;
   onSelectGlobalSubject: (subjectId: string) => void;
   globalSubjectCounts: Record<string, number>;
+  // Wrong Bank active-recall & Undo session state
+  pinnedMasteredMap: Record<string, PinnedMasteredEntry>;
+  sessionAttempts: Record<string, { previousPick: string | null }>;
+  onUndoMastered: (questionId: string) => void;
+  onClearPinnedMastered: () => void;
+  onPageOrSizeNavigate?: () => void;
   // Review subset (e.g. after Exam Results)
   reviewQuestionIds: string[] | null;
   reviewBannerLabel: string | null;
@@ -76,7 +89,11 @@ interface WorkspaceViewProps {
   onGradeExamWritten: (questionId: string, grade: WrittenGrade) => void;
   onSubmitExam: () => void;
   // Study interactions
-  onSelectStudyOption: (questionId: string, optionKey: string) => void;
+  onSelectStudyOption: (
+    questionId: string,
+    optionKey: string,
+    isFreshRetryAttempt?: boolean
+  ) => void;
   onClearStudyOption: (questionId: string) => void;
   onGradeWritten: (questionId: string, grade: WrittenGrade) => void;
   onChangeWrittenAnswer: (questionId: string, value: string) => void;
@@ -94,6 +111,10 @@ interface WorkspaceViewProps {
   onTriggerImport: () => void;
   onRequestResetProgress: () => void;
   onResetLecture: (lectureId: string) => void;
+  onOpenMistakesQuiz?: (
+    questions: (Question | EnrichedQuestion)[],
+    scopeLabel: string
+  ) => void;
   onReportIssue?: (q: Question) => void;
   onLogoClick?: () => void;
 }
@@ -124,6 +145,11 @@ export function WorkspaceView({
   selectedGlobalSubjectId,
   onSelectGlobalSubject,
   globalSubjectCounts,
+  pinnedMasteredMap,
+  sessionAttempts,
+  onUndoMastered,
+  onClearPinnedMastered,
+  onPageOrSizeNavigate,
   reviewQuestionIds,
   reviewBannerLabel,
   onExitReviewFilter,
@@ -147,6 +173,7 @@ export function WorkspaceView({
   onTriggerImport,
   onRequestResetProgress,
   onResetLecture,
+  onOpenMistakesQuiz,
   onReportIssue,
   onLogoClick,
 }: WorkspaceViewProps) {
@@ -164,6 +191,54 @@ export function WorkspaceView({
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const isExamMode = Boolean(examSession);
   const isGlobalView = scope.kind !== 'subject';
+  const isWrongView =
+    !isExamMode &&
+    !reviewQuestionIds &&
+    (scope.kind === 'global_wrong' ||
+      (scope.kind === 'subject' && filter.status === 'wrong'));
+
+  // Blind Retry Mode defaults to ON whenever entering a Wrong review view
+  const [blindRetryMode, setBlindRetryMode] = useState(true);
+  const wasWrongViewRef = useRef(isWrongView);
+  useEffect(() => {
+    if (isWrongView && !wasWrongViewRef.current) {
+      setBlindRetryMode(true);
+    }
+    wasWrongViewRef.current = isWrongView;
+  }, [isWrongView]);
+
+  const pinnedMasteredIds = useMemo(
+    () => new Set(Object.keys(pinnedMasteredMap)),
+    [pinnedMasteredMap]
+  );
+
+  // Snapshot wrongMeta for Wrong-view sorting while no in-session interactions are active,
+  // so re-answering or editing cards never causes visible items to jump under the cursor mid-session.
+  const sortMetaSnapshotRef = useRef<Record<string, WrongQuestionMeta>>({});
+  const sortSnapshotKeyRef = useRef<string>('');
+  const currentSortSnapshotKey = [
+    scope.kind,
+    scope.kind === 'subject' ? scope.subjectId : selectedGlobalSubjectId,
+    filter.division,
+    filter.lectureId,
+    filter.section,
+    filter.status,
+    filter.search,
+    filter.wrongSort || 'lecture_order',
+    page,
+    isWrongView ? '1' : '0',
+  ].join('|');
+
+  const hasActiveSessionInteractions =
+    Object.keys(sessionAttempts).length > 0 || pinnedMasteredIds.size > 0;
+
+  if (
+    sortSnapshotKeyRef.current !== currentSortSnapshotKey ||
+    !hasActiveSessionInteractions
+  ) {
+    sortSnapshotKeyRef.current = currentSortSnapshotKey;
+    sortMetaSnapshotRef.current = persisted.wrongMeta || {};
+  }
 
   // Divisions for multi-division subjects (e.g. Internal Medicine's 3 chapters)
   const divisions = useMemo(
@@ -173,22 +248,6 @@ export function WorkspaceView({
         : getLectureDivisions(lectures, allQuestions, subjectMeta?.divisions),
     [isGlobalView, lectures, allQuestions, subjectMeta?.divisions]
   );
-
-  // Sections dynamically derived from current division / lecture subset
-  const uniqueSections = useMemo(() => {
-    if (isGlobalView) return getUniqueSections(allQuestions);
-    let base = allQuestions;
-    if (filter.division !== 'all') {
-      const divLecIds = new Set(
-        lectures.filter((l) => l.group === filter.division).map((l) => l.id)
-      );
-      base = base.filter((q) => divLecIds.has(q.lectureId));
-    }
-    if (filter.lectureId !== 'all') {
-      base = base.filter((q) => q.lectureId === filter.lectureId);
-    }
-    return getUniqueSections(base);
-  }, [isGlobalView, allQuestions, lectures, filter.division, filter.lectureId]);
 
   // Base questions list (either Exam questions, Review subset, Global-filtered, or Full Subject)
   const scopedQuestions = useMemo(() => {
@@ -213,14 +272,49 @@ export function WorkspaceView({
     return list;
   }, [examSession, allQuestions, reviewQuestionIds, isGlobalView, selectedGlobalSubjectId]);
 
+  // Sections dynamically derived from currently scoped subject / division / lecture subset
+  const uniqueSections = useMemo(() => {
+    let base = scopedQuestions;
+    if (filter.division !== 'all' && lectures.length > 0) {
+      const divLecIds = new Set(
+        lectures
+          .filter((l) => ((l.group || 'lectures').trim() || 'lectures') === filter.division)
+          .map((l) => l.id)
+      );
+      base = base.filter((q) => divLecIds.has(q.lectureId));
+    }
+    if (filter.lectureId !== 'all') {
+      base = base.filter((q) => q.lectureId === filter.lectureId);
+    }
+    return getUniqueSections(base);
+  }, [scopedQuestions, lectures, filter.division, filter.lectureId]);
+
   const deferredSearch = useDeferredValue(filter.search);
 
   const filteredQuestions = useMemo(() => {
     if (examSession) return scopedQuestions;
     const effectiveFilter =
       deferredSearch === filter.search ? filter : { ...filter, search: deferredSearch };
-    return filterQuestions(scopedQuestions, effectiveFilter, persisted, lectures);
-  }, [examSession, scopedQuestions, filter, deferredSearch, persisted, lectures]);
+    const persistedForFilter = isWrongView
+      ? { ...persisted, wrongMeta: sortMetaSnapshotRef.current }
+      : persisted;
+    return filterQuestions(
+      scopedQuestions,
+      effectiveFilter,
+      persistedForFilter,
+      lectures,
+      isWrongView ? pinnedMasteredIds : undefined
+    );
+  }, [
+    examSession,
+    scopedQuestions,
+    filter,
+    deferredSearch,
+    persisted,
+    lectures,
+    isWrongView,
+    pinnedMasteredIds,
+  ]);
 
   // Written questions in current filtered result (for Deck Mode)
   const writtenInFiltered = useMemo(
@@ -228,7 +322,15 @@ export function WorkspaceView({
     [filteredQuestions]
   );
 
-  // Reset pagination to page 1 when filters or scope change
+  // Active wrong questions eligible for Mistakes Quiz (excludes session-pinned mastered & 0-option incomplete MCQs)
+  const activeFilteredWrongQuestions = useMemo(() => {
+    if (scope.kind !== 'global_wrong' || isExamMode || reviewQuestionIds) return [];
+    return filteredQuestions.filter(
+      (q) => !pinnedMasteredIds.has(q.id) && (q.type === 'written' || q.options.length > 0)
+    );
+  }, [scope.kind, isExamMode, reviewQuestionIds, filteredQuestions, pinnedMasteredIds]);
+
+  // Reset pagination to page 1 when filters, sort, shuffle, or scope change
   useEffect(() => {
     setPage(1);
   }, [
@@ -237,6 +339,8 @@ export function WorkspaceView({
     filter.section,
     filter.status,
     filter.search,
+    filter.wrongSort,
+    filter.shuffledIds,
     selectedGlobalSubjectId,
     scope,
     reviewQuestionIds,
@@ -298,6 +402,9 @@ export function WorkspaceView({
     setRevealedMap(nextRevealed);
     setFlippedMap(nextFlipped);
   };
+
+  const isShuffled = Boolean(filter.shuffledIds && filter.shuffledIds.length > 0);
+  const activeWrongSort: WrongSortOption = filter.wrongSort || 'lecture_order';
 
   const handleShuffle = () => {
     const shuffled = shuffleArray(filteredQuestions.map((q) => q.id));
@@ -372,7 +479,12 @@ export function WorkspaceView({
           if (isExamMode) {
             onSelectExamOption(focused.id, chosen.key);
           } else {
-            onSelectStudyOption(focused.id, chosen.key);
+            const isFreshBlindRetry =
+              isWrongView &&
+              blindRetryMode &&
+              !sessionAttempts[focused.id] &&
+              !pinnedMasteredMap[focused.id];
+            onSelectStudyOption(focused.id, chosen.key, isFreshBlindRetry);
           }
         }
       }
@@ -386,6 +498,10 @@ export function WorkspaceView({
     resetLectureDialogOpen,
     visibleQuestions,
     focusedQuestionId,
+    isWrongView,
+    blindRetryMode,
+    sessionAttempts,
+    pinnedMasteredMap,
     toggleFlipSingle,
     toggleRevealSingle,
     onSelectExamOption,
@@ -446,16 +562,75 @@ export function WorkspaceView({
       ? divisions.find((d) => d.group === filter.division) || null
       : null;
 
+  const activeDivisionLabel =
+    filter.division !== 'all'
+      ? activeDivisionObj?.label || formatDivisionLabel(filter.division)
+      : null;
+
+  const selectedGlobalSubjectEntry =
+    isGlobalView && selectedGlobalSubjectId !== 'all'
+      ? subjectsIndex.find((s) => s.id === selectedGlobalSubjectId) || null
+      : null;
+
+  const selectedGlobalLecture =
+    scope.kind === 'global_wrong' && selectedGlobalSubjectId !== 'all' && filter.lectureId !== 'all'
+      ? lectures.find((l) => l.id === filter.lectureId) || null
+      : null;
+
+  // Mobile/tablet + chip helpers for Global Wrong Bank subject/lecture filtering
+  const showGlobalWrongFilters = scope.kind === 'global_wrong' && !isExamMode;
+
+  const globalWrongLecCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    if (scope.kind === 'global_wrong' && selectedGlobalSubjectId !== 'all' && lectures.length > 0) {
+      for (const q of allQuestions) {
+        if (
+          (q as EnrichedQuestion).subjectId === selectedGlobalSubjectId &&
+          persisted.wrongBank[q.id]
+        ) {
+          map.set(q.lectureId, (map.get(q.lectureId) || 0) + 1);
+        }
+      }
+    }
+    return map;
+  }, [scope.kind, selectedGlobalSubjectId, lectures.length, allQuestions, persisted.wrongBank]);
+
+  const globalWrongLectureGroups = useMemo(
+    () => getLectureDivisions(lectures, [], subjectMeta?.divisions),
+    [lectures, subjectMeta?.divisions]
+  );
+
+  const globalWrongTotal = useMemo(
+    () => Object.keys(persisted.wrongBank).length,
+    [persisted.wrongBank]
+  );
+
+  const chipDivisionLabel =
+    globalWrongLectureGroups.find((d) => d.group === filter.division)?.label ||
+    formatDivisionLabel(filter.division);
+
+  const handleClearLectureChip = () => {
+    onChangeFilter((prev) => ({ ...prev, lectureId: 'all', section: 'all', shuffledIds: null }));
+  };
+
   const topicTitle = isExamMode
     ? `${examSession?.subjectName || 'Exam'} — Exam Session`
     : scope.kind === 'global_wrong'
-      ? 'Global Wrong Bank'
+      ? selectedGlobalSubjectEntry
+        ? selectedGlobalLecture
+          ? `Global Wrong Bank · ${selectedGlobalSubjectEntry.name} · ${selectedGlobalLecture.code} ${selectedGlobalLecture.shortTitle}`
+          : activeDivisionLabel
+            ? `Global Wrong Bank · ${selectedGlobalSubjectEntry.name} · ${activeDivisionLabel}`
+            : `Global Wrong Bank · ${selectedGlobalSubjectEntry.name}`
+        : 'Global Wrong Bank'
       : scope.kind === 'global_saved'
-        ? 'Global Saved Questions'
+        ? selectedGlobalSubjectEntry
+          ? `Global Saved Questions · ${selectedGlobalSubjectEntry.name}`
+          : 'Global Saved Questions'
         : activeLecture
           ? `${subjectMeta?.name || ''} · ${activeLecture.code} ${activeLecture.shortTitle}`
-          : activeDivisionObj
-            ? `${subjectMeta?.name || ''} · ${activeDivisionObj.label}`
+          : activeDivisionLabel
+            ? `${subjectMeta?.name || ''} · ${activeDivisionLabel}`
             : `${subjectMeta?.name || 'Subject'} · All Lectures`;
 
   const handleSelectDivisionPill = (divGroup: string) => {
@@ -477,17 +652,27 @@ export function WorkspaceView({
     });
   };
 
+  const handleSelectSidebarDivision = (divGroup: string) => {
+    onChangeFilter((prev) => ({
+      ...prev,
+      division: divGroup,
+      lectureId: 'all',
+      section: 'all',
+      shuffledIds: null,
+    }));
+  };
+
   const handleSelectSidebarLecture = (lectureId: string) => {
     onChangeFilter((prev) => {
       if (lectureId === 'all') {
-        return { ...prev, division: 'all', lectureId: 'all', section: 'all' };
+        return { ...prev, division: 'all', lectureId: 'all', section: 'all', shuffledIds: null };
       }
       const lec = lectures.find((l) => l.id === lectureId);
       const nextDivision =
         prev.division !== 'all' && lec && lec.group !== prev.division
           ? lec.group
           : prev.division;
-      return { ...prev, division: nextDivision, lectureId, section: 'all' };
+      return { ...prev, division: nextDivision, lectureId, section: 'all', shuffledIds: null };
     });
   };
 
@@ -506,6 +691,7 @@ export function WorkspaceView({
         selectedGlobalSubjectId={selectedGlobalSubjectId}
         onSelectGlobalSubject={onSelectGlobalSubject}
         selectedDivision={filter.division}
+        onSelectDivision={handleSelectSidebarDivision}
         selectedLectureId={filter.lectureId}
         onSelectLecture={handleSelectSidebarLecture}
         persisted={persisted}
@@ -516,6 +702,7 @@ export function WorkspaceView({
         onTriggerImport={onTriggerImport}
         onRequestResetProgress={onRequestResetProgress}
         onLogoClick={onLogoClick}
+        isExamMode={isExamMode}
       />
 
       {/* Main Column */}
@@ -545,7 +732,7 @@ export function WorkspaceView({
               onClick={onExitReviewFilter}
               className="rounded-lg bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--blue)] border border-[var(--blue)]/30 hover:bg-[var(--blue)] hover:text-white cursor-pointer"
             >
-              Show Full Subject
+              {scope.kind === 'global_wrong' ? 'Show Full Wrong Bank' : 'Show Full Subject'}
             </button>
           </div>
         )}
@@ -558,6 +745,131 @@ export function WorkspaceView({
             onJumpToQuestion={scrollToQuestion}
             onSubmitExam={onSubmitExam}
           />
+        )}
+
+        {/* Global Wrong Bank: mobile Subject/Lecture selects + removable active filter chips */}
+        {showGlobalWrongFilters && (
+          <div className="no-print mb-3 flex flex-col gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:hidden">
+              <select
+                aria-label="Filter wrong questions by subject"
+                value={selectedGlobalSubjectId}
+                onChange={(e) => onSelectGlobalSubject(e.target.value)}
+                className="h-10 w-full min-w-0 rounded-[10px] border border-[var(--border)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-heading)] shadow-[var(--shadow-sm)] focus:border-[var(--blue)] focus:outline-none cursor-pointer"
+              >
+                <option value="all">All Subjects ({globalWrongTotal})</option>
+                {subjectsIndex
+                  .filter(
+                    (subj) =>
+                      (globalSubjectCounts[subj.id] || 0) > 0 || subj.id === selectedGlobalSubjectId
+                  )
+                  .map((subj) => (
+                    <option key={subj.id} value={subj.id}>
+                      {subj.name} ({globalSubjectCounts[subj.id] || 0})
+                    </option>
+                  ))}
+              </select>
+
+              <select
+                aria-label="Filter wrong questions by lecture"
+                value={selectedGlobalSubjectId === 'all' ? 'none' : filter.lectureId}
+                disabled={selectedGlobalSubjectId === 'all' || lectures.length === 0}
+                onChange={(e) => handleSelectSidebarLecture(e.target.value)}
+                className="h-10 w-full min-w-0 rounded-[10px] border border-[var(--border)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-heading)] shadow-[var(--shadow-sm)] focus:border-[var(--blue)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              >
+                {selectedGlobalSubjectId === 'all' ? (
+                  <option value="none">Select a subject to filter lectures</option>
+                ) : (
+                  <>
+                    <option value="all">
+                      All Lectures ({globalSubjectCounts[selectedGlobalSubjectId] || 0})
+                    </option>
+                    {globalWrongLectureGroups.length > 1
+                      ? globalWrongLectureGroups.map((div) => {
+                          const opts = div.lectures.filter(
+                            (lec) =>
+                              (globalWrongLecCounts.get(lec.id) || 0) > 0 ||
+                              filter.lectureId === lec.id
+                          );
+                          if (opts.length === 0) return null;
+                          return (
+                            <optgroup key={div.group} label={div.label}>
+                              {opts.map((lec) => (
+                                <option key={lec.id} value={lec.id}>
+                                  {lec.code} · {lec.shortTitle} ({globalWrongLecCounts.get(lec.id) || 0})
+                                </option>
+                              ))}
+                            </optgroup>
+                          );
+                        })
+                      : lectures
+                          .filter(
+                            (lec) =>
+                              (globalWrongLecCounts.get(lec.id) || 0) > 0 ||
+                              filter.lectureId === lec.id
+                          )
+                          .map((lec) => (
+                            <option key={lec.id} value={lec.id}>
+                              {lec.code} · {lec.shortTitle} ({globalWrongLecCounts.get(lec.id) || 0})
+                            </option>
+                          ))}
+                  </>
+                )}
+              </select>
+            </div>
+
+            {selectedGlobalSubjectEntry && (
+              <div
+                className="flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label="Active Wrong Bank filters"
+              >
+                {[
+                  {
+                    key: 'subject',
+                    label: selectedGlobalSubjectEntry.code,
+                    aria: `Clear subject filter ${selectedGlobalSubjectEntry.name}`,
+                    onClear: () => onSelectGlobalSubject('all'),
+                  },
+                  ...(filter.division !== 'all'
+                    ? [
+                        {
+                          key: 'division',
+                          label: chipDivisionLabel,
+                          aria: `Clear division filter ${chipDivisionLabel}`,
+                          onClear: () => handleSelectSidebarDivision('all'),
+                        },
+                      ]
+                    : []),
+                  ...(selectedGlobalLecture
+                    ? [
+                        {
+                          key: 'lecture',
+                          label: `${selectedGlobalLecture.code} · ${selectedGlobalLecture.shortTitle}`,
+                          aria: `Clear lecture filter ${selectedGlobalLecture.code} ${selectedGlobalLecture.shortTitle}`,
+                          onClear: handleClearLectureChip,
+                        },
+                      ]
+                    : []),
+                ].map((chip) => (
+                  <span
+                    key={chip.key}
+                    className="inline-flex max-w-full items-center gap-1 rounded-full border border-[var(--blue)]/30 bg-[var(--blue-soft)] py-0.5 pl-2.5 pr-1 text-[11.5px] font-semibold text-[var(--blue)]"
+                  >
+                    <span className="truncate">{chip.label}</span>
+                    <button
+                      type="button"
+                      onClick={chip.onClear}
+                      aria-label={chip.aria}
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full hover:bg-[var(--blue)] hover:text-white cursor-pointer"
+                    >
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
         )}
 
         {/* Study Mode Filter Panel */}
@@ -753,8 +1065,13 @@ export function WorkspaceView({
                 {!deckView && (
                   <button
                     type="button"
+                    aria-pressed={isShuffled}
                     onClick={handleShuffle}
-                    className="inline-flex h-7 items-center gap-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
+                    className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      isShuffled
+                        ? 'border-[var(--navy)] bg-[var(--navy)] text-white'
+                        : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-heading)] hover:bg-[var(--bg-hover)]'
+                    }`}
                   >
                     <Shuffle className="h-3.5 w-3.5" />
                     <span>Shuffle</span>
@@ -790,6 +1107,124 @@ export function WorkspaceView({
                 )}
               </div>
             </div>
+
+            {/* Wrong Bank Active Recall, Smart Sorting & Mistakes Quiz Controls */}
+            {isWrongView && (
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-2.5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11.5px] font-bold text-[var(--ink-heading)]">
+                      Active Recall:
+                    </span>
+                    <div
+                      className="inline-flex items-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-canvas)] p-0.5"
+                      role="group"
+                      aria-label="Wrong Bank Blind Retry Mode"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={blindRetryMode}
+                        onClick={() => setBlindRetryMode(true)}
+                        className={`inline-flex h-6 items-center gap-1 rounded-[6px] px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                          blindRetryMode
+                            ? 'bg-[var(--navy)] text-white'
+                            : 'text-[var(--ink-body)] hover:text-[var(--ink-strong)]'
+                        }`}
+                      >
+                        <EyeOff className="h-3 w-3" />
+                        <span>Hide Previous Picks</span>
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={!blindRetryMode}
+                        onClick={() => setBlindRetryMode(false)}
+                        className={`inline-flex h-6 items-center gap-1 rounded-[6px] px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                          !blindRetryMode
+                            ? 'bg-[var(--navy)] text-white'
+                            : 'text-[var(--ink-body)] hover:text-[var(--ink-strong)]'
+                        }`}
+                      >
+                        <Eye className="h-3 w-3" />
+                        <span>Show Old Answers</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[var(--ink-heading)]">
+                      <ArrowUpDown className="h-3 w-3 text-[var(--ink-muted)]" />
+                      <span>Sort:</span>
+                    </span>
+                    <div
+                      className="inline-flex flex-wrap items-center rounded-[8px] border border-[var(--border)] bg-[var(--bg-canvas)] p-0.5"
+                      role="group"
+                      aria-label="Sort Wrong Questions"
+                    >
+                      {(
+                        [
+                          { id: 'lecture_order', label: 'Lecture Order' },
+                          { id: 'most_missed', label: 'Most Missed' },
+                          { id: 'recently_missed', label: 'Recently Missed' },
+                        ] as { id: WrongSortOption; label: string }[]
+                      ).map((opt) => {
+                        const isSelected = !isShuffled && activeWrongSort === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() =>
+                              onChangeFilter((prev) => ({
+                                ...prev,
+                                wrongSort: opt.id,
+                                shuffledIds: null,
+                              }))
+                            }
+                            className={`inline-flex h-6 items-center rounded-[6px] px-2.5 text-[11.5px] font-semibold transition-colors cursor-pointer ${
+                              isSelected
+                                ? 'bg-[var(--navy)] text-white'
+                                : 'text-[var(--ink-body)] hover:text-[var(--ink-strong)]'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {pinnedMasteredIds.size > 0 && (
+                    <button
+                      type="button"
+                      onClick={onClearPinnedMastered}
+                      className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--emerald)]/40 bg-[var(--emerald-soft)] px-2.5 text-xs font-bold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-white cursor-pointer"
+                    >
+                      <EyeOff className="h-3.5 w-3.5" />
+                      <span>Hide Mastered ({pinnedMasteredIds.size})</span>
+                    </button>
+                  )}
+
+                  {scope.kind === 'global_wrong' &&
+                    onOpenMistakesQuiz &&
+                    activeFilteredWrongQuestions.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenMistakesQuiz(activeFilteredWrongQuestions, topicTitle)
+                        }
+                        className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[var(--crimson)] px-3 text-xs font-bold text-white shadow-[var(--shadow-sm)] transition-opacity hover:opacity-90 cursor-pointer"
+                      >
+                        <Play className="h-3 w-3 fill-current" />
+                        <span>
+                          Start Mistakes Quiz ({activeFilteredWrongQuestions.length})
+                        </span>
+                      </button>
+                    )}
+                </div>
+              </div>
+            )}
           </section>
         )}
 
@@ -871,11 +1306,13 @@ export function WorkspaceView({
             showSubjectBadge={isGlobalView}
             persisted={persisted}
             flippedMap={flippedMap}
+            pinnedMasteredIds={isWrongView ? pinnedMasteredIds : undefined}
             onToggleFlip={toggleFlipSingle}
             onGrade={onGradeWritten}
             onChangeModelAnswer={onChangeWrittenAnswer}
             onToggleSave={onToggleSave}
             onMarkMastered={onMarkMastered}
+            onUndoMastered={onUndoMastered}
             onChangeNote={onChangeNote}
             onCopySingle={onCopySingle}
             onReportIssue={onReportIssue}
@@ -927,10 +1364,12 @@ export function WorkspaceView({
                 endIndex={pagination.endIndex}
                 total={pagination.total}
                 onPageChange={(p) => {
+                  onPageOrSizeNavigate?.();
                   setPage(p);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onPageSizeChange={(size) => {
+                  onPageOrSizeNavigate?.();
                   setPageSize(size);
                   setPage(1);
                 }}
@@ -941,6 +1380,8 @@ export function WorkspaceView({
             <div className="flex flex-col gap-4">
               {visibleQuestions.map((q, idx) => {
                 const displayNumber = pagination.startIndex + idx;
+                const isPinned = isWrongView && Boolean(pinnedMasteredMap[q.id]);
+                const missedCount = persisted.wrongMeta?.[q.id]?.count ?? 0;
                 if (q.type === 'written') {
                   return (
                     <WrittenFlashcard
@@ -961,17 +1402,32 @@ export function WorkspaceView({
                       userModelAnswer={persisted.writtenAnswers[q.id] || ''}
                       isSaved={Boolean(persisted.saved[q.id])}
                       isInWrongBank={Boolean(persisted.wrongBank[q.id])}
+                      isPinnedMastered={isPinned}
+                      missedCount={missedCount}
                       note={persisted.notes[q.id] || ''}
                       onGrade={isExamMode ? onGradeExamWritten : onGradeWritten}
                       onChangeModelAnswer={onChangeWrittenAnswer}
                       onToggleSave={onToggleSave}
                       onMarkMastered={onMarkMastered}
+                      onUndoMastered={onUndoMastered}
                       onChangeNote={onChangeNote}
                       onCopySingle={onCopySingle}
                       onReportIssue={onReportIssue}
                     />
                   );
                 }
+
+                const attempt = sessionAttempts[q.id];
+                const hasAttempt = Boolean(attempt);
+                const isBlindRetryFresh =
+                  !isExamMode && isWrongView && blindRetryMode && !hasAttempt && !isPinned;
+                const effectiveSelectedKey = isExamMode
+                  ? examSession?.examAnswers[q.id] || null
+                  : isBlindRetryFresh
+                    ? null
+                    : persisted.answers[q.id] || null;
+                const previousWrongPick =
+                  !isExamMode && isWrongView && hasAttempt ? attempt?.previousPick || null : null;
 
                 return (
                   <QuestionCard
@@ -982,21 +1438,25 @@ export function WorkspaceView({
                     isFocused={focusedQuestionId === q.id}
                     onFocus={() => setFocusedQuestionId(q.id)}
                     isExamMode={isExamMode}
-                    selectedKey={
-                      isExamMode
-                        ? examSession?.examAnswers[q.id] || null
-                        : persisted.answers[q.id] || null
-                    }
+                    selectedKey={effectiveSelectedKey}
                     customKeyOverride={persisted.customKeys[q.id] || null}
                     isSaved={Boolean(persisted.saved[q.id])}
                     isInWrongBank={Boolean(persisted.wrongBank[q.id])}
+                    isPinnedMastered={isPinned}
+                    missedCount={missedCount}
+                    previousWrongPick={previousWrongPick}
                     note={persisted.notes[q.id] || ''}
                     isRevealed={Boolean(revealedMap[q.id])}
-                    onSelectOption={isExamMode ? onSelectExamOption : onSelectStudyOption}
+                    onSelectOption={
+                      isExamMode
+                        ? onSelectExamOption
+                        : (qId, key) => onSelectStudyOption(qId, key, isBlindRetryFresh)
+                    }
                     onClearOption={isExamMode ? undefined : onClearStudyOption}
                     onToggleReveal={toggleRevealSingle}
                     onToggleSave={onToggleSave}
                     onMarkMastered={onMarkMastered}
+                    onUndoMastered={onUndoMastered}
                     onChangeNote={onChangeNote}
                     onSetCustomKey={onSetCustomKey}
                     onCopySingle={onCopySingle}
@@ -1016,10 +1476,12 @@ export function WorkspaceView({
                 endIndex={pagination.endIndex}
                 total={pagination.total}
                 onPageChange={(p) => {
+                  onPageOrSizeNavigate?.();
                   setPage(p);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onPageSizeChange={(size) => {
+                  onPageOrSizeNavigate?.();
                   setPageSize(size);
                   setPage(1);
                 }}
@@ -1090,7 +1552,13 @@ export function WorkspaceView({
           className="flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10.5px] font-semibold text-[var(--ink-body)] cursor-pointer"
         >
           <Menu className="h-4 w-4" />
-          <span>{isGlobalView ? 'Subjects' : 'Lectures'}</span>
+          <span>
+            {scope.kind === 'global_wrong'
+              ? 'Subjects & Lectures'
+              : isGlobalView
+                ? 'Subjects'
+                : 'Lectures'}
+          </span>
         </button>
       </nav>
 

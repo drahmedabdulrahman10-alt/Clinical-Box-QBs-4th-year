@@ -81,12 +81,39 @@ export interface SubjectData {
 export interface EnrichedQuestion extends Question {
   subjectId: string;
   subjectCode: string;
+  subjectShortName?: string;
   subjectName: string;
   lectureCode?: string;
   lectureTitle?: string;
+  lectureFullTitle?: string;
+  divisionTitle?: string;
 }
 
 export type WrittenGrade = 'got_it' | 'need_review';
+
+export interface WrongQuestionMeta {
+  count: number;
+  lastWrongAt: number;
+  lastWrongKey?: string;
+}
+
+export type WrongSortOption = 'lecture_order' | 'most_missed' | 'recently_missed';
+
+export type ExamQuestionPool = 'all' | 'wrong' | 'unanswered' | 'saved';
+
+export interface MistakesQuizConfig {
+  questionCount: number | 'all';
+  timed: boolean;
+  durationMinutes: number;
+  shuffle: boolean;
+}
+
+export interface PinnedMasteredEntry {
+  questionId: string;
+  priorAnswer?: string;
+  priorWrittenGrade?: WrittenGrade;
+  hadPriorSessionAttempt?: boolean;
+}
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -113,6 +140,8 @@ export interface PersistedState {
   saved: Record<string, boolean>;
   /** question.id -> true if currently in auto-collected Wrong Bank */
   wrongBank: Record<string, boolean>;
+  /** question.id -> mistake frequency, recency timestamp, and last wrong option key */
+  wrongMeta?: Record<string, WrongQuestionMeta>;
   /** question.id -> personal study note */
   notes: Record<string, string>;
   /** question.id -> custom answer key override (normalized lowercase option key) */
@@ -138,6 +167,7 @@ export interface FilterState {
   status: StatusFilter;
   search: string;
   shuffledIds: string[] | null;
+  wrongSort?: WrongSortOption;
 }
 
 export type WorkspaceScope =
@@ -154,6 +184,8 @@ export interface ExamConfig {
   includeWritten: boolean;
   timed: boolean;
   durationMinutes: number;
+  questionPool?: ExamQuestionPool;
+  shuffle?: boolean;
 }
 
 export interface ExamSession {
@@ -184,6 +216,7 @@ export interface ExamResultSummary {
   subjectName: string;
   questionIds: string[];
   wrongQuestionIds: string[];
+  skippedQuestionIds: string[];
   total: number;
   correct: number;
   wrong: number;

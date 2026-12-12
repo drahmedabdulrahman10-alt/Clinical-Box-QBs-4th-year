@@ -6,6 +6,7 @@ import {
   Copy,
   FileText,
   Flag,
+  RotateCcw,
   RotateCw,
   Star,
   StickyNote,
@@ -28,11 +29,14 @@ interface WrittenFlashcardProps {
   userModelAnswer: string;
   isSaved: boolean;
   isInWrongBank: boolean;
+  isPinnedMastered?: boolean;
+  missedCount?: number;
   note: string;
   onGrade: (questionId: string, grade: WrittenGrade) => void;
   onChangeModelAnswer: (questionId: string, value: string) => void;
   onToggleSave: (questionId: string) => void;
   onMarkMastered: (questionId: string) => void;
+  onUndoMastered?: (questionId: string) => void;
   onChangeNote: (questionId: string, value: string) => void;
   onCopySingle: (question: Question) => void;
   onReportIssue?: (question: Question) => void;
@@ -52,11 +56,14 @@ export function WrittenFlashcard({
   userModelAnswer,
   isSaved,
   isInWrongBank,
+  isPinnedMastered = false,
+  missedCount = 0,
   note,
   onGrade,
   onChangeModelAnswer,
   onToggleSave,
   onMarkMastered,
+  onUndoMastered,
   onChangeNote,
   onCopySingle,
   onReportIssue,
@@ -74,6 +81,29 @@ export function WrittenFlashcard({
       onClick={onFocus}
       className={`flashcard-scene print-card w-full ${deckMode ? 'mx-auto max-w-[760px]' : ''}`}
     >
+      {/* Pinned Mastered Banner (kept outside 3D flip faces so it stays visible and clickable on both sides) */}
+      {!isExamMode && isPinnedMastered && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="no-print mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--emerald)]/40 bg-[var(--emerald-soft)] px-3.5 py-2"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald)]">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>✓ Mastered — Removed from Wrong Bank · تم إتقانه</span>
+          </span>
+          {onUndoMastered && (
+            <button
+              type="button"
+              onClick={() => onUndoMastered(question.id)}
+              className="inline-flex h-7 items-center gap-1 rounded-[7px] border border-[var(--emerald)]/40 bg-[var(--bg-surface)] px-2.5 text-xs font-bold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-white cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Undo</span>
+            </button>
+          )}
+        </div>
+      )}
+
       <div
         className={`flashcard-inner grid ${isFlipped ? 'is-flipped' : ''}`}
       >
@@ -81,7 +111,11 @@ export function WrittenFlashcard({
         <div
           inert={isFlipped || undefined}
           className={`flashcard-face col-start-1 row-start-1 flex flex-col justify-between rounded-[14px] border bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] transition-colors ${
-            isFocused ? 'border-[var(--blue)] ring-1 ring-[var(--blue)]/25' : 'border-[var(--border)]'
+            isFocused
+              ? 'border-[var(--blue)] ring-1 ring-[var(--blue)]/25'
+              : isPinnedMastered && !isExamMode
+                ? 'border-[var(--emerald)]/50'
+                : 'border-[var(--border)]'
           } ${isFlipped ? 'pointer-events-none print:pointer-events-auto' : ''} ${
             deckMode ? 'min-h-[340px] p-6 sm:p-7' : ''
           }`}
@@ -102,9 +136,29 @@ export function WrittenFlashcard({
                   Written Flashcard
                 </span>
                 {showSubjectBadge && enriched.subjectCode && (
-                  <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white">
-                    {enriched.subjectCode}
-                    {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
+                  <span
+                    title={[
+                      enriched.subjectName || enriched.subjectCode,
+                      enriched.lectureCode,
+                      enriched.lectureFullTitle || enriched.lectureTitle,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    className="inline-flex h-[22px] max-w-[220px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white sm:max-w-[340px]"
+                  >
+                    <span className="truncate">
+                      {enriched.subjectCode}
+                      {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
+                      {enriched.lectureTitle ? ` — ${enriched.lectureTitle}` : ''}
+                    </span>
+                  </span>
+                )}
+                {!isExamMode && missedCount >= 2 && (
+                  <span
+                    title={`Missed ${missedCount} times`}
+                    className="inline-flex h-[22px] items-center rounded-[6px] border border-[#FCA5A5] bg-[#FEE2E2] px-2 text-[11px] font-bold text-[#991B1B] tabular-nums dark:border-[#F87171]/45 dark:bg-[#450A0A] dark:text-[#FECACA]"
+                  >
+                    Missed ×{missedCount}
                   </span>
                 )}
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">

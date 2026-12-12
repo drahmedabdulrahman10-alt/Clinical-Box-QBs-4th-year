@@ -1,5 +1,7 @@
 import type {
+  EnrichedQuestion,
   ExamConfig,
+  ExamQuestionPool,
   ExamResultSummary,
   FilterState,
   LastSession,
@@ -8,9 +10,14 @@ import type {
   PageSizeOption,
   PersistedState,
   Question,
+  QuestionType,
   SubjectIndexEntry,
+  WrongQuestionMeta,
+  WrongSortOption,
   WrittenGrade,
 } from '../types/qbank.ts';
+
+export const GLOBAL_WRONG_EXAM_ID = 'global_wrong';
 
 export const DEFAULT_PERSISTED_STATE: PersistedState = {
   version: 1,
@@ -23,6 +30,7 @@ export const DEFAULT_PERSISTED_STATE: PersistedState = {
   writtenAnswers: {},
   saved: {},
   wrongBank: {},
+  wrongMeta: {},
   notes: {},
   customKeys: {},
 };
@@ -198,27 +206,66 @@ export function evaluateMcqAnswer(
 }
 
 /**
- * Applies a student's MCQ/T&F answer to persisted state and synchronizes Wrong Bank:
- * - Correct answer: automatically removes the question from Wrong Bank if present.
- * - Wrong answer: adds/keeps the question in Wrong Bank without duplicates.
+ * Increments mistake frequency and updates recency timestamp (and optional last wrong option key).
+ */
+export function recordWrongAttemptMeta(
+  wrongMeta: Record<string, WrongQuestionMeta> | undefined,
+  questionId: string,
+  now: number = Date.now(),
+  wrongKey?: string | null
+): Record<string, WrongQuestionMeta> {
+  const base = wrongMeta ? { ...wrongMeta } : {};
+  const prev = base[questionId];
+  const normKey = normalizeKey(wrongKey);
+  const resolvedKey = normKey || prev?.lastWrongKey;
+  base[questionId] = resolvedKey
+    ? {
+        count: (prev?.count ?? 0) + 1,
+        lastWrongAt: now,
+        lastWrongKey: resolvedKey,
+      }
+    : {
+        count: (prev?.count ?? 0) + 1,
+        lastWrongAt: now,
+      };
+  return base;
+}
+
+/**
+ * Applies a student's MCQ/T&F answer to persisted state and synchronizes Wrong Bank & wrongMeta:
+ * - Correct answer: automatically removes the question from Wrong Bank while retaining wrongMeta history.
+ * - Wrong answer: adds/keeps the question in Wrong Bank without duplicates and increments wrongMeta
+ *   (unless clicking the exact same already-selected wrong option without retrying).
  * - Unkeyed question (evaluation === null): records answer without modifying Wrong Bank.
  */
 export function applyMcqAnswer(
   state: PersistedState,
   question: Pick<Question, 'id' | 'type' | 'answerKey'>,
-  selectedKey: string
+  selectedKey: string,
+  options?: { now?: number; isFreshRetryAttempt?: boolean }
 ): { state: PersistedState; isCorrect: boolean | null } {
   const normOpt = normalizeKey(selectedKey);
   if (!normOpt) {
     return { state, isCorrect: null };
   }
 
+  const prevSelected = normalizeKey(state.answers[question.id]);
   const nextAnswers = { ...state.answers, [question.id]: normOpt };
   const nextWrong = { ...state.wrongBank };
+  let nextWrongMeta = state.wrongMeta;
   const isCorrect = evaluateMcqAnswer(question, normOpt, state.customKeys);
 
   if (isCorrect === false) {
     nextWrong[question.id] = true;
+    const shouldIncrement = prevSelected !== normOpt || Boolean(options?.isFreshRetryAttempt);
+    if (shouldIncrement) {
+      nextWrongMeta = recordWrongAttemptMeta(
+        state.wrongMeta,
+        question.id,
+        options?.now ?? Date.now(),
+        normOpt
+      );
+    }
   } else if (isCorrect === true) {
     delete nextWrong[question.id];
   }
@@ -228,25 +275,39 @@ export function applyMcqAnswer(
       ...state,
       answers: nextAnswers,
       wrongBank: nextWrong,
+      wrongMeta: nextWrongMeta,
     },
     isCorrect,
   };
 }
 
 /**
- * Applies a student's Written flashcard self-grade to persisted state and synchronizes Wrong Bank:
- * - 'got_it': automatically removes the question from Wrong Bank if present.
- * - 'need_review': adds/keeps the question in Wrong Bank without duplicates.
+ * Applies a student's Written flashcard self-grade to persisted state and synchronizes Wrong Bank & wrongMeta:
+ * - 'got_it': automatically removes the question from Wrong Bank while retaining wrongMeta history.
+ * - 'need_review': adds/keeps the question in Wrong Bank and increments wrongMeta unless already graded
+ *   'need_review' without a fresh review cycle.
  */
 export function applyWrittenGrade(
   state: PersistedState,
   questionId: string,
-  grade: WrittenGrade
+  grade: WrittenGrade,
+  options?: { now?: number; allowRepeatIncrement?: boolean }
 ): PersistedState {
+  const prevGrade = state.writtenGrades[questionId];
   const nextGrades = { ...state.writtenGrades, [questionId]: grade };
   const nextWrong = { ...state.wrongBank };
+  let nextWrongMeta = state.wrongMeta;
+
   if (grade === 'need_review') {
     nextWrong[questionId] = true;
+    const shouldIncrement = prevGrade !== 'need_review' || Boolean(options?.allowRepeatIncrement);
+    if (shouldIncrement) {
+      nextWrongMeta = recordWrongAttemptMeta(
+        state.wrongMeta,
+        questionId,
+        options?.now ?? Date.now()
+      );
+    }
   } else {
     delete nextWrong[questionId];
   }
@@ -255,6 +316,120 @@ export function applyWrittenGrade(
     ...state,
     writtenGrades: nextGrades,
     wrongBank: nextWrong,
+    wrongMeta: nextWrongMeta,
+  };
+}
+
+/**
+ * Syncs completed exam / Mistakes Quiz results into PersistedState:
+ * - Merges answers and written grades
+ * - Adds wrong questions to wrongBank and increments wrongMeta
+ * - Removes correctly answered questions from wrongBank while retaining wrongMeta history
+ */
+export function applyExamResultsToState(
+  state: PersistedState,
+  examQuestions: Pick<Question, 'id' | 'type' | 'answerKey'>[],
+  examAnswers: Record<string, string>,
+  examWrittenGrades: Record<string, WrittenGrade>,
+  wrongQuestionIds: string[],
+  now: number = Date.now()
+): PersistedState {
+  const nextAnswers = { ...state.answers, ...examAnswers };
+  const nextWrittenGrades = { ...state.writtenGrades, ...examWrittenGrades };
+  const nextWrong = { ...state.wrongBank };
+  let nextWrongMeta = state.wrongMeta ? { ...state.wrongMeta } : {};
+  const wrongSet = new Set(wrongQuestionIds);
+
+  for (const q of examQuestions) {
+    if (wrongSet.has(q.id)) {
+      nextWrong[q.id] = true;
+      nextWrongMeta = recordWrongAttemptMeta(
+        nextWrongMeta,
+        q.id,
+        now,
+        q.type !== 'written' ? examAnswers[q.id] : null
+      );
+    } else if (q.type === 'written' && examWrittenGrades[q.id] === 'got_it') {
+      delete nextWrong[q.id];
+    } else if (q.type !== 'written' && examAnswers[q.id]) {
+      const evalRes = evaluateMcqAnswer(q, examAnswers[q.id], state.customKeys);
+      if (evalRes === true) {
+        delete nextWrong[q.id];
+      }
+    }
+  }
+
+  return {
+    ...state,
+    answers: nextAnswers,
+    writtenGrades: nextWrittenGrades,
+    wrongBank: nextWrong,
+    wrongMeta: nextWrongMeta,
+  };
+}
+
+/**
+ * Marks a question as mastered from Wrong Bank:
+ * - Removes it from `wrongBank`
+ * - For Written flashcards, sets `writtenGrades[id] = 'got_it'`
+ * - For MCQ/T&F, clears the old incorrect choice in `answers` so it no longer renders red in lecture view
+ */
+export function markQuestionMastered(
+  state: PersistedState,
+  questionId: string,
+  questionType?: QuestionType
+): PersistedState {
+  const nextWrong = { ...state.wrongBank };
+  delete nextWrong[questionId];
+
+  const isWritten = questionType
+    ? questionType === 'written'
+    : Boolean(state.writtenGrades[questionId]) && !state.answers[questionId];
+
+  if (isWritten) {
+    return {
+      ...state,
+      writtenGrades: { ...state.writtenGrades, [questionId]: 'got_it' },
+      wrongBank: nextWrong,
+    };
+  }
+
+  const nextAnswers = { ...state.answers };
+  delete nextAnswers[questionId];
+  return {
+    ...state,
+    answers: nextAnswers,
+    wrongBank: nextWrong,
+  };
+}
+
+/**
+ * Adds a batch of question IDs to `wrongBank` without duplicates.
+ */
+export function addQuestionsToWrongBank(
+  state: PersistedState,
+  questionIds: Iterable<string>
+): { state: PersistedState; addedCount: number } {
+  const nextWrong = { ...state.wrongBank };
+  let addedCount = 0;
+
+  for (const rawId of questionIds) {
+    const id = typeof rawId === 'string' ? rawId.trim() : '';
+    if (!id || nextWrong[id]) continue;
+    nextWrong[id] = true;
+    addedCount += 1;
+  }
+
+  if (addedCount === 0) {
+    return { state, addedCount: 0 };
+  }
+
+  return {
+    state: {
+      ...state,
+      wrongBank: nextWrong,
+    },
+    addedCount,
   };
 }
 
@@ -350,6 +525,136 @@ export function computeSubjectStats(
 }
 
 /**
+ * Maps a subject ID to its canonical question ID prefix.
+ */
+export function getSubjectIdPrefix(subjectId: string): string {
+  switch (subjectId) {
+    case 'family_medicine':
+      return 'fm_';
+    case 'psychiatry':
+      return 'psy_';
+    case 'internal_medicine':
+      return 'im_';
+    case 'pediatrics':
+      return 'peds_';
+    case 'obgyn':
+      return 'obg_';
+    case 'anesthesia':
+      return 'anes_';
+    default:
+      return `${subjectId}_`;
+  }
+}
+
+/**
+ * Clears ONLY `wrongBank` and `wrongMeta` entries (for all subjects or a specific `subjectId`)
+ * while preserving `answers`, `writtenGrades`, `writtenAnswers`, `saved`, `notes`,
+ * `customKeys`, `lastSession`, and `theme`.
+ */
+export function clearWrongBank(
+  state: PersistedState,
+  subjectId: string = 'all',
+  subjectQuestionIds?: Iterable<string>
+): { state: PersistedState; clearedCount: number } {
+  if (!subjectId || subjectId === 'all') {
+    const clearedCount = Object.values(state.wrongBank).filter(Boolean).length;
+    const hasMeta = Object.keys(state.wrongMeta || {}).length > 0;
+    if (clearedCount === 0 && !hasMeta) return { state, clearedCount: 0 };
+    return {
+      state: {
+        ...state,
+        wrongBank: {},
+        wrongMeta: {},
+      },
+      clearedCount,
+    };
+  }
+
+  const idSet = subjectQuestionIds ? new Set(subjectQuestionIds) : null;
+  const prefix = getSubjectIdPrefix(subjectId);
+  const nextWrong: Record<string, boolean> = {};
+  let clearedCount = 0;
+
+  for (const [id, active] of Object.entries(state.wrongBank)) {
+    if (!active) continue;
+    const belongsToSubject = (idSet && idSet.has(id)) || id.startsWith(prefix);
+    if (belongsToSubject) {
+      clearedCount += 1;
+    } else {
+      nextWrong[id] = true;
+    }
+  }
+
+  const nextWrongMeta: Record<string, WrongQuestionMeta> = {};
+  let metaClearedCount = 0;
+  for (const [id, meta] of Object.entries(state.wrongMeta || {})) {
+    const belongsToSubject = (idSet && idSet.has(id)) || id.startsWith(prefix);
+    if (belongsToSubject) {
+      metaClearedCount += 1;
+    } else {
+      nextWrongMeta[id] = meta;
+    }
+  }
+
+  if (clearedCount === 0 && metaClearedCount === 0) return { state, clearedCount: 0 };
+  return {
+    state: {
+      ...state,
+      wrongBank: nextWrong,
+      wrongMeta: nextWrongMeta,
+    },
+    clearedCount,
+  };
+}
+
+/**
+ * Clears ONLY `saved` bookmarks (for all subjects or a specific `subjectId`)
+ * while preserving `answers`, `writtenGrades`, `writtenAnswers`, `wrongBank`, `notes`,
+ * `customKeys`, `lastSession`, and `theme`.
+ */
+export function clearSavedQuestions(
+  state: PersistedState,
+  subjectId: string = 'all',
+  subjectQuestionIds?: Iterable<string>
+): { state: PersistedState; clearedCount: number } {
+  if (!subjectId || subjectId === 'all') {
+    const clearedCount = Object.values(state.saved).filter(Boolean).length;
+    if (clearedCount === 0) return { state, clearedCount: 0 };
+    return {
+      state: {
+        ...state,
+        saved: {},
+      },
+      clearedCount,
+    };
+  }
+
+  const idSet = subjectQuestionIds ? new Set(subjectQuestionIds) : null;
+  const prefix = getSubjectIdPrefix(subjectId);
+  const nextSaved: Record<string, boolean> = {};
+  let clearedCount = 0;
+
+  for (const [id, active] of Object.entries(state.saved)) {
+    if (!active) continue;
+    const belongsToSubject = (idSet && idSet.has(id)) || id.startsWith(prefix);
+    if (belongsToSubject) {
+      clearedCount += 1;
+    } else {
+      nextSaved[id] = true;
+    }
+  }
+
+  if (clearedCount === 0) return { state, clearedCount: 0 };
+  return {
+    state: {
+      ...state,
+      saved: nextSaved,
+    },
+    clearedCount,
+  };
+}
+
+/**
  * Computes subject-level counts purely from question ID prefixes when a subject hasn't been lazy-loaded yet.
  * Falls back cleanly so Subjects Hub still shows live progress immediately on startup.
  */
@@ -358,20 +663,7 @@ export function computeSubjectStatsByPrefix(
   totalQuestions: number,
   state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
 ): { solved: number; wrong: number; saved: number; total: number; pct: number } {
-  const prefix =
-    subjectId === 'family_medicine'
-      ? 'fm_'
-      : subjectId === 'psychiatry'
-        ? 'psy_'
-        : subjectId === 'internal_medicine'
-          ? 'im_'
-          : subjectId === 'pediatrics'
-            ? 'peds_'
-            : subjectId === 'obgyn'
-              ? 'obg_'
-              : subjectId === 'anesthesia'
-                ? 'anes_'
-                : `${subjectId}_`;
+  const prefix = getSubjectIdPrefix(subjectId);
   const solvedIds = new Set<string>();
   for (const id of Object.keys(state.answers)) {
     if (id.startsWith(prefix) && state.answers[id]) solvedIds.add(id);
@@ -409,16 +701,65 @@ export function getUniqueSections(questions: Pick<Question, 'section'>[]): strin
 }
 
 /**
- * Filters questions by lecture, section, status, and search query, and applies optional shuffle ordering.
+ * Sorts Wrong Bank questions by mistake frequency or recency while preserving deterministic lecture order on ties.
+ */
+export function sortWrongQuestions<T extends Pick<Question, 'id'>>(
+  questions: T[],
+  sortBy: WrongSortOption,
+  wrongMeta?: Record<string, WrongQuestionMeta>
+): T[] {
+  if (sortBy === 'lecture_order' || questions.length <= 1) {
+    return [...questions];
+  }
+
+  const idxMap = new Map<string, number>();
+  questions.forEach((q, idx) => idxMap.set(q.id, idx));
+
+  return [...questions].sort((a, b) => {
+    const metaA = wrongMeta?.[a.id];
+    const metaB = wrongMeta?.[b.id];
+    const countA = metaA?.count ?? 1;
+    const countB = metaB?.count ?? 1;
+    const timeA = metaA?.lastWrongAt ?? 0;
+    const timeB = metaB?.lastWrongAt ?? 0;
+
+    if (sortBy === 'most_missed') {
+      if (countB !== countA) return countB - countA;
+      if (timeB !== timeA) return timeB - timeA;
+    } else if (sortBy === 'recently_missed') {
+      if (timeB !== timeA) return timeB - timeA;
+      if (countB !== countA) return countB - countA;
+    }
+
+    return (idxMap.get(a.id) ?? 0) - (idxMap.get(b.id) ?? 0);
+  });
+}
+
+/**
+ * Filters questions by lecture, section, status, and search query, and applies optional shuffle or Wrong Bank sorting.
  */
 export function filterQuestions<T extends Question>(
   questions: T[],
   filter: FilterState,
-  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'saved' | 'wrongBank' | 'notes' | 'writtenAnswers'>,
-  lectures?: Pick<Lecture, 'id' | 'group'>[]
+  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'saved' | 'wrongBank' | 'notes' | 'writtenAnswers'> & {
+    wrongMeta?: Record<string, WrongQuestionMeta>;
+  },
+  lectures?: (Pick<Lecture, 'id' | 'group'> & Partial<Pick<Lecture, 'code' | 'title' | 'shortTitle'>>)[],
+  pinnedWrongIds?: ReadonlySet<string>
 ): T[] {
   const query = filter.search.trim().toLowerCase();
   const pageMatch = query.match(/^p\.?\s*(\d+)$/i);
+
+  let lectureById: Map<
+    string,
+    Pick<Lecture, 'id' | 'group'> & Partial<Pick<Lecture, 'code' | 'title' | 'shortTitle'>>
+  > | null = null;
+  if (lectures && lectures.length > 0) {
+    lectureById = new Map();
+    for (const lec of lectures) {
+      lectureById.set(lec.id, lec);
+    }
+  }
 
   let divisionLectureIds: Set<string> | null = null;
   if (filter.division && filter.division !== 'all' && lectures && lectures.length > 0) {
@@ -448,7 +789,7 @@ export function filterQuestions<T extends Question>(
         if (!state.saved[q.id]) return false;
         break;
       case 'wrong':
-        if (!state.wrongBank[q.id]) return false;
+        if (!state.wrongBank[q.id] && !pinnedWrongIds?.has(q.id)) return false;
         break;
       case 'unanswered':
         if (isQuestionSolved(q, state)) return false;
@@ -481,6 +822,26 @@ export function filterQuestions<T extends Question>(
       const inWritten = (state.writtenAnswers[q.id] || '').toLowerCase().includes(query);
       const inModel = (q.modelAnswer || '').toLowerCase().includes(query);
       const inExplanation = (q.explanation || '').toLowerCase().includes(query);
+
+      const enriched = q as Partial<EnrichedQuestion>;
+      const lec = lectureById?.get(q.lectureId);
+      const lectureTitleText = (enriched.lectureTitle || lec?.shortTitle || '').toLowerCase();
+      const lectureFullTitleText = (enriched.lectureFullTitle || lec?.title || '').toLowerCase();
+      const lectureCodeText = (enriched.lectureCode || lec?.code || '').toLowerCase();
+      const subjectNameText = (enriched.subjectName || '').toLowerCase();
+      const subjectShortText = (enriched.subjectShortName || enriched.subjectCode || '').toLowerCase();
+      const divisionTitleText = (
+        enriched.divisionTitle || (lec?.group ? formatDivisionLabel(lec.group) : '')
+      ).toLowerCase();
+
+      const inLectureMeta =
+        lectureTitleText.includes(query) ||
+        lectureFullTitleText.includes(query) ||
+        lectureCodeText.includes(query);
+      const inSubjectMeta =
+        subjectNameText.includes(query) || subjectShortText.includes(query);
+      const inDivisionMeta = divisionTitleText.includes(query);
+
       if (
         !inStem &&
         !inNum &&
@@ -493,7 +854,10 @@ export function filterQuestions<T extends Question>(
         !inNote &&
         !inWritten &&
         !inModel &&
-        !inExplanation
+        !inExplanation &&
+        !inLectureMeta &&
+        !inSubjectMeta &&
+        !inDivisionMeta
       ) {
         return false;
       }
@@ -510,6 +874,10 @@ export function filterQuestions<T extends Question>(
       const ib = orderMap.has(b.id) ? orderMap.get(b.id)! : Number.MAX_SAFE_INTEGER;
       return ia - ib;
     });
+  }
+
+  if (filter.wrongSort && filter.wrongSort !== 'lecture_order') {
+    return sortWrongQuestions(matched, filter.wrongSort, state.wrongMeta);
   }
 
   return matched;
@@ -641,26 +1009,93 @@ export function shuffleArray<T>(items: T[], rng: () => number = Math.random): T[
 }
 
 /**
- * Builds the question pool for an Exam session from ExamConfig.
+ * Checks whether a question belongs to the selected ExamQuestionPool.
  */
-export function buildExamPool(
-  questions: Question[],
+export function matchesExamPool(
+  question: Pick<Question, 'id' | 'type'>,
+  pool: ExamQuestionPool,
+  state?: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
+): boolean {
+  switch (pool) {
+    case 'wrong':
+      return Boolean(state?.wrongBank[question.id]);
+    case 'unanswered':
+      return state ? !isQuestionSolved(question, state) : true;
+    case 'saved':
+      return Boolean(state?.saved[question.id]);
+    case 'all':
+    default:
+      return true;
+  }
+}
+
+/**
+ * Computes live matching counts for all 4 ExamQuestionPool options given active lecture/section/type criteria.
+ */
+export function computeExamPoolCounts(
+  questions: Pick<Question, 'id' | 'lectureId' | 'section' | 'type' | 'incomplete' | 'options'>[],
+  criteria: {
+    lectureIds: string[];
+    section: string;
+    includeWritten: boolean;
+    requireLectureSelection?: boolean;
+  },
+  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
+): Record<ExamQuestionPool, number> {
+  if ((criteria.requireLectureSelection ?? true) && criteria.lectureIds.length === 0) {
+    return { all: 0, wrong: 0, unanswered: 0, saved: 0 };
+  }
+
+  const lecSet = new Set(criteria.lectureIds);
+  let all = 0;
+  let wrong = 0;
+  let unanswered = 0;
+  let saved = 0;
+
+  for (const q of questions) {
+    if (lecSet.size > 0 && !lecSet.has(q.lectureId)) continue;
+    if (criteria.section !== 'all' && q.section !== criteria.section) continue;
+    if (!criteria.includeWritten && q.type === 'written') continue;
+    if (q.incomplete && q.type !== 'written' && q.options.length === 0) continue;
+
+    all += 1;
+    if (state.wrongBank[q.id]) wrong += 1;
+    if (!isQuestionSolved(q, state)) unanswered += 1;
+    if (state.saved[q.id]) saved += 1;
+  }
+
+  return { all, wrong, unanswered, saved };
+}
+
+/**
+ * Builds the question pool for an Exam session from ExamConfig (supports questionPool and shuffle).
+ */
+export function buildExamPool<T extends Question>(
+  questions: T[],
   config: ExamConfig,
-  rng: () => number = Math.random
-): Question[] {
+  stateOrRng?:
+    | Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
+    | (() => number),
+  maybeRng?: () => number
+): T[] {
+  const state = typeof stateOrRng === 'function' ? undefined : stateOrRng;
+  const rng = typeof stateOrRng === 'function' ? stateOrRng : maybeRng ?? Math.random;
   const lecSet = new Set(config.lectureIds);
+  const pool = config.questionPool ?? 'all';
+
   const eligible = questions.filter((q) => {
     if (lecSet.size > 0 && !lecSet.has(q.lectureId)) return false;
     if (config.section !== 'all' && q.section !== config.section) return false;
     if (!config.includeWritten && q.type === 'written') return false;
     if (q.incomplete && q.type !== 'written' && q.options.length === 0) return false;
+    if (!matchesExamPool(q, pool, state)) return false;
     return true;
   });
 
-  const shuffled = shuffleArray(eligible, rng);
-  if (config.questionCount === 'all') return shuffled;
-  const count = Math.max(1, Math.min(config.questionCount, shuffled.length));
-  return shuffled.slice(0, count);
+  const ordered = config.shuffle === false ? [...eligible] : shuffleArray(eligible, rng);
+  if (config.questionCount === 'all') return ordered;
+  const count = Math.max(1, Math.min(config.questionCount, ordered.length));
+  return ordered.slice(0, count);
 }
 
 /**
@@ -680,6 +1115,7 @@ export function gradeExamSession(
   let wrong = 0;
   let skipped = 0;
   const wrongQuestionIds: string[] = [];
+  const skippedQuestionIds: string[] = [];
 
   const lectureMap = new Map<string, Lecture>();
   for (const lec of lectures) {
@@ -696,6 +1132,7 @@ export function gradeExamSession(
       const grade = examWrittenGrades[q.id];
       if (!grade) {
         skipped += 1;
+        skippedQuestionIds.push(q.id);
       } else if (grade === 'got_it') {
         correct += 1;
         entry.correct += 1;
@@ -708,6 +1145,7 @@ export function gradeExamSession(
       const effKey = getEffectiveAnswerKey(q, customKeys);
       if (!picked) {
         skipped += 1;
+        skippedQuestionIds.push(q.id);
       } else if (effKey && picked === effKey) {
         correct += 1;
         entry.correct += 1;
@@ -745,6 +1183,7 @@ export function gradeExamSession(
     subjectName,
     questionIds: examQuestions.map((q) => q.id),
     wrongQuestionIds,
+    skippedQuestionIds,
     total,
     correct,
     wrong,
@@ -813,6 +1252,33 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     return out;
   };
 
+  const sanitizeWrongMetaMap = (val: unknown): Record<string, WrongQuestionMeta> => {
+    const out: Record<string, WrongQuestionMeta> = {};
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+        if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+        const entry = v as Record<string, unknown>;
+        const rawCount =
+          typeof entry.count === 'number' && Number.isFinite(entry.count)
+            ? Math.floor(entry.count)
+            : 0;
+        if (rawCount < 1) continue;
+        const lastWrongAt =
+          typeof entry.lastWrongAt === 'number' &&
+          Number.isFinite(entry.lastWrongAt) &&
+          entry.lastWrongAt >= 0
+            ? entry.lastWrongAt
+            : 0;
+        const normKey =
+          typeof entry.lastWrongKey === 'string' ? normalizeKey(entry.lastWrongKey) : null;
+        out[k] = normKey
+          ? { count: rawCount, lastWrongAt, lastWrongKey: normKey }
+          : { count: rawCount, lastWrongAt };
+      }
+    }
+    return out;
+  };
+
   const theme = obj.theme === 'dark' ? 'dark' : 'light';
   const legacySubjectId =
     typeof obj.lastSubjectId === 'string' && obj.lastSubjectId.trim().length > 0
@@ -860,6 +1326,7 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     writtenAnswers: sanitizeStringMap(obj.writtenAnswers),
     saved: sanitizeBoolMap(obj.saved),
     wrongBank: sanitizeBoolMap(obj.wrongBank),
+    wrongMeta: sanitizeWrongMetaMap(obj.wrongMeta),
     notes: sanitizeStringMap(obj.notes),
     customKeys: sanitizeStringMap(obj.customKeys),
   };
@@ -871,6 +1338,7 @@ const BACKUP_MAP_KEYS = [
   'writtenAnswers',
   'saved',
   'wrongBank',
+  'wrongMeta',
   'notes',
   'customKeys',
 ] as const;
@@ -930,6 +1398,26 @@ export function mergePersistedStates(
     }
   }
 
+  const mergedWrongMeta: Record<string, WrongQuestionMeta> = {};
+  const currentMeta = current.wrongMeta || {};
+  const importedMeta = imported.wrongMeta || {};
+  const allMetaIds = new Set([...Object.keys(currentMeta), ...Object.keys(importedMeta)]);
+  for (const qId of allMetaIds) {
+    const a = currentMeta[qId];
+    const b = importedMeta[qId];
+    if (a && !b) {
+      mergedWrongMeta[qId] = { ...a };
+    } else if (!a && b) {
+      mergedWrongMeta[qId] = { ...b };
+    } else if (a && b) {
+      const newer = b.lastWrongAt >= a.lastWrongAt ? b : a;
+      const count = Math.max(a.count, b.count);
+      mergedWrongMeta[qId] = newer.lastWrongKey
+        ? { count, lastWrongAt: newer.lastWrongAt, lastWrongKey: newer.lastWrongKey }
+        : { count, lastWrongAt: newer.lastWrongAt };
+    }
+  }
+
   const pickSession = (() => {
     if (!current.lastSession) return imported.lastSession;
     if (!imported.lastSession) return current.lastSession;
@@ -949,6 +1437,7 @@ export function mergePersistedStates(
     writtenAnswers: { ...current.writtenAnswers, ...imported.writtenAnswers },
     saved: { ...current.saved, ...imported.saved },
     wrongBank: mergedWrongBank,
+    wrongMeta: mergedWrongMeta,
     notes: { ...current.notes, ...imported.notes },
     customKeys: { ...current.customKeys, ...imported.customKeys },
   };

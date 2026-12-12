@@ -29,6 +29,9 @@ interface QuestionCardProps {
   customKeyOverride: string | null;
   isSaved: boolean;
   isInWrongBank: boolean;
+  isPinnedMastered?: boolean;
+  missedCount?: number;
+  previousWrongPick?: string | null;
   note: string;
   isRevealed: boolean;
   onSelectOption: (questionId: string, optionKey: string) => void;
@@ -36,6 +39,7 @@ interface QuestionCardProps {
   onToggleReveal: (questionId: string) => void;
   onToggleSave: (questionId: string) => void;
   onMarkMastered: (questionId: string) => void;
+  onUndoMastered?: (questionId: string) => void;
   onChangeNote: (questionId: string, note: string) => void;
   onSetCustomKey: (questionId: string, key: string | null) => void;
   onCopySingle: (question: Question) => void;
@@ -53,6 +57,9 @@ export function QuestionCard({
   customKeyOverride,
   isSaved,
   isInWrongBank,
+  isPinnedMastered = false,
+  missedCount = 0,
+  previousWrongPick = null,
   note,
   isRevealed,
   onSelectOption,
@@ -60,6 +67,7 @@ export function QuestionCard({
   onToggleReveal,
   onToggleSave,
   onMarkMastered,
+  onUndoMastered,
   onChangeNote,
   onSetCustomKey,
   onCopySingle,
@@ -73,7 +81,7 @@ export function QuestionCard({
     question,
     customKeyOverride ? { [question.id]: customKeyOverride } : {}
   );
-  const showFeedback = !isExamMode && (Boolean(normSelected) || isRevealed);
+  const showFeedback = !isExamMode && (Boolean(normSelected) || isRevealed || Boolean(isPinnedMastered));
   const isCorrectChoice = Boolean(normSelected && effectiveKey && normSelected === effectiveKey);
   const isWrongChoice = Boolean(normSelected && effectiveKey && normSelected !== effectiveKey);
 
@@ -86,9 +94,36 @@ export function QuestionCard({
       id={`qcard-${question.id}`}
       onClick={onFocus}
       className={`print-card rounded-[14px] border bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)] transition-colors ${
-        isFocused ? 'border-[var(--blue)] ring-1 ring-[var(--blue)]/25' : 'border-[var(--border)]'
+        isFocused
+          ? 'border-[var(--blue)] ring-1 ring-[var(--blue)]/25'
+          : isPinnedMastered && !isExamMode
+            ? 'border-[var(--emerald)]/50'
+            : 'border-[var(--border)]'
       }`}
     >
+      {/* Pinned Mastered Banner with One-Click Undo */}
+      {!isExamMode && isPinnedMastered && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="no-print mb-3.5 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--emerald)]/40 bg-[var(--emerald-soft)] px-3.5 py-2"
+        >
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald)]">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>✓ Mastered — Removed from Wrong Bank · تم إتقانه</span>
+          </span>
+          {onUndoMastered && (
+            <button
+              type="button"
+              onClick={() => onUndoMastered(question.id)}
+              className="inline-flex h-7 items-center gap-1 rounded-[7px] border border-[var(--emerald)]/40 bg-[var(--bg-surface)] px-2.5 text-xs font-bold text-[var(--emerald)] transition-colors hover:bg-[var(--emerald)] hover:text-white cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Undo</span>
+            </button>
+          )}
+        </div>
+      )}
+
       {/* Header Row: Badges + Tools */}
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -101,9 +136,29 @@ export function QuestionCard({
             {displayNum}
           </span>
           {showSubjectBadge && enriched.subjectCode && (
-            <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white">
-              {enriched.subjectCode}
-              {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
+            <span
+              title={[
+                enriched.subjectName || enriched.subjectCode,
+                enriched.lectureCode,
+                enriched.lectureFullTitle || enriched.lectureTitle,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+              className="inline-flex h-[22px] max-w-[220px] items-center rounded-[6px] bg-[var(--blue)] px-2 text-[11px] font-bold text-white sm:max-w-[340px]"
+            >
+              <span className="truncate">
+                {enriched.subjectCode}
+                {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
+                {enriched.lectureTitle ? ` — ${enriched.lectureTitle}` : ''}
+              </span>
+            </span>
+          )}
+          {!isExamMode && missedCount >= 2 && (
+            <span
+              title={`Missed ${missedCount} times`}
+              className="inline-flex h-[22px] items-center rounded-[6px] border border-[#FCA5A5] bg-[#FEE2E2] px-2 text-[11px] font-bold text-[#991B1B] tabular-nums dark:border-[#F87171]/45 dark:bg-[#450A0A] dark:text-[#FECACA]"
+            >
+              Missed ×{missedCount}
             </span>
           )}
           <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
@@ -474,7 +529,12 @@ export function QuestionCard({
             </button>
           )}
 
-          <div className="text-xs font-semibold">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            {previousWrongPick && (
+              <span className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--amber)]/35 bg-[var(--amber-soft)] px-2 py-0.5 text-[11px] font-semibold text-[#92400E] dark:text-[var(--amber)]">
+                Previous wrong pick: {previousWrongPick.toUpperCase()} · اختيارك السابق: {previousWrongPick.toUpperCase()}
+              </span>
+            )}
             {isCorrectChoice && (
               <span className="inline-flex items-center gap-1 text-[var(--emerald)]">
                 <CheckCircle2 className="h-3.5 w-3.5" />

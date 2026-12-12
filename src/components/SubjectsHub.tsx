@@ -10,6 +10,7 @@ import {
   Upload,
 } from 'lucide-react';
 import type {
+  ExamSession,
   PersistedState,
   ReportCategory,
   SubjectData,
@@ -18,6 +19,7 @@ import type {
 import {
   computeSubjectStats,
   computeSubjectStatsByPrefix,
+  GLOBAL_WRONG_EXAM_ID,
   resolveValidLastSession,
 } from '../utils/qbankLogic.ts';
 import { AppFooter } from './AppFooter.tsx';
@@ -29,6 +31,7 @@ interface SubjectsHubProps {
   loadedSubjects: Record<string, SubjectData>;
   persisted: PersistedState;
   activeExamSubjectId?: string | null;
+  activeExamSession?: Pick<ExamSession, 'subjectId' | 'subjectName' | 'questionIds'> | null;
   onResumeExam?: () => void;
   showNoticeBanner: boolean;
   onDismissNotice: () => void;
@@ -59,6 +62,7 @@ export function SubjectsHub({
   loadedSubjects,
   persisted,
   activeExamSubjectId = null,
+  activeExamSession = null,
   onResumeExam,
   showNoticeBanner,
   onDismissNotice,
@@ -83,24 +87,57 @@ export function SubjectsHub({
   const totalWrongGlobal = Object.values(persisted.wrongBank).filter(Boolean).length;
   const totalSavedGlobal = Object.values(persisted.saved).filter(Boolean).length;
 
-  // Only show "Continue Where You Left Off" if actual user activity exists and matches a subject
+  // Only show "Continue Where You Left Off" if an active exam/quiz exists or valid activity matches a subject
+  const effectiveActiveExamSubjectId = activeExamSession?.subjectId ?? activeExamSubjectId;
   const validLastSession = resolveValidLastSession(persisted.lastSession, subjects);
   const lastSubject = validLastSession?.subject ?? null;
   const lastSession = validLastSession?.session ?? null;
-  const canResumeActiveExam = Boolean(
-    lastSubject && activeExamSubjectId === lastSubject.id && onResumeExam
+  const isGlobalWrongExamActive = Boolean(
+    activeExamSession &&
+      activeExamSession.subjectId === GLOBAL_WRONG_EXAM_ID &&
+      onResumeExam
   );
-  const lastSubjectData = lastSubject ? loadedSubjects[lastSubject.id] : undefined;
+  const canResumeSubjectExam = Boolean(
+    effectiveActiveExamSubjectId &&
+      effectiveActiveExamSubjectId !== GLOBAL_WRONG_EXAM_ID &&
+      onResumeExam &&
+      (lastSubject?.id === effectiveActiveExamSubjectId || Boolean(activeExamSession))
+  );
+  const activeExamSubject =
+    effectiveActiveExamSubjectId && effectiveActiveExamSubjectId !== GLOBAL_WRONG_EXAM_ID
+      ? subjects.find((s) => s.id === effectiveActiveExamSubjectId) ?? null
+      : null;
+  const displaySubject = isGlobalWrongExamActive ? null : activeExamSubject ?? lastSubject;
+  const lastSubjectData = displaySubject ? loadedSubjects[displaySubject.id] : undefined;
   const lastLecture =
-    lastSubjectData && lastSession?.lectureId
+    displaySubject &&
+    lastSession &&
+    lastSession.subjectId === displaySubject.id &&
+    lastSubjectData &&
+    lastSession.lectureId
       ? lastSubjectData.lectures.find((l) => l.id === lastSession.lectureId)
       : null;
 
-  const continueTitle = lastSubject
-    ? lastLecture
-      ? `${lastSubject.name} · ${lastLecture.code} ${lastLecture.shortTitle}`
-      : `${lastSubject.name} · ${lastSubject.subtitle}`
-    : '';
+  const showContinueCard = Boolean(
+    isGlobalWrongExamActive || canResumeSubjectExam || (displaySubject && lastSession)
+  );
+  const continueTitle = isGlobalWrongExamActive
+    ? activeExamSession?.subjectName || 'Global Wrong Bank'
+    : displaySubject
+      ? lastLecture
+        ? `${displaySubject.name} · ${lastLecture.code} ${lastLecture.shortTitle}`
+        : `${displaySubject.name} · ${displaySubject.subtitle}`
+      : '';
+  const activeExamLen = activeExamSession?.questionIds.length;
+  const continueSubtitle = isGlobalWrongExamActive
+    ? activeExamLen != null
+      ? `Resume Mistakes Quiz (${activeExamLen} Qs)`
+      : 'Resume Mistakes Quiz'
+    : canResumeSubjectExam
+      ? activeExamLen != null
+        ? `Resume Exam Mode (${activeExamLen} Qs)`
+        : 'Resume Exam Mode'
+      : 'Resume Study Mode';
 
   return (
     <main className="mx-auto w-full max-w-[1200px] px-4 pb-16 pt-7 sm:px-6">
@@ -142,17 +179,17 @@ export function SubjectsHub({
       <section
         aria-label="Quick Access"
         className={`mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 ${
-          lastSubject ? 'lg:grid-cols-[1.6fr_1fr_1fr]' : ''
+          showContinueCard ? 'lg:grid-cols-[1.6fr_1fr_1fr]' : ''
         }`}
       >
-        {lastSubject && lastSession && (
+        {showContinueCard && (
           <button
             type="button"
             onClick={() => {
-              if (canResumeActiveExam && onResumeExam) {
+              if ((isGlobalWrongExamActive || canResumeSubjectExam) && onResumeExam) {
                 onResumeExam();
-              } else {
-                onOpenSubject(lastSubject.id, lastSession.lectureId || undefined);
+              } else if (displaySubject) {
+                onOpenSubject(displaySubject.id, lastSession?.lectureId || undefined);
               }
             }}
             className="continue-card-bg flex items-center justify-between gap-4 rounded-[14px] border p-[18px_20px] text-left text-white shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] md:col-span-2 lg:col-span-1 cursor-pointer"
@@ -162,9 +199,7 @@ export function SubjectsHub({
                 Continue Where You Left Off
               </div>
               <div className="truncate text-[15px] font-bold text-white">{continueTitle}</div>
-              <div className="mt-0.5 text-xs text-white/80">
-                {canResumeActiveExam ? 'Resume Exam Mode' : 'Resume Study Mode'}
-              </div>
+              <div className="mt-0.5 text-xs text-white/80">{continueSubtitle}</div>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-white" />
           </button>

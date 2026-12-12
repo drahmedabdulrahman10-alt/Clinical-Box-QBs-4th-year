@@ -141,11 +141,28 @@ export function TopBar({
               </div>
             )}
 
-            {screen === 'workspace' && scope?.kind === 'global_wrong' && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--crimson-soft)] px-2.5 py-1 text-xs font-bold text-[var(--crimson)]">
-                Global Wrong Bank
-              </span>
-            )}
+            {screen === 'workspace' &&
+              scope?.kind === 'global_wrong' &&
+              (studyOrExam === 'exam' ? (
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--crimson-soft)] px-2.5 py-1 text-xs font-bold text-[var(--crimson)]">
+                    Mistakes Quiz
+                  </span>
+                  {onSwitchMode && (
+                    <button
+                      type="button"
+                      onClick={() => onSwitchMode('study')}
+                      className="inline-flex h-7 items-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
+                    >
+                      Exit Quiz
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--crimson-soft)] px-2.5 py-1 text-xs font-bold text-[var(--crimson)]">
+                  Global Wrong Bank
+                </span>
+              ))}
 
             {screen === 'workspace' && scope?.kind === 'global_saved' && (
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--amber-soft)] px-2.5 py-1 text-xs font-bold text-[var(--amber)]">
