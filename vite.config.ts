@@ -1,12 +1,36 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+function computeDataHashes(rootDir: string): Record<string, string> {
+  const dataDir = path.resolve(rootDir, 'public/data');
+  const hashes: Record<string, string> = {};
+  if (!fs.existsSync(dataDir)) return hashes;
+  const files = fs
+    .readdirSync(dataDir)
+    .filter((name) => name.endsWith('.json'))
+    .sort();
+  for (const fileName of files) {
+    const filePath = path.join(dataDir, fileName);
+    const hash = crypto
+      .createHash('sha256')
+      .update(fs.readFileSync(filePath))
+      .digest('hex')
+      .slice(0, 10);
+    hashes[`data/${fileName}`] = hash;
+  }
+  return hashes;
+}
+
 export default defineConfig(() => {
   return {
+    define: {
+      __DATA_HASHES__: JSON.stringify(computeDataHashes(import.meta.dirname)),
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -57,13 +81,13 @@ export default defineConfig(() => {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [
             {
-              urlPattern: /\/data\/.*\.json$/,
-              handler: 'StaleWhileRevalidate',
+              urlPattern: /\/data\/.*\.json(?:\?.*)?$/,
+              handler: 'CacheFirst',
               options: {
                 cacheName: 'qbank-data-cache',
                 expiration: {
-                  maxEntries: 50,
-                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                  maxEntries: 20,
+                  maxAgeSeconds: 60 * 60 * 24 * 60,
                 },
                 cacheableResponse: {
                   statuses: [0, 200],

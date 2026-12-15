@@ -1,6 +1,11 @@
 import type { ExamSession, PersistedState, SubjectData, SubjectsIndex } from '../types/qbank.ts';
 import { DEFAULT_PERSISTED_STATE, sanitizePersistedState } from './qbankLogic.ts';
 
+declare const __DATA_HASHES__: Record<string, string> | undefined;
+
+const DATA_HASHES: Record<string, string> =
+  typeof __DATA_HASHES__ !== 'undefined' && __DATA_HASHES__ ? __DATA_HASHES__ : {};
+
 export const STORAGE_KEY = 'clinical_box_qbank_v1';
 export const ONBOARDING_KEY = 'clinical_box_onboarding_done';
 export const NOTICE_DISMISSED_KEY = 'clinical_box_notice_dismissed';
@@ -131,13 +136,44 @@ let subjectsIndexCache: SubjectsIndex | null = null;
 const subjectDataCache = new Map<string, SubjectData>();
 let backgroundPrefetchStarted = false;
 
+export function getVersionedDataUrl(
+  filePath: string,
+  hashes: Record<string, string> = DATA_HASHES
+): string {
+  const cleanPath = filePath.replace(/^\/+/, '').split('?')[0];
+  const baseUrl = `/${cleanPath}`;
+  const hash = hashes[cleanPath];
+  return hash ? `${baseUrl}?v=${encodeURIComponent(hash)}` : baseUrl;
+}
+
+async function fetchJsonWithOfflineFallback<T>(filePath: string, label: string): Promise<T> {
+  const cleanPath = filePath.replace(/^\/+/, '').split('?')[0];
+  const plainUrl = `/${cleanPath}`;
+  const versionedUrl = getVersionedDataUrl(cleanPath);
+
+  let res: Response;
+  try {
+    res = await fetch(versionedUrl, { credentials: 'same-origin' });
+  } catch (err) {
+    if (versionedUrl !== plainUrl) {
+      res = await fetch(plainUrl, { credentials: 'same-origin' });
+    } else {
+      throw err;
+    }
+  }
+
+  if (!res.ok) {
+    throw new Error(`Failed to load ${label} (${res.status})`);
+  }
+  return (await res.json()) as T;
+}
+
 export async function fetchSubjectsIndex(): Promise<SubjectsIndex> {
   if (subjectsIndexCache) return subjectsIndexCache;
-  const res = await fetch('/data/subjects.json');
-  if (!res.ok) {
-    throw new Error(`Failed to load subjects index (${res.status})`);
-  }
-  const data = (await res.json()) as SubjectsIndex;
+  const data = await fetchJsonWithOfflineFallback<SubjectsIndex>(
+    'data/subjects.json',
+    'subjects index'
+  );
   subjectsIndexCache = data;
   return data;
 }
@@ -154,12 +190,7 @@ export async function fetchSubjectData(subjectId: string, filePath?: string): Pr
     targetFile = entry.file;
   }
 
-  const url = targetFile.startsWith('/') ? targetFile : `/${targetFile}`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Failed to load subject "${subjectId}" (${res.status})`);
-  }
-  const data = (await res.json()) as SubjectData;
+  const data = await fetchJsonWithOfflineFallback<SubjectData>(targetFile, `subject "${subjectId}"`);
   subjectDataCache.set(subjectId, data);
   return data;
 }
@@ -216,20 +247,47 @@ export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
   }
   backgroundPrefetchStarted = true;
 
-  const urls = index.subjects.map((s) => (s.file.startsWith('/') ? s.file : `/${s.file}`));
+  const urls = index.subjects.map((s) => getVersionedDataUrl(s.file));
 
   const runWarmup = async () => {
+    let allSucceeded = true;
     for (const url of urls) {
-      if (typeof navigator !== 'undefined' && navigator.onLine === false) break;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        allSucceeded = false;
+        break;
+      }
       try {
         const res = await fetch(url, { credentials: 'same-origin' });
         // Consume response body as arrayBuffer and discard immediately so Workbox caches it
         // without retaining 6.5 MB of parsed objects in the React heap.
         if (res.ok) {
           await res.arrayBuffer();
+        } else {
+          allSucceeded = false;
         }
       } catch {
-        // Ignore background warmup failures silently
+        allSucceeded = false;
+      }
+    }
+
+    if (
+      allSucceeded &&
+      'caches' in window &&
+      (typeof navigator === 'undefined' || navigator.onLine !== false)
+    ) {
+      try {
+        const activeUrls = new Set([getVersionedDataUrl('data/subjects.json'), ...urls]);
+        const cache = await window.caches.open('qbank-data-cache');
+        const keys = await cache.keys();
+        await Promise.all(
+          keys.map((req) => {
+            const parsed = new URL(req.url);
+            const rel = `${parsed.pathname}${parsed.search}`;
+            return activeUrls.has(rel) ? Promise.resolve(false) : cache.delete(req);
+          })
+        );
+      } catch {
+        // Ignore Cache Storage cleanup errors
       }
     }
   };
