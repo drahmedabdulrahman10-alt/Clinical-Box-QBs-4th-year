@@ -29,16 +29,16 @@
       "code": "IM",
       "name": "Internal Medicine",
       "subtitle": "Endocrine & Rheumatology · GIT · Tropical Medicine",
-      "divisions": [
-        "Endocrine & Rheumatology",
-        "GIT",
-        "Tropical Medicine"
-      ],
       "file": "data/internal_medicine.json",
       "totalLectures": 55,
       "totalQuestions": 1639,
       "mcqCount": 1368,
-      "writtenCount": 271
+      "writtenCount": 271,
+      "divisions": [
+        "Endocrine & Rheumatology",
+        "GIT",
+        "Tropical Medicine"
+      ]
     },
     {
       "id": "pediatrics",
@@ -56,26 +56,26 @@
       "code": "OBG",
       "name": "Obstetrics & Gynecology",
       "subtitle": "Obstetrics · Gynecology",
-      "divisions": [
-        "Obstetrics",
-        "Gynecology"
-      ],
       "file": "data/obgyn.json",
       "totalLectures": 28,
       "totalQuestions": 1353,
       "mcqCount": 1120,
-      "writtenCount": 233
+      "writtenCount": 233,
+      "divisions": [
+        "Obstetrics",
+        "Gynecology"
+      ]
     },
     {
       "id": "anesthesia",
       "code": "ANES",
       "name": "Anesthesia",
-      "subtitle": "Anesthesia Collective QBank",
+      "subtitle": "Anesthesia Complete QBank (L1–L12)",
       "file": "data/anesthesia.json",
-      "totalLectures": 6,
-      "totalQuestions": 331,
-      "mcqCount": 259,
-      "writtenCount": 72
+      "totalLectures": 11,
+      "totalQuestions": 595,
+      "mcqCount": 516,
+      "writtenCount": 79
     }
   ]
 }

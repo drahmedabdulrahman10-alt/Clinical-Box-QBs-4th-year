@@ -204,7 +204,7 @@ export async function fetchAllSubjectsData(
 
 /**
  * Quietly warms the Service Worker runtime cache (`qbank-data-cache`) for all 6 subjects
- * during browser idle time without parsing or holding all 6,050 questions in JS heap memory.
+ * during browser idle time without parsing or holding all 6,314 questions in JS heap memory.
  * Guarantees 100% offline readiness across all rotations after the first online session.
  */
 export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {

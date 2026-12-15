@@ -517,7 +517,7 @@ describe('Clinical Box QBank pure logic', () => {
     assert.ok(copiedEmq.includes('EMQ'));
 
     // Anesthesia prefix mapping
-    const anesStats = computeSubjectStatsByPrefix('anesthesia', 331, {
+    const anesStats = computeSubjectStatsByPrefix('anesthesia', 595, {
       answers: { anes_q_10: 'b', obg_q_1: 'a' },
       writtenGrades: { anes_q_1: 'got_it' },
       wrongBank: { anes_q_11: true },

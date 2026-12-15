@@ -59,20 +59,20 @@ test('getExamCalendarPhase transitions cleanly across all 2026/2027 academic mil
 test('computeDailyPace calculates remaining questions per day dynamically before Finals', () => {
   const hundredDaysBefore = FINAL_START_MS - 100 * 86_400_000;
 
-  // 6,050 remaining / 100 days = 61 Qs/day (ceil)
-  const fresh = computeDailyPace(6050, 0, hundredDaysBefore, FINAL_START_MS);
-  assert.equal(fresh.remainingQuestions, 6050);
+  // 6,314 remaining / 100 days = 64 Qs/day (ceil)
+  const fresh = computeDailyPace(6314, 0, hundredDaysBefore, FINAL_START_MS);
+  assert.equal(fresh.remainingQuestions, 6314);
   assert.equal(fresh.daysRemaining, 100);
-  assert.equal(fresh.qsPerDay, 61);
+  assert.equal(fresh.qsPerDay, 64);
   assert.equal(fresh.isPastTarget, false);
 
-  // After solving 3,050 questions -> 3,000 remaining / 100 days = 30 Qs/day
-  const midway = computeDailyPace(6050, 3050, hundredDaysBefore, FINAL_START_MS);
+  // After solving 3,314 questions -> 3,000 remaining / 100 days = 30 Qs/day
+  const midway = computeDailyPace(6314, 3314, hundredDaysBefore, FINAL_START_MS);
   assert.equal(midway.remainingQuestions, 3000);
   assert.equal(midway.qsPerDay, 30);
 
   // All solved -> 0 Qs/day
-  const done = computeDailyPace(6050, 6050, hundredDaysBefore, FINAL_START_MS);
+  const done = computeDailyPace(6314, 6314, hundredDaysBefore, FINAL_START_MS);
   assert.equal(done.remainingQuestions, 0);
   assert.equal(done.qsPerDay, 0);
 });
