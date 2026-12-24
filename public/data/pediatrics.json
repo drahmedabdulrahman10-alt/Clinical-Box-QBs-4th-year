@@ -5,9 +5,9 @@
     "name": "Pediatrics",
     "subtitle": "Pediatrics MED 63 Archive QBank",
     "totalLectures": 14,
-    "totalQuestions": 643,
-    "mcqCount": 446,
-    "writtenCount": 197
+    "totalQuestions": 711,
+    "mcqCount": 443,
+    "writtenCount": 268
   },
   "lectures": [
     {
@@ -2627,588 +2627,126 @@
       "table": null
     },
     {
-      "id": "peds_q_36",
-      "num": 1,
+      "id": "peds_q_60",
+      "num": "Q1",
       "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-day-old preterm baby (31 weeks gestation) was given IV nutrition during the first week of life, then started on enteral feeding. The baby became lethargic with attacks of apnea and bloody stools. Two days later, abdominal distension developed with further deterioration of the general condition. Which of the following carries the greatest risk factor for development of this condition?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The postnatal age of the baby at disease onset"
-        },
-        {
-          "key": "B",
-          "text": "Presence of bloody stool"
-        },
-        {
-          "key": "C",
-          "text": "Introduction of enteral feeding"
-        },
-        {
-          "key": "D",
-          "text": "Prematurity"
-        },
-        {
-          "key": "E",
-          "text": "Initial feeding with IV nutrition"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_37",
-      "num": 2,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-day-old infant is noted to have coarse jitters, irritability, and a high-pitched cry. A low-grade fever and diarrhea are present. Maternal history is positive for heroin use. Which of the following is an expected neonatal feature?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Multiple congenital anomalies"
-        },
-        {
-          "key": "B",
-          "text": "Premature labor"
-        },
-        {
-          "key": "C",
-          "text": "Early withdrawal symptoms"
-        },
-        {
-          "key": "D",
-          "text": "Increased incidence of intracranial hemorrhage"
-        },
-        {
-          "key": "E",
-          "text": "Decreased risk of sudden infant death syndrome"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_38",
-      "num": 3,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old breast-fed infant presents with yellowish discoloration of the skin. Both mother and baby are O positive. Total bilirubin: 11.8 mg/dL. Direct bilirubin: 0.2 mg/dL. Hb: 17 g/dL. Platelets: 278,000/µL. Reticulocyte count: 1.5%. Peripheral smear: normal. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Rh or ABO incompatibility"
-        },
-        {
-          "key": "B",
-          "text": "Breastfeeding jaundice"
-        },
-        {
-          "key": "C",
-          "text": "Sepsis"
-        },
-        {
-          "key": "D",
-          "text": "Physiologic jaundice"
-        },
-        {
-          "key": "E",
-          "text": "Congenital spherocytic anemia"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_39",
-      "num": 4,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-week-old infant presents with irritability, poor feeding, temperature of 38.9°C, and grunting. Physical examination reveals a bulging fontanel and delayed capillary refill. A few hours later, seizures develop. Which of the following is the most appropriate next step for diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CRP"
-        },
-        {
-          "key": "B",
-          "text": "Lumbar puncture"
-        },
-        {
-          "key": "C",
-          "text": "CBC"
-        },
-        {
-          "key": "D",
-          "text": "Chest X-ray"
-        },
-        {
-          "key": "E",
-          "text": "Serum electrolytes"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_40",
-      "num": 5,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 34-week gestational age neonate presents on day 2 of life with fever, irritability, and poor feeding. HR: 130/min. RR: 45/min. Blood pressure and capillary refill: normal. Blood glucose: 52 mg/dL. A blood culture is sent to the laboratory. What is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Start IV ampicillin and aminoglycoside"
-        },
-        {
-          "key": "B",
-          "text": "Wait for blood culture results before starting treatment"
-        },
-        {
-          "key": "C",
-          "text": "Reassure the mother and discharge the baby"
-        },
-        {
-          "key": "D",
-          "text": "Perform lumbar puncture"
-        },
-        {
-          "key": "E",
-          "text": "Give paracetamol syrup"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_41",
-      "num": 6,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A full-term male newborn is found to have uncovered intestinal loops protruding through an abdominal wall defect located to the right of the umbilicus. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Gastroschisis"
-        },
-        {
-          "key": "B",
-          "text": "Omphalocele"
-        },
-        {
-          "key": "C",
-          "text": "Umbilical hernia"
-        },
-        {
-          "key": "D",
-          "text": "Paraumbilical hernia"
-        },
-        {
-          "key": "E",
-          "text": "Diaphragmatic hernia"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_42",
-      "num": 7,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A primiparous woman with blood group O positive delivers a term baby girl with blood group A positive. At 18 hours of age: Serum bilirubin: 10 mg/dL. Reticulocyte count: 8%. Which of the following laboratory tests should be done next?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CBC with differential count"
-        },
-        {
-          "key": "B",
-          "text": "Blood smear"
-        },
-        {
-          "key": "C",
-          "text": "Direct Coombs test"
-        },
-        {
-          "key": "D",
-          "text": "Measuring G6PD level"
-        },
-        {
-          "key": "E",
-          "text": "Measuring direct bilirubin level"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_43",
-      "num": 8,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following TORCH infections is correctly matched with an associated finding?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CMV – maculopapular rash"
-        },
-        {
-          "key": "B",
-          "text": "Herpes simplex – chorioretinitis"
-        },
-        {
-          "key": "C",
-          "text": "Varicella – snuffles"
-        },
-        {
-          "key": "D",
-          "text": "Rubella – patent ductus arteriosus"
-        },
-        {
-          "key": "E",
-          "text": "Congenital syphilis – periventricular calcification"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_44",
-      "num": 9,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
+      "page": 16,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "F59 P1 + Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A term boy born to a mother with insulin-dependent pregestational diabetes has a bedside capillary glucose of 32 mg/dL at 1 hour of life. He is awake and has normal vital signs. What is the most appropriate next step in management?",
+      "stem": "A diabetic mother gives birth to a large for gestational age (LGA) daughter. Which of the following blood tests is important in the management of this newborn just after delivery?",
       "options": [
         {
-          "key": "A",
-          "text": "Instruct the mother to breastfeed and recheck glucose in 30 minutes"
+          "key": "a",
+          "text": "Complete blood count"
         },
         {
-          "key": "B",
-          "text": "Place an IV line and administer glucose"
+          "key": "b",
+          "text": "Serum bilirubin"
         },
         {
-          "key": "C",
-          "text": "Recheck glucose in 1 hour"
+          "key": "c",
+          "text": "Serum blood glucose"
         },
         {
-          "key": "D",
-          "text": "Measure serum insulin level"
+          "key": "d",
+          "text": "Serum creatinine"
         },
         {
-          "key": "E",
-          "text": "Admit to nursery for observation"
+          "key": "e",
+          "text": "Serum phosphorus"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_45",
-      "num": 10,
+      "id": "peds_peds_lec_2_q2_9e882405",
+      "num": "Q2",
       "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 13,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "F59 P1",
       "incomplete": false,
       "context": null,
-      "stem": "A male newborn is born at 42 weeks’ gestation via spontaneous vaginal delivery to an old multiparous woman. Birth weight is 3.7 kg. Examination reveals respiratory distress with intercostal retractions. On endotracheal suction, a thick greenish aspirate is obtained. Which of the following lines of management is most appropriate?",
+      "stem": "You are examining the chest X-ray of a 4-hour old infant born at 30 weeks gestation. The infant is breathing 100 times per minute while breathing 100% oxygen and intubation is imminent. You suspect respiratory distress syndrome. Which of the following is the characteristic X-ray findings in this infant's condition?",
       "options": [
         {
-          "key": "A",
-          "text": "Chest physiotherapy"
+          "key": "a",
+          "text": "Bilateral patchy densities and pneumothorax"
         },
         {
-          "key": "B",
-          "text": "Endotracheal surfactant administration"
+          "key": "b",
+          "text": "Cardiomegaly and interstitial edema"
         },
         {
-          "key": "C",
-          "text": "Intravenous antibiotics including gentamicin"
+          "key": "c",
+          "text": "Diffuse hyperaeration and cardiomegaly"
         },
         {
-          "key": "D",
-          "text": "NICU admission with consideration of positive pressure ventilation"
+          "key": "d",
+          "text": "Ground-glass appearance and air bronchograms"
         },
         {
-          "key": "E",
-          "text": "Reassurance and discharge home"
+          "key": "e",
+          "text": "Lobar atelectasis and interstitial edema"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_46",
-      "num": 11,
+      "id": "peds_peds_lec_2_q3_b41b5194",
+      "num": "Q3",
       "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 13,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
-      "stem": "A male infant is born at 29 weeks' gestation by cesarean section to a diabetic mother. He develops respiratory distress 30 minutes later. Which of the following is the most likely diagnosis?",
+      "stem": "A pediatrician is called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant showed cyanosis, subcostal and intercostal retractions, absent air entry with audible bowel sounds on the left side of chest. The heart is best heard in the right hemithorax; the abdomen is scaphoid without organomegaly. Which of the following is the most likely diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Bilateral choanal atresia"
+          "key": "a",
+          "text": "Congenital diaphragmatic hernia"
         },
         {
-          "key": "B",
-          "text": "Respiratory distress syndrome"
+          "key": "b",
+          "text": "Hyaline membrane disease"
         },
         {
-          "key": "C",
-          "text": "Hypoxic ischemic encephalopathy"
-        },
-        {
-          "key": "D",
+          "key": "c",
           "text": "Meconium aspiration"
         },
         {
-          "key": "E",
-          "text": "Bronchopulmonary dysplasia"
+          "key": "d",
+          "text": "Pneumonia"
+        },
+        {
+          "key": "e",
+          "text": "Tracheoesophageal fistula"
         }
       ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_47",
-      "num": 12,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A term female is born via repeat cesarean section to a 30-year-old woman. Immediately after birth, she has mild respiratory distress. Chest auscultation in the delivery room reveals clear breath sounds. Which of the following is the most appropriate next step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Deliver surfactant therapy"
-        },
-        {
-          "key": "B",
-          "text": "Endotracheal intubation with direct suction"
-        },
-        {
-          "key": "C",
-          "text": "Bag-and-mask ventilation"
-        },
-        {
-          "key": "D",
-          "text": "Observe and administer supplemental oxygen as needed"
-        },
-        {
-          "key": "E",
-          "text": "Begin intravenous antibiotic therapy as needed"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_48",
-      "num": 13,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A term neonate is delivered via normal spontaneous delivery without complication. Within the first 2 hours of life, he becomes tachypneic, with occasional apneas and two seizure episodes. The infant is large for gestational age, and his weight is in the 95th percentile for his age. There are no evident dysmorphic features, and the rest of the physical examination is unremarkable. Serum studies demonstrate a blood glucose level of 25 mg/dL. Which of the following conditions is most likely present in the mother?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Diabetes mellitus"
-        },
-        {
-          "key": "B",
-          "text": "Graves disease"
-        },
-        {
-          "key": "C",
-          "text": "Seizure disorder"
-        },
-        {
-          "key": "D",
-          "text": "Hepatic cirrhosis"
-        },
-        {
-          "key": "E",
-          "text": "Rheumatoid arthritis"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_49",
-      "num": 14,
-      "lectureId": "peds_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "At 43 weeks' gestation, a long, thin infant is delivered. The infant is apneic, limp, and pale with meconium staining of his skin. Which of the following is the best first step in the resuscitation of this infant at delivery?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Chest compressions"
-        },
-        {
-          "key": "B",
-          "text": "Intubation and suction of the trachea; provision of oxygen"
-        },
-        {
-          "key": "C",
-          "text": "Administration of 100% oxygen by mask"
-        },
-        {
-          "key": "D",
-          "text": "Artificial ventilation with bag and mask"
-        },
-        {
-          "key": "E",
-          "text": "Catheterization of the umbilical vein"
-        }
-      ],
-      "answerKey": "B",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3216,41 +2754,209 @@
     },
     {
       "id": "peds_q_50",
-      "num": 1,
+      "num": "Q4",
       "lectureId": "peds_lec_2",
-      "section": "Lecture's questions",
+      "section": "Quizzes",
       "subsection": null,
       "page": 14,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Formative + Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following is commonly seen in infants of diabetic mothers?",
       "options": [
         {
-          "key": "A",
-          "text": "Microsomia"
-        },
-        {
-          "key": "B",
-          "text": "Small heart size"
-        },
-        {
-          "key": "C",
-          "text": "Polycythemia"
-        },
-        {
-          "key": "D",
+          "key": "a",
           "text": "Renal artery thrombosis"
         },
         {
-          "key": "E",
+          "key": "b",
+          "text": "Polycythemia"
+        },
+        {
+          "key": "c",
+          "text": "Microsomia"
+        },
+        {
+          "key": "d",
+          "text": "Small heart size"
+        },
+        {
+          "key": "e",
           "text": "Slow respiratory rate"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q5_34e07ab2",
+      "num": "Q5",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 4.3 kg infant is delivered to a woman whose diabetes mellitus is poorly controlled. One hour after delivery, he is noticed to be lethargic, with weak cry, poor suckling, and jitteriness. Which of the following laboratory values is the most likely explanation of this infants condition?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Serum magnesium 1.9 mEq/L"
+        },
+        {
+          "key": "b",
+          "text": "Serum glucose 25 mg/dL"
+        },
+        {
+          "key": "c",
+          "text": "Serum potassium 4.2 mEq/L"
+        },
+        {
+          "key": "d",
+          "text": "Serum Calcium 9.2 mg/dL"
+        },
+        {
+          "key": "e",
+          "text": "Serum bicarbonate 22 mEq/L"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_46",
+      "num": "Q6",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A male infant is born at 29 weeks gestation by caesarean section to a diabetic mother. He develops respiratory distress 30 minutes later. Which of the followings is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bilateral choanal atresia"
+        },
+        {
+          "key": "b",
+          "text": "Respiratory distress syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Hypoxic ischemic encephalopathy"
+        },
+        {
+          "key": "d",
+          "text": "Meconium aspiration"
+        },
+        {
+          "key": "e",
+          "text": "Bronchopulmonary dysplasia"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q7_b5b4e83e",
+      "num": "Q7",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are counseling a diabetic teenager who states she is trying to get pregnant. She has not been compliant with her diabetes management over the past few years. You are trying to stress the importance of glucose control prior to conception and during pregnancy by explaining the possible complications associated with infants born to diabetic mothers. Which of the following is the most common problem in infants of diabetic mothers?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemia"
+        },
+        {
+          "key": "b",
+          "text": "Cardiac septal hypertrophy"
+        },
+        {
+          "key": "c",
+          "text": "Hyponatremia"
+        },
+        {
+          "key": "d",
+          "text": "Sacral agenesis"
+        },
+        {
+          "key": "e",
+          "text": "Birth asphyxia"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_48",
+      "num": "Q8",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A term neonate is delivered via normal spontaneous delivery without complication. Within the first 2 hours of life, he becomes tachypneic, with occasional apneas and two seizure episodes. The infant is large for gestational age, and his weight is in the 95th percentile for his age. There are no evident dysmorphic features, and the rest of the physical examination is unremarkable. Serum studies demonstrate a blood glucose level of 25 mg/dL. Which of the following conditions is most likely present in the mother?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetes mellitus"
+        },
+        {
+          "key": "b",
+          "text": "Seizure disorder"
+        },
+        {
+          "key": "c",
+          "text": "Hepatic cirrhosis"
+        },
+        {
+          "key": "d",
+          "text": "Rheumatoid arthritis"
+        },
+        {
+          "key": "e",
+          "text": "Graves disease"
+        }
+      ],
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3258,419 +2964,41 @@
     },
     {
       "id": "peds_q_51",
-      "num": 2,
+      "num": "Q9",
       "lectureId": "peds_lec_2",
-      "section": "Lecture's questions",
+      "section": "Quizzes",
       "subsection": null,
       "page": 14,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
       "stem": "A term boy born to a mother with insulin-dependent pregestational diabetes has a bedside capillary glucose of 32 mg/dL at 1 hour of life. He is awake and has normal vital signs. Which of the following is the most appropriate next step in management?",
       "options": [
         {
-          "key": "A",
-          "text": "Instruct the mother to breastfeed him and recheck the glucose in 30 minutes."
+          "key": "a",
+          "text": "Instruct the mother to breastfeed and recheck glucose in 30 minutes"
         },
         {
-          "key": "B",
-          "text": "Place an IV and administer glucose."
+          "key": "b",
+          "text": "Place an IV line and administer glucose"
         },
         {
-          "key": "C",
-          "text": "Recheck the glucose in 1 hour."
+          "key": "c",
+          "text": "Recheck glucose in 1 hour"
         },
         {
-          "key": "D",
-          "text": "Measure his serum insulin level."
+          "key": "d",
+          "text": "Measure serum insulin level"
         },
         {
-          "key": "E",
-          "text": "Take him to the nursery for observation."
+          "key": "e",
+          "text": "Admit to nursery for observation"
         }
       ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_52",
-      "num": 3,
-      "lectureId": "peds_lec_2",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A term male is born via cesarean section to a 30-year-old woman. Immediately after birth, he has respiratory distress. On examination, there are mild chest retractions and a respiratory rate of 80/min. Chest X-ray revealed air trapping, fluid in fissures, and perihilar streaking. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Respiratory distress syndrome"
-        },
-        {
-          "key": "B",
-          "text": "Meconium aspiration syndrome"
-        },
-        {
-          "key": "C",
-          "text": "Congenital pneumonia"
-        },
-        {
-          "key": "D",
-          "text": "Transient tachypnea of the newborn"
-        },
-        {
-          "key": "E",
-          "text": "Diaphragmatic hernia"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_53",
-      "num": 4,
-      "lectureId": "peds_lec_2",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Shortly after birth, a 33-week gestation infant develops tachypnea, nasal flaring, and grunting and requires intubation. Chest radiograph shows a hazy, ground-glass appearance of the lungs with air bronchograms. Which of the following is the most effective next step for treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Giving IV antibiotics"
-        },
-        {
-          "key": "B",
-          "text": "Suction via the endotracheal tube"
-        },
-        {
-          "key": "C",
-          "text": "Giving exogenous surfactant"
-        },
-        {
-          "key": "D",
-          "text": "Administer prostaglandin"
-        },
-        {
-          "key": "E",
-          "text": "Giving 100% oxygen"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_54",
-      "num": 5,
-      "lectureId": "peds_lec_2",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination reveals cyanosis on room air not completely relieved by oxygen administered by mask. There are subcostal and intercostal retractions, absent air entry with audible bowel sounds in the left chest, and heart sounds best heard in the right hemithorax. The abdomen looks flat. Which of the following is the most appropriate initial treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Supplying 100% oxygen by nasal prongs"
-        },
-        {
-          "key": "B",
-          "text": "Refer for immediate surgery"
-        },
-        {
-          "key": "C",
-          "text": "Start IV antibiotics"
-        },
-        {
-          "key": "D",
-          "text": "Continue resuscitation with bag and mask until cyanosis improves."
-        },
-        {
-          "key": "E",
-          "text": "Immediate intubation in the delivery room"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_55",
-      "num": 6,
-      "lectureId": "peds_lec_2",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A male newborn infant was born at 42 weeks' gestation via spontaneous vaginal delivery to an elderly multiparous woman. Birth weight was 3.7 kg. Examination showed respiratory distress with intercostal retractions. On endotracheal suction, a thick greenish aspirate was found. Which of the following lines of management is appropriate for this newborn?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Chest physiotherapy."
-        },
-        {
-          "key": "B",
-          "text": "Endotracheal surfactant administration."
-        },
-        {
-          "key": "C",
-          "text": "Intravenous antibiotics including gentamicin."
-        },
-        {
-          "key": "D",
-          "text": "NICU admission considering positive pressure ventilation."
-        },
-        {
-          "key": "E",
-          "text": "Reassurance and send him home."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_56",
-      "num": 1,
-      "lectureId": "peds_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A male newborn infant was born at 42 weeks' gestation via spontaneous vaginal delivery to an elderly multiparous woman. Birth weight was 3.7 kg. Examination showed respiratory distress with intercostal retraction. On endotracheal suction, a thick greenish aspirate was found. Which of the following lines of management is appropriate for this newborn?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Chest physiotherapy."
-        },
-        {
-          "key": "B",
-          "text": "Endotracheal surfactant administration."
-        },
-        {
-          "key": "C",
-          "text": "Intravenous antibiotics including gentamicin."
-        },
-        {
-          "key": "D",
-          "text": "NICU admission considering positive pressure ventilation."
-        },
-        {
-          "key": "E",
-          "text": "Reassurance and send him home."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_57",
-      "num": 2,
-      "lectureId": "peds_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A full-term newborn delivered by cesarean section presented with rapid breathing after birth. Minimal oxygen requirement was needed for a few minutes and a chest X-ray showed fluid in lung fissures and perihilar streaking. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital diaphragmatic hernia."
-        },
-        {
-          "key": "B",
-          "text": "Meconium aspiration syndrome."
-        },
-        {
-          "key": "C",
-          "text": "Neonatal pneumonia."
-        },
-        {
-          "key": "D",
-          "text": "Respiratory distress syndrome."
-        },
-        {
-          "key": "E",
-          "text": "Transient tachypnea of the newborn."
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_58",
-      "num": 3,
-      "lectureId": "peds_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A pediatrician is called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant showed cyanosis, subcostal and intercostal retractions, and absent air entry with audible bowel sounds on the left side of the chest. The heart is best heard in the right hemithorax; the abdomen is scaphoid without organomegaly. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital diaphragmatic hernia"
-        },
-        {
-          "key": "B",
-          "text": "Hyaline membrane disease"
-        },
-        {
-          "key": "C",
-          "text": "Meconium aspiration"
-        },
-        {
-          "key": "D",
-          "text": "Pneumonia"
-        },
-        {
-          "key": "E",
-          "text": "Tracheoesophageal fistula"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_59",
-      "num": 4,
-      "lectureId": "peds_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are examining the chest X-ray of a 4-hour-old infant born at 30 weeks' gestation. The infant is breathing 100 times per minute while breathing 100% oxygen and intubation is imminent. You suspect respiratory distress syndrome. Which of the following is the characteristic X-ray finding in this infant's condition?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Bilateral patchy densities and pneumothorax"
-        },
-        {
-          "key": "B",
-          "text": "Cardiomegaly and interstitial edema"
-        },
-        {
-          "key": "C",
-          "text": "Diffuse hyperaeration and cardiomegaly"
-        },
-        {
-          "key": "D",
-          "text": "Ground-glass appearance and air bronchograms"
-        },
-        {
-          "key": "E",
-          "text": "Lobar atelectasis and interstitial edema"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_60",
-      "num": 5,
-      "lectureId": "peds_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A diabetic mother gives birth to a large-for-gestational-age (LGA) daughter. Which of the following blood tests is important in the management of this newborn just after delivery?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Complete blood count"
-        },
-        {
-          "key": "B",
-          "text": "Serum bilirubin"
-        },
-        {
-          "key": "C",
-          "text": "Serum blood glucose"
-        },
-        {
-          "key": "D",
-          "text": "Serum creatinine"
-        },
-        {
-          "key": "E",
-          "text": "Serum phosphorus"
-        }
-      ],
-      "answerKey": "C",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3678,293 +3006,83 @@
     },
     {
       "id": "peds_q_61",
-      "num": 6,
+      "num": "Q10",
       "lectureId": "peds_lec_2",
-      "section": "Previous exams",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "A 37-week-gestation infant is delivered via cesarean section because of macrosomia. The mother has pregestational diabetes. This infant is at risk of developing which of the following?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Hypercalcemia."
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Hyperglycemia."
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Hypermagnesemia."
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Hypoglycemia."
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Hyponatremia."
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_62",
-      "num": 1,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 17,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Name two expected laboratory findings in an infant of a diabetic mother.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Hypoglycemia, Hyperbilirubinemia, Polycythemia, Hypocalcemia, Hypomagnesemia (any two).",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_63",
-      "num": 2,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 17,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A term, 4200-g female newborn is delivered via cesarean section because of cephalopelvic disproportion. The amniotic fluid was clear, and the infant cried almost immediately after birth. Within the first 15 minutes of life, the infant's respiratory rate increased to 80 breaths per minute, and she began to have intermittent grunting respirations. Chest X-ray was done and showed findings suggestive of transient tachypnea of the newborn. Describe X-ray findings in transient tachypnea of the newborn.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Air trapping, fluid in fissures, and perihilar streaking.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_64",
-      "num": 3,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 17,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are called urgently to attend an emergency cesarean section because of fetal distress. The newborn is a full-term male and his mother is a 22-year-old primipara. Birth weight was 3.7 kg. The amniotic fluid is meconium stained. He has respiratory distress with intercostal retraction. On endotracheal suction, a thick greenish aspirate was found. Even after endotracheal suction, the newborn still has marked respiratory distress with grunting and cyanosis. You order an urgent chest X-ray. A. What is the appropriate next step for management? B. Usually, the amniotic fluid is clear in normal delivery. Explain why the amniotic fluid is stained with meconium in this case.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "A. Positive pressure ventilation and other complex NICU therapies.\nB. As a result of hypoxia and fetal distress.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_65",
-      "num": 4,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 17,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 750-g black female experienced respiratory distress after a preterm delivery at 27 weeks' gestation. Pregnancy was uncomplicated, but labor was abrupt and therefore the mother did not receive betamethasone. After birth, the infant experienced respiratory distress and required intubation and ventilation with 100% O2. The most likely cause of her respiratory distress is:",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Respiratory distress syndrome (RDS) — due to prematurity (deficiency of mature surfactant that keeps alveoli patent at the end of expiration), resulting in alveolar collapse and impaired gas exchange.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_66",
-      "num": 5,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 17,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are called to evaluate a newborn in the nursery who has been vomiting after every feeding. Prenatal history is notable for polyhydramnios, and the physical examination is significant for mild respiratory distress, scaphoid abdomen, and bowel sounds heard in the chest. What is the most probable diagnosis?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Congenital diaphragmatic hernia",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_67",
-      "num": 6,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 18,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "During delivery of a newborn who has an estimated gestational age of 42 weeks, you note that the amniotic fluid looks like pea soup and contains thick particles of meconium. The neonate is depressed (non-vigorous) at birth. What is the next most appropriate step to prevent meconium aspiration in this newborn?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Endotracheal intubation and airway suction of the depressed infant with thick meconium.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_68",
-      "num": 7,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 18,
-      "type": "written",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are examining the chest X-ray of a 4-hour-old baby born at 30 weeks' gestation. The infant is breathing 100 times per minute. Chest X-ray showed ground-glass appearance, atelectasis with air bronchograms. List 2 lines of treatment for this newborn.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "A. Best initial: Oxygen / supportive respiratory care (CPAP/intubation)\nB. Most effective treatment: Intubation and exogenous surfactant administration",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_69",
-      "num": 8,
-      "lectureId": "peds_lec_2",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 18,
-      "type": "written",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are examining the chest X-ray of a 4-hour-old baby born at 30 weeks' gestation. The infant is breathing 100 times per minute. Chest X-ray showed ground-glass appearance, atelectasis with air bronchograms. Mention the most effective treatment for this patient.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Intubation and exogenous surfactant administration",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "peds_q_70",
-      "num": 291,
+      "num": "Q11",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 291",
+      "section": "Quizzes",
+      "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "A 4,196-g (9-lb, 4-oz) male infant is delivered at 38 weeks' gestation via vaginal delivery to a 31-year-old woman, gravida 1, para 1, who has diabetes. The delivery was complicated by shoulder dystocia. Initial laboratory studies show a serum glucose level of 20 mg/dL and a hematocrit of 65%. Which of the following is most likely associated with this infant's condition?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Aniridia"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Macroglossia"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Omphalocele"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Single palmar crease"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Small left colon"
         }
       ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_71",
-      "num": 276,
-      "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 276",
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 6-month-old female is brought to the physician by her mother for a well-child visit. She was born at term without any complications and has been well. She has no history of serious illness, takes no medications, and is up to date on her immunizations. A bruit is heard on auscultation of the right upper quadrant of the abdomen. An ultrasound of the liver shows a mass consistent with an infantile hepatic hemangioma. Which of the following is most consistent with this finding?",
-      "options": [
-        {
-          "key": "A",
-          "text": "It is associated with hypercoagulation"
-        },
-        {
-          "key": "B",
-          "text": "It is likely to continue growing throughout childhood and adolescence"
-        },
-        {
-          "key": "C",
-          "text": "It is often associated with thrombocytosis"
-        },
-        {
-          "key": "D",
-          "text": "It may be associated with congestive heart failure"
-        },
-        {
-          "key": "E",
-          "text": "The first line of therapy for a symptomatic lesion is interferon"
-        }
-      ],
-      "answerKey": "D",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3972,348 +3090,2567 @@
     },
     {
       "id": "peds_q_72",
-      "num": 254,
+      "num": "Q12",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 254",
+      "section": "Quizzes",
+      "subsection": null,
       "page": 19,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "A newborn male infant born at 42 weeks' gestation to a diabetic mother is brought to the neonatal intensive care unit. The mother did not receive routine prenatal care. His initial glucose was 10 mg/dL. An umbilical venous catheter is inserted and a glucose infusion is started. He weighs 5 kg (11 lb). His respirations are 80/min and oxygen saturation is 90% on room air. He is administered 50% hood oxygen and pulse oximeter reading increases to 100%. An umbilical artery catheter shows a mean blood pressure of 30 mm Hg. A chest radiograph shows prominent perihilar vessels, fluid in the fissures, and darkened, slightly hyperexpanded lung fields. Which of the following findings would most likely be seen on echocardiography with this presentation?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Asymmetric septal hypertrophy"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Atrial septal defect"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Hypoplastic left heart"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Transposition of the great arteries"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Ventricular septal defect"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_73",
-      "num": 203,
+      "id": "peds_peds_lec_2_q13_da70acb8",
+      "num": "Q13",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 203",
-      "page": 19,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 14-year-old boy is brought to the physician by his mother because of facial asymmetry and an inability to taste things for 4 days. He had a fever, sore throat, and runny nose approximately 2 weeks ago. His temperature is 36.9°C (98.4°F). Laboratory studies, including a complete blood count and chemistry profile, are within normal limits. Infection with which of the following is the most likely cause of this patient's condition?",
+      "stem": "A 4.3 kg infant is delivered to a woman whose diabetes mellitus is poorly controlled. Which of the following, the MOST likely neonatal manifestation of maternal diabetes?",
       "options": [
         {
-          "key": "A",
-          "text": "Epstein-Barr virus"
+          "key": "a",
+          "text": "hypercalcemia"
         },
         {
-          "key": "B",
-          "text": "Group A Streptococcus"
+          "key": "b",
+          "text": "diabetic ketoacidosis"
         },
         {
-          "key": "C",
-          "text": "Neisseria meningitidis"
+          "key": "c",
+          "text": "Hirschsprung disease"
         },
         {
-          "key": "D",
-          "text": "Rhinovirus"
-        },
-        {
-          "key": "E",
-          "text": "Measles"
+          "key": "d",
+          "text": "polycythemia"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_74",
-      "num": 180,
+      "id": "peds_peds_lec_2_q14_273abc83",
+      "num": "Q14",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 180",
-      "page": 19,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A male infant is born at 32 weeks' gestation following an uncomplicated spontaneous vaginal delivery. The mother had regular prenatal care with negative serologies and moderate control of pre-existing diabetes. She is group B streptococci (GBS) negative, and her blood group is A+. Apgar scores were 7 and 9 at 1 and 5 minutes, respectively. Four hours after birth, the child has episodes of right-sided facial and arm twitching with rapid eye movement lasting 3–5 minutes each. His temperature is 36.8ºC (98.2ºF), pulse is 140/min, respirations are 60/min, blood pressure is 90/50 mm Hg, and birth weight 1,830 g (4 lb 0.5 oz). Physical examination, including neurologic evaluation, is normal, and there are no dysmorphic features evident. Which of the following is the most appropriate first step in diagnosis?",
+      "stem": "A 2-day-old newborn develops tetany and convulsions. He was born at 34 weeks of gestation with Apgar scores of 2 and 4 at 1 and 5 minutes respectively. During pregnancy, his mother had gestational diabetes mellitus and pregnancy induced hypertension. Which of the following serum levels is likely to be the explanation for his condition?",
       "options": [
         {
-          "key": "A",
-          "text": "Blood cultures"
+          "key": "a",
+          "text": "Glucose 45 mg/dL"
         },
         {
-          "key": "B",
-          "text": "Electroencephalogram"
+          "key": "b",
+          "text": "Sodium 136 mEq/L"
         },
         {
-          "key": "C",
-          "text": "Lumbar puncture"
+          "key": "c",
+          "text": "Magnesium 2.2 mg/dL"
         },
         {
-          "key": "D",
-          "text": "MRI scan of the head"
-        },
-        {
-          "key": "E",
-          "text": "Serum glucose level"
-        },
-        {
-          "key": "F",
-          "text": "Ultrasound of the head"
+          "key": "d",
+          "text": "Calcium 6 mg/dL"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_75",
-      "num": 167,
+      "id": "peds_q_53",
+      "num": "Q15",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 167",
-      "page": 20,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 14,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A newborn who was born at 39 weeks' gestation becomes cyanotic during feeding. His mother reports that he turned pink when he began crying. A review of the mother's past medical history shows that she had routine prenatal care. There is no history of maternal illicit drug or alcohol abuse during pregnancy and no family history of congenital defects. Physical examination is pertinent for low-set, abnormally shaped ears and small external genitalia. Funduscopic examination shows a sharply defined cleft in the left optic disc. Which of the following is the best next step in management?",
+      "stem": "Shortly after birth, a 33-week gestation infant develops tachypnea, nasal flaring, and grunting and requires intubation. Chest radiograph shows a hazy, ground-glass appearance of the lungs with air bronchogram. Which of the following is the most effective next step for treatment?",
       "options": [
         {
-          "key": "A",
-          "text": "Barium studies"
+          "key": "a",
+          "text": "Giving exogenous surfactant"
         },
         {
-          "key": "B",
-          "text": "Echocardiography"
+          "key": "b",
+          "text": "Giving IV antibiotics"
         },
         {
-          "key": "C",
-          "text": "Fiberoptic bronchoscopy"
+          "key": "c",
+          "text": "Suction via the endotracheal tube"
         },
         {
-          "key": "D",
-          "text": "Karyotype for trisomy 21"
+          "key": "d",
+          "text": "Giving 100% oxygen"
         },
         {
-          "key": "E",
-          "text": "Renal ultrasonography"
-        },
-        {
-          "key": "F",
-          "text": "Skeletal survey"
+          "key": "e",
+          "text": "Administer prostaglandin"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_76",
-      "num": 32,
+      "id": "peds_q_54",
+      "num": "Q16",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 32",
-      "page": 20,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 3-month-old girl born to a couple from Nicaragua is brought to the physician for a well-child visit. The infant appears well-nourished and her weight is at the 45th percentile of the typical growth curve. Physical examination shows a blue-gray pigmentation over the buttocks. When questioned further, her parents say that the pigmentation was present from the time of birth. The rest of the physical examination is unremarkable. Which of the following is the best next step in management?",
+      "stem": "You are called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant reveals cyanosis on room air not completely relieved by oxygen administered by mask. There is subcostal and intercostal retractions, absent air entry, with audible bowel sounds in the left chest. The heart is best heard in the right hemithorax; the abdomen looks flat. Which of the following is the most appropriate initial treatment?",
       "options": [
         {
-          "key": "A",
-          "text": "File a report of suspected child abuse with state child-protective services"
+          "key": "a",
+          "text": "Supplying oxygen 100% by nasal prongs"
         },
         {
-          "key": "B",
-          "text": "Order CT/MRI scans to rule out dysraphism"
+          "key": "b",
+          "text": "Refer for immediate surgery"
         },
         {
-          "key": "C",
-          "text": "Refer the patient to a dermatologist"
+          "key": "c",
+          "text": "Start IV antibiotics"
         },
         {
-          "key": "D",
-          "text": "Tell the parents that this is a bruise caused by trauma"
+          "key": "d",
+          "text": "Continue resuscitation with bag and mask till cyanosis improved."
         },
         {
-          "key": "E",
-          "text": "Tell the parents that this is a typical finding"
+          "key": "e",
+          "text": "Immediate intubation in delivery room"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_77",
-      "num": 33,
+      "id": "peds_peds_lec_2_q17_b627e06b",
+      "num": "Q17",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 33",
-      "page": 20,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 14-year-old boy is brought to the emergency department by his father. He was playing a game of ice hockey that afternoon and sustained a direct hit to the head by the puck at full speed. He immediately lost consciousness and fell to the ice. The father and the coach were able to arouse him with smelling salts and help him to his father's car to go to the local hospital. He seemed fine at first, lucid and alert, but then he started being confused and nauseated all of a sudden, and about 20 minutes after the initial blackout, he lost consciousness again. On arrival at the emergency department, he is unconscious but grimaces and retracts to painful stimuli. The pupils are reactive and symmetrical bilaterally. Vital signs are within normal limits. Which of the following is the most likely diagnosis?",
+      "stem": "You are called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant reveals cyanosis on room air not completely relieved by oxygen administered by mask. There is subcostal and intercostal retractions, absent air entry, with audible bowel sounds in the left chest. The heart is best heard in the right hemithorax; the abdomen looks flat. Which of the following is the most appropriate initial treatment?",
       "options": [
         {
-          "key": "A",
-          "text": "Cerebral concussion"
+          "key": "a",
+          "text": "Continue resuscitation with bag and mask till cyanosis improved."
         },
         {
-          "key": "B",
-          "text": "Cerebral contusion"
+          "key": "b",
+          "text": "Supplying oxygen 100% by nasal prongs"
         },
         {
-          "key": "C",
-          "text": "Epidural hematoma"
+          "key": "c",
+          "text": "Refer for immediate surgery"
         },
         {
-          "key": "D",
-          "text": "Subarachnoid hemorrhage"
+          "key": "d",
+          "text": "Immediate intubation in delivery room"
         },
         {
-          "key": "E",
-          "text": "Subdural hematoma"
+          "key": "e",
+          "text": "Start IV antibiotics"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_78",
-      "num": 76,
+      "id": "peds_peds_lec_2_q18_f62d5817",
+      "num": "Q18",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 76",
-      "page": 21,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 6-month-old boy is brought to the emergency department because of a three-day history of cough, congestion, and low-grade fever. The mother states that the baby has not been feeding well and has used only two diapers over the past 24 hours. Physical examination shows a pale infant in respiratory distress. Temperature is 37.8ºC (100.1ºF), pulse is 170/min, respirations are 75/min, and oxygen saturation is 88% on room air. The patient exhibits nasal flaring and subcostal and intercostal retractions. Lung examination shows diffuse wheezing. Cardiac examination shows a regular but tachycardic rhythm without murmur. The central capillary refill is 4 seconds. The remainder of the examination is normal. Which of the following is the most appropriate initial step in management?",
+      "stem": "A term male is born via cesarean section to a 30-year-old woman. Immediately after birth he has respiratory distress. On examination, there is mild chest retractions and RR 80/m. Chest x-ray revealed air-trapping, fluid in fissures, and perihilar streaking. Which of the following is the most likely diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Albuterol nebulizer treatment"
+          "key": "a",
+          "text": "Transient tachypnea of the newborn"
         },
         {
-          "key": "B",
-          "text": "Bolus of intravenous fluids"
+          "key": "b",
+          "text": "Meconium aspiration syndrome"
         },
         {
-          "key": "C",
-          "text": "Chest X-ray film"
+          "key": "c",
+          "text": "Respiratory distress syndrome"
         },
         {
-          "key": "D",
-          "text": "Intravenous steroids"
+          "key": "d",
+          "text": "Congenital pneumonia"
         },
         {
-          "key": "E",
-          "text": "Oxygen therapy"
+          "key": "e",
+          "text": "Diaphragmatic hernia"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_79",
-      "num": 94,
+      "id": "peds_q_47",
+      "num": "Q19",
       "lectureId": "peds_lec_2",
-      "section": "Question banks",
-      "subsection": "Question 94",
-      "page": 21,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 28-year-old primigravid woman at 39 weeks' gestation comes to the emergency department after a spontaneous rupture of membranes. The fluid is found to be nitrazine positive. She has had a routine prenatal course and is VDRL negative, hepatitis negative, rubella immune, and with unknown group B streptococci status. A 3.2 kg (7 lb) boy is born and Apgar scores are 8 and 9 at 1 and 5 minutes, respectively. An hour later the newborn's temperature is 37ºC (98.6ºF), blood pressure is 60/35 mm Hg, pulse is 160/min, and respirations are 80/min. Physical examination shows nasal flaring and expiratory grunting. Breath sounds are equal and clear bilaterally. Mild to moderate chest retractions are also noted. Chest X-ray shows hyperinflation, perihilar linear densities, and interfissural fluid without evidence of consolidation. Arterial blood gas shows pH 7.35, PCO2 55, PO2 70, and oxygen saturation 85% on room air. Low-flow supplemental oxygen is started with marked improvement of the newborn's symptoms after 12 hours. Which of the following is the most likely cause of this infant's respiratory distress?",
+      "stem": "A term female is born via repeat cesarean section to a 30-year-old woman. Immediately after birth she has mild respiratory distress. Chest auscultation in the delivery room reveals clear breath sounds. Which of the following is the most appropriate next step?",
       "options": [
         {
-          "key": "A",
-          "text": "Air leak syndrome"
+          "key": "a",
+          "text": "Deliver surfactant therapy"
         },
         {
-          "key": "B",
-          "text": "Aspiration of meconium"
+          "key": "b",
+          "text": "Endotracheal intubation with direct suction"
         },
         {
-          "key": "C",
-          "text": "Bacterial infection of the lung parenchyma"
+          "key": "c",
+          "text": "Bag-and-mask ventilation"
         },
         {
-          "key": "D",
-          "text": "Congenital cardiac malformation"
+          "key": "d",
+          "text": "Observe and administer supplemental oxygen as needed"
         },
         {
-          "key": "E",
-          "text": "Delayed resorption of fetal lung fluid"
-        },
-        {
-          "key": "F",
-          "text": "Relative deficiency of surfactant"
+          "key": "e",
+          "text": "Begin intravenous antibiotic therapy"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "d",
       "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_49",
+      "num": "Q20",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "At 43 weeks gestation, a long, thin infant is delivered. The infant is apneic, limp, and pale with meconium staining of his skin. Which of the following is the best first step in the resuscitation of this infant at delivery?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Chest compressions"
+        },
+        {
+          "key": "b",
+          "text": "Intubation and suction of the trachea; provision of oxygen"
+        },
+        {
+          "key": "c",
+          "text": "Administration of 100% oxygen by mask"
+        },
+        {
+          "key": "d",
+          "text": "Artificial ventilation with bag and mask"
+        },
+        {
+          "key": "e",
+          "text": "Catheterization of the umbilical vein"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q21_8a5d52e7",
+      "num": "Q21",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are examining the chest x-ray of a 4-hour-old infant born at 30 weeks gestation. The infant is breathing 100 times per minute while breathing 100% oxygen and intubation is imminent. You suspect respiratory distress syndrome. Which of the following is the characteristic roentgenographic finding of the infant with respiratory distress syndrome?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bilateral patchy densities and pneumothorax"
+        },
+        {
+          "key": "b",
+          "text": "Lobar atelectasis and interstitial edema"
+        },
+        {
+          "key": "c",
+          "text": "Diffuse hyperaeration and cardiomegaly"
+        },
+        {
+          "key": "d",
+          "text": "Cardiomegaly and interstitial edema"
+        },
+        {
+          "key": "e",
+          "text": "Diffuse reticulogranular changes and air bronchograms"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q22_9c67b6e6",
+      "num": "Q22",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination reveals cyanosis not completely relieved by oxygen, subcostal and intercostal retractions, absent air entry with audible bowel sounds in the left chest, heart sounds best heard in the right hemithorax, and a flat abdomen. Which of the following is the most appropriate initial treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Refer for immediate surgery"
+        },
+        {
+          "key": "b",
+          "text": "Start IV antibiotics"
+        },
+        {
+          "key": "c",
+          "text": "Supplying 100% oxygen by nasal prongs"
+        },
+        {
+          "key": "d",
+          "text": "Continue resuscitation with bag and mask until cyanosis improves"
+        },
+        {
+          "key": "e",
+          "text": "Immediate intubation in delivery room"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_45",
+      "num": "Q23",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A male newborn is born at 42 weeks' gestation via spontaneous vaginal delivery to an old multiparous woman. Birth weight is 3.7 kg. Examination reveals respiratory distress with intercostal retractions. On endotracheal suction, a thick greenish aspirate is obtained. Which of the following lines of management is most appropriate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Chest physiotherapy"
+        },
+        {
+          "key": "b",
+          "text": "Endotracheal surfactant administration"
+        },
+        {
+          "key": "c",
+          "text": "Intravenous antibiotics including gentamicin"
+        },
+        {
+          "key": "d",
+          "text": "NICU admission with consideration of positive pressure ventilation"
+        },
+        {
+          "key": "e",
+          "text": "Reassurance and discharge home"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q24_b627e06b",
+      "num": "Q24",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant reveals cyanosis on room air not completely relieved by oxygen administered by mask. There is subcostal and intercostal retractions, absent air entry, with audible bowel sounds in the left chest. The heart is best heard in the right hemithorax; the abdomen looks flat. Which of the following is the most appropriate initial treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Supplying 100% oxygen by nasal prongs"
+        },
+        {
+          "key": "b",
+          "text": "Refer for immediate surgery"
+        },
+        {
+          "key": "c",
+          "text": "Start IV antibiotics"
+        },
+        {
+          "key": "d",
+          "text": "Continue resuscitation with bag and mask until cyanosis improves."
+        },
+        {
+          "key": "e",
+          "text": "Immediate intubation in the delivery room"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_55",
+      "num": "Q25",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A male newborn infant was born at 42 weeks' gestation via spontaneous vaginal delivery to an elderly multiparous woman. Birth weight was 3.7 kg. Examination showed respiratory distress with intercostal retractions. On endotracheal suction, a thick greenish aspirate was found. Which of the following lines of management is appropriate for this newborn?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Chest physiotherapy."
+        },
+        {
+          "key": "b",
+          "text": "Endotracheal surfactant administration."
+        },
+        {
+          "key": "c",
+          "text": "Intravenous antibiotics including gentamicin."
+        },
+        {
+          "key": "d",
+          "text": "NICU admission considering positive pressure ventilation."
+        },
+        {
+          "key": "e",
+          "text": "Reassurance and send him home."
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_56",
+      "num": "Q26",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A male newborn infant was born at 42 weeks' gestation via spontaneous vaginal delivery to an elderly multiparous woman. Birth weight was 3.7 kg. Examination showed respiratory distress with intercostal retraction. On endotracheal suction, a thick greenish aspirate was found. Which of the following lines of management is appropriate for this newborn?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Chest physiotherapy."
+        },
+        {
+          "key": "b",
+          "text": "Endotracheal surfactant administration."
+        },
+        {
+          "key": "c",
+          "text": "Intravenous antibiotics including gentamicin."
+        },
+        {
+          "key": "d",
+          "text": "NICU admission considering positive pressure ventilation."
+        },
+        {
+          "key": "e",
+          "text": "Reassurance and send him home."
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_58",
+      "num": "Q27",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 16,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A pediatrician is called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant showed cyanosis, subcostal and intercostal retractions, and absent air entry with audible bowel sounds on the left side of the chest. The heart is best heard in the right hemithorax; the abdomen is scaphoid without organomegaly. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Congenital diaphragmatic hernia"
+        },
+        {
+          "key": "b",
+          "text": "Hyaline membrane disease"
+        },
+        {
+          "key": "c",
+          "text": "Meconium aspiration"
+        },
+        {
+          "key": "d",
+          "text": "Pneumonia"
+        },
+        {
+          "key": "e",
+          "text": "Tracheoesophageal fistula"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q28_7aa39b96",
+      "num": "Q28",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A female infant is born at 39 weeks' gestation via uncomplicated vaginal delivery. The newborn is taken to the NICU because of respiratory distress. The mother did not receive routine prenatal care. The newborn's respirations are 65/min and oxygen saturation is 70% on room air. She appears lethargic and cyanotic. Physical examination shows grunting with nasal flaring. Lung auscultation shows decreased air entry over the left lung field. An arterial blood gas shows PaO2 of 55 mmHg. A chest X-ray shows abdominal contents in the thoracic cavity. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bag-and-mask ventilation"
+        },
+        {
+          "key": "b",
+          "text": "Chest tube placement immediately"
+        },
+        {
+          "key": "c",
+          "text": "Extracorporeal membrane oxygenation"
+        },
+        {
+          "key": "d",
+          "text": "High-pressure ventilation"
+        },
+        {
+          "key": "e",
+          "text": "Nasogastric suction"
+        },
+        {
+          "key": "f",
+          "text": "Surfactant"
+        },
+        {
+          "key": "g",
+          "text": "Surgery immediately"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q29_af79da53",
+      "num": "Q29",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A full term newborn was delivered by cesarean section and developed expiratory grunting. Respiratory rate was 70 breaths/minute at 1 hour of life. The infant has good tone, pink color and good suck. Which of the following is the appropriate next step of management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Administration of surfactant"
+        },
+        {
+          "key": "b",
+          "text": "Intubation and suctioning"
+        },
+        {
+          "key": "c",
+          "text": "Continuous positive airway pressure"
+        },
+        {
+          "key": "d",
+          "text": "Observation for several hours"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q30_ee5d63db",
+      "num": "Q30",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "An apparently healthy term infant is born via cesarean section to a 30-year-old lady. Chest auscultation in the delivery room reveals clear breath sounds with equal air entry. Within the first 4 hours after delivery, he develops tachypnea and mild respiratory distress. Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "key": "a",
+          "text": "IV antibiotics"
+        },
+        {
+          "key": "b",
+          "text": "Endotracheal surfactant"
+        },
+        {
+          "key": "c",
+          "text": "Bag-and-mask ventilation"
+        },
+        {
+          "key": "d",
+          "text": "Oxygen as needed"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q31_ded63019",
+      "num": "Q31",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3.2 kg full-term female infant is delivered by vaginal delivery. She is initially cyanotic and is in significant respiratory distress. Auscultation of the chest reveals diminished breath sounds in the left hemithorax and a scaphoid abdomen. After bag and mask ventilation, an endotracheal tube is placed. The cardiac impulse is shifted to the right side of the chest. Which of the following is the most important initial intervention?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Placement of a nasogastric tube"
+        },
+        {
+          "key": "b",
+          "text": "Immediate bronchoscopy"
+        },
+        {
+          "key": "c",
+          "text": "Immediate surgery"
+        },
+        {
+          "key": "d",
+          "text": "Chest radiograph to assess placement of endotracheal tube"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q32_fb60bf9f",
+      "num": "Q32",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 10-hour-old term infant develops respiratory distress. Physical examination of this infant reveals tachypnea, diminished breath sounds on the left side of the chest, and a scaphoid abdomen. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Neonatal pneumonia"
+        },
+        {
+          "key": "b",
+          "text": "Pneumothorax"
+        },
+        {
+          "key": "c",
+          "text": "Transient tachypnea of the newborn"
+        },
+        {
+          "key": "d",
+          "text": "Congenital diaphragmatic hernia"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q33_901911cf",
+      "num": "Q33",
+      "lectureId": "peds_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Formative + Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A pediatrician is called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination of the infant reveals cyanosis on room air not completely relieved by oxygen administered by mask, subcostal and intercostal retractions, absent air entry with audible bowel sounds in the left chest, and poor air entry on the right chest. The heart is best heard in the right hemithorax; the abdomen is flat without organomegaly. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hyaline membrane disease"
+        },
+        {
+          "key": "b",
+          "text": "Meconium aspiration"
+        },
+        {
+          "key": "c",
+          "text": "Pneumonia"
+        },
+        {
+          "key": "d",
+          "text": "Congenital diaphragmatic hernia"
+        },
+        {
+          "key": "e",
+          "text": "Tracheoesophageal fistula"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_62",
+      "num": "Q34",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 17,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "Name two expected laboratory findings in infant of diabetic mother.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Polycythemia — Hyperbilirubinemia\nB. Hypocalcemia — Hypomagnesemia",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q35_9426c7e2",
+      "num": "Q35",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 17,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Name two expected laboratory findings in an infant of a diabetic mother.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Any two of: hypoglycemia, hypocalcemia, hypomagnesemia, polycythemia, hyperbilirubinemia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q36_0e152833",
+      "num": "Q36",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the pathogenesis of macrosomia in infants of diabetic mothers?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Maternal hyperglycemia (types I and II DM) → fetal hyperinsulinemia. Insulin is the major fetal growth hormone → increase in size of ALL organs EXCEPT the brain.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q37_352f0555",
+      "num": "Q37",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the major metabolic event at birth in an infant of a diabetic mother?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Sudden placental separation → hypoglycemia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q38_b4f1f42a",
+      "num": "Q38",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the appearance of an infant of a diabetic mother at birth?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Large for gestational age (LGA) and plethoric (ruddy).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q39_609782a8",
+      "num": "Q39",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the metabolic findings in infants of diabetic mothers.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Hypoglycemia (at birth with placental separation) 2. Hypocalcemia 3. Hypomagnesemia (result of delayed action of parathyroid hormone)",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q40_927eb50c",
+      "num": "Q40",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the common findings in infants of diabetic mothers.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Birth trauma (macrosomia) 2. Tachypnea (transient tachypnea, RDS, cardiac failure, hypoglycemia) 3. Cardiomegaly — asymmetric septal hypertrophy (insulin effect, reversible) 4. Polycythemia (and hyperviscosity) → hyperbilirubinemia → jaundice 5. Renal vein thrombosis (flank mass, hematuria, thrombocytopenia) from polycythemia 6. Increased incidence of congenital anomalies 7. LGA with plethoric (ruddy) appearance",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q41_e1d420a4",
+      "num": "Q41",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the congenital anomalies associated with infants of diabetic mothers.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Cardiac anomalies — especially VSD, ASD, transposition of great vessels (TGA) 2. Small left colon syndrome (transient delay in development of left side of colon; presents with abdominal distention) 3. Caudal regression syndrome (spectrum of structural neurologic defects of the caudal region of spinal cord)",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q42_dfbf0420",
+      "num": "Q42",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the long-term prognosis issues in infants of diabetic mothers.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Increased predisposition to diabetes 2. LGA infants at increased risk of childhood obesity",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q43_490c8782",
+      "num": "Q43",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the treatment steps for infants of diabetic mothers.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Careful monitoring and glucose control during pregnancy 2. Close monitoring of infant after delivery 3. Early frequent feeds (oral; nasogastric (NG) if hypoglycemia continues) 4. IV dextrose if euglycemia not achieved by NG feeding",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q44_60178570",
+      "num": "Q44",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does maternal hyperglycemia lead to fetal hyperinsulinemia, and what are the consequences of this on fetal growth and organ development?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Maternal hyperglycemia causes fetal hyperinsulinemia. Insulin is the major fetal growth hormone, increasing the size of all organs except the brain (macrosomia/LGA, plethoric).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q45_8b33d256",
+      "num": "Q45",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the common metabolic abnormalities seen in IDM, and how do hypocalcaemia and hypomagnesaemia develop in these infants?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hypoglycemia at birth after sudden placental separation, hypocalcemia and hypomagnesemia; the latter two result from delayed parathyroid hormone action.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q46_2fd65127",
+      "num": "Q46",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the common findings of IDM?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Birth trauma from macrosomia; tachypnea; cardiomegaly with asymmetric septal hypertrophy; polycythemia/hyperviscosity with hyperbilirubinemia and jaundice; renal vein thrombosis; increased congenital anomalies; LGA plethoric appearance.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q47_7b0bbb7e",
+      "num": "Q47",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the potential cardiac complications in IDM, and why is asymmetric septal hypertrophy a common finding?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cardiomegaly with asymmetric septal hypertrophy due to the insulin effect (reversible), plus congenital cardiac anomalies especially VSD, ASD and transposition of the great vessels.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q48_ea58481a",
+      "num": "Q48",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the most common congenital anomalies associated with IDM?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cardiac anomalies (especially VSD, ASD, TGA), small left colon syndrome, and caudal regression syndrome.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q49_78efaea3",
+      "num": "Q49",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are infants of diabetic mothers at increased risk of developing?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "More predisposed to diabetes; LGA infants are at increased risk of childhood obesity.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q50_3612470d",
+      "num": "Q50",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention the modality of treatment of IDM",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Careful monitoring and glucose control during pregnancy; close monitoring after delivery; early frequent oral feeds (NG if hypoglycemia continues); IV dextrose if euglycemia is not achieved by NG feeding.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q51_51c9d0a8",
+      "num": "Q51",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Common findings on the newborn of diabetic mother",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Birth trauma from macrosomia; tachypnea; cardiomegaly with asymmetric septal hypertrophy; polycythemia/hyperviscosity with hyperbilirubinemia and jaundice; renal vein thrombosis; increased congenital anomalies; LGA plethoric appearance.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q52_ca2672a1",
+      "num": "Q52",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Newborn of diabetic mother prognosis",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "More predisposed to diabetes; LGA infants are at increased risk of childhood obesity.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q53_208104e4",
+      "num": "Q53",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Management of newborn of diabetic mother case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Careful monitoring and glucose control during pregnancy; close monitoring after delivery; early frequent oral feeds (NG if hypoglycemia continues); IV dextrose if euglycemia is not achieved by NG feeding.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q54_7cc6b618",
+      "num": "Q54",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Prognosis of infant of diabetic mother (IDM)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "More predisposed to diabetes; LGA infants at risk of childhood obesity.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q55_b87197a3",
+      "num": "Q55",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Congenital anomalies with IDM",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cardiac (VSD, ASD, TGA), small left colon syndrome, caudal regression syndrome.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q56_dc5f3a89",
+      "num": "Q56",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the typical chest radiograph findings in RDS?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Ground-glass appearance, atelectasis and air bronchograms.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q57_be521200",
+      "num": "Q57",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention 3 primary initial pulmonary hallmark in case of RDS",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hypoxemia first, then hypercarbia and respiratory acidosis (with decreased FRC and atelectasis).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q58_7e42cc86",
+      "num": "Q58",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Why is antenatal betamethasone administration effective in preventing RDS?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Antenatal betamethasone accelerates fetal lung/surfactant maturity, preventing surfactant deficiency.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q59_a7f97360",
+      "num": "Q59",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention the most accurate antenatal diagnostic test of RDS",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "L/S (lecithin-to-sphingomyelin) ratio in amniotic fluid.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q60_1d4f878e",
+      "num": "Q60",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best initial treatment of RDS and what is the most effective?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Best initial: oxygen. Most effective: intubation and exogenous surfactant.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q61_99de0319",
+      "num": "Q61",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention 2 lines of prevention of RDS",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Avoid prematurity (tocolytics); antenatal betamethasone.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q62_3918056e",
+      "num": "Q62",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does delayed absorption of fetal lung fluid contribute to the pathophysiology of TTN?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Slow absorption of fetal lung fluid decreases pulmonary compliance and tidal volume and increases dead space.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q63_f580ab34",
+      "num": "Q63",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the typical radiographic findings in TTN, and how do they differ from those seen in RDS?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Chest x-ray: air-trapping, fluid in fissures and perihilar streaking (unlike the ground-glass appearance and air bronchograms of RDS).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q64_4b1731cc",
+      "num": "Q64",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention 3 common risk factors of TTN",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Term infant delivered by cesarean section or rapid second stage of labor.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q65_bf2242cd",
+      "num": "Q65",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the radiographic findings in MAS?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Patchy infiltrates, increased AP diameter and flattening of the diaphragm; air leak (pneumothorax/pneumomediastinum) may occur.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q66_69fdf5fc",
+      "num": "Q66",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention the treatment of MAS",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Positive pressure ventilation and other complex NICU therapies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q67_8d705e7e",
+      "num": "Q67",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does failure of diaphragmatic closure lead to pulmonary hypoplasia in CDH?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Failure of the diaphragm to close lets abdominal contents enter the chest, causing pulmonary hypoplasia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q68_0e9674c1",
+      "num": "Q68",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the typical clinical and radiographic findings in CDH?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Respiratory distress at birth, scaphoid abdomen, bowel sounds may be heard in the chest; x-ray reveals bowel in the chest.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q69_acc1ea31",
+      "num": "Q69",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention the treatment of CDH",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Immediate intubation in the delivery room for known/suspected CDH, then surgical correction when stable (usually after days).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q70_9a94e299",
+      "num": "Q70",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the pathogenesis of respiratory distress syndrome (RDS)?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Deficiency of mature surfactant (surfactant matures biochemically over gestation; incidence diminishes toward term) → inability to maintain alveolar volume at end expiration → decreased FRC and atelectasis → hypoxemia, then hypercarbia and respiratory acidosis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q71_6684ed86",
+      "num": "Q71",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the most accurate antenatal diagnostic test for RDS?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "L/S ratio (lecithin-to-sphingomyelin ratio) done on amniotic fluid prior to birth.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q72_7a987fe7",
+      "num": "Q72",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best initial postnatal diagnostic test for RDS and its findings?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Chest radiograph — showing ground-glass appearance, atelectasis, and air bronchograms.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q73_46505651",
+      "num": "Q73",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the treatment options for RDS.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Best initial treatment: oxygen 2. Most effective treatment: intubation and exogenous surfactant administration",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q74_ecc4bbfe",
+      "num": "Q74",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the primary prevention measures for RDS.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Avoid prematurity (tocolytics) 2. Antenatal betamethasone",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q75_c679866e",
+      "num": "Q75",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the pathogenesis of transient tachypnea of the newborn (TTN)?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Slow absorption of fetal lung fluid → decreased pulmonary compliance and tidal volume with increased dead space.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q76_069db060",
+      "num": "Q76",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical features of TTN.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Common in term infant delivered by cesarean section or rapid second stage of labor 2. Tachypnea after birth 3. Generally minimal oxygen requirement",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q77_2f36b3fc",
+      "num": "Q77",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best diagnostic test for TTN and its findings?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Chest x-ray — showing air-trapping, fluid in fissures, and perihilar streaking.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q78_cd4d98f5",
+      "num": "Q78",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the treatment and prognosis of TTN?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Treatment: observation and supplemental oxygen as required. Prognosis: rapid improvement generally within hours to a few days.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q79_f5f7bd21",
+      "num": "Q79",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the pathogenesis of meconium aspiration syndrome?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Meconium passed as a result of hypoxia and fetal distress; may be aspirated in utero or with the first postnatal breath → airway obstruction and pneumonitis → respiratory failure and pulmonary hypertension.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q80_b687ece3",
+      "num": "Q80",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best diagnostic test for meconium aspiration and its findings?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Chest x-ray — showing patchy infiltrates, increased AP diameter, and flattening of the diaphragm. Other complication: air leak (pneumothorax, pneumomediastinum).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q81_b6f7d27b",
+      "num": "Q81",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the prevention of meconium aspiration syndrome?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Endotracheal intubation and airway suction of depressed infants with thick meconium.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q82_bb99912b",
+      "num": "Q82",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the treatment of meconium aspiration syndrome?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Positive pressure ventilation and other complex NICU therapies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q83_7a1a054b",
+      "num": "Q83",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the pathogenesis of congenital diaphragmatic hernia (CDH)?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Failure of the diaphragm to close → abdominal contents enter into chest, causing pulmonary hypoplasia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q84_b99d2b06",
+      "num": "Q84",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical features of CDH.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Respiratory distress at birth 2. Scaphoid abdomen 3. Bowel sounds may be heard in the chest",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q85_db981735",
+      "num": "Q85",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the diagnostic investigations for CDH.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1. Prenatal ultrasound 2. Postnatal x-ray (best test) — reveals bowel in the chest",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q86_d86ca2d4",
+      "num": "Q86",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the treatment of CDH?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Best initial treatment: immediate intubation in the delivery room for known or suspected CDH, followed by surgical correction when stable (usually days).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q87_6ac16d1f",
+      "num": "Q87",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Neonatal respiratory distress causes",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "RDS, transient tachypnea of the newborn, meconium aspiration and congenital diaphragmatic hernia are the lecture causes (other causes include pneumonia and cardiac failure).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q88_8e19b8fd",
+      "num": "Q88",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Cause of respiratory distress syndrome",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Deficiency of mature surfactant, mainly in preterm infants.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q89_5b9016f7",
+      "num": "Q89",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How to diagnose respiratory distress syndrome case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Antenatal: L/S ratio in amniotic fluid (most accurate). After birth: chest radiograph (best initial) showing ground-glass appearance, atelectasis and air bronchograms.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q90_dd773932",
+      "num": "Q90",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How to treat & prevent respiratory distress syndrome",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Best initial: oxygen. Most effective: intubation and exogenous surfactant. Prevention: avoid prematurity (tocolytics) and antenatal betamethasone.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q91_c457472a",
+      "num": "Q91",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Cause of transient tachypnea of newborn",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Slow absorption of fetal lung fluid decreases pulmonary compliance and tidal volume and increases dead space.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q92_d54ef433",
+      "num": "Q92",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "C/P of transient tachypnea of newborn",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Tachypnea after birth in a term infant (often cesarean/rapid second stage), generally minimal oxygen requirement; rapid improvement within hours to a few days.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q93_f9d64937",
+      "num": "Q93",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How to diagnose transient tachypnea case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Chest x-ray (best test): air-trapping, fluid in fissures and perihilar streaking.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q94_a9b746a8",
+      "num": "Q94",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Causes of meconium aspiration of newborn",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Meconium is passed due to hypoxia and fetal distress and aspirated in utero or with the first postnatal breath, causing airway obstruction and pneumonitis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q95_35f586f3",
+      "num": "Q95",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How to diagnose meconium aspiration",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Chest x-ray (best test): patchy infiltrates, increased AP diameter, flattening of the diaphragm.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q96_9a50564c",
+      "num": "Q96",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate X-ray findings of meconium aspiration case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Patchy infiltrates, increased AP diameter and flattening of the diaphragm; air leak may occur.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q97_4fadaa87",
+      "num": "Q97",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Prevention & treatment of this case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Prevention: endotracheal intubation and airway suction of depressed infants with thick meconium. Treatment: positive pressure ventilation and other complex NICU therapies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q98_787d1027",
+      "num": "Q98",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Cause of CDH",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Failure of the diaphragm to close; abdominal contents enter the chest causing pulmonary hypoplasia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q99_50bfde92",
+      "num": "Q99",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "C/P of CDH case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Respiratory distress at birth, scaphoid abdomen, bowel sounds may be heard in the chest.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q100_b5e45983",
+      "num": "Q100",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate X-ray findings of CDH case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Bowel loops in the chest on postnatal chest x-ray (best test); prenatal ultrasound can diagnose it before birth.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q101_2487cb59",
+      "num": "Q101",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Treatment of CDH case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Immediate intubation in the delivery room for known/suspected CDH, then surgical correction when stable (usually after days).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_66",
+      "num": "Q102",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 17,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are called to evaluate a newborn in the nursery who has been vomiting after every feeding. Prenatal history is notable for polyhydramnios, and the physical examination is significant for mild respiratory distress, scaphoid abdomen, and bowel sounds heard in the chest. What is the most probable diagnosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Congenital diaphragmatic hernia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q103_067f7e59",
+      "num": "Q103",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": true,
+      "context": null,
+      "stem": "Regarding this cardiac finding in an infant of a diabetic mother: A) What is the expected course (outcome)? B) What is the underlying cause?\n\n[Clinical image missing from source]",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A) Reversible. B) Insulin effect / hyperinsulinemia (asymmetric septal hypertrophy).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q104_446df1d7",
+      "num": "Q104",
+      "lectureId": "peds_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": true,
+      "context": null,
+      "stem": "An infant of a diabetic mother has hypocalcemia and hypomagnesemia. Which of the following best explains the mechanism underlying these electrolyte abnormalities?\n\n[Clinical image missing from source]",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Delayed parathyroid hormone action.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_64",
+      "num": "Q105",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 17,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are called urgently to attend an emergency caesarian section because of fetal distress. The newborn is a full-term male and his mother is a 22-year-old primipara. Birth weight was 3.7 kg. The amniotic fluid is meconium stained. He has respiratory distress with intercostal retraction. On endotracheal suction, a thick greenish aspirate was found. Even after endotracheal suction, the newborn still has marked respiratory distress with grunting and cyanosis. You order an urgent chest x ray. A. What is the appropriate next step for management? B. Usually, the amniotic fluid is clear in normal delivery. Explain why the amniotic fluid is stained with meconium in this case",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. (NICU admission) considering positive pressure ventilation; B. Fetal distress or hypoxia",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q106_a169aecb",
+      "num": "Q106",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A term, 4200-g female newborn is delivered via cesarean section because of cephalopelvic disproportion. The amniotic fluid was clear, and the infant cried almost immediately after birth. Within the first 15 min of life, the infant's respiratory rate increased to 80 breaths per min, and she began to have intermittent grunting respirations. Chest x-ray was done and showed findings suggestive of transient tachypnea of the newborn. Describe x-ray findings in transient tachypnea of the newborn?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Fluid in fissures, Perihilar streaking",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q107_5faeb67e",
+      "num": "Q107",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Week 2 G.D - Approach to respiratory distress in newborn. Case 1: Neonate with tachypnea, nasal flaring, grunting, and cyanosis. A 19-year-old mother (G2P1) with unknown Last menstrual period (LMP) and no prenatal care comes to the emergency department complaining of contractions every 5 minutes. Obstetric U/S is consistent with a gestational age of 28 weeks. Estimated fetal weight is 1,000 g and the baby is in breech presentation. The patient is started on MgSO4 for tocolysis and betamethasone for fetal lung maturity. Contractions space out within 1 hour, and the patient is transferred to the antepartum service. Forty-eight hours later, spontaneous rupture of membranes is confirmed, and the patient is transferred to the labor and delivery floor for further monitoring. There she develops late decelerations and is thus prepared for an emergent cesarean section, which is uneventful. She delivers a baby girl with Apgar scores of 7 at 1 min., 8 at 5 min. and weighing 1,140 grams. The baby is transferred to the NICU. Within an hour, the baby develops tachypnea, nasal flaring, subcostal and intercostal retractions, cyanosis, and expiratory grunting. Differential Diagnosis: Respiratory distress syndrome (RDS); Neonatal pneumonia; Transient tachypnea of the newborn (TTN); Non-pulmonary causes, i.e., hypothermia, hypoglycemia, anemia, polycythemia, metabolic acidosis; Congenital heart disease; Diaphragmatic hernia/other congenital pulmonary anomalies.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Final diagnosis: Respiratory distress syndrome (RDS). Notes in source: lecithin/sphingomyelin (L/S) Ratio >2 indicates low risk for RDS; immediate intubation is not always necessary - oxygen and nCPAP before re-evaluating, or intubation and prophylactic surfactant; follow oxygenation to prevent hyperoxia/retinopathy of prematurity and ventilation to prevent barotrauma.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q108_1591a020",
+      "num": "Q108",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Case 2: A 2-hour-old neonate boy in the newborn nursery is found to have respiratory distress. He was born at 37 weeks' gestation to a 25-year-old G1P1 mother who had an uncomplicated pregnancy and normal prenatal laboratory values. His Apgar scores were 9 and 9 at 1 and 5 minutes, respectively. On examination, he is afebrile with heart rate of 170/min, respiratory rate of 80/min, blood pressure of 65/40 mm Hg, and oxygen saturation of 95% on 2 L/min oxygen via mask. His length, weight, and head circumference are at the 50th percentile. He is in obvious respiratory distress. His head is normocephalic and his anterior fontanelle is open and flat. He has some nasal flaring. Lung and cardiac auscultation are normal, although mild to moderate retractions are present. His skin is pink without petechiae, ecchymoses, or lesions. The remainder of his examination is unremarkable. An xray of the chest reveals streaky, perihilar densities bilaterally and prominent Rt interlobar fissure. Differential diagnosis: Transient tachypnea of the newborn (TTN); Meconium aspiration; Pneumonia (typically group B Streptococcus); Pulmonary air leak: pneumomediastinum, pneumothorax, or pneumopericardium; Respiratory distress syndrome. What is the most likely diagnosis? What are the findings that associated with this condition?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Most likely diagnosis is TTN - self-limited parenchymal lung disorder characterized by pulmonary edema resulting from delayed resorption and clearance of fetal lung fluid; potential causes include short labor and cesarean section. Breath sounds typically clear; chest radiograph: fluid in the fissures and central/perihilar congestion; nasal flaring, mild intercostal/subcostal retractions, expiratory grunting, tachypnea >60/min.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_2_q109_5108f964",
+      "num": "Q109",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "GD 2: APPROACH TO RESPIRATORY DISTRESS IN NEWBORN. Case 1: Neonate with tachypnea, nasal flaring, grunting, and cyanosis. History: 19-year-old mother (G2P1), unknown LMP, no prenatal care, contractions q5min, US GA 28 weeks, EFW 1,000 g, breech. Started on MgSO4 and betamethasone. 48h later SROM -> late decelerations -> emergent C-section. Baby girl, Apgar 7/8, BW 1,140 g. Within 1h in NICU: tachypnea, nasal flaring, subcostal/intercostal retractions, cyanosis, expiratory grunting. Differential Diagnosis: RDS, Neonatal pneumonia, TTN, non-pulmonary causes (hypothermia, hypoglycemia, anemia, polycythemia, metabolic acidosis), CHD, diaphragmatic hernia/congenital pulmonary anomalies.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Management in source: delivery room radiant warmer, monitors, 100% O2 then wean to 93-96%, CXR & echo, UVC/UAC, nasal CPAP +4-5 cm H2O; NICU ampicillin + gentamicin; CXR decreased lung volume, reticulogranular (ground-glass) pattern with air bronchograms, atelectasis (GBS pneumonia can look identical); re-eval ABG in 70% O2 -> intubate, ventilate, give endotracheal surfactant; echo large PDA, no cyanotic CHD -> indomethacin.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_68",
+      "num": "Q110",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 18,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are examining the chest X-ray of a 4-hour-old baby born at 30 weeks gestation. The infant is breathing 100 times per minute. Chest X-ray showed ground-glass appearance, atelectasis with air bronchograms. List 2 lines of treatment for this newborn.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Oxygen; B. Intubation and exogenous surfactant administration",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_65",
+      "num": "Q111",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 17,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 750-g black female experienced respiratory distress after a preterm delivery at 27 weeks' gestation. Pregnancy was uncomplicated, but labor was abrupt and therefore the mother did not receive betamethasone. After birth, the infant experienced respiratory distress and required intubation and ventilation with 100% O2. The most likely cause of her respiratory distress is ______________.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "respiratory distress syndrome",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_67",
+      "num": "Q112",
+      "lectureId": "peds_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 18,
+      "type": "written",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid62 + Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "During delivery of a newborn who has an estimated gestational age of 42 weeks, you note that the amniotic fluid looks like pea soup and contains thick particles of meconium. The neonate is depressed (non-vigorous) at birth. What is the next most appropriate step to prevent meconium aspiration in this newborn? ______________",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Endotracheal intubation and airway suction",
       "explanation": null,
       "image": null,
       "table": null
