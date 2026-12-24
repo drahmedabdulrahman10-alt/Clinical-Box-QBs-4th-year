@@ -5,9 +5,9 @@
     "name": "Pediatrics",
     "subtitle": "Pediatrics MED 63 Archive QBank",
     "totalLectures": 14,
-    "totalQuestions": 581,
-    "mcqCount": 453,
-    "writtenCount": 128
+    "totalQuestions": 643,
+    "mcqCount": 446,
+    "writtenCount": 197
   },
   "lectures": [
     {
@@ -153,1050 +153,42 @@
   ],
   "questions": [
     {
-      "id": "peds_q_1",
-      "num": 1,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 38-year-old woman comes to the emergency department because of abdominal pain, malaise, fevers, and chills 5 days after having a dilatation and evacuation for a 19-week anencephalic fetus. The patient has a history of heavy menstrual bleeding due to uterine leiomyoma for which she took combination oral contraceptives prior to pregnancy. Her blood pressure is 90/58 mm Hg, pulse is 120/min, and temperature is 39.4°C (102.9°F). Speculum examination shows a purulent discharge extruding from the cervix. Bimanual pelvic examination shows a slightly enlarged uterus and uterine tenderness which is exacerbated by moving the cervix. Pelvic ultrasound shows a 2 cm endometrial stripe and no adnexal masses. Which of the following is the most likely diagnosis for this patient?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Chorioamnionitis"
-        },
-        {
-          "key": "B",
-          "text": "Degenerating leiomyoma"
-        },
-        {
-          "key": "C",
-          "text": "Pelvic inflammatory disease"
-        },
-        {
-          "key": "D",
-          "text": "Septic abortion"
-        },
-        {
-          "key": "E",
-          "text": "Tubo-ovarian abscess"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_2",
-      "num": 2,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following statements is consistent with the diagnosis of symmetrical intrauterine growth restriction (IUGR)?",
-      "options": [
-        {
-          "key": "A",
-          "text": "The circumference of the head is proportional to the rest of the body"
-        },
-        {
-          "key": "B",
-          "text": "Large for gestational age (birth weight above 90th percentile)"
-        },
-        {
-          "key": "C",
-          "text": "Increased risk of respiratory distress syndrome"
-        },
-        {
-          "key": "D",
-          "text": "Increased fetal movements"
-        },
-        {
-          "key": "E",
-          "text": "Reduced risk of neurologic sequelae"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_3",
-      "num": 3,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade into the surrounding skin. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Erythema toxicum neonatorum"
-        },
-        {
-          "key": "B",
-          "text": "Sacral hemangioma"
-        },
-        {
-          "key": "C",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "D",
-          "text": "Salmon patch"
-        },
-        {
-          "key": "E",
-          "text": "Mongolian spots"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_4",
-      "num": 4,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is commonly seen in infants of diabetic mothers?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Slow respiratory rate"
-        },
-        {
-          "key": "B",
-          "text": "Small heart size"
-        },
-        {
-          "key": "C",
-          "text": "Polycythemia"
-        },
-        {
-          "key": "D",
-          "text": "Microsomia"
-        },
-        {
-          "key": "E",
-          "text": "Renal artery thrombosis"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_5",
-      "num": 5,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are called to the delivery room because a full-term infant has developed cyanosis and respiratory distress immediately after birth. A brief examination reveals cyanosis not completely relieved by oxygen, subcostal and intercostal retractions, absent air entry with audible bowel sounds in the left chest, heart sounds best heard in the right hemithorax, and a flat abdomen. Which of the following is the most appropriate initial treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Refer for immediate surgery"
-        },
-        {
-          "key": "B",
-          "text": "Start IV antibiotics"
-        },
-        {
-          "key": "C",
-          "text": "Supplying 100% oxygen by nasal prongs"
-        },
-        {
-          "key": "D",
-          "text": "Continue resuscitation with bag and mask until cyanosis improves"
-        },
-        {
-          "key": "E",
-          "text": "Immediate intubation in delivery room"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_6",
-      "num": 6,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A term male is born via cesarean section. Immediately after birth he has respiratory distress with RR 80/min and mild chest retractions. Chest X-ray shows air trapping, fluid in fissures, and perihilar streaking. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital pneumonia"
-        },
-        {
-          "key": "B",
-          "text": "Meconium aspiration syndrome"
-        },
-        {
-          "key": "C",
-          "text": "Respiratory distress syndrome"
-        },
-        {
-          "key": "D",
-          "text": "Transient tachypnea of the newborn"
-        },
-        {
-          "key": "E",
-          "text": "Diaphragmatic hernia"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_7",
-      "num": 7,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "On physical exam, a 12-hour-old newborn is noted to have non-tender swelling of the head that does not cross the suture lines. What is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Caput succedaneum"
-        },
-        {
-          "key": "B",
-          "text": "Cephalohematoma"
-        },
-        {
-          "key": "C",
-          "text": "Subcutaneous scalp hematoma"
-        },
-        {
-          "key": "D",
-          "text": "Erb’s palsy"
-        },
-        {
-          "key": "E",
-          "text": "Intracranial hemorrhage"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_8",
-      "num": 8,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-week-old baby boy presents after falling from a table. He is conscious and crying with no scalp swelling or deformity. Skull X-ray reveals a transverse linear fracture. What is the next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Start both local and systemic antibiotics"
-        },
-        {
-          "key": "B",
-          "text": "Put pressure bandage around the skull"
-        },
-        {
-          "key": "C",
-          "text": "Transfer the baby for skull elevation surgery"
-        },
-        {
-          "key": "D",
-          "text": "Admit to NICU and keep under observation"
-        },
-        {
-          "key": "E",
-          "text": "Assure the mother and send the baby home"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_9",
-      "num": 9,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Shortly after birth, a 33-week gestation infant develops tachypnea, nasal flaring, and grunting and requires intubation. Chest radiograph shows ground-glass appearance with air bronchograms. Which of the following is the most effective next step in treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Giving IV antibiotics"
-        },
-        {
-          "key": "B",
-          "text": "Suction via the endotracheal tube"
-        },
-        {
-          "key": "C",
-          "text": "Giving exogenous surfactant"
-        },
-        {
-          "key": "D",
-          "text": "Giving 100% oxygen"
-        },
-        {
-          "key": "E",
-          "text": "Administer prostaglandin"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_10",
-      "num": 10,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newly born full-term male baby was found to have uncovered intestinal loops protruded through an abdominal defect in the right paraumbilical area. Which of the following is the most possible diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Diaphragmatic hernia"
-        },
-        {
-          "key": "B",
-          "text": "Omphalocele"
-        },
-        {
-          "key": "C",
-          "text": "Umbilical hernia"
-        },
-        {
-          "key": "D",
-          "text": "Gastroschisis"
-        },
-        {
-          "key": "E",
-          "text": "Paraumbilical hernia"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_11",
-      "num": 11,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-day-old preterm baby (31 weeks of gestation) was given IV nutrition during the first week of life then started on enteral feeding. The baby was noticed to be lethargic with attacks of apnea and bloody stool. Two days later, abdominal distension was observed with further deterioration of general condition. Which of the following carries the greatest risk factor for development of this condition?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Introduction of enteral feeding"
-        },
-        {
-          "key": "B",
-          "text": "The postnatal age of the baby at which he is catching this disease"
-        },
-        {
-          "key": "C",
-          "text": "Presence of bloody stool"
-        },
-        {
-          "key": "D",
-          "text": "Initial feeding with IV nutrition"
-        },
-        {
-          "key": "E",
-          "text": "Prematurity"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_12",
-      "num": 12,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old breast-fed infant presents with yellowish skin. Both the mother and the baby have O positive blood. The baby's total serum bilirubin is 11.8 mg/dL and direct serum bilirubin is 0.2 mg/dL. Hemoglobin is 17 g/dL, platelets 278,000/µL, and reticulocyte count is 1.5%. Peripheral smear shows no abnormalities. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Breastfeeding jaundice"
-        },
-        {
-          "key": "B",
-          "text": "Rh or ABO incompatibility"
-        },
-        {
-          "key": "C",
-          "text": "Physiologic jaundice"
-        },
-        {
-          "key": "D",
-          "text": "Sepsis"
-        },
-        {
-          "key": "E",
-          "text": "Congenital spherocytic anemia"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_13",
-      "num": 13,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A primiparous woman whose blood type is O positive gives birth at term to a baby girl who has A positive blood. Serum bilirubin at 18 hours of age is 10 mg/dL and reticulocytes are 8%. Which of the following laboratory tests will be your next step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Measuring direct bilirubin level"
-        },
-        {
-          "key": "B",
-          "text": "Direct Coombs test"
-        },
-        {
-          "key": "C",
-          "text": "Blood smear"
-        },
-        {
-          "key": "D",
-          "text": "CBC with differential count"
-        },
-        {
-          "key": "E",
-          "text": "Measuring G6PD level"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_14",
-      "num": 14,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade into the surrounding skin. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Erythema toxicum neonatorum"
-        },
-        {
-          "key": "B",
-          "text": "Mongolian spots"
-        },
-        {
-          "key": "C",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "D",
-          "text": "Sacral hemangioma"
-        },
-        {
-          "key": "E",
-          "text": "Salmon patch"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_15",
-      "num": 15,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A female newborn was born at 43 weeks' gestation. Apgar scores were 7 and 10 at 1 and 5 minutes, respectively. She appeared large for gestational age with long bile-stained nails, dry desquamating skin, scanty lanugo hair, and an increase in scalp hair. Otherwise, the baby looks well regarding sucking. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Very preterm newborn"
-        },
-        {
-          "key": "B",
-          "text": "Post-term newborn"
-        },
-        {
-          "key": "C",
-          "text": "Preterm with intrauterine growth restriction"
-        },
-        {
-          "key": "D",
-          "text": "Full term with intrauterine growth restriction"
-        },
-        {
-          "key": "E",
-          "text": "Extremely premature newborn"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_16",
-      "num": 16,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A male newborn infant was born at 32 weeks' gestation via spontaneous vaginal delivery to a 23-year-old primigravida. Birth weight was 2 kg. On physical examination, which of the following is expected to be seen in this baby?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Desquamating, pale, loose skin"
-        },
-        {
-          "key": "B",
-          "text": "Decreased or no vernix"
-        },
-        {
-          "key": "C",
-          "text": "Long fingernails"
-        },
-        {
-          "key": "D",
-          "text": "Abundant scalp hair"
-        },
-        {
-          "key": "E",
-          "text": "Presence of lanugo"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
       "id": "peds_q_17",
-      "num": 17,
+      "num": "Q1",
       "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 27-year-old primigravid woman at 38 weeks' gestation is brought to the emergency department in active labor. Her pregnancy has been uncomplicated, and she received all routine prenatal care. Her vital signs were good, but because of failure of progress of labor, a forceps-assisted delivery is performed. This procedure places the newborn at greatest risk for which of the following conditions?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Facial nerve palsy"
-        },
-        {
-          "key": "B",
-          "text": "Cervical plexus injury"
-        },
-        {
-          "key": "C",
-          "text": "Cerebral palsy"
-        },
-        {
-          "key": "D",
-          "text": "Acquired torticollis"
-        },
-        {
-          "key": "E",
-          "text": "Epidural hematoma"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_18",
-      "num": 18,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
-      "stem": "A term newborn is examined shortly after a difficult vaginal delivery. She was delivered at 40 weeks' gestation and the pregnancy was uncomplicated. Her mother is concerned because she is not moving her left arm as much as her right arm. Physical examination shows the left arm to be adducted and internally rotated, with the forearm extended and pronated, and the wrist flexed. The Moro reflex is present on the right side but absent on the left side. Which of the following brachial plexus structures is most likely injured in this infant?",
+      "stem": "A 27-year-old primigravid woman at 38 weeks gestation is brought to the emergency department in active labor. Her pregnancy has been uncomplicated, and she received all routine prenatal care. Her vital signs were good but because of failure of progress of labor, a forceps-assisted delivery is performed. This procedure places the newborn at greatest risk for which of the following conditions?",
       "options": [
         {
-          "key": "A",
-          "text": "C7-T1"
-        },
-        {
-          "key": "B",
-          "text": "C5-C6"
-        },
-        {
-          "key": "C",
-          "text": "T1-T2"
-        },
-        {
-          "key": "D",
-          "text": "C6-C7"
-        },
-        {
-          "key": "E",
-          "text": "C7-C8"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_19",
-      "num": 19,
-      "lectureId": "peds_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An 18-hour-old male newborn infant was born at 38 weeks' gestation via C-section to a 26-year-old mother. Apgar scores were 8 and 9 at 1 and 5 minutes. On physical exam, he is noted to have a non-tender swelling of the head that does not cross the suture lines. What is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Erb's palsy"
-        },
-        {
-          "key": "B",
-          "text": "Cephalohematoma"
-        },
-        {
-          "key": "C",
-          "text": "Caput succedaneum"
-        },
-        {
-          "key": "D",
-          "text": "Intracranial hemorrhage"
-        },
-        {
-          "key": "E",
-          "text": "Subcutaneous scalp hematoma"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_20",
-      "num": 1,
-      "lectureId": "peds_lec_1",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "On physical examination, a 12-hour-old newborn is noted to have a nontender swelling of the head that does not cross the suture lines. What is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Intracranial hemorrhage"
-        },
-        {
-          "key": "B",
-          "text": "Caput succedaneum"
-        },
-        {
-          "key": "C",
-          "text": "Subcutaneous scalp hematoma"
-        },
-        {
-          "key": "D",
-          "text": "Cephalohematoma"
-        },
-        {
-          "key": "E",
-          "text": "Erb’s palsy"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_21",
-      "num": 2,
-      "lectureId": "peds_lec_1",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following statements is consistent with the diagnosis of symmetrical intrauterine growth restriction (IUGR)?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Increased risk of respiratory distress syndrome"
-        },
-        {
-          "key": "B",
-          "text": "Large for gestational age (birth weight above 90th percentile)"
-        },
-        {
-          "key": "C",
-          "text": "Increased fetal movements"
-        },
-        {
-          "key": "D",
-          "text": "The circumference of the head is proportional to the rest of the body"
-        },
-        {
-          "key": "E",
-          "text": "Reduced risk of neurologic sequelae"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_22",
-      "num": 1,
-      "lectureId": "peds_lec_1",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 7,
-      "type": "written",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade into the surrounding skin. What is the most likely diagnosis?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Mongolian spots",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_23",
-      "num": 2,
-      "lectureId": "peds_lec_1",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 7,
-      "type": "written",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn has a flat, red-colored lesion on the glabella, which becomes darker when he cries. What is the most likely diagnosis? What is the best management?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "• Diagnosis: Salmon patch (nevus simplex)\n• Management: Totally benign; reassurance only, usually disappears spontaneously.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_24",
-      "num": 1,
-      "lectureId": "peds_lec_1",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 27-year-old primigravid woman at 38 weeks' gestation is brought to the emergency department in active labor. Her pregnancy has been uncomplicated, and she received all routine prenatal care. Because of failure of progress of labor, a forceps-assisted delivery is performed. This procedure places the newborn at greatest risk for which of the following conditions?",
-      "options": [
-        {
-          "key": "A",
+          "key": "a",
           "text": "Brachial plexus injury"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Caput succedaneum"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Cerebral palsy"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Clavicular fracture"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Facial nerve palsy"
         }
       ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_25",
-      "num": 2,
-      "lectureId": "peds_lec_1",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A male newborn infant was born at 32 weeks' gestation via spontaneous vaginal delivery to a 26-year-old primigravida. Birth weight was 2.300 kg. On physical examination, which of the following is expected to be seen in this baby?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Abundant scalp hair"
-        },
-        {
-          "key": "B",
-          "text": "Decreased or no vernix"
-        },
-        {
-          "key": "C",
-          "text": "Desquamating, pale, loose skin"
-        },
-        {
-          "key": "D",
-          "text": "Long fingernails"
-        },
-        {
-          "key": "E",
-          "text": "Presence of lanugo"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_26",
-      "num": 3,
-      "lectureId": "peds_lec_1",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade on pressure. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "B",
-          "text": "Erythema toxicum neonatorum"
-        },
-        {
-          "key": "C",
-          "text": "Mongolian spots"
-        },
-        {
-          "key": "D",
-          "text": "Sacral hemangioma"
-        },
-        {
-          "key": "E",
-          "text": "Salmon patch"
-        }
-      ],
-      "answerKey": "C",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1204,125 +196,41 @@
     },
     {
       "id": "peds_q_27",
-      "num": 4,
+      "num": "Q2",
       "lectureId": "peds_lec_1",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 8,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
-      "stem": "An 18-hour-old male newborn infant was born at 38 weeks' gestation to a 26-year-old mother. On physical exam, he is noted to have a nontender swelling of the head that does not cross the suture lines. Which of the following is the most likely diagnosis?",
+      "stem": "An 18-hour-old male newborn infant was born at 38 weeks gestation to a 26-year-old mother. On physical exam, he is noted to have non tender swelling of the head that does not cross the suture line. Which of the following is the most likely diagnosis?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Caput succedaneum"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Cephalohematoma"
         },
         {
-          "key": "C",
-          "text": "Erb’s palsy"
+          "key": "c",
+          "text": "Erb's palsy"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Intracranial hemorrhage"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Subcutaneous scalp hematoma"
         }
       ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_28",
-      "num": 5,
-      "lectureId": "peds_lec_1",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "At which of the following ages must a normal child walk alone?",
-      "options": [
-        {
-          "key": "A",
-          "text": "10 months"
-        },
-        {
-          "key": "B",
-          "text": "12 months"
-        },
-        {
-          "key": "C",
-          "text": "18 months"
-        },
-        {
-          "key": "D",
-          "text": "20 months"
-        },
-        {
-          "key": "E",
-          "text": "24 months"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_29",
-      "num": 6,
-      "lectureId": "peds_lec_1",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn infant has multiple pale pink vascular macules. They are located in the nuchal area, glabella, and both eyelids. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "B",
-          "text": "Erythema toxicum"
-        },
-        {
-          "key": "C",
-          "text": "Hemangioma"
-        },
-        {
-          "key": "D",
-          "text": "Mongolian spots"
-        },
-        {
-          "key": "E",
-          "text": "Salmon patch"
-        }
-      ],
-      "answerKey": "E",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1330,41 +238,520 @@
     },
     {
       "id": "peds_q_30",
-      "num": 7,
+      "num": "Q3",
       "lectureId": "peds_lec_1",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 9,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid62",
       "incomplete": false,
       "context": null,
       "stem": "A newborn undergoes a difficult delivery. During the delivery, the infant's head emerges but the shoulders remain impacted. After a few maneuvers, the baby is delivered. Regarding birth trauma, which of the following is true?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Cephalohematoma is characteristically present at birth"
         },
         {
-          "key": "B",
-          "text": "Erb's palsy involves C6, C7, and C8"
+          "key": "b",
+          "text": "Erb's palsy involve C6, C7 & C8"
         },
         {
-          "key": "C",
-          "text": "Facial nerve palsy leads to a persistently closed eye"
+          "key": "c",
+          "text": "Facial nerve palsy lead to persistently closed eye"
         },
         {
-          "key": "D",
-          "text": "Klumpke's palsy involves C7, C8, and T1"
+          "key": "d",
+          "text": "Klumpke's palsy involve C7, C8 & T1"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Sciatic nerve involvement is common"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q4_0b7e23e5",
+      "num": "Q4",
+      "lectureId": "peds_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": true,
+      "context": null,
+      "stem": "Of the following, which is the most likely characteristic of this condition?\n\n[Clinical image missing from source]",
+      "options": [],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_26",
+      "num": "Q5",
+      "lectureId": "peds_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A newborn infant has a blue-grey pigmented lesion on the sacral area. It is clearly demarcated and does not fade on pressure. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "b",
+          "text": "Erythema toxicum neonatorum"
+        },
+        {
+          "key": "c",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "d",
+          "text": "Sacral hemangioma"
+        },
+        {
+          "key": "e",
+          "text": "Salmon patch"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_29",
+      "num": "Q6",
+      "lectureId": "peds_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A newborn infant has multiple pale pink vascular macules. They are located in nuchal area, glabella and both eyelids. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "b",
+          "text": "Erythema toxicum"
+        },
+        {
+          "key": "c",
+          "text": "Hemangioma"
+        },
+        {
+          "key": "d",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "e",
+          "text": "Salmon patch"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q7_05b747ae",
+      "num": "Q7",
+      "lectureId": "peds_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 900-gram male infant is delivered vaginally to a mother who received no prenatal care. On physical examination, several findings are noted. Which of the following physical findings is most consistent with prematurity rather than intrauterine growth restriction (IUGR)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Creases over entire sole of foot"
+        },
+        {
+          "key": "b",
+          "text": "Descended testes with deep rugae of the scrotum"
+        },
+        {
+          "key": "c",
+          "text": "Formed and firm ear pinna cartilage"
+        },
+        {
+          "key": "d",
+          "text": "Sparse lanugo over body"
+        },
+        {
+          "key": "e",
+          "text": "Thin, smooth, and shiny skin"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_25",
+      "num": "Q8",
+      "lectureId": "peds_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A male newborn infant was born at 32 weeks gestation via spontaneous vaginal delivery to a 26-years-old primigravida. Birth weight was 2.300 kg. On physical examination, which of the following is expected to be seen in this baby?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Abundant scalp hair"
+        },
+        {
+          "key": "b",
+          "text": "Decreased or no vernix"
+        },
+        {
+          "key": "c",
+          "text": "Desquamating, pale, loose skin"
+        },
+        {
+          "key": "d",
+          "text": "Long fingernails"
+        },
+        {
+          "key": "e",
+          "text": "Presence of lanugo"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_7",
+      "num": "Q9",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "On physical exam, a 12-hour-old newborn is noted to have non tender swelling of the head that does not cross the suture line. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Caput succedaneum"
+        },
+        {
+          "key": "b",
+          "text": "Cephalohematoma"
+        },
+        {
+          "key": "c",
+          "text": "Subcutaneous scalp hematoma"
+        },
+        {
+          "key": "d",
+          "text": "Erb's palsy"
+        },
+        {
+          "key": "e",
+          "text": "Intracranial hemorrhage"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q10_e0aab4f8",
+      "num": "Q10",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-week-old baby boy brought to ER with complaint of head trauma after falling down from a table. Baby was conscious and crying. No scalp swelling or deformity. Skull X-ray revealed presence of transverse linear fracture. What is your next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Assure the mother and send the baby home"
+        },
+        {
+          "key": "b",
+          "text": "Start both local and systemic antibiotics"
+        },
+        {
+          "key": "c",
+          "text": "Transfer the baby for skull elevation surgery"
+        },
+        {
+          "key": "d",
+          "text": "Put pressure bandage around the skull"
+        },
+        {
+          "key": "e",
+          "text": "Admit to NICU and keep baby under observation"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q11_cf14cf2b",
+      "num": "Q11",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 27-year-old primigravid woman at 38 weeks gestation is brought to the emergency department in active labor. Her pregnancy has been uncomplicated, and she received all routine prenatal care. Her vital signs were good but because of failure of progress of labor, a forceps-assisted delivery is performed. This procedure places the newborn at greatest risk for which of the following conditions?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Facial nerve palsy"
+        },
+        {
+          "key": "b",
+          "text": "Cervical plexus injury"
+        },
+        {
+          "key": "c",
+          "text": "Cerebral palsy"
+        },
+        {
+          "key": "d",
+          "text": "Acquired torticollis"
+        },
+        {
+          "key": "e",
+          "text": "Epidural hematoma"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_18",
+      "num": "Q12",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A term newborn is examined shortly after a difficult vaginal delivery. She was delivered at 40 weeks' gestation and the pregnancy was uncomplicated. Her mother is concerned because she is not moving her left arm as much as her right arm. Physical examination shows the left arm to be adducted and internally rotated, with the forearm extended and pronated, and the wrist flexed. The Moro reflex is present on the right side but absent on the left side. Which of the following brachial plexus structures is most likely injured in this infant?",
+      "options": [
+        {
+          "key": "a",
+          "text": "C7, C8 and T1 roots"
+        },
+        {
+          "key": "b",
+          "text": "C5 and C6 roots"
+        },
+        {
+          "key": "c",
+          "text": "T1 and T2 roots"
+        },
+        {
+          "key": "d",
+          "text": "C6 and C7 roots"
+        },
+        {
+          "key": "e",
+          "text": "C7 and C8 roots"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q13_9dd8e6d5",
+      "num": "Q13",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A term newborn is examined shortly after a difficult vaginal delivery. She was delivered at 40 weeks' gestation and the pregnancy was uncomplicated. Her mother is concerned because she is not moving her left arm as much as her right arm. Physical examination shows the left arm to be adducted and internally rotated, with the forearm extended and pronated, and the wrist flexed. The Moro reflex is present on the right side but absent on the left side. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Erb Duchene paralysis"
+        },
+        {
+          "key": "b",
+          "text": "Klumpke paralysis"
+        },
+        {
+          "key": "c",
+          "text": "Horner syndrome"
+        },
+        {
+          "key": "d",
+          "text": "Left facial nerve palsy"
+        },
+        {
+          "key": "e",
+          "text": "Fracture left clavicle"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_19",
+      "num": "Q14",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "An 18-hour-old male newborn infant was born at 38 weeks' gestation via C-section to a 26-year-old mother. Apgar scores were 8 and 9 at 1 and 5 minutes. On physical exam, he is noted to have a non-tender swelling of the head that does not cross the suture lines. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Erb's palsy"
+        },
+        {
+          "key": "b",
+          "text": "Cephalohematoma"
+        },
+        {
+          "key": "c",
+          "text": "Caput succedaneum"
+        },
+        {
+          "key": "d",
+          "text": "Intracranial hemorrhage"
+        },
+        {
+          "key": "e",
+          "text": "Subcutaneous scalp hematoma"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q15_0af82783",
+      "num": "Q15",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A baby boy was born at term by ventouse extraction to a mother who was known to have gestational diabetes. His birth weight was 3.9 kg. He had subconjunctival hemorrhages and there were petechiae on his face. At 48 hours of age he has developed a large left-sided scalp swelling not crossing the suture line. Which of the following would be the one most important aspect of management now?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give prophylactic antibiotics"
+        },
+        {
+          "key": "b",
+          "text": "Monitor serum bilirubin levels"
+        },
+        {
+          "key": "c",
+          "text": "Give a second dose of vitamin K"
+        },
+        {
+          "key": "d",
+          "text": "Aspiration of scalp swelling"
+        }
+      ],
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1372,70 +759,301 @@
     },
     {
       "id": "peds_q_31",
-      "num": 8,
+      "num": "Q16",
       "lectureId": "peds_lec_1",
-      "section": "Previous exams",
+      "section": "Quizzes",
       "subsection": null,
       "page": 9,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A 1-day-old infant who was born by a difficult forceps delivery is alert and active. She does not move her left arm; however, she keeps it internally rotated and adducted with the forearm extended and wrist flexed. She also does not move it during a Moro reflex. The rest of her physical examination is normal. This clinical picture most likely indicates:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Fracture of the left clavicle"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Fracture of the left humerus"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Left-sided Erb paralysis"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Left-sided Klumpke paralysis"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Spinal injury with left hemiparesis"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_32",
-      "num": 1,
+      "id": "peds_q_14",
+      "num": "Q17",
       "lectureId": "peds_lec_1",
-      "section": "Written Questions",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 9,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "page": 5,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A neonatologist examines a newborn soon after delivery. The baby is pink, with good tone and suckling. His head circumference is within normal size, but his body and limbs are small. What is the most probable cause of this disproportion?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Asymmetric IUGR — due to:\n1. Uteroplacental insufficiency (maternal disease: anemia, hypertension)\n2. Placental dysfunction (abruption, autoimmune disease)",
+      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade into the surrounding skin. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Erythema toxicum neonatorum"
+        },
+        {
+          "key": "b",
+          "text": "Sacral hemangioma"
+        },
+        {
+          "key": "c",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "d",
+          "text": "Salmon patch"
+        },
+        {
+          "key": "e",
+          "text": "Mongolian spots"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q18_56590429",
+      "num": "Q18",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A newborn has a flat, red-colored lesion on the glabella, which becomes darker when he cries. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "b",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "c",
+          "text": "Salmon patch"
+        },
+        {
+          "key": "d",
+          "text": "Erythema toxicum neonatorum"
+        },
+        {
+          "key": "e",
+          "text": "Sacral hemangioma"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q19_b19ca997",
+      "num": "Q19",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-month-old girl born to a couple from Nicaragua is brought to the physician for a well-child visit. The infant appears well-nourished and her weight is at the 45th percentile of the typical growth curve. Physical examination shows a blue-gray pigmentation over the buttocks. When questioned further, her parents say that the pigmentation was present from the time of birth. The rest of the physical examination is unremarkable. Which of the following is the best next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "File a report of suspected child abuse with state child-protective services"
+        },
+        {
+          "key": "b",
+          "text": "Order CT/MRI scans to rule out dysraphism"
+        },
+        {
+          "key": "c",
+          "text": "Refer the patient to a dermatologist"
+        },
+        {
+          "key": "d",
+          "text": "Tell the parents that this is a bruise caused by trauma"
+        },
+        {
+          "key": "e",
+          "text": "Tell the parents that this is a typical finding"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_21",
+      "num": "Q20",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following statements is consistent with the diagnosis of symmetrical intrauterine growth restriction (IUGR)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The circumference of the head is proportional to the rest of the body"
+        },
+        {
+          "key": "b",
+          "text": "Increased risk of respiratory distress syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Reduced risk of neurologic sequelae"
+        },
+        {
+          "key": "d",
+          "text": "Large for gestational age (birth weight above 90th percentile)"
+        },
+        {
+          "key": "e",
+          "text": "Increased fetal movements"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_15",
+      "num": "Q21",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A female newborn was born at 43 weeks' gestation. Apgar scores were 7 and 10 at 1 and 5 minutes, respectively. She appeared large for gestational age with long bile-stained nails, dry desquamating skin, scanty lanugo hair, and an increase in scalp hair. Otherwise, the baby looks well regarding suckling. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Very preterm newborn"
+        },
+        {
+          "key": "b",
+          "text": "Post-term newborn"
+        },
+        {
+          "key": "c",
+          "text": "Preterm with intrauterine growth restriction"
+        },
+        {
+          "key": "d",
+          "text": "Full term with intrauterine growth restriction"
+        },
+        {
+          "key": "e",
+          "text": "Extremely premature newborn"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_16",
+      "num": "Q22",
+      "lectureId": "peds_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A male newborn infant was born at 32 weeks gestation via spontaneous vaginal delivery to 23-year-old primigravida. Birth weight was 2 Kg. On physical examination, which of the following is expected to be seen in this baby?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Desquamating, pale, loose skin"
+        },
+        {
+          "key": "b",
+          "text": "Decreased or no vernix"
+        },
+        {
+          "key": "c",
+          "text": "Long fingernails"
+        },
+        {
+          "key": "d",
+          "text": "Abundant scalp hair"
+        },
+        {
+          "key": "e",
+          "text": "Presence of lanugo"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "peds_q_33",
-      "num": 2,
+      "num": "Q23",
       "lectureId": "peds_lec_1",
       "section": "Written Questions",
       "subsection": null,
@@ -1443,41 +1061,20 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "F59 P1",
       "incomplete": false,
       "context": null,
-      "stem": "Mention the clinical features and outcome of caput succedaneum.",
+      "stem": "Mention the clinical feature and outcome of caput succedaneum.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "• Clinical features: Diffuse edematous swelling of soft tissue of the scalp that crosses suture lines.\n• Outcome: Disappears in the first few days; may lead to molding for weeks.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_34",
-      "num": 3,
-      "lectureId": "peds_lec_1",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 9,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 1-week-old newborn presents to you for the first time with large, fairly well-defined, blue to slate-gray macules over the buttocks bilaterally. The lesion is not palpable, and it is not warm or tender. The mother denies trauma and reports that the lesion has been present since birth. On examination, he is well, has good suckling and has unremarkable findings. What is the most likely diagnosis?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Mongolian spots",
+      "modelAnswer": "Clinical feature: diffuse edematous swelling of the soft tissues of the scalp crossing the suture lines, present at birth. Outcome: disappears in the first few days (resolves spontaneously within 2-3 days); may lead to excessive molding for weeks. No treatment needed.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "peds_q_35",
-      "num": 4,
+      "num": "Q24",
       "lectureId": "peds_lec_1",
       "section": "Written Questions",
       "subsection": null,
@@ -1485,13 +1082,1546 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A newborn was seen after delivery with difficult labor. Examination showed an absent grasp reflex and total claw hand. You suspect Horner's syndrome as a consequence of birth trauma. Mention two of the three cardinal signs of this syndrome.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Ptosis, miosis, anhydrosis (any two).",
+      "modelAnswer": "Any two of: ptosis, miosis, anhidrosis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q25_3a2be8ce",
+      "num": "Q25",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the common injuries during delivery.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Skull fracture; brachial plexus injury; clavicle fracture; facial nerve palsy; caput succedaneum; cephalohematoma.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q26_fa7b561a",
+      "num": "Q26",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the types of skull fracture.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Linear skull fracture (most common; no symptoms, no treatment needed); depressed skull fracture (elevate to prevent cortical injury).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q27_21e26584",
+      "num": "Q27",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is Erb's palsy?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Injury to the upper trunk of the brachial plexus (C5-C6), caused by excessive lateral traction of the neck during delivery and shoulder dystocia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q28_9273d7dd",
+      "num": "Q28",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical features of Erb's palsy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Weakness of C5 and C6 muscles: flexed wrist with extended forearm and internally rotated, adducted arm (waiter's tip posture); asymmetric Moro reflex, absent or impaired on the affected side.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q29_2c70484b",
+      "num": "Q29",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is Klumpke's palsy?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Injury to the lower trunk of the brachial plexus (C7-C8 ± T1), caused by excessive upward traction on the arm during delivery.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q30_856be19c",
+      "num": "Q30",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical features of Klumpke's palsy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Weakness of intrinsic hand muscles leading to total claw hand; absent grasp reflex; Horner syndrome manifestations may be present (ptosis, miosis, anhidrosis).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q31_2017ef02",
+      "num": "Q31",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between Erb's palsy and Klumpke's palsy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Erb's: upper trunk C5-C6, excessive lateral traction of the neck/shoulder dystocia, waiter's tip posture with asymmetric Moro. Klumpke's: lower trunk C7-C8 ± T1, excessive upward traction on the arm, total claw hand with absent grasp reflex, Horner syndrome may be present.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q32_f45b695f",
+      "num": "Q32",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the treatment options for brachial plexus injury.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Proper positioning and partial immobilization; physiotherapy (massage and range-of-motion exercises); surgery (neuroplasty) if no recovery within 3-6 months.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q33_433bb12b",
+      "num": "Q33",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the components of Horner syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Ptosis, miosis, anhidrosis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q34_cedfeda4",
+      "num": "Q34",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the cause of brachial plexus injury during delivery?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Difficult labor and shoulder dystocia (excessive traction during delivery).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q35_37f0440e",
+      "num": "Q35",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the treatment of clavicle fracture in a newborn?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Immobilization of the arm and shoulder; a palpable callus forms within a week.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q36_62962571",
+      "num": "Q36",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the cause of facial palsy in a newborn?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Forceps delivery or in utero pressure over the facial nerve; the entire side of the face including the forehead is affected.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q37_3bcf9643",
+      "num": "Q37",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the management of facial palsy in a newborn?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Eye care; improvement occurs over weeks if the fibers were not torn; neuroplasty if there is no improvement (torn fibers).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q38_e6be2a95",
+      "num": "Q38",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between caput succedaneum and cephalohematoma.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Caput succedaneum: present at birth, diffuse edematous swelling crossing suture lines, resolves in 2-3 days, no treatment. Cephalohematoma: subperiosteal hemorrhage appearing 12-24 hours after birth, does not cross suture lines, resolves in 2 weeks to 3 months, may calcify, may cause jaundice, and may have an underlying linear skull fracture.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q39_5b237fbe",
+      "num": "Q39",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the two types of skull fractures that can occur during delivery, and how do they differ in terms of treatment?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Linear fracture: most common, no symptoms and no treatment needed. Depressed fracture: elevate the depressed bone to prevent cortical injury.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q40_f9fe3cd7",
+      "num": "Q40",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How should a depressed skull fracture be managed to prevent cortical injury?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Elevation of the depressed fragment.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q41_bbe02b3e",
+      "num": "Q41",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the key differences between Erb's palsy and Klumpke's palsy in terms of the nerves involved and clinical presentation?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Erb's: upper trunk C5-C6; waiter's tip posture (adducted, internally rotated arm, extended forearm, flexed wrist) with asymmetric Moro. Klumpke's: lower trunk C7-C8 ± T1; total claw hand, absent grasp reflex, Horner syndrome may be present.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q42_4ee3048d",
+      "num": "Q42",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Describe the 'waiter's tip posture'.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "The arm is adducted and internally rotated, the forearm extended (and pronated) and the wrist flexed, due to weakness of the C5-C6 muscles in Erb's palsy.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q43_392e6dd4",
+      "num": "Q43",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the recommended treatment plan for a newborn diagnosed with brachial plexus injury, and when should surgical intervention be considered?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Proper positioning, partial immobilization, and physiotherapy (massage and motion exercises). Most recover fully over months; consider neuroplasty if there is no recovery within 3-6 months.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q44_36c666c0",
+      "num": "Q44",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the most common scenario during delivery that leads to a clavicular fracture, and how is it typically managed?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Shoulder dystocia in vertex presentation (and arm extension in breech). Management: immobilization of the arm and shoulder; palpable callus within a week.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q45_6002b7d3",
+      "num": "Q45",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the expected course of recovery for a newborn with facial nerve palsy, and what interventions are necessary if recovery does not occur?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Improvement over weeks as long as the nerve fibers were not torn, with eye care. If there is no improvement (torn fibers), neuroplasty is indicated.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q46_e09137c2",
+      "num": "Q46",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How can you differentiate between caput succedaneum and cephalohematoma based on physical examination findings?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Caput succedaneum is present at birth, is a diffuse edematous swelling that crosses suture lines, and disappears within 2-3 days. Cephalohematoma appears 12-24 hours after birth, is a subperiosteal hemorrhage that does not cross suture lines, and resolves over 2 weeks to 3 months.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q47_9ff5f0a5",
+      "num": "Q47",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Common birth injury during delivery & management: skull fracture, facial nerve palsy, brachial palsy, caput succedaneum, clavicular fractures, cephalohematoma.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Skull fracture: linear needs no treatment, depressed is elevated. Brachial palsy: positioning, partial immobilization, physiotherapy, neuroplasty if no recovery in 3-6 months. Clavicular fracture: immobilize arm and shoulder. Facial nerve palsy: eye care, neuroplasty if no improvement. Caput succedaneum: nothing to do, resolves in days. Cephalohematoma: resolves in 2 weeks to 3 months, watch for jaundice.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q48_6bb12b82",
+      "num": "Q48",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between Erb palsy and Klumpke palsy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Erb's: upper trunk C5-C6, lateral neck traction/shoulder dystocia, waiter's tip posture, asymmetric Moro. Klumpke's: lower trunk C7-C8 ± T1, upward arm traction, claw hand, absent grasp, ± Horner syndrome.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q49_e405cc26",
+      "num": "Q49",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Brachial plexus injury management.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Proper positioning, partial immobilization, physiotherapy (massage and motion exercises); neuroplasty if no recovery within 3-6 months.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q50_000f7113",
+      "num": "Q50",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 1-week-old newborn presents to you for the first time with a large, fairly well-defined, slate-gray macules over the buttocks bilaterally. The lesion is not palpable, and it is not warm or tender. The mother denies trauma and reports that the lesion has been present since birth. On examination, he is well, has a good suckling and has unremarkable findings. What is the most likely diagnosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Mongolian spots.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_34",
+      "num": "Q51",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 9,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 1-week-old newborn presents to you for the first time with a large, fairly well-defined, blue to slate-gray macules over the buttocks bilaterally. The lesion is not palpable, and it is not warm or tender. The mother denies trauma and reports that the lesion has been present since birth. On examination, he is well, has a good suckling and has unremarkable findings. What is the most likely diagnosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Mongolian spots.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_22",
+      "num": "Q52",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 7,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade into the surrounding skin. What is the most likely diagnosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Mongolian spots.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_23",
+      "num": "Q53",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 7,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A newborn has a flat, red-colored lesion on the glabella, which becomes darker when he cries. What is the most likely diagnosis? What is the best management?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Salmon patch (nevus simplex). Management: observation only; it usually disappears spontaneously.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q54_8c7ffe4d",
+      "num": "Q54",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the common skin findings on physical examination of a newborn.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cutis marmorata; salmon patch; Mongolian spots; erythema toxicum neonatorum; superficial (strawberry) hemangioma; deep (cavernous) hemangioma; mixed hemangioma.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q55_88d79db8",
+      "num": "Q55",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the management of a salmon patch in a newborn?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Observation only; lesions on the glabella typically become darker when the infant cries but resolve spontaneously.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q56_c4d3aa14",
+      "num": "Q56",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the types of hemangioma seen in newborns.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Superficial (strawberry) hemangioma; deep (cavernous) hemangioma; mixed hemangioma.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q57_4ce79428",
+      "num": "Q57",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate other common physical examination findings in newborns (non-skin).",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Preauricular tag; preauricular pit; polydactyly.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q58_778fb290",
+      "num": "Q58",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the components of the CHARGE association.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "C: Coloboma; H: Heart defects; A: Atresia choanae; R: Retardation of growth; G: Genital abnormalities; E: Ear abnormalities.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q59_b6861c5c",
+      "num": "Q59",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the components of CHARGE syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "C: Coloboma; H: Heart disease (TOF, PDA, DORV, VSD, ASD, right aortic arch); A: Atresia choanae; R: Retarded growth (CNS anomalies); G: Genital anomalies (hypogonadism); E: Ear anomalies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q60_3d7586b2",
+      "num": "Q60",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does coloboma of the iris appear clinically?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A cleft at the six o'clock position, giving a keyhole appearance of the iris; most cases have other eye abnormalities.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q61_8f00f4cd",
+      "num": "Q61",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What syndrome is associated with coloboma of the iris?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "CHARGE association (syndrome).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q62_a906b57a",
+      "num": "Q62",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the difference between cutis marmorata and a salmon patch?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cutis marmorata is a lacy, reticulated vascular pattern over most of the body when the baby is cooled; it improves over the first month and is abnormal if it persists. Salmon patch is pale, pink vascular macules in the nuchal area, glabella and eyelids; it usually disappears.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q63_c408f9cb",
+      "num": "Q63",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Describe and mention the sites of Mongolian spots.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Blue to slate-gray macules over the presacral area, back and posterior thighs, caused by arrested melanocytes; more common in nonwhite infants; they usually fade over the first few years. Differential diagnosis: child abuse.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q64_bdaf3d9f",
+      "num": "Q64",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the key characteristics of erythema toxicum neonatorum?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Firm, yellow-white papules/pustules with an erythematous base; peaks on the second day of life; lesions contain eosinophils; benign.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q65_45789bf3",
+      "num": "Q65",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the treatment of superficial and deep hemangioma?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Superficial hemangioma: beta blockers or embolization when treatment is needed; most involute by 5-9 years. Deep hemangioma: steroids or pulsed laser only if large and interfering with function.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q66_8deafc58",
+      "num": "Q66",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What additional evaluations should be considered in preauricular tags or pits?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Look for hearing loss and genitourinary anomalies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q67_d91bbf64",
+      "num": "Q67",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are anomalies commonly seen in CHARGE syndrome?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Coloboma, heart disease, atresia choanae, retarded growth (CNS anomalies), genital anomalies (hypogonadism), and ear anomalies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q68_b7418dac",
+      "num": "Q68",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which tumor associated with aniridia?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Wilms tumor.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q69_673591ba",
+      "num": "Q69",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Abnormal skin findings: cutis marmorata, salmon patch, Mongolian spots, erythema toxicum neonatorum, hemangioma.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cutis marmorata: lacy reticulated pattern when cooled, improves over first month. Salmon patch: pale pink macules, nuchal/glabella/eyelids, usually disappears. Mongolian spots: blue slate-gray macules, presacral/back/posterior thighs, fade over first few years. Erythema toxicum: yellow-white papules/pustules with erythematous base, peaks day 2, eosinophils, benign. Hemangioma: superficial bright red protuberant, involutes by 5-9 years; deep bluish, firm, cystic, less likely to regress.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q70_176c4a36",
+      "num": "Q70",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Abnormal head findings: aniridia, iris coloboma, periauricular tag & pit.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Aniridia: hypoplasia of the iris, associated with Wilms tumor. Iris coloboma: cleft at six o'clock position, associated with CHARGE. Preauricular tags/pits: look for hearing loss and genitourinary anomalies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q71_bf83b960",
+      "num": "Q71",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "CHARGE syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Coloboma, heart disease, atresia choanae, retarded growth, genital anomalies, ear anomalies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q72_50e8d463",
+      "num": "Q72",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Describe coloboma of the iris, including its typical appearance and potential associated syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A cleft at the six o'clock position (keyhole iris), most with other eye abnormalities; associated with CHARGE association.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_32",
+      "num": "Q73",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 9,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A neonatologist examines a newborn soon after delivery. The baby is pink, with good tone and suckling. His head circumference is within normal size, but his body and limb are small. What is the most probable cause of this disproportion?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Asymmetrical IUGR due to maternal systemic disease (e.g. hypertension) resulting in placental insufficiency.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q74_97752a8c",
+      "num": "Q74",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": true,
+      "context": null,
+      "stem": "A) What is the most likely diagnosis? B) What are the main etiologies that lead to this condition?\n\n[Clinical image missing from source]",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A) Asymmetrical IUGR. B) Uteroplacental insufficiency secondary to maternal diseases (malnutrition, cardiac, renal, anemia) and/or placental dysfunction (hypertension, autoimmune disease, abruption).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q75_193f935a",
+      "num": "Q75",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between asymmetrical IUGR and symmetrical IUGR.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Asymmetrical: most common (~70%), late onset, usually due to maternal systemic disease (e.g. hypertension) causing placental insufficiency; head dimensions normal while body and limbs are thin and small. Symmetrical: less common (~30%), early onset, usually due to genetic disorder (e.g. aneuploidy), congenital heart disease, or early intrauterine TORCH infection; the entire body is proportionally small.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q76_addc9749",
+      "num": "Q76",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the complications of IUGR.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Stillbirth; preterm labor; low birth weight (<2500 g) with increased risk of sudden infant death syndrome; perinatal asphyxia; possibly motor and neurological disabilities.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q77_e57ba7b1",
+      "num": "Q77",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the high-risk factors for premature labor.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "History of preterm birth; cervical insufficiency; multiple gestation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q78_ef6927d9",
+      "num": "Q78",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the physical features of a premature infant.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Born before the 37th week; thin, smooth, shiny skin with visible veins; minimal subcutaneous fat; lanugo over the body; minimal sole and palm creases; large head; soft ear cartilage; extended posture; reflexes absent or weak (suck, gag).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q79_fbbbc57b",
+      "num": "Q79",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the short-term health problems of premature infants.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Anemia; breathing problems (respiratory distress syndrome, apnea); infections or neonatal sepsis; intraventricular hemorrhage; neonatal jaundice; necrotizing enterocolitis; patent ductus arteriosus; retinopathy of prematurity.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q80_4d6eb603",
+      "num": "Q80",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the long-term complications of premature birth.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cerebral palsy; impaired learning; vision problems; hearing problems; dental problems; behavioral and psychological problems; chronic health issues.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q81_f7c49982",
+      "num": "Q81",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the characteristics of a post-mature infant.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Increased birth weight; absence of lanugo; decreased or absent vernix; desquamating, pale, loose skin; long fingernails; abundant scalp hair; meconium-stained skin, cord and nails if placental insufficiency occurred.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q82_1ff20859",
+      "num": "Q82",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the key differences between symmetric and asymmetric IUGR in terms of etiology, timing, and clinical presentation?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Symmetric: early in utero insult (genetic syndromes, chromosomal abnormalities, congenital infections, teratogens, toxins); the whole body including the head is proportionally small. Asymmetric: relatively late onset from uteroplacental insufficiency (maternal malnutrition, cardiac, renal disease, anemia; placental dysfunction from hypertension, autoimmune disease, abruption); head size is preserved while body and limbs are thin and small.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q83_f75ae67c",
+      "num": "Q83",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does placental insufficiency contribute to asymmetric IUGR, and what maternal conditions are commonly associated with this type of growth restriction?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Placental insufficiency reduces delivery of oxygen and nutrients to the fetus late in gestation, so body growth falls while head growth is relatively spared. Associated maternal conditions include hypertension, malnutrition, cardiac and renal disease, anemia, autoimmune disease and placental abruption.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q84_1b82b14c",
+      "num": "Q84",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the complications of IUGR?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Stillbirth, preterm labor, low birth weight (<2500 g) with increased SIDS risk, perinatal asphyxia, and possibly motor and neurological disabilities.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q85_45ee5b0f",
+      "num": "Q85",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the key physical characteristics of a premature infant, and how do they differ from those of a full-term baby?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Thin, smooth, shiny skin with visible veins, minimal subcutaneous fat, lanugo, minimal sole and palm creases, relatively large head, soft ear cartilage, extended posture, and absent or weak suck/gag reflexes — unlike the full-term infant with thicker skin, more fat, formed ear cartilage, deep sole creases and strong reflexes.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q86_c8ce8aef",
+      "num": "Q86",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the most common health problems associated with prematurity, and how do they impact long-term outcomes?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Short term: anemia, respiratory distress syndrome/apnea, sepsis, intraventricular hemorrhage, jaundice, necrotizing enterocolitis, patent ductus arteriosus and retinopathy of prematurity. Long term: cerebral palsy, impaired learning, vision and hearing problems, dental problems, behavioral and psychological problems, and chronic health issues.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q87_2c710714",
+      "num": "Q87",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the typical physical findings in a postmature infant?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Increased birth weight, absence of lanugo, decreased/absent vernix, desquamating pale loose skin, abundant scalp hair, long nails, and possible meconium staining.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q88_5428f31c",
+      "num": "Q88",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the predisposing factors for fetal macrosomia?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Maternal obesity and diabetes; large for gestational age is birth weight >4500 g at term, with higher incidence of birth injuries and congenital anomalies.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q89_59008ba8",
+      "num": "Q89",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the high-risk factors for preterm labor?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "History of preterm birth, cervical insufficiency, and multiple gestation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q90_6f0a5aa0",
+      "num": "Q90",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between symmetric & asymmetric IUGR.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Symmetric: early insult, genetic/chromosomal/congenital infection causes, proportionally small including head. Asymmetric: late onset, placental insufficiency from maternal systemic disease, normal head with thin small body and limbs.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q91_5da602b3",
+      "num": "Q91",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "IUGR complications.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Stillbirth, preterm labor, low birth weight with increased SIDS risk, perinatal asphyxia, possible motor and neurological disabilities.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q92_bd4fabee",
+      "num": "Q92",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between preterm / macrosomia / post-term.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Preterm: delivered before 37 weeks; thin shiny skin, lanugo, minimal fat and sole creases, soft ear cartilage. Macrosomia (LGA): >4500 g at term, predisposed by obesity and diabetes, more birth injuries. Post-term: born after 42 weeks; increased weight, no lanugo or vernix, desquamating pale loose skin, long nails, abundant hair.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q93_ae70934d",
+      "num": "Q93",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Risk factors for premature birth.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "History of preterm birth, cervical insufficiency, multiple gestation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q94_2230c040",
+      "num": "Q94",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Preterm infant criteria.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Born before 37 weeks; thin smooth shiny skin with visible veins, minimal subcutaneous fat, lanugo, minimal sole/palm creases, large head, soft ear cartilage, extended posture, weak or absent reflexes.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q95_19e54414",
+      "num": "Q95",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Premature baby complications.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Anemia, RDS/apnea, sepsis, IVH, jaundice, NEC, PDA, ROP; long term cerebral palsy, impaired learning, vision/hearing/dental/behavioral problems and chronic health issues.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q96_71c26cb4",
+      "num": "Q96",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Premature baby & health problems.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Anemia, breathing problems (RDS, apnea), infections/sepsis, intraventricular hemorrhage, neonatal jaundice, necrotizing enterocolitis, patent ductus arteriosus, retinopathy of prematurity.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_1_q97_cb4700a5",
+      "num": "Q97",
+      "lectureId": "peds_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Post-term infant characteristics.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Increased birth weight, absence of lanugo, decreased/absent vernix, desquamating pale loose skin, abundant scalp hair, long fingernails, possible meconium staining.",
       "explanation": null,
       "image": null,
       "table": null
