@@ -10,9 +10,9 @@
       "Tropical Medicine"
     ],
     "totalLectures": 55,
-    "totalQuestions": 1639,
-    "mcqCount": 1368,
-    "writtenCount": 271
+    "totalQuestions": 1658,
+    "mcqCount": 1385,
+    "writtenCount": 273
   },
   "lectures": [
     {
@@ -579,35 +579,187 @@
   ],
   "questions": [
     {
-      "id": "im_q_1",
+      "id": "im_q_9",
       "num": "Q1",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 2,
+      "page": 3,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 3,
+      "examTag": "F59 P2 + Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "According to trials on diabetes prevention, high-risk individuals can reduce their risk of developing diabetes by doing the following:",
+      "stem": "Which of the following serum measurements is not used for the diagnosis of diabetes mellitus?",
       "options": [
         {
           "key": "a",
-          "text": "Consuming a diet high in monounsaturated fats"
+          "text": "Fasting blood glucose"
         },
         {
           "key": "b",
-          "text": "Losing 5-7% of body weight through a hypocaloric low-fat diet and 30 minutes of daily activity"
+          "text": "Glycated hemoglobin HbA1c"
         },
         {
           "key": "c",
-          "text": "Eating a very low carbohydrate diet"
+          "text": "Insulin"
         },
         {
           "key": "d",
-          "text": "Initiating metformin 850 mg BID and practicing daily vigorous exercise"
+          "text": "Postprandial blood glucose"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q2_0b2a5044",
+      "num": "Q2",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 54-year-old woman is overweight. Her BP is 130/85 mmHg. Random glucose is 350 mg/dL. Her fasting plasma glucose levels are 130 mg/dL and 275 mg/dL. What is the diagnostic criteria for diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "FPG > 126, PPG > 200 mg/dL, HbA1c > 6.5%"
+        },
+        {
+          "key": "b",
+          "text": "FPG > 200, PPG > 126 mg/dL, HbA1c > 7%"
+        },
+        {
+          "key": "c",
+          "text": "FPG < 200, PPG > 180 mg/dL, HbA1c > 7.5%"
+        },
+        {
+          "key": "d",
+          "text": "FPG > 100, PPG > 300 mg/dL, HbA1c > 8.5%"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q3_5e895121",
+      "num": "Q3",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "Pre-diabetes is the term used for individuals that do not meet the criteria for diabetes but have levels too high to be considered normal. Which of the following statements essentially characterize pre-diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fasting blood glucose from 120–130 mg/dL"
+        },
+        {
+          "key": "b",
+          "text": "Fasting blood glucose from 126–140 mg/dL"
+        },
+        {
+          "key": "c",
+          "text": "Fasting blood glucose from 100–125 mg/dL"
+        },
+        {
+          "key": "d",
+          "text": "All of the above"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q4_bc81cf5d",
+      "num": "Q4",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 59-year-old male discovered during routine check-up that his HbA1c is 6% & fasting blood glucose 123 mg/dL. What is the diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetes type 1"
+        },
+        {
+          "key": "b",
+          "text": "Diabetes type 2"
+        },
+        {
+          "key": "c",
+          "text": "Normal lab findings"
+        },
+        {
+          "key": "d",
+          "text": "Prediabetes"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q5_4b25a3e4",
+      "num": "Q5",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first advice if you see an obese friend with recent history of polyuria, thirst and frequent genital infections for 3 months?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To measure blood ADH"
+        },
+        {
+          "key": "b",
+          "text": "To measure blood glucose"
+        },
+        {
+          "key": "c",
+          "text": "To do urine analysis"
+        },
+        {
+          "key": "d",
+          "text": "To see nephrologist"
         }
       ],
       "answerKey": "b",
@@ -617,16 +769,662 @@
       "table": null
     },
     {
-      "id": "im_q_2",
-      "num": "Q2",
+      "id": "im_im_lec_1_q6_6d6f51b4",
+      "num": "Q6",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 2,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first advice if you see a 56-year-old male friend who was recently diagnosed with diabetes & hypertension?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To measure evening blood cortisol"
+        },
+        {
+          "key": "b",
+          "text": "To measure fasting blood glucose"
+        },
+        {
+          "key": "c",
+          "text": "To measure fasting blood lipid"
+        },
+        {
+          "key": "d",
+          "text": "To see nephrologist"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_11",
+      "num": "Q7",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 3,
+      "examTag": "Mid59 + Mid61 Summer + Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Diabetes mellitus is a disorder characterized by hyperglycemia. Which of the following is the common characteristic feature of type 2 diabetes mellitus?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increased insulin secretion"
+        },
+        {
+          "key": "b",
+          "text": "Increased insulin resistance"
+        },
+        {
+          "key": "c",
+          "text": "Decreased hepatic glucose production"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic ketoacidosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q8_aa5521c5",
+      "num": "Q8",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following diseases does obesity increase the risk of developing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Type 2 diabetes"
+        },
+        {
+          "key": "b",
+          "text": "Cancer"
+        },
+        {
+          "key": "c",
+          "text": "Cardiovascular disease"
+        },
+        {
+          "key": "d",
+          "text": "All of the options given are correct"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_10",
+      "num": "Q9",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 3,
+      "examTag": "Mid59 + Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which statement best describes the differences between the characteristics of type 1 and type 2 diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Autoimmune factors are involved in the pathogenesis of type 1 but not type 2 diabetes"
+        },
+        {
+          "key": "b",
+          "text": "Persons with type 1 diabetes rapidly develop chronic complications"
+        },
+        {
+          "key": "c",
+          "text": "Persons with type 2 diabetes usually require lower doses of insulin than persons with type 1 diabetes because they have a milder form of diabetes"
+        },
+        {
+          "key": "d",
+          "text": "Persons with type 1 diabetes can increase endogenous insulin production by taking oral hypoglycemic agents"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q10_171d62e5",
+      "num": "Q10",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "F60 P2 + Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 25-year-old man had an elevated random blood glucose of 320 mg/dL. He has no family history of diabetes. BMI is 26 kg/m². Investigations: Fasting glucose 190 mg/dL, HbA1c 10%. The presence of which feature is suggestive of a diagnosis of type 1 diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "BMI of 26"
+        },
+        {
+          "key": "b",
+          "text": "Grossly elevated HbA1c levels"
+        },
+        {
+          "key": "c",
+          "text": "Lack of family history"
+        },
+        {
+          "key": "d",
+          "text": "Presence of ketonuria"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q11_92622b08",
+      "num": "Q11",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 33-year-old female patient presents with weight loss and fatigue of 9 months' duration. She has polyuria and polydipsia. Labs show elevated fasting and prandial blood glucose and a positive GAD antibody titre. What type of diabetes does she have?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetes Type I"
+        },
+        {
+          "key": "b",
+          "text": "Diabetes Type II"
+        },
+        {
+          "key": "c",
+          "text": "LADA"
+        },
+        {
+          "key": "d",
+          "text": "Gestational diabetes"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q12_8a304378",
+      "num": "Q12",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient comes into the ER with blurred vision, polyuria, and pain in his legs. Labs show elevated insulin levels and high triglyceride levels. He also complains of always being thirsty. What type of diabetes does he have?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetes Type 1"
+        },
+        {
+          "key": "b",
+          "text": "Diabetes Type 2"
+        },
+        {
+          "key": "c",
+          "text": "LADA"
+        },
+        {
+          "key": "d",
+          "text": "Secondary diabetes"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q13_0c92be78",
+      "num": "Q13",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Diabetes mellitus is a disorder characterized by hyperglycemia. Which of the following is the common characteristic feature of gestational diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decreased insulin secretion"
+        },
+        {
+          "key": "b",
+          "text": "Increased insulin resistance"
+        },
+        {
+          "key": "c",
+          "text": "Decreased hepatic glucose production"
+        },
+        {
+          "key": "d",
+          "text": "Decreased glucagon secretion"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q14_eeaf4bce",
+      "num": "Q14",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A female patient, 33-year-old, newly diagnosed diabetes type 2, she gained about 5 kg in last 4 months, and she has frequent dull aching abdominal pain and distension. On examination she looked depressed and her blood pressure is 170/100 mmHg, high serum sodium and hypokalemia. What is the most appropriate diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Cushing syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Drug induced diabetes"
+        },
+        {
+          "key": "d",
+          "text": "Depression"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Cushing: pain, depression, high Na/low K",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q15_921bfef8",
+      "num": "Q15",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "33-year-old asthmatic female, newly diagnosed diabetes type 2 with A1C 6.6%, she gained about 5 kg in last 2 months. On examination her blood pressure is 170/100 mmHg. What is the cause of diabetes in this lady?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Cushing syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Drug induced"
+        },
+        {
+          "key": "d",
+          "text": "Depression"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Drug-induced: asthmatic on steroids",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q16_0cd886d8",
+      "num": "Q16",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "43-year-old woman presenting with gradual weight gain, new onset of hypertension & diabetes, appearance of dark reddish streaks on her abdomen & inner side of the arm with inability to climb stairs. What is the most possible diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Pheochromocytoma"
+        },
+        {
+          "key": "b",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "c",
+          "text": "Cushing's syndrome"
+        },
+        {
+          "key": "d",
+          "text": "Simple obesity"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q17_b46a9c1c",
+      "num": "Q17",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A previously healthy 44-year-old man comes to his physician because of frequent urination and increased thirst for several weeks. Physical examination shows darkened skin and a firm mass in the right upper quadrant. His blood glucose is 220 mg/dL. What is your clinical diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Celiac disease"
+        },
+        {
+          "key": "b",
+          "text": "Diabetes mellitus"
+        },
+        {
+          "key": "c",
+          "text": "Haemochromatosis"
+        },
+        {
+          "key": "d",
+          "text": "Wilson disease"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q18_92e1e080",
+      "num": "Q18",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "19-year-old young girl is referred from dermatology clinic with appearance of multiple skin tags and darkening of back of her neck. What is the possible cause of this condition?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Lack of cleaning"
+        },
+        {
+          "key": "b",
+          "text": "Insulin resistance"
+        },
+        {
+          "key": "c",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Hypercortisolism"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q19_e7aa05f2",
+      "num": "Q19",
+      "lectureId": "im_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": true,
+      "context": null,
+      "stem": "A 14-year-old obese boy is referred from a dermatology clinic with this skin condition. What is the cause of this sign?\n\n[Clinical image missing from source — see original question bank]",
+      "options": [
+        {
+          "key": "a",
+          "text": "Lack of cleaning"
+        },
+        {
+          "key": "b",
+          "text": "Insulin resistance"
+        },
+        {
+          "key": "c",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Hypercortisolism"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Image missing — see source",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_6",
+      "num": "Q20",
+      "lectureId": "im_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 2,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following confirmed values meet the diagnostic threshold for diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fasting blood glucose ≥ 140 mg/dL"
+        },
+        {
+          "key": "b",
+          "text": "Random glucose > 160 mg/dL"
+        },
+        {
+          "key": "c",
+          "text": "Fasting blood glucose ≥ 126 mg/dL"
+        },
+        {
+          "key": "d",
+          "text": "2-hour post-prandial glucose ≥ 126 mg/dL"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_8",
+      "num": "Q21",
+      "lectureId": "im_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is not the criteria for the diagnosis of diabetes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Random blood glucose > 200 mg/dL with classical symptoms"
+        },
+        {
+          "key": "b",
+          "text": "Fasting blood glucose > 126 mg/dL"
+        },
+        {
+          "key": "c",
+          "text": "2-hour postprandial glucose > 140 mg/dL"
+        },
+        {
+          "key": "d",
+          "text": "HbA1c > 6.5%"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_4",
+      "num": "Q22",
+      "lectureId": "im_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 2,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The test for checking mean plasma glucose concentration over the previous 8–10 weeks is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fructosamine test"
+        },
+        {
+          "key": "b",
+          "text": "Oral glucose tolerance test (OGTT)"
+        },
+        {
+          "key": "c",
+          "text": "Hemoglobin A1c"
+        },
+        {
+          "key": "d",
+          "text": "Fasting plasma glucose concentration"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q23_4c05a7b8",
+      "num": "Q23",
+      "lectureId": "im_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Diabetes mellitus is a disorder characterized by hyperglycemia. Which of the following is not a common characteristic feature of type 2 diabetes mellitus?",
@@ -656,15 +1454,15 @@
     },
     {
       "id": "im_q_3",
-      "num": "Q3",
+      "num": "Q24",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 2,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "The risk factors for type 2 diabetes mellitus include:",
@@ -693,38 +1491,38 @@
       "table": null
     },
     {
-      "id": "im_q_4",
-      "num": "Q4",
+      "id": "im_q_1",
+      "num": "Q25",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 2,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "The test for checking mean plasma glucose concentration over the previous 8-10 weeks is:",
+      "stem": "According to trials on diabetes prevention, high-risk individuals can reduce their risk of developing diabetes by doing the following:",
       "options": [
         {
           "key": "a",
-          "text": "Fructosamine test"
+          "text": "Consuming a diet high in monounsaturated fats"
         },
         {
           "key": "b",
-          "text": "Oral glucose tolerance test (OGTT)"
+          "text": "Losing 5–7% of body weight through a hypocaloric low-fat diet and 30 minutes of daily activity"
         },
         {
           "key": "c",
-          "text": "Hemoglobin A1c"
+          "text": "Eating a very low carbohydrate diet"
         },
         {
           "key": "d",
-          "text": "Fasting plasma glucose concentration"
+          "text": "Initiating metformin 850 mg BID and practicing daily vigorous exercise"
         }
       ],
-      "answerKey": "c",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -732,15 +1530,15 @@
     },
     {
       "id": "im_q_5",
-      "num": "Q5",
+      "num": "Q26",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 2,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following are the characteristic features of type 1 diabetes mellitus?",
@@ -769,187 +1567,27 @@
       "table": null
     },
     {
-      "id": "im_q_6",
-      "num": "Q6",
+      "id": "im_im_lec_1_q27_54538a6c",
+      "num": "Q27",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 2,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following confirmed values meet the diagnostic threshold for diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fasting blood glucose ≥ 140 mg/dl"
-        },
-        {
-          "key": "b",
-          "text": "Random glucose > 160 mg/dl"
-        },
-        {
-          "key": "c",
-          "text": "Fasting blood glucose ≥ 126 mg/dl"
-        },
-        {
-          "key": "d",
-          "text": "2-hour post-prandial glucose ≥ 126 mg/dl"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_7",
-      "num": "Q7",
-      "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is not a beneficial effect of exercise in people with diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Reduction of triglycerides"
-        },
-        {
-          "key": "b",
-          "text": "Increase of insulin sensitivity"
-        },
-        {
-          "key": "c",
-          "text": "Help controlling hypertension"
-        },
-        {
-          "key": "d",
-          "text": "Hypoglycemia"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_8",
-      "num": "Q8",
-      "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is not the criteria for the diagnosis of diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Random blood glucose > 200 mg/dL with classical symptoms"
-        },
-        {
-          "key": "b",
-          "text": "Fasting blood glucose > 126 mg/dL"
-        },
-        {
-          "key": "c",
-          "text": "2-hour postprandial glucose > 140 mg/dL"
-        },
-        {
-          "key": "d",
-          "text": "HbA1C > 6.5%"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_9",
-      "num": "Q9",
-      "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following serum measurements is not used for the diagnosis of diabetes mellitus?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fasting blood glucose"
-        },
-        {
-          "key": "b",
-          "text": "Glycated Hemoglobin HbA1c"
-        },
-        {
-          "key": "c",
-          "text": "Insulin"
-        },
-        {
-          "key": "d",
-          "text": "Postprandial blood glucose"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_10",
-      "num": "Q10",
-      "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Which statement best describes the differences between the characteristics of type 1 and type 2 diabetes?",
+      "stem": "The clinical features of the metabolic syndrome (syndrome X) include hypertension:",
       "options": [
         {
           "key": "a",
-          "text": "Autoimmune factors are involved in the pathogenesis of type 1 but not type 2 diabetes"
+          "text": "True"
         },
         {
           "key": "b",
-          "text": "Persons with type 1 diabetes rapidly develop chronic complications"
-        },
-        {
-          "key": "c",
-          "text": "Persons with type 2 diabetes usually require lower doses of insulin than persons with type 1 diabetes because they have a milder form of diabetes"
-        },
-        {
-          "key": "d",
-          "text": "Persons with type 1 diabetes can increase endogenous insulin production by taking oral hypoglycemic agents"
+          "text": "False"
         }
       ],
       "answerKey": "a",
@@ -959,77 +1597,103 @@
       "table": null
     },
     {
-      "id": "im_q_11",
-      "num": "Q11",
+      "id": "im_im_lec_1_q28_1a41c183",
+      "num": "Q28",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 3,
+      "page": 0,
       "type": "mcq",
-      "repeated": true,
+      "repeated": false,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Diabetes mellitus is a disorder characterized by hyperglycemia. Which of the following is not a common characteristic feature of type 2 diabetes mellitus?",
+      "stem": "The clinical features of the metabolic syndrome (syndrome X) include hypertriglyceridaemia:",
       "options": [
         {
           "key": "a",
-          "text": "Impaired insulin secretion"
+          "text": "True"
         },
         {
           "key": "b",
-          "text": "Increased insulin resistance"
-        },
-        {
-          "key": "c",
-          "text": "Diabetic ketoacidosis"
-        },
-        {
-          "key": "d",
-          "text": "Excessive hepatic glucose production"
+          "text": "False"
         }
       ],
-      "answerKey": "c",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_12",
-      "num": "Q12",
+      "id": "im_im_lec_1_q29_d17673b6",
+      "num": "Q29",
       "lectureId": "im_lec_1",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 3,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Which of the following confirmed values meets the diagnostic threshold for diabetes?",
+      "stem": "The clinical features of the metabolic syndrome (syndrome X) include central obesity:",
       "options": [
         {
           "key": "a",
-          "text": "2-hour post-prandial glucose ≥ 126 mg/dL"
+          "text": "True"
         },
         {
           "key": "b",
-          "text": "Fasting blood glucose 140 mg/dL"
-        },
-        {
-          "key": "c",
-          "text": "Random glucose > 160 mg/dL"
-        },
-        {
-          "key": "d",
-          "text": "Fasting blood glucose ≥ 126 mg/dL"
+          "text": "False"
         }
       ],
-      "answerKey": "d",
+      "answerKey": "a",
       "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q30_8e5b5903",
+      "num": "Q30",
+      "lectureId": "im_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "Diagnostic criteria for prediabetes & diabetes. (3 marks)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Diabetes: fasting venous plasma glucose ≥126 mg/dL (≥7.0 mmol/L) OR 2-hour glucose during OGTT ≥200 mg/dL (≥11.1 mmol/L) OR HbA1c ≥6.5% (below this does not exclude T2DM; HbA1c not used in pregnancy and type 1 DM). Prediabetes: impaired fasting glucose (IFG) fasting 100–125 mg/dL, and/or impaired glucose tolerance (IGT) fasting <126 mg/dL with 2-hour OGTT glucose 140–199 mg/dL (7.8–11.1 mmol/L). Normal: fasting <100 mg/dL and 2-hour OGTT <140 mg/dL.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_1_q31_a3c08627",
+      "num": "Q31",
+      "lectureId": "im_lec_1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate 3 types of diabetes.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1) Type 1 diabetes (insulin deficiency, autoimmune destruction of islets of Langerhans). 2) Type 2 diabetes (insulin resistance). 3) Gestational diabetes (insulin resistance from placental hormones). Other types mentioned in the lecture: LADA, MODY, neonatal diabetes, steroid-induced diabetes and post-pancreatectomy diabetes.",
       "explanation": null,
       "image": null,
       "table": null
