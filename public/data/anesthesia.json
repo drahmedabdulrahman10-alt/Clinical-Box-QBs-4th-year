@@ -5,9 +5,9 @@
     "name": "Anesthesia",
     "subtitle": "Anesthesia Complete QBank (L1–L12)",
     "totalLectures": 11,
-    "totalQuestions": 595,
-    "mcqCount": 516,
-    "writtenCount": 79
+    "totalQuestions": 586,
+    "mcqCount": 504,
+    "writtenCount": 82
   },
   "lectures": [
     {
@@ -113,1594 +113,38 @@
   ],
   "questions": [
     {
-      "id": "anes_q_332",
+      "id": "anes_q_356",
       "num": "Q1",
       "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "All of the following are goals of preoperative preparation except one:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Optimization of the patient medical condition."
-        },
-        {
-          "key": "B",
-          "text": "Perioperative risk determination."
-        },
-        {
-          "key": "C",
-          "text": "Assessment of the patient overall health status."
-        },
-        {
-          "key": "D",
-          "text": "Obtain informed consent."
-        },
-        {
-          "key": "E",
-          "text": "Check all possible lab investigations."
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_333",
-      "num": "Q2",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Before any surgery, all the following are false except:",
-      "options": [
-        {
-          "key": "A",
-          "text": "We should take consent for the surgical procedure only."
-        },
-        {
-          "key": "B",
-          "text": "It is not necessary for the patient to know any additional procedures."
-        },
-        {
-          "key": "C",
-          "text": "We should take consent for anesthesia only."
-        },
-        {
-          "key": "D",
-          "text": "The proposed treatment must be clearly understood by the patient, taking into account the benefits, risks, and any additional procedures."
-        },
-        {
-          "key": "E",
-          "text": "We should take detailed consent except for unexpected complications and mortality."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_334",
-      "num": "Q3",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Concerning capacity, all of the following are correct except one:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Capacity is related to the ability of the patient to understand and weigh up relevant information."
-        },
-        {
-          "key": "B",
-          "text": "If we need consent from a comatose patient, we should assign a family member."
-        },
-        {
-          "key": "C",
-          "text": "We can delay non-urgent procedures if there is a chance to recover capacity."
-        },
-        {
-          "key": "D",
-          "text": "If the patient lacks capacity, we can proceed to any urgent intervention without consent."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_335",
-      "num": "Q4",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Consent means one of the following:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Understanding the procedures."
-        },
-        {
-          "key": "B",
-          "text": "Patient approval for intervention."
-        },
-        {
-          "key": "C",
-          "text": "Ability of the patient to select his physician."
-        },
-        {
-          "key": "D",
-          "text": "All of the above."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_336",
-      "num": "Q5",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Family history of malignant hyperpyrexia should direct your attention to avoid the following drug/drugs in your anaesthetic plan (select one):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Narcotic drugs."
-        },
-        {
-          "key": "B",
-          "text": "Non-depolarizing muscle relaxants."
-        },
-        {
-          "key": "C",
-          "text": "Halothane and suxamethonium."
-        },
-        {
-          "key": "D",
-          "text": "Benzodiazepines."
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_337",
-      "num": "Q6",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "For consent to be valid, one of the following is true:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Proposed treatment is better to be partially understood."
-        },
-        {
-          "key": "B",
-          "text": "Risks and complications of any additional procedures should not be informed or explained to the patient."
-        },
-        {
-          "key": "C",
-          "text": "Patient must give consent even under pressure."
-        },
-        {
-          "key": "D",
-          "text": "The nurse sharing treatment needs to ensure that the patient has given valid consent."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_338",
-      "num": "Q7",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "For a patient on chronic prednisolone therapy being prepared for anesthesia and surgery, you must do one of the following:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Continue the usual daily dose."
-        },
-        {
-          "key": "B",
-          "text": "Give supplemental steroid dose before operation."
-        },
-        {
-          "key": "C",
-          "text": "Omit only the morning dose."
-        },
-        {
-          "key": "D",
-          "text": "Stop prednisolone completely for 4-5 days."
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_339",
-      "num": "Q8",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In which of the following situations would you provide treatment without consent from the patient:",
-      "options": [
-        {
-          "key": "A",
-          "text": "In an emergency when the patient lacks capacity and the patient's express wishes are unknown."
-        },
-        {
-          "key": "B",
-          "text": "Inserting a central line."
-        },
-        {
-          "key": "C",
-          "text": "Removing a section of small bowel during a laparotomy for division of adhesions."
-        },
-        {
-          "key": "D",
-          "text": "Orchidectomy after a failed operation for testicular torsion."
-        },
-        {
-          "key": "E",
-          "text": "Taking a blood sample."
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_340",
-      "num": "Q9",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "One of the following drugs should not be stopped before anesthesia and surgery:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Propranolol (B-blocker)."
-        },
-        {
-          "key": "B",
-          "text": "Clopidogrel (antiplatelet)."
-        },
-        {
-          "key": "C",
-          "text": "Phenytoin."
-        },
-        {
-          "key": "D",
-          "text": "Oral contraceptive pills."
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_341",
-      "num": "Q10",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Provision of information before patient consent is the duty of:",
-      "options": [
-        {
-          "key": "A",
-          "text": "None of the above."
-        },
-        {
-          "key": "B",
-          "text": "The relatives."
-        },
-        {
-          "key": "C",
-          "text": "The physician."
-        },
-        {
-          "key": "D",
-          "text": "The nurse."
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_342",
-      "num": "Q11",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The rule of starvation before anesthesia and surgery means preoperative fasting (NBM):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Fasting for 6 hours for clear fluids and 8 hours for solid food."
-        },
-        {
-          "key": "B",
-          "text": "Fasting 2 hours for both clear and solid food."
-        },
-        {
-          "key": "C",
-          "text": "Fasting for 2 hours for clear fluids and 12 hours for solid food."
-        },
-        {
-          "key": "D",
-          "text": "Fasting 2 hours for clear fluids and 6 hours for solid food."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_343",
-      "num": "Q12",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The most important preparatory step in a thyrotoxic patient before anesthesia and surgery is (select one):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Render him euthyroid."
-        },
-        {
-          "key": "B",
-          "text": "Good fluid therapy."
-        },
-        {
-          "key": "C",
-          "text": "Nitroderm (nitrate) skin patch."
-        },
-        {
-          "key": "D",
-          "text": "Maintain good nutritional status."
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_344",
-      "num": "Q13",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Timing of informed consent should be done:",
-      "options": [
-        {
-          "key": "A",
-          "text": "None of the above."
-        },
-        {
-          "key": "B",
-          "text": "Lately after recovery from anesthesia."
-        },
-        {
-          "key": "C",
-          "text": "During patient follow-up postoperatively."
-        },
-        {
-          "key": "D",
-          "text": "Early before intervention or treatment."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_345",
-      "num": "Q14",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "When taking consent, all of the following are true except:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Use words the patient understands and avoid abbreviations."
-        },
-        {
-          "key": "B",
-          "text": "If the patient is illiterate, no need for consent."
-        },
-        {
-          "key": "C",
-          "text": "You are the right person to be obtaining consent."
-        },
-        {
-          "key": "D",
-          "text": "Use fact sheets or diagrams for individual operations to help."
-        },
-        {
-          "key": "E",
-          "text": "Does the patient currently have capacity for the decision in question?"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_346",
-      "num": "Q15",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "One of the following drugs should NOT be stopped before anesthesia and surgery:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Propranolol (B-blocker)"
-        },
-        {
-          "key": "B",
-          "text": "Oral contraceptive pills"
-        },
-        {
-          "key": "C",
-          "text": "Clopidogrel (antiplatelet)"
-        },
-        {
-          "key": "D",
-          "text": "Phenytoin"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_347",
-      "num": "Q16",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Timing of informed consent should be done:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Lately after recovery from anesthesia"
-        },
-        {
-          "key": "B",
-          "text": "None of the above"
-        },
-        {
-          "key": "C",
-          "text": "Early before intervention or treatment"
-        },
-        {
-          "key": "D",
-          "text": "During patient follow-up postoperatively"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_348",
-      "num": "Q17",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The most important preparatory step in a thyrotoxic patient before anesthesia and surgery is:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Render him euthyroid"
-        },
-        {
-          "key": "B",
-          "text": "Maintain good nutritional status"
-        },
-        {
-          "key": "C",
-          "text": "Good fluid therapy"
-        },
-        {
-          "key": "D",
-          "text": "Nitroderm (nitrate) skin patch"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_349",
-      "num": "Q18",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "All of the following are goals of preoperative preparation except one:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Assessment of the patient overall health status"
-        },
-        {
-          "key": "B",
-          "text": "Perioperative risk determination"
-        },
-        {
-          "key": "C",
-          "text": "Obtain informed consent"
-        },
-        {
-          "key": "D",
-          "text": "Check all possible lab investigations"
-        },
-        {
-          "key": "E",
-          "text": "Optimization of the patient medical condition"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_350",
-      "num": "Q19",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The accepted age to take valid consent for intervention or treatment is:",
-      "options": [
-        {
-          "key": "A",
-          "text": "> 16 years"
-        },
-        {
-          "key": "B",
-          "text": "> 20 years"
-        },
-        {
-          "key": "C",
-          "text": "> 6 years"
-        },
-        {
-          "key": "D",
-          "text": "> 10 years"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_351",
-      "num": "Q20",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Tumor excision is considered:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Urgent operation"
-        },
-        {
-          "key": "B",
-          "text": "None of the above"
-        },
-        {
-          "key": "C",
-          "text": "Elective operation"
-        },
-        {
-          "key": "D",
-          "text": "Emergency operation"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_352",
-      "num": "Q21",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In which of the following situations would you provide treatment without consent from the patient:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Inserting a central line"
-        },
-        {
-          "key": "B",
-          "text": "Orchidectomy after a failed operation for testicular torsion"
-        },
-        {
-          "key": "C",
-          "text": "In an emergency when the patient lacks capacity"
-        },
-        {
-          "key": "D",
-          "text": "Removing a section of small bowel during a laparotomy for division of adhesions"
-        },
-        {
-          "key": "E",
-          "text": "Taking a blood sample"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_353",
-      "num": "Q22",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "One of the following drugs must be stopped preoperatively:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Diuretic"
-        },
-        {
-          "key": "B",
-          "text": "Oral anticoagulant"
-        },
-        {
-          "key": "C",
-          "text": "B-blocker"
-        },
-        {
-          "key": "D",
-          "text": "Digoxin"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_354",
-      "num": "Q23",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Exploration for internal hemorrhage is considered:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Urgent surgery"
-        },
-        {
-          "key": "B",
-          "text": "Emergency surgery"
-        },
-        {
-          "key": "C",
-          "text": "None of the above"
-        },
-        {
-          "key": "D",
-          "text": "Elective surgery"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_355",
-      "num": "Q24",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Drug to be continued preoperatively in patients planned for neuraxial blockade for an elective procedure is:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Clopidogrel"
-        },
-        {
-          "key": "B",
-          "text": "Low-molecular-weight heparin (LMWH)"
-        },
-        {
-          "key": "C",
-          "text": "Warfarin"
-        },
-        {
-          "key": "D",
-          "text": "Aspirin"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_356",
-      "num": "Q25",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
       "stem": "A 2-year-old boy for tonsillectomy. He had milk formula 2 hours ago. Optimal nothing per mouth (NPO) is to wait:",
       "options": [
         {
-          "key": "A",
-          "text": "1 hour."
-        },
-        {
-          "key": "B",
-          "text": "2 hours"
-        },
-        {
-          "key": "C",
-          "text": "4 hours."
-        },
-        {
-          "key": "D",
-          "text": "No waiting"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_357",
-      "num": "Q26",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Regarding the drugs the patient is receiving preoperatively, one of the following is wrong:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Most drugs should be stopped the night before surgery"
-        },
-        {
-          "key": "B",
-          "text": "Some drugs should be discontinued"
-        },
-        {
-          "key": "C",
-          "text": "Some drugs need dose adjustment"
-        },
-        {
-          "key": "D",
-          "text": "Most drugs should be continued up to the morning of surgery"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_358",
-      "num": "Q27",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "For a patient on chronic prednisolone therapy being prepared for anesthesia and surgery, you must do one of the following:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Omit only the morning dose"
-        },
-        {
-          "key": "B",
-          "text": "Continue the usual daily dose"
-        },
-        {
-          "key": "C",
-          "text": "Stop prednisolone completely for 4-5 days"
-        },
-        {
-          "key": "D",
-          "text": "Give supplemental steroid dose before operation"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_359",
-      "num": "Q28",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "All the following before any surgery are false EXCEPT one:",
-      "options": [
-        {
-          "key": "A",
-          "text": "We should take detailed consent except for unexpected complications and mortality"
-        },
-        {
-          "key": "B",
-          "text": "We should take consent for anesthesia only"
-        },
-        {
-          "key": "C",
-          "text": "We should take consent for surgical procedure only"
-        },
-        {
-          "key": "D",
-          "text": "The proposed treatment must be clearly understood by the patient, taking into account the benefits, risks, and any additional procedures"
-        },
-        {
-          "key": "E",
-          "text": "The patient does not necessarily need to know any additional procedures"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_360",
-      "num": "Q29",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Family history of malignant hyperpyrexia should direct your attention to avoid the following drug/drugs in your anesthetic plan:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Benzodiazepines"
-        },
-        {
-          "key": "B",
-          "text": "Halothane and suxamethonium"
-        },
-        {
-          "key": "C",
-          "text": "Non-depolarizing muscle relaxants"
-        },
-        {
-          "key": "D",
-          "text": "Narcotic drugs"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_361",
-      "num": "Q30",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Provision of information before patient consent is the duty of:",
-      "options": [
-        {
-          "key": "A",
-          "text": "The relatives"
-        },
-        {
-          "key": "B",
-          "text": "The nurse"
-        },
-        {
-          "key": "C",
-          "text": "The physician"
-        },
-        {
-          "key": "D",
-          "text": "None of the above"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_362",
-      "num": "Q31",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "When taking consent, all of the following are true except:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Use words the patient understands and avoid abbreviations"
-        },
-        {
-          "key": "B",
-          "text": "If the patient is illiterate, no need for consent"
-        },
-        {
-          "key": "C",
-          "text": "Use fact sheets or diagrams for individual operations to help"
-        },
-        {
-          "key": "D",
-          "text": "You are the right person to be obtaining consent"
-        },
-        {
-          "key": "E",
-          "text": "Does the patient currently have capacity for the decision in question?"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_363",
-      "num": "Q32",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "As a part of thyroid medication, preoperative use of propranolol is used to:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Produce hypotension"
-        },
-        {
-          "key": "B",
-          "text": "Decrease the vascularity to improve surgery"
-        },
-        {
-          "key": "C",
-          "text": "All of the above"
-        },
-        {
-          "key": "D",
-          "text": "Control tachycardia"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_364",
-      "num": "Q33",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Rule of starvation before anesthesia and surgery means preoperative fasting (Nil per mouth, NBM):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Fasting for 2 hours for clear fluids and 12 hours for solid food"
-        },
-        {
-          "key": "B",
-          "text": "Fasting for 6 hours for clear fluids and 8 hours for solid food"
-        },
-        {
-          "key": "C",
-          "text": "Fasting 2 hours for both clear and solid food"
-        },
-        {
-          "key": "D",
-          "text": "Fasting 2 hours for clear fluids and 6 hours for solid food"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_365",
-      "num": "Q34",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 35-year-old pregnant diabetic patient is scheduled for an elective C-section. She complains of headache and looks pale. Which of the following is the most important preoperative investigation?",
-      "options": [
-        {
-          "key": "A",
-          "text": "ECG"
-        },
-        {
-          "key": "B",
-          "text": "Pulmonary function test"
-        },
-        {
-          "key": "C",
-          "text": "Blood glucose and hemoglobin"
-        },
-        {
-          "key": "D",
-          "text": "Liver function test"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_366",
-      "num": "Q35",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 40-year-old female on warfarin for mitral valve replacement is scheduled for thyroidectomy. Her sister had prolonged apnea after succinylcholine. Which is not a preoperative concern?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Checking family history of malignant hyperthermia"
-        },
-        {
-          "key": "B",
-          "text": "Continuing warfarin until surgery"
-        },
-        {
-          "key": "C",
-          "text": "Checking cholinesterase deficiency"
-        },
-        {
-          "key": "D",
-          "text": "Stopping warfarin"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_367",
-      "num": "Q36",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A patient is scheduled for major orthopedic surgery. When should LMWH be started for DVT prophylaxis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "12 hours preoperatively"
-        },
-        {
-          "key": "B",
-          "text": "1 hour before surgery"
-        },
-        {
-          "key": "C",
-          "text": "24 hours postoperatively"
-        },
-        {
-          "key": "D",
-          "text": "After surgery only"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_368",
-      "num": "Q37",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A patient on long-term steroids is scheduled for major surgery. What is the best approach?",
-      "options": [
-        {
-          "key": "A",
-          "text": "No change needed"
-        },
-        {
-          "key": "B",
-          "text": "Avoid surgery"
-        },
-        {
-          "key": "C",
-          "text": "Stop steroids 1 week before"
-        },
-        {
-          "key": "D",
-          "text": "Give extra steroid cover"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_369",
-      "num": "Q38",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "One of the following drugs must be stopped preoperatively:",
-      "options": [
-        {
-          "key": "A",
-          "text": "B-blocker"
-        },
-        {
-          "key": "B",
-          "text": "Oral anticoagulant"
-        },
-        {
-          "key": "C",
-          "text": "Digoxin"
-        },
-        {
-          "key": "D",
-          "text": "Diuretic"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_370",
-      "num": "Q39",
-      "lectureId": "anes_lec_l1",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which patient requires written informed consent for anesthesia?",
-      "options": [
-        {
-          "key": "A",
-          "text": "All of the above"
-        },
-        {
-          "key": "B",
-          "text": "For central line insertion"
-        },
-        {
-          "key": "C",
-          "text": "For blood sampling"
-        },
-        {
-          "key": "D",
-          "text": "For pulse measurement"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_371",
-      "num": "W1",
-      "lectureId": "anes_lec_l1",
-      "section": "Lecture's Questions (Written)",
-      "subsection": null,
-      "page": 9,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "CASE DISCUSSION 1 You are asked to anaesthetize a 35-year-old pregnant parturient for a second-time cesarean section (elective). She is pale, complaining of headache, and known to be diabetic. How can you prepare her for anesthesia and surgery?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "1. History & Examination: Full medical/obstetric history (previous C-section/anesthesia, diabetes duration & control, symptoms of anemia or pre-eclampsia/hypertension causing headache), airway & vital signs assessment (BP, HR, pallor).\n2. Investigations: CBC (hemoglobin/hematocrit for pallor), fasting & random blood glucose + HbA1c, urine analysis (proteinuria/ketones to rule out pre-eclampsia/DKA), coagulation profile, blood grouping & cross-matching.\n3. Optimization: Correct anemia if severe, achieve tight glycemic control (omit oral hypoglycemics / adjust insulin with dextrose-insulin regimen on morning of surgery), control BP if elevated.\n4. Fasting & Premedication: NPO (2 h clear fluids, 6 h solids), aspiration prophylaxis (antacid/H2 blocker/metoclopramide), IV access, and informed written consent (regional/spinal anesthesia preferred unless contraindicated).",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_372",
-      "num": "W2",
-      "lectureId": "anes_lec_l1",
-      "section": "Lecture's Questions (Written)",
-      "subsection": null,
-      "page": 9,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "CASE DISCUSSION 2 A 70-year-old worker presents to you in the outpatient anesthesia clinic. He is scheduled for inguinal hernia repair. He has a past history of chest pain and is taking treatment in the form of nitrates, a B-blocker (atenolol), and low-dose aspirin. How can you prepare him for surgery?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "1. History & Examination: Evaluate ischemic heart disease (frequency/stability of angina, exercise tolerance/METs, prior MI/stents, heart failure signs), full cardiac & airway exam.\n2. Investigations: 12-lead ECG & Echocardiography (most important), CBC, serum electrolytes, renal function, fasting blood glucose, chest X-ray if indicated.\n3. Medication Management: Continue nitrates, beta-blocker (atenolol), and low-dose aspirin in their usual daily doses up to and including the morning of surgery.\n4. Preoperative Preparation: Optimize cardiac status (delay elective surgery if unstable angina or recent MI), standard NPO fasting (2 h clear fluids, 6 h solids), informed written consent, and consider regional/spinal or carefully titrated anesthesia avoiding tachycardia/hypotension.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_373",
-      "num": "Q1",
-      "lectureId": "anes_lec_l1",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Mid 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-year-old boy for tonsillectomy. He had milk formula 2 hours ago. Optimal nothing per mouth (NPO) is to wait (Mid 59):",
-      "options": [
-        {
-          "key": "A",
+          "key": "a",
           "text": "No waiting"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "2 hours"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "4 hours"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "6 hours"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1715,30 +159,30 @@
       "page": 10,
       "type": "mcq",
       "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Mid 59",
+      "repeatCount": 3,
+      "examTag": "F59 + Mid59 + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Regarding nothing per mouth (NPO), the patient should stop drinking water (Mid 59):",
+      "stem": "Regarding nothing per mouth (NPO), the patient should stop drinking water:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "One hour before induction of anesthesia"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Two hours before induction of anesthesia"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Three hours before induction of anesthesia"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Four hours before induction of anesthesia"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1754,29 +198,29 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 59",
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
-      "stem": "Which of the following is true regarding malignant hyperpyrexia? (Mid 59):",
+      "stem": "Which of the following is true regarding malignant hyperpyrexia?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "It is a rare fatal complication"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "It is precipitated by succinylcholine"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "It is precipitated by any volatile agent"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "All of the above"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1790,31 +234,31 @@
       "subsection": null,
       "page": 10,
       "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 60",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid60 + GD",
       "incomplete": false,
       "context": null,
-      "stem": "You are an anesthesia trainee assessing a 55-year-old woman in the pre-operative waiting area scheduled for laparoscopic cholecystectomy. She is not receiving any current medications; there is no history of previous anesthetic exposure and her labs are normal. What type of consent must be obtained and when? (Mid 60):",
+      "stem": "You are an anesthesia trainee assessing a 55-year-old woman in the pre-operative waiting area scheduled for laparoscopic cholecystectomy. She is not receiving any current medications; there is no history of previous anesthetic exposure and her labs are normal. What type of consent must be obtained and when?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Informed and preferably written consent during preoperative anesthetic evaluation visit"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "No need for consent, it is an elective procedure"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Anesthesiologist counsel the patient in pre-operative waiting area, after giving her sedation to alleviate anxiety"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Informed written consent from the patient's legal guardian before transferring the patient to the operative theatre"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1830,29 +274,29 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 60",
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "How long is this lady allowed to drink water before induction of general anesthesia? (Mid 60):",
+      "stem": "How long is this lady allowed to drink water before induction of general anesthesia?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "8 hours"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "6 hours"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "4 hours"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "2 hours"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1868,29 +312,29 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 60",
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "If this patient was scheduled for excision of a gall bladder tumour, the procedure will then be considered (Mid 60):",
+      "stem": "If this patient was scheduled for excision of a gall bladder tumour, the procedure will then be considered:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Emergency"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Urgent"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Elective"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Semi-elective"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1906,29 +350,29 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 60",
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "A 40-year-old female patient is scheduled for a thyroidectomy operation. She has a history of mitral valve replacement 10 years ago and is anticoagulated using Marevan 5 mg daily. Her sister suffered prolonged apnea after general anesthesia including succinylcholine in a tonsillectomy operation. The most important action for this patient in preoperative preparation is (Mid 60):",
+      "stem": "A 40-year-old female patient is scheduled for a thyroidectomy operation. She has a history of mitral valve replacement 10 years ago and is anticoagulated using Marevan 5 mg daily. Her sister suffered prolonged apnea after general anesthesia including succinylcholine in a tonsillectomy operation. The most important action for this patient in preoperative preparation is:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Measuring electrolytes"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Maintain euthyroid state"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Auscultation of the heart"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Assurance of the patient"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -1944,67 +388,67 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 60",
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "Concerning the oral anticoagulant therapy in this patient, you should (Mid 60):",
+      "stem": "Concerning the oral anticoagulant therapy in this patient, you should:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Decrease the dose before operation"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Increase the dose before operation"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Add another oral form with it"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Stop it 4-5 days preoperatively"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_381",
+      "id": "anes_q_363",
       "num": "Q9",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
-      "page": 11,
+      "page": 8,
       "type": "mcq",
       "repeated": true,
-      "repeatCount": 3,
-      "examTag": "Mid 60",
+      "repeatCount": 2,
+      "examTag": "Mid60 + Mid62",
       "incomplete": false,
       "context": null,
-      "stem": "As a part of thyroid medication, preoperative use of propranolol is used to (Mid 60):",
+      "stem": "As a part of thyroid medication, preoperative use of propranolol is used to:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Produce hypotension"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Decrease the vascularity to improve surgery"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Control tachycardia"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Reduce anxiety"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2018,31 +462,31 @@
       "subsection": null,
       "page": 11,
       "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 60",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid60 + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "In the pre-operative visit, the anesthesiologist should discuss with the patient available techniques. The accepted age to take valid consent for intervention or treatment is (Mid 60):",
+      "stem": "In the pre-operative visit, the anesthesiologist should discuss with the patient available techniques. The accepted age to take valid consent for intervention or treatment is:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "> 6 years"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "> 10 years"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "> 16 years"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "> 20 years"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2058,67 +502,67 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 60",
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "In what situation can physicians proceed to surgery without the patient consenting? (Mid 60):",
+      "stem": "In what situation can physicians proceed to surgery without the patient consenting?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Removing a section of small bowel during a laparotomy for division of adhesions"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "In an emergency when the patient lacks capacity"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Taking a blood sample"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Orchidectomy after a failed operation for testicular torsion"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_384",
+      "id": "anes_q_403",
       "num": "Q12",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
-      "page": 11,
+      "page": 14,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": "Mid 60",
+      "examTag": "Mid60 + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Consent in an incapacitated patient should be with (Mid 60):",
+      "stem": "Consent in an incapacitated patient should be with:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Patient himself"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Family member only"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Clinician caring for him only"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Clinician caring for him with involvement of family member"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2134,29 +578,67 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 60",
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "The person who is responsible for providing the risk-versus-benefit discussion for the proposed surgery is (Mid 60):",
+      "stem": "The person who is responsible for providing the risk-versus-benefit discussion for the proposed surgery is:",
       "options": [
         {
-          "key": "A",
-          "text": "The surgeon."
+          "key": "a",
+          "text": "The surgeon"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "The anesthesiologist"
         },
         {
-          "key": "C",
-          "text": "Both the surgeon and the anesthesiologist."
+          "key": "c",
+          "text": "Both the surgeon and the anesthesiologist"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "The nurse"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q14_0074d5bf",
+      "num": "Q14",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Most safe muscle relaxant in this patient should be:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Succinylcholine"
+        },
+        {
+          "key": "b",
+          "text": "Non-depolarizer muscle relaxant"
+        },
+        {
+          "key": "c",
+          "text": "Combination of both types"
+        },
+        {
+          "key": "d",
+          "text": "Nitrous oxide"
+        }
+      ],
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2164,7 +646,7 @@
     },
     {
       "id": "anes_q_386",
-      "num": "Q14",
+      "num": "Q15",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
@@ -2172,143 +654,105 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Final 59",
+      "examTag": "F59",
       "incomplete": false,
       "context": null,
-      "stem": "For patients on high-dose steroids preoperatively, an extra corticosteroid cover is needed perioperatively to prevent (Final 59):",
+      "stem": "For patients on high-dose steroids preoperatively, an extra corticosteroid cover is needed perioperatively to prevent:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Renal failure"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Suppression of the hypothalamo-pituitary axis with the occurrence of hypotension"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Liver cell failure"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "None of the above"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_387",
-      "num": "Q15",
-      "lectureId": "anes_lec_l1",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Final 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "Regarding the drugs the patient is receiving preoperatively, one of the following is WRONG (Final 59):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Most drugs should be stopped the night before surgery"
-        },
-        {
-          "key": "B",
-          "text": "Most drugs should be continued up to the morning of surgery"
-        },
-        {
-          "key": "C",
-          "text": "Some drugs need dose adjustment"
-        },
-        {
-          "key": "D",
-          "text": "Some drugs should be discontinued"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_388",
+      "id": "anes_q_357",
       "num": "Q16",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
-      "page": 12,
+      "page": 7,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": "Final 59",
+      "examTag": "F59 + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Exploration for internal hemorrhage is considered (Final 59):",
+      "stem": "Regarding the drugs the patient is receiving preoperatively, one of the following is WRONG:",
       "options": [
         {
-          "key": "A",
-          "text": "Elective surgery."
+          "key": "a",
+          "text": "Most drugs should be stopped the night before surgery"
         },
         {
-          "key": "B",
-          "text": "Emergency surgery"
+          "key": "b",
+          "text": "Most drugs should be continued up to the morning of surgery"
         },
         {
-          "key": "C",
-          "text": "Urgent surgery."
+          "key": "c",
+          "text": "Some drugs need dose adjustment"
         },
         {
-          "key": "D",
-          "text": "None of the above"
+          "key": "d",
+          "text": "Some drugs should be discontinued"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_389",
+      "id": "anes_q_354",
       "num": "Q17",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
-      "page": 12,
+      "page": 6,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": "Final 59",
+      "examTag": "F59 + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Regarding nothing per mouth (NPO), the patient should stop drinking water (Final 59):",
+      "stem": "Exploration for internal hemorrhage is considered:",
       "options": [
         {
-          "key": "A",
-          "text": "One hour before induction of anesthesia"
+          "key": "a",
+          "text": "Elective surgery"
         },
         {
-          "key": "B",
-          "text": "Two hours before induction of anesthesia"
+          "key": "b",
+          "text": "Emergency surgery"
         },
         {
-          "key": "C",
-          "text": "Three hours before induction of anesthesia"
+          "key": "c",
+          "text": "Urgent surgery"
         },
         {
-          "key": "D",
-          "text": "Four hours before induction of anesthesia"
+          "key": "d",
+          "text": "None of the above"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2324,67 +768,29 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 62",
+      "examTag": "Mid62",
       "incomplete": false,
       "context": null,
-      "stem": "For elective procedures, an anesthesia provider must obtain informed and preferably written consent (Mid 62):",
+      "stem": "For elective procedures, an anesthesia provider must obtain informed and preferably written consent:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Just prior to transferring the patient to the operating room for surgery"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "During preoperative anesthetic evaluation"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "At the same time that a surgeon obtains consent for the surgical procedure"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Just prior to induction of anesthesia in the operating room"
         }
       ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_391",
-      "num": "Q19",
-      "lectureId": "anes_lec_l1",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": "Mid 62",
-      "incomplete": false,
-      "context": null,
-      "stem": "As a part of thyroid medication, preoperative use of propranolol is used to (Mid 62):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Produce hypotension"
-        },
-        {
-          "key": "B",
-          "text": "Decrease the vascularity to improve surgery"
-        },
-        {
-          "key": "C",
-          "text": "Control tachycardia"
-        },
-        {
-          "key": "D",
-          "text": "Reduce anxiety"
-        }
-      ],
-      "answerKey": "C",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2392,7 +798,7 @@
     },
     {
       "id": "anes_q_392",
-      "num": "Q20",
+      "num": "Q19",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
@@ -2400,29 +806,29 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 62",
+      "examTag": "Mid62",
       "incomplete": false,
       "context": null,
-      "stem": "In dealing with a patient on long-term steroids preoperatively (Mid 62):",
+      "stem": "In dealing with a patient on long-term steroids preoperatively:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Stop steroids 1 week before"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Continue normal dose and give stress-dose steroids if needed"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Stop steroids on the day of surgery"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Double the dose automatically"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2430,7 +836,7 @@
     },
     {
       "id": "anes_q_393",
-      "num": "Q21",
+      "num": "Q20",
       "lectureId": "anes_lec_l1",
       "section": "Previous Exams",
       "subsection": null,
@@ -2438,653 +844,67 @@
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Mid 62",
+      "examTag": "Mid62",
       "incomplete": false,
       "context": null,
-      "stem": "A patient on clopidogrel requires elective surgery. When should clopidogrel ideally be stopped? (Mid 62):",
+      "stem": "A patient on clopidogrel requires elective surgery. When should clopidogrel ideally be stopped?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "1 day before"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "2 weeks before"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "4 weeks before"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Continue without stopping"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_394",
-      "num": "Q1",
+      "id": "anes_q_365",
+      "num": "Q21",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Consent means one of the following:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Patient approval for intervention."
-        },
-        {
-          "key": "B",
-          "text": "Understanding the procedures."
-        },
-        {
-          "key": "C",
-          "text": "Ability of the patient to select his physician."
-        },
-        {
-          "key": "D",
-          "text": "All of the above."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_395",
-      "num": "Q2",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Before any surgery, all the following are false except:",
-      "options": [
-        {
-          "key": "A",
-          "text": "We should take consent for surgical procedure only."
-        },
-        {
-          "key": "B",
-          "text": "We should take consent for anesthesia only."
-        },
-        {
-          "key": "C",
-          "text": "We should take detailed consent except for unexpected complications and mortality."
-        },
-        {
-          "key": "D",
-          "text": "The patient does not necessarily need to know any additional procedures."
-        },
-        {
-          "key": "E",
-          "text": "The proposed treatment must be clearly understood by the patient, taking into account the benefits, risks, and any additional procedures."
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_396",
-      "num": "Q3",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In which of the following situations would you provide treatment without consent from the patient?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Taking a blood sample."
-        },
-        {
-          "key": "B",
-          "text": "Inserting a central line."
-        },
-        {
-          "key": "C",
-          "text": "Removing a section of small bowel during a laparotomy for division of adhesions."
-        },
-        {
-          "key": "D",
-          "text": "Orchidectomy after a failed operation for testicular torsion."
-        },
-        {
-          "key": "E",
-          "text": "In an emergency when the patient lacks capacity."
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_397",
-      "num": "Q4",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Provision of information before patient consent is the duty of:",
-      "options": [
-        {
-          "key": "A",
-          "text": "The nurse."
-        },
-        {
-          "key": "B",
-          "text": "The physician."
-        },
-        {
-          "key": "C",
-          "text": "The relatives."
-        },
-        {
-          "key": "D",
-          "text": "None of the above."
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_398",
-      "num": "Q5",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Timing of informed consent should be done:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Early before intervention or treatment."
-        },
-        {
-          "key": "B",
-          "text": "Lately after recovery from anesthesia."
-        },
-        {
-          "key": "C",
-          "text": "During patient follow-up postoperatively."
-        },
-        {
-          "key": "D",
-          "text": "None of the above."
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_399",
-      "num": "Q6",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "For consent to be valid, one of the following is true:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Proposed treatment is better to be partially understood."
-        },
-        {
-          "key": "B",
-          "text": "Risks and complications of any additional procedures should not be informed or explained to the patient."
-        },
-        {
-          "key": "C",
-          "text": "Patient must give consent even under pressure."
-        },
-        {
-          "key": "D",
-          "text": "The nurse sharing treatment needs to ensure that the patient has given valid consent."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_400",
-      "num": "Q7",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Concerning capacity, all of the following are correct except one:",
-      "options": [
-        {
-          "key": "A",
-          "text": "If we need consent from a comatose patient, we should assign a family member."
-        },
-        {
-          "key": "B",
-          "text": "Capacity is related to the ability of the patient to understand and weigh up relevant information."
-        },
-        {
-          "key": "C",
-          "text": "We can delay non-urgent procedures if there is a chance to recover capacity."
-        },
-        {
-          "key": "D",
-          "text": "If the patient lacks capacity, we can proceed to any urgent intervention without consent."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_401",
-      "num": "Q8",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "When taking consent, all of the following are true except:",
-      "options": [
-        {
-          "key": "A",
-          "text": "The patient currently has capacity for the decision in question."
-        },
-        {
-          "key": "B",
-          "text": "You are the right person to be obtaining consent."
-        },
-        {
-          "key": "C",
-          "text": "Use words the patient understands and avoid abbreviations."
-        },
-        {
-          "key": "D",
-          "text": "Use fact sheets or diagrams for individual operations to help."
-        },
-        {
-          "key": "E",
-          "text": "If the patient is illiterate, no need for consent."
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_402",
-      "num": "Q9",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The accepted age to take valid consent for intervention or treatment is:",
-      "options": [
-        {
-          "key": "A",
-          "text": ">16 yrs."
-        },
-        {
-          "key": "B",
-          "text": ">10 yrs."
-        },
-        {
-          "key": "C",
-          "text": ">6 yrs."
-        },
-        {
-          "key": "D",
-          "text": ">20 yrs."
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_403",
-      "num": "Q10",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Consent in an incapacitated patient should be with:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Patient himself."
-        },
-        {
-          "key": "B",
-          "text": "Family member."
-        },
-        {
-          "key": "C",
-          "text": "Clinician caring for him."
-        },
-        {
-          "key": "D",
-          "text": "Clinician caring for him with involvement of family member."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_404",
-      "num": "Q11",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "All of the following are goals of preoperative preparation except one:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Assessment of the patient's overall health status."
-        },
-        {
-          "key": "B",
-          "text": "Obtain informed consent."
-        },
-        {
-          "key": "C",
-          "text": "Optimization of the patient's medical condition."
-        },
-        {
-          "key": "D",
-          "text": "Check all possible lab investigations."
-        },
-        {
-          "key": "E",
-          "text": "Perioperative risk determination."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_405",
-      "num": "Q12",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 15,
+      "page": 8,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid63",
       "incomplete": false,
       "context": null,
-      "stem": "Family history of malignant hyperpyrexia should direct your attention to avoid the following drug/drugs in your anesthetic plan (select one):",
+      "stem": "A 35-year-old pregnant diabetic patient is scheduled for an elective C-section. She complains of headache, palpitation and looks pale. Which of the following is the most important preoperative investigation?",
       "options": [
         {
-          "key": "A",
-          "text": "Narcotic drugs."
+          "key": "a",
+          "text": "Liver function test"
         },
         {
-          "key": "B",
-          "text": "Non-depolarizing muscle relaxants."
+          "key": "b",
+          "text": "Blood glucose and hemoglobin"
         },
         {
-          "key": "C",
-          "text": "Halothane and suxamethonium."
+          "key": "c",
+          "text": "ECG"
         },
         {
-          "key": "D",
-          "text": "Benzodiazepines."
+          "key": "d",
+          "text": "Pulmonary function test"
         }
       ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_406",
-      "num": "Q13",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "One of the following drugs should NOT be stopped before anesthesia and surgery:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Oral contraceptive pills."
-        },
-        {
-          "key": "B",
-          "text": "Propranolol (B-blocker)."
-        },
-        {
-          "key": "C",
-          "text": "Clopidogrel (antiplatelet)."
-        },
-        {
-          "key": "D",
-          "text": "Phenytoin."
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_407",
-      "num": "Q14",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "For a patient on chronic prednisolone therapy being prepared for anesthesia and surgery, you must do one of the following:",
-      "options": [
-        {
-          "key": "A",
-          "text": "Stop prednisolone completely 4-5 days prior."
-        },
-        {
-          "key": "B",
-          "text": "Continue the usual daily dose."
-        },
-        {
-          "key": "C",
-          "text": "Give supplemental steroid dose before operation."
-        },
-        {
-          "key": "D",
-          "text": "Omit only the morning dose."
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_408",
-      "num": "Q15",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The most important preparatory step in a thyrotoxic patient before anesthesia and surgery is (select one):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Maintain good nutritional status."
-        },
-        {
-          "key": "B",
-          "text": "Render him euthyroid."
-        },
-        {
-          "key": "C",
-          "text": "Nitroderm (nitrate) skin patch."
-        },
-        {
-          "key": "D",
-          "text": "Good fluid therapy."
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "anes_q_409",
-      "num": "Q16",
-      "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The rule of starvation before anesthesia and surgery means preoperative fasting (nil per mouth, NBM):",
-      "options": [
-        {
-          "key": "A",
-          "text": "Fasting for 2 hours for clear fluids and 12 hours for solid food."
-        },
-        {
-          "key": "B",
-          "text": "Fasting for 6 hours for clear fluids and 8 hours for solid food."
-        },
-        {
-          "key": "C",
-          "text": "Fasting 2 hours for both clear and solid food."
-        },
-        {
-          "key": "D",
-          "text": "Fasting 2 hours for clear fluids and 6 hours for solid food."
-        }
-      ],
-      "answerKey": "D",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3092,37 +912,1197 @@
     },
     {
       "id": "anes_q_410",
-      "num": "Q17",
+      "num": "Q22",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 16,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which one of the following drugs must be stopped preoperatively?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Digoxin"
+        },
+        {
+          "key": "b",
+          "text": "Anticonvulsant"
+        },
+        {
+          "key": "c",
+          "text": "Beta blocker"
+        },
+        {
+          "key": "d",
+          "text": "Oral anticoagulant"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_348",
+      "num": "Q23",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 5,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the most important preparatory step in thyrotoxic patient before anesthesia and surgery?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Maintain good nutritional status"
+        },
+        {
+          "key": "b",
+          "text": "Render him euthyroid"
+        },
+        {
+          "key": "c",
+          "text": "Nitroderm (nitrate)"
+        },
+        {
+          "key": "d",
+          "text": "Good fluid therapy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_404",
+      "num": "Q24",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "All of the following are goals of preoperative preparation except one:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Assessment of the patient overall health status"
+        },
+        {
+          "key": "b",
+          "text": "Obtain informed consent"
+        },
+        {
+          "key": "c",
+          "text": "Optimization of the patient medical condition"
+        },
+        {
+          "key": "d",
+          "text": "Check all possible lab investigations"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_368",
+      "num": "Q25",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 3,
+      "examTag": "Mid63 + Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient on long-term steroids is scheduled for major surgery. What is the best approach?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Stop steroids 1 week before"
+        },
+        {
+          "key": "b",
+          "text": "Give extra steroid cover"
+        },
+        {
+          "key": "c",
+          "text": "Avoid surgery"
+        },
+        {
+          "key": "d",
+          "text": "No change needed"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q26_84587a2f",
+      "num": "Q26",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid63 + Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 15-year-old patient needs elective surgery. Who can give consent?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Only parents"
+        },
+        {
+          "key": "b",
+          "text": "Only the patient"
+        },
+        {
+          "key": "c",
+          "text": "The patient if they understand the procedure"
+        },
+        {
+          "key": "d",
+          "text": "Only the surgeon"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q27_55615645",
+      "num": "Q27",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 4,
+      "examTag": "Mid63 + Quiz + Formative + GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "What does the rule of starvation before anesthesia and surgery mean (preoperative fasting)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fasting for 2 hours for clear fluids and 12 hours for solid food"
+        },
+        {
+          "key": "b",
+          "text": "Fasting for 6 hours for clear fluids and 8 hours for solid food"
+        },
+        {
+          "key": "c",
+          "text": "Fasting 2 hours for both clear and solid food"
+        },
+        {
+          "key": "d",
+          "text": "Fasting 2 hours for clear fluids and 6 hours for solid food"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q28_40afb935",
+      "num": "Q28",
+      "lectureId": "anes_lec_l1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid63 + Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which preoperative test is routinely required for most patients?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Echocardiogram"
+        },
+        {
+          "key": "b",
+          "text": "Pulmonary function test"
+        },
+        {
+          "key": "c",
+          "text": "Full blood count"
+        },
+        {
+          "key": "d",
+          "text": "Thyroid function"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q29_62dde99e",
+      "num": "Q29",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "All of the following are goals of preoperative preparation except one:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Optimization of the patient medical condition"
+        },
+        {
+          "key": "b",
+          "text": "Perioperative risk determination"
+        },
+        {
+          "key": "c",
+          "text": "Assessment of the patient overall health status"
+        },
+        {
+          "key": "d",
+          "text": "Obtain informed consent"
+        },
+        {
+          "key": "e",
+          "text": "Check all possible lab investigations"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_395",
+      "num": "Q30",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Before any surgery, all the following are false except:",
+      "options": [
+        {
+          "key": "a",
+          "text": "We should take consent for the surgical procedure only"
+        },
+        {
+          "key": "b",
+          "text": "It is not necessary for the patient to know any additional procedures"
+        },
+        {
+          "key": "c",
+          "text": "We should take consent for anesthesia only"
+        },
+        {
+          "key": "d",
+          "text": "The proposed treatment must be clearly understood by the patient, taking into account the benefits, risks, and any additional procedures"
+        },
+        {
+          "key": "e",
+          "text": "We should take detailed consent except for unexpected complications and mortality"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_400",
+      "num": "Q31",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Concerning capacity, all of the following are correct except one:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Capacity is related to the ability of the patient to understand and weigh up relevant information"
+        },
+        {
+          "key": "b",
+          "text": "If we need consent from a comatose patient, we should assign a family member"
+        },
+        {
+          "key": "c",
+          "text": "We can delay non-urgent procedures if there is a chance to recover capacity"
+        },
+        {
+          "key": "d",
+          "text": "If the patient lacks capacity, we can proceed to any urgent intervention without consent"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_394",
+      "num": "Q32",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Consent means one of the following:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Understanding the procedures"
+        },
+        {
+          "key": "b",
+          "text": "Patient approval for intervention"
+        },
+        {
+          "key": "c",
+          "text": "Ability of the patient to select his physician"
+        },
+        {
+          "key": "d",
+          "text": "All of the above"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_336",
+      "num": "Q33",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Family history of malignant hyperpyrexia should direct your attention to avoid the following drug/drugs in your anaesthetic plan (select one):",
+      "options": [
+        {
+          "key": "a",
+          "text": "Narcotic drugs"
+        },
+        {
+          "key": "b",
+          "text": "Non-depolarizing muscle relaxants"
+        },
+        {
+          "key": "c",
+          "text": "Halothane and suxamethonium"
+        },
+        {
+          "key": "d",
+          "text": "Benzodiazepines"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_399",
+      "num": "Q34",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "For consent to be valid, one of the following is true:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Proposed treatment is better to be partially understood"
+        },
+        {
+          "key": "b",
+          "text": "Risks and complications of any additional procedures should not be informed or explained to the patient"
+        },
+        {
+          "key": "c",
+          "text": "Patient must give consent even under pressure"
+        },
+        {
+          "key": "d",
+          "text": "The nurse sharing treatment needs to ensure that the patient has given valid consent"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_407",
+      "num": "Q35",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "For a patient on chronic prednisolone therapy being prepared for anesthesia and surgery, you must do one of the following:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Continue the usual daily dose"
+        },
+        {
+          "key": "b",
+          "text": "Give supplemental steroid dose before operation"
+        },
+        {
+          "key": "c",
+          "text": "Omit only the morning dose"
+        },
+        {
+          "key": "d",
+          "text": "Stop prednisolone completely for 4-5 days"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_396",
+      "num": "Q36",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "In which of the following situations would you provide treatment without consent from the patient?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In an emergency when the patient lacks capacity and the patient's express wishes are unknown"
+        },
+        {
+          "key": "b",
+          "text": "Inserting a central line"
+        },
+        {
+          "key": "c",
+          "text": "Removing a section of small bowel during a laparotomy for division of adhesions"
+        },
+        {
+          "key": "d",
+          "text": "Orchidectomy after a failed operation for testicular torsion"
+        },
+        {
+          "key": "e",
+          "text": "Taking a blood sample"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q37_d17f3958",
+      "num": "Q37",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In which of the following situations would you provide treatment without consent from the patient?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Inserting a central line"
+        },
+        {
+          "key": "b",
+          "text": "Orchidectomy after a failed operation for testicular torsion"
+        },
+        {
+          "key": "c",
+          "text": "In an emergency when the patient lacks capacity"
+        },
+        {
+          "key": "d",
+          "text": "Removing a section of small bowel during a laparotomy for division of adhesions"
+        },
+        {
+          "key": "e",
+          "text": "Taking a blood sample"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q38_079858cb",
+      "num": "Q38",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "When can treatment be given without consent?",
+      "options": [
+        {
+          "key": "a",
+          "text": "If the doctor believes it's best"
+        },
+        {
+          "key": "b",
+          "text": "In an emergency if the patient lacks capacity"
+        },
+        {
+          "key": "c",
+          "text": "If the patient is anxious"
+        },
+        {
+          "key": "d",
+          "text": "If relatives insist"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_406",
+      "num": "Q39",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "One of the following drugs should not be stopped before anesthesia and surgery:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Propranolol (B-blocker)"
+        },
+        {
+          "key": "b",
+          "text": "Clopidogrel (antiplatelet)"
+        },
+        {
+          "key": "c",
+          "text": "Phenytoin"
+        },
+        {
+          "key": "d",
+          "text": "Oral contraceptive pills"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_397",
+      "num": "Q40",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Provision of information before patient consent is the duty of:",
+      "options": [
+        {
+          "key": "a",
+          "text": "None of the above"
+        },
+        {
+          "key": "b",
+          "text": "The relatives"
+        },
+        {
+          "key": "c",
+          "text": "The physician"
+        },
+        {
+          "key": "d",
+          "text": "The nurse"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_408",
+      "num": "Q41",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The most important preparatory step in a thyrotoxic patient before anesthesia and surgery is (select one):",
+      "options": [
+        {
+          "key": "a",
+          "text": "Render him euthyroid"
+        },
+        {
+          "key": "b",
+          "text": "Good fluid therapy"
+        },
+        {
+          "key": "c",
+          "text": "Nitroderm (nitrate) skin patch"
+        },
+        {
+          "key": "d",
+          "text": "Maintain good nutritional status"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_398",
+      "num": "Q42",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Timing of informed consent should be done:",
+      "options": [
+        {
+          "key": "a",
+          "text": "None of the above"
+        },
+        {
+          "key": "b",
+          "text": "Lately after recovery from anesthesia"
+        },
+        {
+          "key": "c",
+          "text": "During patient follow-up postoperatively"
+        },
+        {
+          "key": "d",
+          "text": "Early before intervention or treatment"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_401",
+      "num": "Q43",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "When taking consent, all of the following are true except:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Use words the patient understands and avoid abbreviations"
+        },
+        {
+          "key": "b",
+          "text": "If the patient is illiterate, no need for consent"
+        },
+        {
+          "key": "c",
+          "text": "You are the right person to be obtaining consent"
+        },
+        {
+          "key": "d",
+          "text": "Use fact sheets or diagrams for individual operations to help"
+        },
+        {
+          "key": "e",
+          "text": "Does the patient currently have capacity for the decision in question?"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_351",
+      "num": "Q44",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Tumor excision is considered:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Urgent operation"
+        },
+        {
+          "key": "b",
+          "text": "None of the above"
+        },
+        {
+          "key": "c",
+          "text": "Elective operation"
+        },
+        {
+          "key": "d",
+          "text": "Emergency operation"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q45_8c02245e",
+      "num": "Q45",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "One of the following drugs must be stopped preoperatively:",
       "options": [
         {
-          "key": "A",
-          "text": "Digoxin."
+          "key": "a",
+          "text": "Diuretic"
         },
         {
-          "key": "B",
-          "text": "B-blocker."
+          "key": "b",
+          "text": "Oral anticoagulant"
         },
         {
-          "key": "C",
-          "text": "Diuretic."
+          "key": "c",
+          "text": "B-blocker"
         },
         {
-          "key": "D",
-          "text": "Oral anticoagulant."
+          "key": "d",
+          "text": "Digoxin"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_355",
+      "num": "Q46",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Drug to be continued preoperatively in patients planned for neuraxial blockade for an elective procedure is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Clopidogrel"
+        },
+        {
+          "key": "b",
+          "text": "Low-molecular-weight heparin (LMWH)"
+        },
+        {
+          "key": "c",
+          "text": "Warfarin"
+        },
+        {
+          "key": "d",
+          "text": "Aspirin"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q47_09f284d1",
+      "num": "Q47",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 2-year-old boy for tonsillectomy. He had milk formula 2 hours ago. Optimal nothing per mouth (NPO) is to wait:",
+      "options": [
+        {
+          "key": "a",
+          "text": "1 hour"
+        },
+        {
+          "key": "b",
+          "text": "2 hours"
+        },
+        {
+          "key": "c",
+          "text": "4 hours"
+        },
+        {
+          "key": "d",
+          "text": "No waiting"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q48_f1af0b79",
+      "num": "Q48",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "As a part of thyroid medication, preoperative use of propranolol is used to:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Produce hypotension"
+        },
+        {
+          "key": "b",
+          "text": "Decrease the vascularity to improve surgery"
+        },
+        {
+          "key": "c",
+          "text": "All of the above"
+        },
+        {
+          "key": "d",
+          "text": "Control tachycardia"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q49_dd21351f",
+      "num": "Q49",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 35-year-old pregnant diabetic patient is scheduled for an elective C-section. She complains of headache and looks pale. Which of the following is the most important preoperative investigation?",
+      "options": [
+        {
+          "key": "a",
+          "text": "ECG"
+        },
+        {
+          "key": "b",
+          "text": "Pulmonary function test"
+        },
+        {
+          "key": "c",
+          "text": "Blood glucose and hemoglobin"
+        },
+        {
+          "key": "d",
+          "text": "Liver function test"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_366",
+      "num": "Q50",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 40-year-old female on warfarin for mitral valve replacement is scheduled for thyroidectomy. Her sister had prolonged apnea after succinylcholine. Which is not a preoperative concern?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Checking family history of malignant hyperthermia"
+        },
+        {
+          "key": "b",
+          "text": "Continuing warfarin until surgery"
+        },
+        {
+          "key": "c",
+          "text": "Checking cholinesterase deficiency"
+        },
+        {
+          "key": "d",
+          "text": "Stopping warfarin"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_367",
+      "num": "Q51",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient is scheduled for major orthopedic surgery. When should LMWH be started for DVT prophylaxis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "12 hours preoperatively"
+        },
+        {
+          "key": "b",
+          "text": "1 hour before surgery"
+        },
+        {
+          "key": "c",
+          "text": "24 hours postoperatively"
+        },
+        {
+          "key": "d",
+          "text": "After surgery only"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_370",
+      "num": "Q52",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which patient requires written informed consent for anesthesia?",
+      "options": [
+        {
+          "key": "a",
+          "text": "All of the above"
+        },
+        {
+          "key": "b",
+          "text": "For central line insertion"
+        },
+        {
+          "key": "c",
+          "text": "For blood sampling"
+        },
+        {
+          "key": "d",
+          "text": "For pulse measurement"
+        }
+      ],
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3130,41 +2110,41 @@
     },
     {
       "id": "anes_q_411",
-      "num": "Q18",
+      "num": "Q53",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
       "stem": "A 70-year-old worker presented to the outpatient anesthesia clinic. He is scheduled for inguinal hernia repair. He has a past history of chest pain and takes treatment in the form of nitrates, B-blocker (atenolol), and low-dose aspirin. The most important investigation(s) to request in the outpatient anesthesia clinic for this patient is:",
       "options": [
         {
-          "key": "A",
-          "text": "Pulmonary functions."
+          "key": "a",
+          "text": "Pulmonary functions"
         },
         {
-          "key": "B",
-          "text": "Liver functions."
+          "key": "b",
+          "text": "Liver functions"
         },
         {
-          "key": "C",
-          "text": "ECG & Echocardiography."
+          "key": "c",
+          "text": "ECG & Echocardiography"
         },
         {
-          "key": "D",
-          "text": "Chest x-ray."
+          "key": "d",
+          "text": "Chest x-ray"
         },
         {
-          "key": "E",
-          "text": "Abdominal ultrasonography."
+          "key": "e",
+          "text": "Abdominal ultrasonography"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3172,79 +2152,581 @@
     },
     {
       "id": "anes_q_412",
-      "num": "Q19",
+      "num": "Q54",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
       "stem": "Concerning managing the patient's drugs in this case, you should ask the patient to:",
       "options": [
         {
-          "key": "A",
-          "text": "Stop all medications."
+          "key": "a",
+          "text": "Stop all medications"
         },
         {
-          "key": "B",
-          "text": "Decrease the daily dose."
+          "key": "b",
+          "text": "Decrease the daily dose"
         },
         {
-          "key": "C",
-          "text": "Increase the usual doses."
+          "key": "c",
+          "text": "Increase the usual doses"
         },
         {
-          "key": "D",
-          "text": "Stop B-blocker and continue nitrate therapy."
+          "key": "d",
+          "text": "Stop B-blocker and continue nitrate therapy"
         },
         {
-          "key": "E",
-          "text": "Continue all drugs in the usual daily dose until the morning of the operation and the day of surgery."
+          "key": "e",
+          "text": "Continue all drugs in the usual daily dose until the morning of the operation and the day of surgery"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_413",
-      "num": "Q20",
+      "id": "anes_anes_lec_l1_q55_381ebe49",
+      "num": "Q55",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 16,
+      "page": 0,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "The rule of starvation before anesthesia and surgery means preoperative fasting (NBM):",
+      "stem": "A 70-year-old man with a history of chest pain is on nitrates, atenolol, and low-dose aspirin. He is scheduled for inguinal hernia repair. Which drug should be discontinued before surgery?",
       "options": [
         {
-          "key": "A",
-          "text": "Fasting for 2 hours for clear fluids and 12 hours for solid food."
+          "key": "a",
+          "text": "Nitrates"
         },
         {
-          "key": "B",
-          "text": "Fasting for 6 hours for clear fluids and 8 hours for solid food."
+          "key": "b",
+          "text": "Aspirin"
         },
         {
-          "key": "C",
-          "text": "Fasting 2 hours for both clear and solid food."
+          "key": "c",
+          "text": "None of the above"
         },
         {
-          "key": "D",
-          "text": "Fasting 2 hours for clear fluids and 6 hours for solid food."
+          "key": "d",
+          "text": "Atenolol"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q56_9059285d",
+      "num": "Q56",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "The most important action for this patient in preoperative preparation is: (40-year-old female for thyroidectomy, mitral valve replacement on Marevan, sister with prolonged apnea after succinylcholine)",
+      "options": [
+        {
+          "key": "a",
+          "text": "Measuring electrolytes"
+        },
+        {
+          "key": "b",
+          "text": "Decrease body weight"
+        },
+        {
+          "key": "c",
+          "text": "Maintain euthyroid state"
+        },
+        {
+          "key": "d",
+          "text": "Auscultation of the heart"
+        },
+        {
+          "key": "e",
+          "text": "Assurance of the patient"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q57_fbc4965b",
+      "num": "Q57",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 11,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Concerning the oral anticoagulant therapy in this patient, you should:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decrease the dose before operation"
+        },
+        {
+          "key": "b",
+          "text": "Increase the dose before operation"
+        },
+        {
+          "key": "c",
+          "text": "Add another oral form with it"
+        },
+        {
+          "key": "d",
+          "text": "Stop it 4-5 days preoperatively"
+        },
+        {
+          "key": "e",
+          "text": "None of the above"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q58_0074d5bf",
+      "num": "Q58",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Most safe muscle relaxant in this patient should be:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Succinylcholine"
+        },
+        {
+          "key": "b",
+          "text": "Non-depolarizer muscle relaxant"
+        },
+        {
+          "key": "c",
+          "text": "Combination of both types"
+        },
+        {
+          "key": "d",
+          "text": "None of the above"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q59_d078f91b",
+      "num": "Q59",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "All the following systems should be examined thoroughly except: (thyroidectomy patient with mitral valve replacement)",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cardiovascular system"
+        },
+        {
+          "key": "b",
+          "text": "Respiratory system"
+        },
+        {
+          "key": "c",
+          "text": "Vocal cords and trachea"
+        },
+        {
+          "key": "d",
+          "text": "Back and vertebral column"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q60_9a7aaa12",
+      "num": "Q60",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient on clopidogrel needs elective surgery. When should it be stopped?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Continue through surgery"
+        },
+        {
+          "key": "b",
+          "text": "Day before surgery"
+        },
+        {
+          "key": "c",
+          "text": "1 week before"
+        },
+        {
+          "key": "d",
+          "text": "2 weeks before"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q61_d9a0b930",
+      "num": "Q61",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient on lithium is scheduled for surgery. Which anesthetic complication is most likely?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Arrhythmias"
+        },
+        {
+          "key": "b",
+          "text": "Hyperglycemia"
+        },
+        {
+          "key": "c",
+          "text": "Hypertension"
+        },
+        {
+          "key": "d",
+          "text": "Prolonged bleeding"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q62_1f11d7ec",
+      "num": "Q62",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient with hyperthyroidism is scheduled for surgery. Which drug should be stopped 10 days preoperatively?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "b",
+          "text": "Propranolol"
+        },
+        {
+          "key": "c",
+          "text": "Levothyroxine"
+        },
+        {
+          "key": "d",
+          "text": "Propylthiouracil"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q63_b81fc672",
+      "num": "Q63",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient with liver disease needs surgery. Which test is most important?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Clotting studies"
+        },
+        {
+          "key": "b",
+          "text": "ECG"
+        },
+        {
+          "key": "c",
+          "text": "Amylase"
+        },
+        {
+          "key": "d",
+          "text": "PFT"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q64_54c0337d",
+      "num": "Q64",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which drug interaction is most concerning in anesthesia?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Steroids and antibiotics"
+        },
+        {
+          "key": "b",
+          "text": "Aspirin and paracetamol"
+        },
+        {
+          "key": "c",
+          "text": "Antibiotics and diuretics"
+        },
+        {
+          "key": "d",
+          "text": "MAOIs and opioids"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q65_e08ffade",
+      "num": "Q65",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which history is most relevant for anesthesia in a patient with a family history of anesthetic complications?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypertension"
+        },
+        {
+          "key": "b",
+          "text": "Diabetes"
+        },
+        {
+          "key": "c",
+          "text": "Malignant hyperthermia"
+        },
+        {
+          "key": "d",
+          "text": "Asthma"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q66_a1ec460b",
+      "num": "Q66",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which statement about valid consent is false?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It requires patient understanding"
+        },
+        {
+          "key": "b",
+          "text": "It can be verbal"
+        },
+        {
+          "key": "c",
+          "text": "It must be voluntary"
+        },
+        {
+          "key": "d",
+          "text": "It must be given by a relative"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q67_12ecb101",
+      "num": "Q67",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A patient with a known history of malignant hyperthermia requires emergency surgery. Which drug must be absolutely avoided?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cisatracurium"
+        },
+        {
+          "key": "b",
+          "text": "Remifentanil"
+        },
+        {
+          "key": "c",
+          "text": "Succinylcholine"
+        },
+        {
+          "key": "d",
+          "text": "Propofol"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q68_73370fea",
+      "num": "Q68",
+      "lectureId": "anes_lec_l1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Preoperative evaluation is likely to bring down the incidence of all the following, except:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Direct procedural costs"
+        },
+        {
+          "key": "b",
+          "text": "Preoperative anxiety"
+        },
+        {
+          "key": "c",
+          "text": "Patient morbidity"
+        },
+        {
+          "key": "d",
+          "text": "Case cancellation"
+        }
+      ],
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -3252,42 +2734,147 @@
     },
     {
       "id": "anes_q_414",
-      "num": "W1",
+      "num": "Q69",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank (Written)",
+      "section": "Written Questions",
       "subsection": null,
       "page": 16,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Mention five relevant past history chronic diseases that carry importance for an anesthetist.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Any five of the following:\n• Cardiovascular disease (hypertension, ischemic heart disease, heart failure, arrhythmias)\n• Respiratory disease (bronchial asthma, COPD, obstructive sleep apnea)\n• Endocrine/metabolic disease (diabetes mellitus, thyroid disorders, adrenal insufficiency)\n• Neurological disease (epilepsy, stroke/TIA, neuromuscular disorders)\n• Renal or hepatic disease (chronic kidney disease, liver cirrhosis)\n• Hematological disorders (anemia, coagulopathies)",
+      "modelAnswer": "Myocardial infarction, diabetes mellitus, bronchial asthma, hypertension, rheumatic fever, epilepsy, jaundice (any five). Be alert to chronic lung disease, BP, arrhythmias and murmurs.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "anes_q_415",
-      "num": "W2",
+      "id": "anes_anes_lec_l1_q70_1a912907",
+      "num": "Q70",
       "lectureId": "anes_lec_l1",
-      "section": "Question Bank (Written)",
+      "section": "Written Questions",
       "subsection": null,
-      "page": 16,
+      "page": 0,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "Case discussion (1): You are asked to anesthetize a 35-year-old pregnant parturient for a second-time cesarean section (elective). She is pale, complaining of headache, and known to be diabetic. How can you prepare her for anesthesia and surgery?",
+      "stem": "What is optimal preoperative evaluation designed to do?",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "1. History & Examination: Full medical/obstetric history (previous C-section/anesthesia, diabetes control, headache/pre-eclampsia screening), BP & airway examination.\n2. Investigations: Blood glucose & hemoglobin (CBC) as top priority, urine analysis (protein/ketones), blood grouping & cross-matching.\n3. Optimization: Control blood glucose and correct significant anemia/hypertension before elective surgery.\n4. Fasting & Consent: Standard NPO fasting (2 h clear fluids, 6 h solids), aspiration prophylaxis, and informed written consent.",
+      "modelAnswer": "Document the condition needing surgery (right patient, right surgery); assess overall health; obtain informed consent; uncover hidden conditions; determine perioperative risk; optimize the patient to reduce morbidity/mortality; develop a perioperative care plan; educate the patient to reduce anxiety and facilitate recovery; reduce costs, hospital stay and cancellations.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q71_760bb8ba",
+      "num": "Q71",
+      "lectureId": "anes_lec_l1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Is the anesthesiologist responsible to provide the risk-versus-benefit discussion for the proposed surgery?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "The surgical team consents the patient for surgery; the anesthesiologist assesses suitability for anesthesia, explains the anesthetic technique, risks and alternatives, and obtains consent for anesthesia. The doctor providing the treatment must ensure valid consent (task may be delegated to a suitably trained professional).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q72_6a550e04",
+      "num": "Q72",
+      "lectureId": "anes_lec_l1",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the important coagulation issues that must be addressed during preoperative evaluation in general?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Drug history of anticoagulants/antiplatelets: stop oral anticoagulants 4-5 days before surgery (bridge with LMWH, stop LMWH 12-24 h before); stop clopidogrel at least 5-7 days before after discussion with cardiology/neurology; aspirin can continue if no major bleeding risk. Avoid epidural/spinal/regional blocks in anticoagulated patients. Order clotting studies in liver disease/DIC and check INR/PT/aPTT as indicated; plan DVT prophylaxis (stockings unless peripheral arterial disease, LMWH till 12 h pre-op).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_371",
+      "num": "Q73",
+      "lectureId": "anes_lec_l1",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 9,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are asked to anaesthetize a 35-year-old pregnant parturient for a second-time cesarean section (elective). She is pale, complaining of headache, and known to be diabetic. How can you prepare her for anesthesia and surgery?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "History: diabetes (type, duration, treatment, control); obstetric/surgical history (previous CS, complications with previous anesthesia); drug history (insulin/oral hypoglycemics); allergy/unusual drug response; review of systems (CVS, respiratory). Examination: airway (pregnancy = suspected difficult airway), lung and heart, vital signs — BP to rule out preeclampsia as cause of headache. Investigations: CBC (pallor/anemia), blood group & cross-match, blood glucose (fasting & random), urine analysis (proteinuria), renal function if needed, ECG/echo if indicated. Optimization: fasting (clear fluids 2 h, solids 6 h), correct significant anemia, control blood glucose, omit morning insulin/oral drugs. Consent: informed consent for anesthesia + surgery, explain risks (aspiration, hypotension, failed spinal).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_q_372",
+      "num": "Q74",
+      "lectureId": "anes_lec_l1",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 9,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 70-year-old worker presents to you in the outpatient anesthesia clinic. He is scheduled for inguinal hernia repair. He has a past history of chest pain and is taking treatment in the form of nitrates, a B-blocker (atenolol), and low-dose aspirin. How can you prepare him for surgery?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "History: detailed cardiac history (stable/unstable angina, exercise tolerance/METs), previous cardiac surgery or anesthesia complications, drug compliance/doses, smoking, allergy. Examination: full cardiovascular and respiratory examination, airway assessment, vital signs. Investigations: ECG, echocardiography if indicated, CBC, electrolytes, renal function. Optimization: ASA fasting; continue beta-blocker (atenolol) and nitrates; aspirin usually continued for hernia surgery (low bleeding risk); control BP and heart rate. Consent and risk assessment: informed consent, ASA classification, cardiac risk stratification.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "anes_anes_lec_l1_q75_e311e9e4",
+      "num": "Q75",
+      "lectureId": "anes_lec_l1",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 40-year-old female patient is scheduled for thyroidectomy operation. She has a history of mitral valve replacement since 10 years and is anticoagulated using Marevan 5 mg daily (oral anticoagulant). Her sister suffered prolonged apnea after general anesthesia including succinylcholine in tonsillectomy operation. How can you prepare this patient for surgery and anesthesia?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "History & examination: airway assessment (thyroid surgery); family history suggests pseudocholinesterase deficiency (prolonged apnea after succinylcholine). Investigations: INR, PT, aPTT, CBC, ECG, echocardiography, thyroid function tests, serum electrolytes; check vocal cords and serum Ca2+. Anticoagulation: stop warfarin 5 days before surgery, bridge with LMWH, stop LMWH 12-24 hours before surgery. Anesthesia: avoid succinylcholine, use non-depolarizing muscle relaxants (e.g. rocuronium), prepare for difficult airway, endotracheal intubation; infective endocarditis antibiotic prophylaxis; render euthyroid pre-op.",
       "explanation": null,
       "image": null,
       "table": null

@@ -73,9 +73,9 @@
       "subtitle": "Anesthesia Complete QBank (L1–L12)",
       "file": "data/anesthesia.json",
       "totalLectures": 11,
-      "totalQuestions": 595,
-      "mcqCount": 516,
-      "writtenCount": 79
+      "totalQuestions": 586,
+      "mcqCount": 504,
+      "writtenCount": 82
     }
   ]
 }
