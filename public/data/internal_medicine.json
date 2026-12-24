@@ -10,9 +10,9 @@
       "Tropical Medicine"
     ],
     "totalLectures": 55,
-    "totalQuestions": 1658,
-    "mcqCount": 1385,
-    "writtenCount": 273
+    "totalQuestions": 1672,
+    "mcqCount": 1396,
+    "writtenCount": 276
   },
   "lectures": [
     {
@@ -1699,19 +1699,931 @@
       "table": null
     },
     {
-      "id": "im_q_13",
+      "id": "im_q_27",
       "num": "Q1",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 4,
+      "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
-      "stem": "An 18-year-old man with a history of type 1 diabetes is brought to the ED by his family for confusion and lethargy for the last day. The family says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
+      "stem": "An 18-year-old man with a history of diabetes is brought to the ER by his family for repeated vomiting, confusion, and lethargy for the last day. The family says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "b",
+          "text": "Diabetic nephropathy"
+        },
+        {
+          "key": "c",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic ketoacidosis"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_33",
+      "num": "Q2",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is the biochemical definition of DKA?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increase in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "b",
+          "text": "Increase in serum ketone concentration, decrease in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "c",
+          "text": "Increase in serum ketone concentration, increase in blood glucose, and increase in blood pH"
+        },
+        {
+          "key": "d",
+          "text": "Decrease in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_30",
+      "num": "Q3",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "An unconscious patient is dehydrated, has rapid deep respirations, and has a fruity breath odor. The most likely explanation is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypercalcemia"
+        },
+        {
+          "key": "b",
+          "text": "Hypoglycemia"
+        },
+        {
+          "key": "c",
+          "text": "Diabetic ketoacidosis"
+        },
+        {
+          "key": "d",
+          "text": "Adrenal insufficiency"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_34",
+      "num": "Q4",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 4,
+      "examTag": "F59 P2 + Quiz + Formative + GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the single most important test in diabetic ketoacidosis (DKA)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Glucose level"
+        },
+        {
+          "key": "b",
+          "text": "pH level"
+        },
+        {
+          "key": "c",
+          "text": "Ketone and/or acetone levels"
+        },
+        {
+          "key": "d",
+          "text": "Serum osmolarity"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Keyed pH in the quiz, formative and GD answer: severity of acidosis (pH/bicarbonate) matters more than glucose or ketone level.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_37",
+      "num": "Q5",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 69-year-old patient known to be diabetic for 20 years, with a recent HbA1c of 10%, is found unconscious and dehydrated, with deep respirations, and had a history of pneumonia one month ago. The most likely explanation is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Electrolyte disturbance"
+        },
+        {
+          "key": "b",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "c",
+          "text": "Diabetic ketoacidosis coma"
+        },
+        {
+          "key": "d",
+          "text": "Hyperosmolar hyperglycemic coma"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Verified errata (manifest): red-pen corrected from DKA to hyperosmolar hyperglycemic coma — elderly long-standing diabetic, severe dehydration, precipitating pneumonia.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q6_9e9d9dd9",
+      "num": "Q6",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 69-year-old patient known to be diabetic for 20 years, with a recent HbA1c of 12%, is found unconscious and dehydrated, with deep respirations, and had a history of pneumonia one month ago. The most likely explanation is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Electrolyte disturbance"
+        },
+        {
+          "key": "b",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "c",
+          "text": "Diabetic ketoacidosis coma"
+        },
+        {
+          "key": "d",
+          "text": "Hyperosmolar hyperglycemic coma"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "HbA1c 12% variant of the previous question; same verified-errata key: hyperosmolar hyperglycemic coma.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q7_aa36d898",
+      "num": "Q7",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 9-year-old man with a history of diabetes for 10 years is brought to the ER by his sons for repeated vomiting, confusion, and repeated fasting blood glucose of 60 mg/dL for the last 2 days. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "b",
+          "text": "Diabetic nephropathy"
+        },
+        {
+          "key": "c",
+          "text": "Hyperosmolar hyperglycemic state"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic ketoacidosis"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q8_bd39acd6",
+      "num": "Q8",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is the biochemical definition of HHS?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increase in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "b",
+          "text": "Increase in serum ketone concentration, decrease in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "c",
+          "text": "Normal serum ketone concentration, increase in blood glucose, and normal blood pH"
+        },
+        {
+          "key": "d",
+          "text": "Decrease in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q9_c7c86fe7",
+      "num": "Q9",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the first step in treatment of diabetic ketoacidosis (DKA)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fluid replacement"
+        },
+        {
+          "key": "b",
+          "text": "Insulin replacement"
+        },
+        {
+          "key": "c",
+          "text": "Decrease ketone levels"
+        },
+        {
+          "key": "d",
+          "text": "Correct the electrolytes"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_35",
+      "num": "Q10",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 56-year-old man with a history of diabetes for 20 years recently complains of fatigue, anorexia, and repeated fasting blood glucose of 60 mg/dL or less without loss of consciousness. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "b",
+          "text": "Diabetic nephropathy"
+        },
+        {
+          "key": "c",
+          "text": "Hyperosmolar hyperglycemic state"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic ketoacidosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Verified errata (manifest): red-pen corrected from hypoglycemic coma to diabetic nephropathy — no loss of consciousness, fatigue/anorexia after 20 years of diabetes.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q11_f96030ac",
+      "num": "Q11",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is the biochemical definition of DKA?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increase in serum/urine ketone concentration, decrease in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "b",
+          "text": "Increase in serum/urine ketone concentration, increase in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "c",
+          "text": "Normal serum ketone concentration, increase in blood glucose, and normal blood pH"
+        },
+        {
+          "key": "d",
+          "text": "Decrease in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_36",
+      "num": "Q12",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the second step of treatment in diabetic ketoacidosis (DKA)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fluid replacement"
+        },
+        {
+          "key": "b",
+          "text": "Insulin replacement"
+        },
+        {
+          "key": "c",
+          "text": "Decrease ketone levels"
+        },
+        {
+          "key": "d",
+          "text": "Correct the electrolytes"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q13_4b1239bf",
+      "num": "Q13",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first action if you were in ER and dealing with a disturbed conscious person with diabetic ketoacidosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give him fluid"
+        },
+        {
+          "key": "b",
+          "text": "Give him insulin"
+        },
+        {
+          "key": "c",
+          "text": "Give him antibiotics"
+        },
+        {
+          "key": "d",
+          "text": "Give him oxygen"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q14_df35cfbf",
+      "num": "Q14",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid61 + Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first advice if you see a friend get all of a sudden nervous with sweating and cold hands on checking hands?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Check blood glucose"
+        },
+        {
+          "key": "b",
+          "text": "Check serum lipid"
+        },
+        {
+          "key": "c",
+          "text": "Check thyroid gland"
+        },
+        {
+          "key": "d",
+          "text": "Check blood pressure"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q15_d7603459",
+      "num": "Q15",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first action if you were in a train and asked for help for a disturbed conscious person known to be diabetic?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give him glucose"
+        },
+        {
+          "key": "b",
+          "text": "Give him insulin"
+        },
+        {
+          "key": "c",
+          "text": "Smell the patient's breathing"
+        },
+        {
+          "key": "d",
+          "text": "Leave him"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q16_bb1be66e",
+      "num": "Q16",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 20-year-old male patient known to be diabetic was found unconscious, associated with frequent convulsions with pounding pulse. What is the most suitable explanation of this case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Drug toxicity"
+        },
+        {
+          "key": "b",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "c",
+          "text": "Hyperosmolar hyperglycemic state"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic ketoacidosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q17_37147998",
+      "num": "Q17",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is the biochemical definition of HHS?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increase in serum/urine ketone concentration, decrease in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "b",
+          "text": "Increase in serum/urine ketone concentration, increase in blood glucose, and decrease in blood pH"
+        },
+        {
+          "key": "c",
+          "text": "Normal serum ketone concentration, marked increase in blood glucose, and normal blood pH"
+        },
+        {
+          "key": "d",
+          "text": "Decrease in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q18_5b8c38ff",
+      "num": "Q18",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 24-year-old thin female presented to the ER department with frequent severe headache and frequent fainting when she fasted Ramadan. Her blood pressure was 90/69 mmHg and random blood glucose 54 mg/dL. What is the first possibility of the cause of this case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemia"
+        },
+        {
+          "key": "b",
+          "text": "Renal artery stenosis"
+        },
+        {
+          "key": "c",
+          "text": "Addison disease"
+        },
+        {
+          "key": "d",
+          "text": "Hyperthyroidism"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Glucose 54 mg/dL (<70) with fasting fainting = hypoglycemia; Addison disease is the distractor (no hyperpigmentation).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q19_81a77187",
+      "num": "Q19",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the third step of treatment in diabetic ketoacidosis (DKA)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fluid replacement"
+        },
+        {
+          "key": "b",
+          "text": "Insulin replacement"
+        },
+        {
+          "key": "c",
+          "text": "Decrease ketone levels"
+        },
+        {
+          "key": "d",
+          "text": "Correct the electrolytes"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q20_db889940",
+      "num": "Q20",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first action if you were in ER and dealing with a disturbed conscious person who is diabetic (random 170 and fasting 130 mg/dL), hypertensive, on irregular treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give him fluid"
+        },
+        {
+          "key": "b",
+          "text": "Send him to do CT brain"
+        },
+        {
+          "key": "c",
+          "text": "Assess the kidney function test"
+        },
+        {
+          "key": "d",
+          "text": "Measure the blood pressure"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q21_fa6c2911",
+      "num": "Q21",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first advice if you see a friend get sudden nervous, sweaty, with cold shaky hands?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Check blood glucose"
+        },
+        {
+          "key": "b",
+          "text": "Check urinary adrenalin"
+        },
+        {
+          "key": "c",
+          "text": "Check thyroid function"
+        },
+        {
+          "key": "d",
+          "text": "Check blood cortisol"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q22_5d692c58",
+      "num": "Q22",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "F62 P1 + S62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 25-year-old patient known to be diabetic 13 years ago is found unconscious with pounding pulse and sweaty, and had a similar condition one month ago. The most likely explanation is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Electrolyte disturbance"
+        },
+        {
+          "key": "b",
+          "text": "Hypoglycemia coma"
+        },
+        {
+          "key": "c",
+          "text": "Diabetic ketoacidosis coma"
+        },
+        {
+          "key": "d",
+          "text": "Hyperosmolar hyperglycemic coma"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q23_efefee56",
+      "num": "Q23",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "F62 P1 + S62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "In preparing insulin for infusion pump in a case with DKA:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Mix 1 unit of long-acting insulin per 1 mL of 0.9% saline"
+        },
+        {
+          "key": "b",
+          "text": "Mix 1 unit of regular insulin per 1 mL of 5% dextrose"
+        },
+        {
+          "key": "c",
+          "text": "Mix 1 unit of intermediate insulin per 1 mL of 25% NaCl"
+        },
+        {
+          "key": "d",
+          "text": "Mix 1 U regular insulin per 1 mL of 0.9% NaCl"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_32",
+      "num": "Q24",
+      "lectureId": "im_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 58-year-old man with a history of diabetes for 3 years is brought to the ER by his family for repeated vomiting, confusion, and lethargy, with a repeated fasting blood glucose of 310 mg/dL for the last day. The patient has been a lifelong diabetic. His wife says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "b",
+          "text": "Diabetic nephropathy"
+        },
+        {
+          "key": "c",
+          "text": "Hyperosmolar hyperglycemic state"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic ketoacidosis"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Collective-only previous-exam item (no exam year in the bank; none invented). Stopped insulin + vomiting = DKA, not HHS.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_26",
+      "num": "Q25",
+      "lectureId": "im_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "An 18-year-old man with a history of type 1 diabetes is brought to the ED by his family for confusion and lethargy for the last day. The patient has been a lifelong diabetic. The family says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
       "options": [
         {
           "key": "a",
@@ -1727,7 +2639,7 @@
         },
         {
           "key": "d",
-          "text": "Diabetic Ketoacidosis"
+          "text": "Diabetic ketoacidosis"
         }
       ],
       "answerKey": "d",
@@ -1738,18 +2650,18 @@
     },
     {
       "id": "im_q_14",
-      "num": "Q2",
+      "num": "Q26",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 4,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Causes of Diabetic Ketoacidosis include all of the following except:",
+      "stem": "Causes of diabetic ketoacidosis include all of the following except:",
       "options": [
         {
           "key": "a",
@@ -1776,15 +2688,15 @@
     },
     {
       "id": "im_q_15",
-      "num": "Q3",
+      "num": "Q27",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 4,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Causes of hypoglycemia include all of the following except:",
@@ -1814,18 +2726,18 @@
     },
     {
       "id": "im_q_16",
-      "num": "Q4",
+      "num": "Q28",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 4,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Diagnosis of HONK (Hyperosmolar Non-Ketotic coma) includes all of the following except:",
+      "stem": "Diagnosis of HONK (hyperosmolar non-ketotic coma) includes all of the following except:",
       "options": [
         {
           "key": "a",
@@ -1841,7 +2753,7 @@
         },
         {
           "key": "d",
-          "text": "Elevated blood glucose (typically > 700 mg/dL)"
+          "text": "Elevated blood glucose (typically ≥700 mg/dL)"
         }
       ],
       "answerKey": "c",
@@ -1852,53 +2764,53 @@
     },
     {
       "id": "im_q_17",
-      "num": "Q5",
+      "num": "Q29",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 4,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Regarding hypoglycemia:",
       "options": [
         {
           "key": "a",
-          "text": "Should be treated with oral glucose in conscious patients."
+          "text": "Should be treated with oral glucose in conscious patients"
         },
         {
           "key": "b",
-          "text": "Can only be treated with IV glucose if the patient is unconscious."
+          "text": "Can only be treated with IV glucose if the patient is unconscious"
         },
         {
           "key": "c",
-          "text": "Should be treated with insulin injections in both conscious and unconscious patients."
+          "text": "Should be treated with insulin injections in both conscious and unconscious patients"
         },
         {
           "key": "d",
-          "text": "Is a problem for people with type 1 diabetes but not for those with type 2 diabetes."
+          "text": "Is a problem for people with type 1 diabetes but not for those with type 2 diabetes"
         }
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Moodle key is wrong (keyed insulin injections); corrected to oral glucose in conscious patients per the lecture (15–20 g glucose if <70 mg/dL).",
       "image": null,
       "table": null
     },
     {
       "id": "im_q_18",
-      "num": "Q6",
+      "num": "Q30",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 4,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "The diagnosis of DKA includes all of the following except:",
@@ -1928,34 +2840,34 @@
     },
     {
       "id": "im_q_19",
-      "num": "Q7",
+      "num": "Q31",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 3,
+      "examTag": "Quiz + Formative + GD",
       "incomplete": false,
       "context": null,
       "stem": "What is the mechanism of lethargy and confusion in DKA?",
       "options": [
         {
           "key": "a",
-          "text": "Acid inhibits neural transmission."
+          "text": "Acid inhibits neural transmission"
         },
         {
           "key": "b",
-          "text": "Hyponatremia is the mechanism."
+          "text": "Hyponatremia is the mechanism"
         },
         {
           "key": "c",
-          "text": "Hyperkalemia interferes with neural transmission."
+          "text": "Hyperkalemia interferes with neural transmission"
         },
         {
           "key": "d",
-          "text": "Hyperosmolarity dehydrates brain cells."
+          "text": "Hyperosmolarity dehydrates brain cells"
         }
       ],
       "answerKey": "d",
@@ -1965,54 +2877,16 @@
       "table": null
     },
     {
-      "id": "im_q_20",
-      "num": "Q8",
-      "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What is the single most important test in diabetic ketoacidosis (DKA)?",
-      "options": [
-        {
-          "key": "a",
-          "text": "pH"
-        },
-        {
-          "key": "b",
-          "text": "Ketone and/or acetone levels"
-        },
-        {
-          "key": "c",
-          "text": "Glucose level"
-        },
-        {
-          "key": "d",
-          "text": "Serum osmolarity"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
       "id": "im_q_21",
-      "num": "Q9",
+      "num": "Q32",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following drugs is the main cause of hypoglycemia?",
@@ -2042,15 +2916,15 @@
     },
     {
       "id": "im_q_22",
-      "num": "Q10",
+      "num": "Q33",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following is a feature of hypoglycemia?",
@@ -2080,15 +2954,15 @@
     },
     {
       "id": "im_q_23",
-      "num": "Q11",
+      "num": "Q34",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 5,
       "type": "mcq",
-      "repeated": true,
+      "repeated": false,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following would be proper treatment for a hyperglycemic episode?",
@@ -2117,61 +2991,23 @@
       "table": null
     },
     {
-      "id": "im_q_24",
-      "num": "Q12",
-      "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 5,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An unconscious patient is dehydrated, has rapid deep respirations, and has a fruity breath odor. The most likely explanation is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Adrenal insufficiency."
-        },
-        {
-          "key": "b",
-          "text": "Hypoglycemia"
-        },
-        {
-          "key": "c",
-          "text": "Diabetic ketoacidosis."
-        },
-        {
-          "key": "d",
-          "text": "Hypercalcemia"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
       "id": "im_q_25",
-      "num": "Q13",
+      "num": "Q35",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Endo Collective",
       "incomplete": false,
       "context": null,
       "stem": "An 11-year-old man with a history of type 1 diabetes is brought to the ED by his family for confusion and lethargy for the last day. The patient has been a lifelong diabetic. The family says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
       "options": [
         {
           "key": "a",
-          "text": "Diabetic Ketoacidosis"
+          "text": "Diabetic ketoacidosis"
         },
         {
           "key": "b",
@@ -2193,16 +3029,16 @@
       "table": null
     },
     {
-      "id": "im_q_26",
-      "num": "Q14",
+      "id": "im_im_lec_2_q36_9d267068",
+      "num": "Q36",
       "lectureId": "im_lec_2",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Endo Collective",
       "incomplete": false,
       "context": null,
       "stem": "An 18-year-old man with a history of type 1 diabetes is brought to the ED by his family for confusion and lethargy for the last day. The patient has been a lifelong diabetic. The family says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
@@ -2214,158 +3050,6 @@
         {
           "key": "b",
           "text": "Diabetic nephropathy"
-        },
-        {
-          "key": "c",
-          "text": "Diabetic Ketoacidosis"
-        },
-        {
-          "key": "d",
-          "text": "Adrenal insufficiency"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_27",
-      "num": "Q1",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An 18-year-old man with a history of diabetes is brought to the ER by his family for repeated vomiting, confusion, and lethargy for the last day. The family says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypoglycemic coma"
-        },
-        {
-          "key": "b",
-          "text": "Diabetic nephropathy"
-        },
-        {
-          "key": "c",
-          "text": "Hypothyroidism"
-        },
-        {
-          "key": "d",
-          "text": "Diabetic Ketoacidosis"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_28",
-      "num": "Q2",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is the biochemical definition of DKA?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Increase in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
-        },
-        {
-          "key": "b",
-          "text": "Increase in serum ketone concentration, decrease in blood glucose, and decrease in blood pH"
-        },
-        {
-          "key": "c",
-          "text": "Increase in serum ketone concentration, increase in blood glucose, and increase in blood pH"
-        },
-        {
-          "key": "d",
-          "text": "Decrease in serum ketone concentration, increase in blood glucose, and decrease in blood pH."
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_29",
-      "num": "Q3",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 48-year-old man with type 2 diabetes for 17 years was reviewed in the diabetes clinic. He had been on basal-bolus insulin with sub-optimal glycemic control. The clinical features of diabetic retinopathy include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Arteriolar spasm with arteriovenous nipping"
-        },
-        {
-          "key": "b",
-          "text": "Venous dilatation and increased venous tortuosity"
-        },
-        {
-          "key": "c",
-          "text": "Soft and hard hemorrhages"
-        },
-        {
-          "key": "d",
-          "text": "\"Dot\" and \"blot\" retinal exudates"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_30",
-      "num": "Q4",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 6,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An unconscious patient is dehydrated, has rapid deep respirations, and has a fruity breath odor. The most likely explanation is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypercalcemia"
-        },
-        {
-          "key": "b",
-          "text": "Hypoglycemia"
         },
         {
           "key": "c",
@@ -2383,304 +3067,42 @@
       "table": null
     },
     {
-      "id": "im_q_31",
-      "num": "Q5",
+      "id": "im_im_lec_2_q37_214d1601",
+      "num": "Q37",
       "lectureId": "im_lec_2",
-      "section": "Previous exams",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 69-year-old patient known to be diabetic for 20 years, with a recent HbA1c of 10%, is found unconscious and dehydrated, with deep respirations, and had a history of pneumonia one month ago. The most likely explanation is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Electrolyte disturbance"
-        },
-        {
-          "key": "b",
-          "text": "Hypoglycemic coma"
-        },
-        {
-          "key": "c",
-          "text": "Diabetic ketoacidosis coma"
-        },
-        {
-          "key": "d",
-          "text": "Hyperosmolar hyperglycemic coma"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_32",
-      "num": "Q6",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 7,
+      "page": 6,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 58-year-old man with a history of diabetes for 3 years is brought to the ER by his family for repeated vomiting, confusion, and lethargy, with a repeated fasting blood glucose of 310 mg/dL for the last day. The patient has been a lifelong diabetic. His wife says he stopped taking his insulin a few days ago for an unclear reason. What is the suspected diagnosis?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypoglycemic coma"
-        },
-        {
-          "key": "b",
-          "text": "Diabetic nephropathy"
-        },
-        {
-          "key": "c",
-          "text": "Hyperosmolar Hyperglycemic State"
-        },
-        {
-          "key": "d",
-          "text": "Diabetic Ketoacidosis"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_33",
-      "num": "Q7",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Which of the following is the biochemical definition of DKA?",
+      "stem": "An unconscious patient is dehydrated, has rapid deep respirations, and has a fruity breath odor. The most likely explanation is:",
       "options": [
         {
           "key": "a",
-          "text": "Increase in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
+          "text": "Hypoglycemia"
         },
         {
           "key": "b",
-          "text": "Increase in serum ketone concentration, decrease in blood glucose, and decrease in blood pH"
+          "text": "Diabetic ketoacidosis"
         },
         {
           "key": "c",
-          "text": "Increase in serum ketone concentration, increase in blood glucose, and increase in blood pH"
+          "text": "Adrenal insufficiency"
         },
         {
           "key": "d",
-          "text": "Decrease in serum ketone concentration, increase in blood glucose, and decrease in blood pH"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_34",
-      "num": "Q8",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What is the single most important test in diabetic ketoacidosis (DKA)?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Glucose level"
+          "text": "Hypercalcemia"
         },
         {
-          "key": "b",
-          "text": "pH level"
-        },
-        {
-          "key": "c",
-          "text": "Ketone and/or acetone levels"
-        },
-        {
-          "key": "d",
-          "text": "Serum osmolarity"
+          "key": "e",
+          "text": "Hypothyroidism"
         }
       ],
       "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_35",
-      "num": "Q9",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 56-year-old man with a history of diabetes for 20 years recently complains of fatigue and anorexia, with repeated fasting blood glucose of 60 mg/dL or less without loss of consciousness. What is the suspected diagnosis?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypoglycemic coma"
-        },
-        {
-          "key": "b",
-          "text": "Diabetic nephropathy"
-        },
-        {
-          "key": "c",
-          "text": "Hyperosmolar Hyperglycemic State"
-        },
-        {
-          "key": "d",
-          "text": "Diabetic Ketoacidosis"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_36",
-      "num": "Q10",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What is the second step of treatment in diabetic ketoacidosis (DKA)?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fluid replacement"
-        },
-        {
-          "key": "b",
-          "text": "Insulin replacement"
-        },
-        {
-          "key": "c",
-          "text": "Decrease ketone levels"
-        },
-        {
-          "key": "d",
-          "text": "Correct the electrolytes"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_37",
-      "num": "Q11",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 69-year-old patient known to be diabetic for 20 years, with a recent HbA1c of 10%, is found unconscious and dehydrated, with deep respirations, and had a history of pneumonia one month ago. The most likely explanation is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Electrolyte disturbance"
-        },
-        {
-          "key": "b",
-          "text": "Hypoglycemic coma"
-        },
-        {
-          "key": "c",
-          "text": "Diabetic ketoacidosis coma"
-        },
-        {
-          "key": "d",
-          "text": "Hyperosmolar hyperglycemic coma"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_38",
-      "num": "Q12",
-      "lectureId": "im_lec_2",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 32-year-old lady is known to have severe epigastric pain radiating to her back. Her lipid profile was poor. Which item in her lipid profile is the most likely cause of her presentation?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Increased LDL-C"
-        },
-        {
-          "key": "b",
-          "text": "Increased HDL-C"
-        },
-        {
-          "key": "c",
-          "text": "Increased total cholesterol"
-        },
-        {
-          "key": "d",
-          "text": "Increased triglycerides"
-        }
-      ],
-      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -2688,7 +3110,7 @@
     },
     {
       "id": "im_q_39",
-      "num": "Q1",
+      "num": "Q38",
       "lectureId": "im_lec_2",
       "section": "Written Questions",
       "subsection": null,
@@ -2696,34 +3118,97 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Endo Collective",
       "incomplete": false,
       "context": null,
       "stem": "Mention 3 causes of hypoglycemia in diabetic patients and explain how to manage them.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "• Causes (any 3): Excess insulin or sulfonylurea dose, missed or delayed meal, unaccustomed/strenuous exercise, alcohol intake, renal/hepatic impairment.\n• Management:\n  - Conscious patient: 15–20 g fast-acting oral carbohydrate (juice, glucose tablets, sugar), recheck blood glucose after 15 min, then give a complex carb snack.\n  - Unconscious/unable to swallow: IV 25–50 mL of 50% dextrose (or 10% dextrose infusion), or IM/SC Glucagon 1 mg if no IV access.",
+      "modelAnswer": "Causes (any 3): insulin or sulfonylurea treatment; increased activity; missed meal; accidental or non-accidental overdose of oral hypoglycemic agents. Management: in a conscious patient with blood glucose <70 mg/dL give glucose 15–20 g orally (any glucose-containing carbohydrate); recheck after 15 minutes and repeat if still hypoglycemic; once glucose is trending up give a meal/snack to prevent recurrence. Glucagon should be prescribed for patients at increased risk of level 2 or 3 hypoglycemia, and caregivers/family should know where it is and how to give it.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_40",
-      "num": "Q2",
+      "id": "im_im_lec_2_q39_f286ddfe",
+      "num": "Q39",
       "lectureId": "im_lec_2",
       "section": "Written Questions",
       "subsection": null,
-      "page": 8,
+      "page": 0,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "F61 P1",
       "incomplete": false,
       "context": null,
-      "stem": "Enumerate 3 diagnostic criteria for diabetic ketoacidosis.",
+      "stem": "Enumerate 3 diagnostic criteria for diabetic ketoacidosis. (1.5 marks)",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "1. Hyperglycemia: Blood glucose > 250 mg/dL.\n2. Ketosis: Ketonemia (serum β-hydroxybutyrate ≥ 3 mmol/L) and/or ketonuria.\n3. Metabolic acidosis: Arterial/venous pH < 7.30 and serum HCO₃⁻ < 18 mEq/L with high anion gap (> 12).",
+      "modelAnswer": "1) Hyperglycemia: blood glucose >250 mg/dL. 2) Hyperketonemia/ketonuria: increased serum acetoacetate, acetone and beta-hydroxybutyrate. 3) Metabolic acidosis: arterial pH <7.30 and serum bicarbonate <18 mEq/L (official Final 61 key: <15 mEq/L) with an increased anion gap (>10 mEq/L, >12 in moderate/severe cases).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q40_d2c8bcb1",
+      "num": "Q40",
+      "lectureId": "im_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "S62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "List causes of hypoglycemia in diabetic patients and treatment. (2 marks)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Causes: insulin or sulfonylurea treatment, increased activity, missed meal, accidental or non-accidental overdose of oral hypoglycemic agents. Treatment: conscious patient with glucose <70 mg/dL — oral glucose 15–20 g, recheck in 15 minutes and repeat if still low, then a meal/snack once trending up; glucagon for patients at risk of level 2/3 hypoglycemia (caregivers/family trained to give it).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q41_5990780f",
+      "num": "Q41",
+      "lectureId": "im_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mr. Farid, a 34-year-old man with type 1 diabetes, is brought to the ED by his family for confusion and lethargy for the last day; he is confused and breathing fast (respiratory rate 34/min, BP 106/68 mmHg, pulse 122/min, temperature 99.8°F). He has been a lifelong diabetic and stopped taking his insulin a few days ago. He is lethargic and disoriented, in respiratory distress, with a clear chest and a soft, nontender abdomen. Laboratory results: glucose 725 mg/dL, bicarbonate 12 mEq/L, chloride 100 mEq/L, K 6.4 mEq/L, sodium 126 mEq/L, ABG pH 7.12 with PCO2 28 mmHg and PO2 95 mmHg, urinalysis glucose 1000 mg/dL with ketones +++, acetone and beta-hydroxybutyrate markedly elevated, ECG sinus tachycardia with normal T wave.\n\nA. What is the single most important test in diabetic ketoacidosis (DKA)? (a. Glucose level, b. pH, c. Ketone and/or acetone levels, d. Serum osmolarity)\nB. What is the mechanism of the artificial decrease in sodium? (a. Laboratory artifact, b. Acid interferes with sodium measurement, c. Hyperglycemia pulls water out of cells, diluting out the sodium, d. Ketone bodies bind sodium)\nC. What is the mechanism of hyperkalemia? (a. Transcellular shift/exchange for acid (H+), b. Failure of renal excretion, c. Cell lysis, d. Potassium bound by ketone bodies)\nD. What is the difference between venous pH and arterial pH? (a. Venous < arterial, b. Arterial > venous, c. Equal)\nE. What is the mechanism of lethargy and confusion in DKA? (a. Acid inhibits neural transmission, b. Hyponatremia, c. Hyperosmolarity dehydrates brain cells, d. Hyperkalemia interferes with neural transmission)\nF. As potassium starts to drop into the normal range during treatment, what is the biggest change you must make in management? (a. Stop IV insulin and switch to subcutaneous, b. Switch to oral fluids, c. Add potassium to fluids, d. Move the patient out of ICU)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. b. pH — knowing whether the patient is acidotic (pH/bicarbonate) matters more than the glucose or ketone level.\nB. c. Hyperglycemia pulls water out of cells, diluting out the sodium (sodium falls ~1.6 mEq/L for every 100 mg/dL glucose above normal).\nC. a. Transcellular shift: cells buffer H+ and release K+ in exchange; absent insulin also stops K+ uptake via Na+/K+-ATPase. Total body potassium is nevertheless depleted.\nD. c. Essentially equal if there is no respiratory disease — venous blood gas can monitor DKA response.\nE. c. Hyperosmolarity dehydrates brain cells.\nF. c. Add potassium to fluids as K falls (lecture: start replacement once K ≤5 mEq/L), because acidosis correction shifts K back into cells and total body K is massively depleted.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_2_q42_698a99d6",
+      "num": "Q42",
+      "lectureId": "im_lec_2",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "Patient X is a 15-year-old adolescent with a five-year history of type 1 diabetes on multiple daily injections of insulin glargine with a rapid-acting insulin analog for meal and correction boluses. He has a roller-coaster effect of glucose levels, difficulty in school from fatigue and headaches, poor sleep at night and wakes up exhausted; his morning glucose levels have ranged between 189 mg/dL and 215 mg/dL.\n\nA. What does the primary care physician suspect?\nB. Which signs and symptoms in this patient indicate it?\nC. How should it be identified/confirmed?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Nocturnal hypoglycemia.\nB. Headaches and fatigue, high blood glucose levels in the morning (189–215 mg/dL), and waking up exhausted after poor sleep.\nC. Assess blood glucose at 3 a.m. to identify hypoglycemia; a continuous glucose sensor can assess glucose patterns and unnoticed hyperglycemia/hypoglycemia events.",
       "explanation": null,
       "image": null,
       "table": null
