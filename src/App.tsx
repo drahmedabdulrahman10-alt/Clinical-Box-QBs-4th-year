@@ -1753,7 +1753,7 @@ export default function App() {
         />
       )}
 
-      {/* Screen 4: Hidden Passcode-Protected Admin Analytics Dashboard (Lazy-Split Chunk) */}
+      {/* Screen 4: Local Read-Only Analytics Dashboard (Lazy-Split Chunk) */}
       {screen === 'admin' && (
         <Suspense
           fallback={

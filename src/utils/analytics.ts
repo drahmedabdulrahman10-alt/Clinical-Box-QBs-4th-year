@@ -37,15 +37,11 @@ export const WEB3FORMS_ACCESS_KEY =
   readViteEnv(() => import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) ||
   '3026d0a8-431d-4cd2-923c-3c0d3e96d26a';
 
-export const ADMIN_PASSCODE =
-  readViteEnv(() => import.meta.env.VITE_ADMIN_PASSCODE) || 'CB2026';
-
 export const SUPABASE_URL = readViteEnv(() => import.meta.env.VITE_SUPABASE_URL).replace(/\/+$/, '');
 export const SUPABASE_ANON_KEY = readViteEnv(() => import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 export const ADMIN_REPORTS_STORAGE_KEY = 'cb_admin_reports';
 export const ADMIN_ANALYTICS_STORAGE_KEY = 'cb_admin_analytics_v1';
-export const ADMIN_SESSION_UNLOCK_KEY = 'cb_admin_unlocked';
 const SESSION_ID_KEY = 'cb_anon_session_id';
 
 const MAX_STORED_EVENTS = 5000;
@@ -59,42 +55,6 @@ export const REPORT_CATEGORIES: ReportCategory[] = [
 
 export function isCloudSyncConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
-}
-
-export function isAdminUnlocked(): boolean {
-  try {
-    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(ADMIN_SESSION_UNLOCK_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function setAdminUnlocked(unlocked: boolean): void {
-  try {
-    if (typeof sessionStorage === 'undefined') return;
-    if (unlocked) {
-      sessionStorage.setItem(ADMIN_SESSION_UNLOCK_KEY, '1');
-    } else {
-      sessionStorage.removeItem(ADMIN_SESSION_UNLOCK_KEY);
-    }
-  } catch {
-    // ignore storage errors
-  }
-}
-
-export function normalizePasscodeInput(raw: string): string {
-  return raw
-    .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
-    .trim();
-}
-
-export function verifyAdminPasscode(input: string, expected: string = ADMIN_PASSCODE): boolean {
-  const cleanInput = normalizePasscodeInput(input);
-  const cleanExpected = normalizePasscodeInput(expected);
-  if (!cleanInput || !cleanExpected) return false;
-  return cleanInput === cleanExpected || cleanInput.toUpperCase() === cleanExpected.toUpperCase();
 }
 
 export function toLocalDateKey(timestamp: number): string {

@@ -19,7 +19,6 @@ import {
   computeTopMissedQuestions,
   escapeCsvCell,
   toLocalDateKey,
-  verifyAdminPasscode,
 } from './analytics.ts';
 
 const MOCK_INDEX: SubjectIndexEntry[] = [
@@ -188,16 +187,6 @@ const MOCK_LOADED: Record<string, SubjectData> = {
     ],
   },
 };
-
-test('verifyAdminPasscode accepts CB2026 (case-insensitive & Arabic numerals) and rejects wrong values', () => {
-  assert.equal(verifyAdminPasscode('CB2026'), true);
-  assert.equal(verifyAdminPasscode('cb2026'), true);
-  assert.equal(verifyAdminPasscode('  Cb٢٠٢٦  '), true);
-  assert.equal(verifyAdminPasscode('MySecret99', 'MySecret99'), true);
-  assert.equal(verifyAdminPasscode('mysecret99', 'MySecret99'), true);
-  assert.equal(verifyAdminPasscode('wrong'), false);
-  assert.equal(verifyAdminPasscode(''), false);
-});
 
 test('buildQuestionReferenceText & buildWeb3FormsPayload format clean report payload', () => {
   const ref = buildQuestionReferenceText({

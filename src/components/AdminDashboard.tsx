@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
   Activity,
-  AlertTriangle,
   ArrowLeft,
   ArrowUpRight,
   BarChart3,
@@ -11,15 +10,11 @@ import {
   Database,
   Download,
   ExternalLink,
-  Eye,
-  EyeOff,
   FileSpreadsheet,
   Image as ImageIcon,
   Inbox,
   Layers,
-  Lock,
   Repeat,
-  ShieldCheck,
   Target,
   WifiOff,
 } from 'lucide-react';
@@ -38,13 +33,9 @@ import {
   computeMostStudiedRanking,
   computeSubjectAndDivisionBreakdown,
   computeTopMissedQuestions,
-  isAdminUnlocked,
   isCloudSyncConfigured,
-  setAdminUnlocked,
   triggerFileDownload,
-  verifyAdminPasscode,
 } from '../utils/analytics.ts';
-import { ClinicalBoxLogo } from './ClinicalBoxLogo.tsx';
 
 type AdminTab = 'overview' | 'content' | 'performance' | 'inbox';
 
@@ -73,10 +64,6 @@ export function AdminDashboard({
   onExitAdmin,
   onNotify,
 }: AdminDashboardProps) {
-  const [unlocked, setUnlocked] = useState<boolean>(() => isAdminUnlocked());
-  const [passcodeInput, setPasscodeInput] = useState('');
-  const [showPasscode, setShowPasscode] = useState(false);
-  const [passcodeError, setPasscodeError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
 
   // Reports Inbox Filters
@@ -121,31 +108,6 @@ export function AdminDashboard({
     });
   }, [reports, inboxStatusFilter, inboxSubjectFilter]);
 
-  const handleUnlockSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!passcodeInput.trim()) {
-      setPasscodeError('Please enter the admin passcode.');
-      return;
-    }
-    if (verifyAdminPasscode(passcodeInput)) {
-      setAdminUnlocked(true);
-      setUnlocked(true);
-      setPasscodeInput('');
-      setPasscodeError(null);
-      onNotify('Admin Analytics Dashboard unlocked');
-    } else {
-      setPasscodeError('Invalid passcode. Access denied.');
-    }
-  };
-
-  const handleLock = () => {
-    setAdminUnlocked(false);
-    setUnlocked(false);
-    setPasscodeInput('');
-    setPasscodeError(null);
-    onNotify('Admin Dashboard locked');
-  };
-
   const handleExportJson = () => {
     const json = buildAdminReportJson({
       overview,
@@ -171,99 +133,6 @@ export function AdminDashboard({
     onNotify('Exported Admin Analytics Report (.csv)');
   };
 
-  // ============================================================
-  // Passcode Gate View
-  // ============================================================
-  if (!unlocked) {
-    return (
-      <main className="mx-auto flex min-h-[calc(100vh-62px)] w-full max-w-[460px] flex-col justify-center px-4 py-12">
-        <div className="rounded-[16px] border border-[var(--border)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)] sm:p-7">
-          <div className="mb-5 flex items-center gap-3">
-            <ClinicalBoxLogo size={48} />
-            <div>
-              <h1 className="text-[18px] font-bold tracking-[-0.3px] text-[var(--ink-strong)]">
-                Admin Analytics Access
-              </h1>
-              <p className="text-xs text-[var(--ink-muted)]">
-                Protected workspace · Passcode required
-              </p>
-            </div>
-          </div>
-
-          <form onSubmit={handleUnlockSubmit} className="space-y-4" noValidate>
-            <div>
-              <label
-                htmlFor="cb-admin-passcode"
-                className="mb-1.5 block text-xs font-semibold text-[var(--ink-heading)]"
-              >
-                Admin Passcode
-              </label>
-              <div className="relative">
-                <input
-                  id="cb-admin-passcode"
-                  type={showPasscode ? 'text' : 'password'}
-                  dir="ltr"
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  autoFocus
-                  value={passcodeInput}
-                  onChange={(e) => {
-                    setPasscodeInput(e.target.value);
-                    if (passcodeError) setPasscodeError(null);
-                  }}
-                  placeholder="Enter admin passcode..."
-                  className="h-10 w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] pl-3.5 pr-10 text-sm font-medium text-[var(--ink-strong)] placeholder:text-[var(--ink-muted)] focus:border-[var(--blue)] focus:bg-[var(--bg-surface)]"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPasscode((v) => !v)}
-                  aria-label={showPasscode ? 'Hide passcode' : 'Show passcode'}
-                  className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-strong)] cursor-pointer"
-                >
-                  {showPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-
-            {passcodeError && (
-              <div
-                role="alert"
-                className="flex items-center gap-2 rounded-[9px] border border-[var(--crimson)]/35 bg-[var(--crimson-soft)] px-3 py-2 text-xs font-semibold text-[var(--crimson)]"
-              >
-                <AlertTriangle className="h-4 w-4 shrink-0" />
-                <span>{passcodeError}</span>
-              </div>
-            )}
-
-            <div className="flex items-center justify-between gap-2 pt-1">
-              <button
-                type="button"
-                onClick={onExitAdmin}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to QBank</span>
-              </button>
-
-              <button
-                type="submit"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-[var(--navy)] px-4 text-xs font-semibold text-white transition-colors hover:bg-[var(--navy-hover)] cursor-pointer"
-              >
-                <ShieldCheck className="h-4 w-4" />
-                <span>Unlock Dashboard</span>
-              </button>
-            </div>
-          </form>
-        </div>
-      </main>
-    );
-  }
-
-  // ============================================================
-  // Unlocked Admin Analytics Dashboard
-  // ============================================================
   const mcqPct =
     overview.totalQuestions > 0
       ? Math.round((overview.mcqCount / overview.totalQuestions) * 100)
@@ -284,7 +153,7 @@ export function AdminDashboard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-[22px] font-bold leading-tight tracking-[-0.4px] text-[var(--ink-strong)] sm:text-[25px]">
-              Admin Analytics Dashboard
+              Local Analytics Dashboard
             </h1>
             <span
               className={`inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-0.5 text-[11px] font-semibold ${
@@ -301,13 +170,13 @@ export function AdminDashboard({
               ) : (
                 <>
                   <Database className="h-3 w-3" />
-                  <span>Local Preview Mode</span>
+                  <span>Local Device Only · Read-Only</span>
                 </>
               )}
             </span>
           </div>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            Content metrics across {overview.totalSubjects} subjects · Student performance telemetry · Reports &amp; feedback inbox
+            Content metrics across {overview.totalSubjects} subjects · Telemetry stored on this browser only (no accounts or server data)
           </p>
         </div>
 
@@ -330,11 +199,11 @@ export function AdminDashboard({
           </button>
           <button
             type="button"
-            onClick={handleLock}
-            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-heading)] transition-colors hover:border-[var(--crimson)] hover:text-[var(--crimson)] cursor-pointer"
+            onClick={onExitAdmin}
+            className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--ink-heading)] transition-colors hover:border-[var(--blue)] hover:text-[var(--blue)] cursor-pointer"
           >
-            <Lock className="h-3.5 w-3.5" />
-            <span>Lock</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to QBank</span>
           </button>
         </div>
       </div>
