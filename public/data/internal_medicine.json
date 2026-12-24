@@ -10,9 +10,9 @@
       "Tropical Medicine"
     ],
     "totalLectures": 55,
-    "totalQuestions": 1676,
-    "mcqCount": 1399,
-    "writtenCount": 277
+    "totalQuestions": 1680,
+    "mcqCount": 1400,
+    "writtenCount": 280
   },
   "lectures": [
     {
@@ -4645,39 +4645,1817 @@
       "table": null
     },
     {
-      "id": "im_q_77",
+      "id": "im_q_92",
       "num": "Q1",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 16,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "In the dietary management of DM:",
+      "options": [
+        {
+          "key": "a",
+          "text": "90% of patients also require hypoglycaemic drug therapy"
+        },
+        {
+          "key": "b",
+          "text": "Carbohydrate intakes should be 50-55% of total calorie intake"
+        },
+        {
+          "key": "c",
+          "text": "Ice-cream and chocolates should never be consumed"
+        },
+        {
+          "key": "d",
+          "text": "Fat intake should not exceed 50% of total calorie intake"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_95",
+      "num": "Q2",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 17,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 33-year-old lady with type 2 diabetes on sulphonylurea presents in early pregnancy. Which of the following is most appropriate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "She needs to stop any sulphonylurea drugs she is taking"
+        },
+        {
+          "key": "b",
+          "text": "She must convert into insulin therapy"
+        },
+        {
+          "key": "c",
+          "text": "She should continue her antihypertensive and lipid lowering medications"
+        },
+        {
+          "key": "d",
+          "text": "She should terminate her pregnancy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Stopping the sulphonylurea (A) is also required; the keyed best answer is conversion to insulin therapy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_97",
+      "num": "Q3",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 17,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "An 18-year-old boy was incidentally detected to have high fasting blood glucose readings on a routine medical check-up. He had no history of osmotic symptoms but a strong family history of diabetes. BMI is 25 kg/m2 with normal physical examination. Repeat blood tests confirmed elevated fasting glucose (7-9 mmol/L), although post-prandial blood glucose was within normal range. Which of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Exercise and weight loss"
+        },
+        {
+          "key": "b",
+          "text": "Insulin"
+        },
+        {
+          "key": "c",
+          "text": "Metformin"
+        },
+        {
+          "key": "d",
+          "text": "No medications"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Borderline L1/L4: included because it tests lifestyle management of impaired fasting glucose, not diagnosis.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_99",
+      "num": "Q4",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 17,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 50-year-old female has a BMI of 32 kg/m2 and a family history of diabetes mellitus. Fasting blood glucose is 150 mg/dL on two occasions. She is symptomatic, and physical exam shows no abnormalities. The treatment of choice is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Observation"
+        },
+        {
+          "key": "b",
+          "text": "Medical nutrition therapy"
+        },
+        {
+          "key": "c",
+          "text": "Insulin"
+        },
+        {
+          "key": "d",
+          "text": "Oral hypoglycaemic agent (Sulphonylureas)"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_101",
+      "num": "Q5",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 18,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mr. Lotfy, a 50-year-old man, has a history of type 2 diabetes mellitus, hypertension, and hypertriglyceridemia. What is the dietary management of DM for this man?",
+      "options": [
+        {
+          "key": "a",
+          "text": "90% of patients also require hypoglycaemic drug therapy"
+        },
+        {
+          "key": "b",
+          "text": "Carbohydrate intakes should be 50-55% of total calorie intake"
+        },
+        {
+          "key": "c",
+          "text": "Ice-cream and chocolates should never be consumed"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_116",
+      "num": "Q6",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proven cardiovascular protection include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "DPP-4 inhibitors"
+        },
+        {
+          "key": "c",
+          "text": "GLP-1 agonist"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_104",
+      "num": "Q7",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 18,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 67-year-old postmenopausal woman was diagnosed with T2DM 4 years ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 9%. She is osteoporotic, lean, frail-looking, and stays alone. What is the suitable additional oral antidiabetic agent?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Mixed Insulin"
+        },
+        {
+          "key": "b",
+          "text": "Sulphonylurea"
+        },
+        {
+          "key": "c",
+          "text": "TZDs"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Three-option collective variant. Frailty/living alone argues against sulphonylurea hypoglycaemia and osteoporosis against TZDs; compare the Final 59 P2 variant where DPP-4 inhibitors are offered and keyed.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_125",
+      "num": "Q8",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 67-year-old postmenopausal woman was diagnosed to have T2DM 4 years ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 9%. She is osteoporotic, lean, frail-looking woman who stays alone. What is the suitable additional oral antidiabetic agent:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Mixed Insulin"
+        },
+        {
+          "key": "b",
+          "text": "Sulphonylurea"
+        },
+        {
+          "key": "c",
+          "text": "TZDs"
+        },
+        {
+          "key": "d",
+          "text": "DPP-4 inhibitors"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "DPP-4 inhibitor: weight-neutral, low hypoglycaemia risk, no bone harm in a frail osteoporotic woman living alone.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_105",
+      "num": "Q9",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 18,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "A newly diagnosed type 2 diabetic patient asks for clarification about dietary management. Which of the following is good advice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Restrict carbohydrates and eat a high-protein diet"
+        },
+        {
+          "key": "b",
+          "text": "Avoid sucrose altogether"
+        },
+        {
+          "key": "c",
+          "text": "Less than 10% of caloric intake should be saturated fat"
+        },
+        {
+          "key": "d",
+          "text": "Caloric intake should be very consistent from one day to another"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_107",
+      "num": "Q10",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 19,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 58-year-old lawyer known to have T2DM for 10 years and hypertension is taking metformin, glimepiride, sitagliptin, and telmisartan. His glucose and blood pressure are controlled, but he feels fatigued. What is the next investigation needed to know the reason for his condition?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Serum electrolytes"
+        },
+        {
+          "key": "b",
+          "text": "Urine analysis"
+        },
+        {
+          "key": "c",
+          "text": "Lipid profile"
+        },
+        {
+          "key": "d",
+          "text": "HbA1C"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Manifest verified errata (DM Lecture 4 Q16): red-pen corrected to lipid profile. Note metformin-associated vitamin B12 malabsorption (lecture) is not among the options.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_110",
+      "num": "Q11",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 19,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 66-year-old woman with type 2 DM for 15 years presents with fatigue and weight loss. She was on metformin and statin therapy. On examination, she had pallor and background diabetic retinopathy. Investigations: Urea 28.2 mg/dL, Creatinine 135 umol/L, and eGFR 42 mL/min. Which is the correct indication to stop metformin therapy in the presence of renal impairment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "eGFR <15 mL/minute/1.73 m2"
+        },
+        {
+          "key": "b",
+          "text": "eGFR <30 mL/minute/1.73 m2"
+        },
+        {
+          "key": "c",
+          "text": "eGFR <45 mL/minute/1.73 m2"
+        },
+        {
+          "key": "d",
+          "text": "eGFR <60 mL/minute/1.73 m2"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Stop below 30; dose reduction/review below 45 (see the Final 61 P1 variant).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_111",
+      "num": "Q12",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which one of the following antidiabetic drugs has proven cardiovascular protection?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "DPP-4 inhibitors"
+        },
+        {
+          "key": "c",
+          "text": "Glucagon-like peptide-1 agonist"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_114",
+      "num": "Q13",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 50-year-old woman with type 2 DM for 3 years presents with fatigue and weight loss. On examination, she had pallor and background retinopathy. Investigations: Creatinine 135 umol/L and eGFR 42 mL/min. Which is the correct indication to reduce the dose of metformin in renal impairment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "eGFR >90 mL/minute/1.73 m2"
+        },
+        {
+          "key": "b",
+          "text": "eGFR <15 mL/minute/1.73 m2"
+        },
+        {
+          "key": "c",
+          "text": "eGFR <45 mL/minute/1.73 m2"
+        },
+        {
+          "key": "d",
+          "text": "eGFR >60 mL/minute/1.73 m2"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q14_e71f35b7",
+      "num": "Q14",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proven cardiovascular protection include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "DPP-4 inhibitors"
+        },
+        {
+          "key": "c",
+          "text": "SGLT2 inhibitors"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Same stem as the Mid 60 item but SGLT2 inhibitors replace GLP-1 agonist in the options, so the key differs.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_117",
+      "num": "Q15",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is good dietary advice for a diabetic patient?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Restrict carbohydrates and eat a high-protein diet"
+        },
+        {
+          "key": "b",
+          "text": "Avoid protein and fibers"
+        },
+        {
+          "key": "c",
+          "text": "Less than 10% of caloric intake should be saturated fat"
+        },
+        {
+          "key": "d",
+          "text": "Avoid fruits and milk"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Manifest verified errata (DM Lecture 4 Q26).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_118",
+      "num": "Q16",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 61-year-old postmenopausal woman was diagnosed with T2DM 1 year ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 6.9%. She is lean, with normal cardiac and renal function. What is the most appropriate step?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add Insulin"
+        },
+        {
+          "key": "b",
+          "text": "Add Sulphonylurea"
+        },
+        {
+          "key": "c",
+          "text": "Add Thiazolidinedione"
+        },
+        {
+          "key": "d",
+          "text": "No treatment need to add"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Manifest verified errata (DM Lecture 4 Q27); HbA1c 6.9% is at target.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_119",
+      "num": "Q17",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proven cardiovascular safety include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "Insulin"
+        },
+        {
+          "key": "c",
+          "text": "Glucagon-like peptide-1 agonist"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_120",
+      "num": "Q18",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 23-year-old lady with type 2 diabetes on insulin therapy presents in early pregnancy. Which of the following is most appropriate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "She needs to stop her drugs she is taking"
+        },
+        {
+          "key": "b",
+          "text": "She must convert into oral therapy"
+        },
+        {
+          "key": "c",
+          "text": "She should continue her insulin"
+        },
+        {
+          "key": "d",
+          "text": "She should terminate her pregnancy"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_121",
+      "num": "Q19",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the advice for an obese diabetic friend with type 2 starting diet planning therapy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fibers represent 20-30%, and increase physical activity"
+        },
+        {
+          "key": "b",
+          "text": "Fibers represent 50-60%; Protein 20-30%, Fat 30%; increase physical activity"
+        },
+        {
+          "key": "c",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%; increase the fibers and physical activity"
+        },
+        {
+          "key": "d",
+          "text": "Fat represents 50-60%, Protein 20-30%; decrease the fibers and physical activity"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Manifest verified errata for Mid 61 Summer Q54: 'decrease' in option C should read 'increase' the fibers and physical activity.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q20_7485812b",
+      "num": "Q20",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 67-year-old postmenopausal woman was diagnosed to have T2DM 4 years ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 9%. She is osteoporotic, lean, frail-looking woman who stays alone. What is the suitable additional oral antidiabetic agent:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Insulin"
+        },
+        {
+          "key": "b",
+          "text": "Sulphonylurea"
+        },
+        {
+          "key": "c",
+          "text": "Thiazolidinedione"
+        },
+        {
+          "key": "d",
+          "text": "Sodium glucose cotransporter 2 inhibitor"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Collective 'Test your memory' variant without a DPP-4 option; SGLT2 inhibitor is the intended choice over sulphonylurea (hypoglycaemia) and TZD (fracture). Compare Final 59 P2 variant.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_126",
+      "num": "Q21",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first advice for an obese diabetic friend type 2 who will start diet planning therapy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "CHO represents 20-30%, Protein 20-30%, Fat 30%, increase the fibers and physical activity"
+        },
+        {
+          "key": "b",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, increase the fibers and physical activity"
+        },
+        {
+          "key": "c",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, decrease fiber and physical activity"
+        },
+        {
+          "key": "d",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 50%, decrease the fibers and physical activity"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Collective text prints 'decrease' in both B and C (no correct option); B corrected to 'increase' following the manifest errata pattern for this diet-planning item and the Mid 61 original.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_127",
+      "num": "Q22",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "Sulphonylureas increase insulin secretion by beta cells. Sulphonylureas bind the sulphonylurea receptor and inhibit:",
+      "options": [
+        {
+          "key": "a",
+          "text": "ATP dependent K+ channel"
+        },
+        {
+          "key": "b",
+          "text": "Voltage-gated calcium channel"
+        },
+        {
+          "key": "c",
+          "text": "GLUT-2"
+        },
+        {
+          "key": "d",
+          "text": "Increased insulin resistance"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_131",
+      "num": "Q23",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first action if you were in train and asked for help a disturbed conscious person known to be diabetic?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give him glucose"
+        },
+        {
+          "key": "b",
+          "text": "Give him insulin"
+        },
+        {
+          "key": "c",
+          "text": "Smell the patient's breathing"
+        },
+        {
+          "key": "d",
+          "text": "Leave him"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Hypoglycaemia first aid; insulin-therapy complication point from the injectable-therapy lecture.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_133",
+      "num": "Q24",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "HbA1c 13% in 59 years old male. The presence of which one of the following clinical/biochemical feature is suggestive of starting insulin?",
+      "options": [
+        {
+          "key": "a",
+          "text": "BMI of 24 kg/m2 or more"
+        },
+        {
+          "key": "b",
+          "text": "Grossly elevated HbA1c levels"
+        },
+        {
+          "key": "c",
+          "text": "Presence of family history"
+        },
+        {
+          "key": "d",
+          "text": "Absence of acidosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Lecture: basal insulin when HbA1c is very high (>=10%).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_134",
+      "num": "Q25",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "The follow up of diabetic hemoglobin A1C should be:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Once per year"
+        },
+        {
+          "key": "b",
+          "text": "Twice per year"
+        },
+        {
+          "key": "c",
+          "text": "Once per month"
+        },
+        {
+          "key": "d",
+          "text": "Every 3 months"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_135",
+      "num": "Q26",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 67-year-old postmenopausal woman was diagnosed to have T2DM 4 years ago, on maximal-tolerated dosage of metformin & DPP4-I. Recently, her HbA1C was 13%. She is osteoporotic, lean. What is the suitable additional oral antidiabetic agent?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Insulin"
+        },
+        {
+          "key": "b",
+          "text": "Sulphonylureas"
+        },
+        {
+          "key": "c",
+          "text": "Thiazolidinediones"
+        },
+        {
+          "key": "d",
+          "text": "Sodium glucose cotransporter 2 inhibitors"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Despite 'oral' in the stem, HbA1c 13% on metformin + DPP-4 inhibitor needs insulin (lecture threshold HbA1c >=10%).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_137",
+      "num": "Q27",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the first advice if you see friend get all of a sudden nervous with sweating cold hands on checking hands?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Check blood glucose"
+        },
+        {
+          "key": "b",
+          "text": "Check serum lipid"
+        },
+        {
+          "key": "c",
+          "text": "Check thyroid gland"
+        },
+        {
+          "key": "d",
+          "text": "Check blood pressure"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_138",
+      "num": "Q28",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the first advice if you see a 56 years old male friend who recently diagnosed with diabetes & hypertension?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To measure evening blood cortisol"
+        },
+        {
+          "key": "b",
+          "text": "To measure fasting blood glucose"
+        },
+        {
+          "key": "c",
+          "text": "To measure fasting blood lipid"
+        },
+        {
+          "key": "d",
+          "text": "To see nephrologist"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Cardiovascular risk assessment/monitoring point.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_139",
+      "num": "Q29",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the advice for obese diabetic type 2 friend, recently underwent coronary artery bypass surgery and will start diet planning therapy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fibers represents less than 20%, and reduce protein and physical activity"
+        },
+        {
+          "key": "b",
+          "text": "Fibers represents 50-60%, Protein 20-30%, Fat 30%, increase physical activity"
+        },
+        {
+          "key": "c",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, increase the fibers and reduce weight"
+        },
+        {
+          "key": "d",
+          "text": "Fat represents 50-60%, Protein 20-30%, decrease the fibers and reduce weight"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_140",
+      "num": "Q30",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proved renal safety and protection are:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Second generation Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "Basal Insulins"
+        },
+        {
+          "key": "c",
+          "text": "Sodium glucose cotransporter 2 inhibitors"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_141",
+      "num": "Q31",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "A diabetic patient with HbA1c 11.15%. What is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "DPP4i"
+        },
+        {
+          "key": "c",
+          "text": "GLP1 agonist"
+        },
+        {
+          "key": "d",
+          "text": "Insulin"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_145",
+      "num": "Q32",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 23-year-old lady with type 2 diabetes on DPP4 inhibitors therapy who got pregnant. Her A1C 8%. Which of the following is most appropriate treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "She needs to stop her drugs she is taking"
+        },
+        {
+          "key": "b",
+          "text": "She must convert into insulin therapy"
+        },
+        {
+          "key": "c",
+          "text": "She should continue her oral antidiabetic drug"
+        },
+        {
+          "key": "d",
+          "text": "She should terminate her pregnancy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_146",
+      "num": "Q33",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the mechanism of action of Biguanides in treating a 45 years old newly diagnosed diabetes patient?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Insulin secretion"
+        },
+        {
+          "key": "b",
+          "text": "ATP dependent K+ channel"
+        },
+        {
+          "key": "c",
+          "text": "Insulin sensitization"
+        },
+        {
+          "key": "d",
+          "text": "Urinary glucose excretion"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_147",
+      "num": "Q34",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A diabetic type 2 diabetic patient asks for clarification about dietary management. Which of the following is best advice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Restrict simple carbohydrates and eat lean meat"
+        },
+        {
+          "key": "b",
+          "text": "Avoid protein and green vegetables"
+        },
+        {
+          "key": "c",
+          "text": "Use sweeteners freely for hot and cold drinks"
+        },
+        {
+          "key": "d",
+          "text": "Avoid colored fruits and milk"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q35_d1afb417",
+      "num": "Q35",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the first advice for obese diabetic friend type 2 will start diet planning therapy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "CHO represents 20-30%, Protein 20-30%, Fat 30%, increase the fibers and physical activity"
+        },
+        {
+          "key": "b",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, increase the fibers and physical activity"
+        },
+        {
+          "key": "c",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, decrease the fibers and physical activity"
+        },
+        {
+          "key": "d",
+          "text": "CHO represents 50-60%, Protein 20-30%, Fat 50%, decrease the fibers and physical activity"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q36_b5d23e33",
+      "num": "Q36",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mr. Ahmed, a 63-year-old man, has a history of type 2 diabetes mellitus, hypertension, and hypertriglyceridemia. What is the daily dietary need for carbohydrate to this man?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Carbohydrate intakes should be 20-35% of total calorie intake"
+        },
+        {
+          "key": "b",
+          "text": "Carbohydrate intakes should be 50-55% of total calorie intake"
+        },
+        {
+          "key": "c",
+          "text": "Ice-cream and chocolates should never be consumed"
+        },
+        {
+          "key": "d",
+          "text": "Fat intake should not exceed 10% of total calorie intake"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q37_a7059516",
+      "num": "Q37",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "An obese type 2 diabetic patient asks you for clarification about daily exercise needed to keep her fit. Which of the following is best advice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Do heavy exercise twice per day"
+        },
+        {
+          "key": "b",
+          "text": "Avoid exercise and eat less"
+        },
+        {
+          "key": "c",
+          "text": "Walk 150 minutes per week"
+        },
+        {
+          "key": "d",
+          "text": "Walk 150 minutes per day"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q38_fcafd916",
+      "num": "Q38",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 35-year-old woman was diagnosed to have T2DM 3 years ago, on maximal-tolerated dosage of metformin (2 gm). Recently, her HbA1C was 7.0%. She has fatty liver detected with abdominal ultrasound. What is the suitable oral antidiabetic agent:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Basal Insulin"
+        },
+        {
+          "key": "b",
+          "text": "Second generation Sulphonylurea"
+        },
+        {
+          "key": "c",
+          "text": "Thiazolidinedione"
+        },
+        {
+          "key": "d",
+          "text": "Sodium glucose cotransporter 2 inhibitor"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Intended answer for fatty liver/MASLD (lecture MASLD algorithm); SGLT2 inhibitors/GLP-1 RA also have metabolic benefit, but HbA1c is already 7.0% and the exam key is TZD.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q39_9fe414bf",
+      "num": "Q39",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 63-year-old man, has a history of type 2 diabetes mellitus, hypertension. What is the daily dietary need for fiber intake per day to this man?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fibers intakes should be 20-25% of total calorie intake"
+        },
+        {
+          "key": "b",
+          "text": "Fibers intakes should be 50-65% of total calorie intake"
+        },
+        {
+          "key": "c",
+          "text": "Fibers should never be consumed"
+        },
+        {
+          "key": "d",
+          "text": "Fibers present only in vegetables"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q40_5fee2727",
+      "num": "Q40",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proved weight neutral are:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Second generation Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "DPP4 inhibitors"
+        },
+        {
+          "key": "c",
+          "text": "Sodium glucose cotransporter 2 inhibitor"
+        },
+        {
+          "key": "d",
+          "text": "GLP1 agonist"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "SGLT2 inhibitors and GLP-1 agonists cause weight loss; sulphonylureas cause gain.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q41_bef40509",
+      "num": "Q41",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "23-year-old lady with type 2 diabetes on insulin therapy since the second trimester of pregnancy. She delivered 6 months ago. Now her A1C 5.9%. Which of the following is most appropriate decision for her?",
+      "options": [
+        {
+          "key": "a",
+          "text": "She needs to stop her drugs she is taking"
+        },
+        {
+          "key": "b",
+          "text": "She must convert to oral antidiabetic drug"
+        },
+        {
+          "key": "c",
+          "text": "She should continue her insulin therapy"
+        },
+        {
+          "key": "d",
+          "text": "She should repeat A1C level"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q42_1ec08003",
+      "num": "Q42",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the first advice if you see friend get sudden nervous sweaty, with cold shaky hands?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Check blood glucose"
+        },
+        {
+          "key": "b",
+          "text": "Check urinary adrenalin"
+        },
+        {
+          "key": "c",
+          "text": "Check thyroid function"
+        },
+        {
+          "key": "d",
+          "text": "Check blood cortisol"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q43_8f718ea5",
+      "num": "Q43",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the first advice if you assess a 58 years old female friend with uncontrolled diabetes (A1C 10%) most of days & hypertension (160/98 mmHg) developed frequent attacks of hypoglycemia associated bilateral loin pain?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To measure fasting lipids"
+        },
+        {
+          "key": "b",
+          "text": "To measure kidney functions"
+        },
+        {
+          "key": "c",
+          "text": "To measure fasting blood glucose"
+        },
+        {
+          "key": "d",
+          "text": "To measure thyroid functions"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Loin pain + hypoglycaemia on treatment points to renal impairment affecting drug clearance; monitoring point.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q44_00c6f325",
+      "num": "Q44",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will the advice for obese diabetic friend type 2 with recent underwent coronary artery bypass surgery will start diet planning therapy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fibers represents less than 20%, and reduce protein and physical activity"
+        },
+        {
+          "key": "b",
+          "text": "Fibers represents 50-60%, Protein 20-30%, Fat 30%, increase physical activity"
+        },
+        {
+          "key": "c",
+          "text": "CHO represents 50-55%, Protein 20-30%, Fat 30%, increase the fibers and reduce weight"
+        },
+        {
+          "key": "d",
+          "text": "Fat represents 50-60%, Protein 20-30%, decrease the fibers and increase physical activity"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q45_9e2907a2",
+      "num": "Q45",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "F62 P1 + S62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proven weight gain:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "DPP4 Inhibitors"
+        },
+        {
+          "key": "c",
+          "text": "SGLT2 Inhibitors"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q46_d67dc20e",
+      "num": "Q46",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "F62 P1 + S62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "Patient with diabetes mellitus visits a health care clinic. The patient previously had been well controlled but recently (2 months), his fasting blood glucose is 180 mg/dl & post prandial glucose is 250 mg/dl. Which medication, if added, may have contributed to the hyperglycemia?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vitamins"
+        },
+        {
+          "key": "b",
+          "text": "Statins"
+        },
+        {
+          "key": "c",
+          "text": "Aspirin"
+        },
+        {
+          "key": "d",
+          "text": "Steroids"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Diabetogenic medication point from the insulin-indications lecture slide.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q47_70377dca",
+      "num": "Q47",
+      "lectureId": "im_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "F62 P1 + S62 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 50-year-old woman with type 2 DM for the last 3 years presented to her primary care physician with symptoms of fatigue, vomiting and weight loss. She was on metformin therapy for her diabetes. On examination, she had pallor, with evidence of background diabetic retinopathy. Investigations: K 4.5 mmol/L (3.5-5.5), Urea 28.2 mg/dL (7-20), Creatinine 135 umol/L (60-115) and eGFR 25 mL/minute/1.73 m2. Which one of the following is the correct indication to stop the dose of metformin therapy in the presence of renal impairment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "eGFR >90 mL/minute/1.73 m2"
+        },
+        {
+          "key": "b",
+          "text": "eGFR <= 30 mL/minute/1.73 m2"
+        },
+        {
+          "key": "c",
+          "text": "eGFR <= 45 mL/minute/1.73 m2"
+        },
+        {
+          "key": "d",
+          "text": "eGFR >60 mL/minute/1.73 m2"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Creatinine printed as '2 umol/L' in the papers; corrected to 135 umol/L from the Mid 60/Final 61 versions of this case.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_77",
+      "num": "Q48",
+      "lectureId": "im_lec_4",
+      "section": "Quizzes",
       "subsection": null,
       "page": 14,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "A 33-year-old lady with type 2 diabetes presents in early pregnancy. Which of the following is most appropriate?",
       "options": [
         {
           "key": "a",
-          "text": "She should continue her antihypertensive and lipid-lowering medications during pregnancy."
+          "text": "She should continue her antihypertensive and lipid-lowering medications during pregnancy"
         },
         {
           "key": "b",
-          "text": "The outcome of pregnancy is better than in type 1 diabetes."
+          "text": "The outcome of pregnancy is better than in type 1 diabetes"
         },
         {
           "key": "c",
-          "text": "If she has microalbuminuria but not a raised creatinine, this is unlikely to change during pregnancy."
+          "text": "If she has microalbuminuria but not a raised creatinine, this is unlikely to change during pregnancy"
         },
         {
           "key": "d",
-          "text": "She must convert to insulin therapy."
+          "text": "She must convert to insulin therapy"
         },
         {
           "key": "e",
-          "text": "She can continue metformin but needs to stop any sulphonylurea drugs she is taking."
+          "text": "She can continue metformin but needs to stop any sulphonylurea drugs she is taking"
         }
       ],
       "answerKey": "d",
@@ -4688,15 +6466,15 @@
     },
     {
       "id": "im_q_78",
-      "num": "Q2",
+      "num": "Q49",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 14,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "A 50-year-old female is 160 cm tall and weighs 85 kg. There is a family history of diabetes mellitus. Fasting blood glucose is 150 mg/dL on two occasions. She is asymptomatic, and physical exam shows no abnormalities. The treatment of choice is:",
@@ -4729,58 +6507,16 @@
       "table": null
     },
     {
-      "id": "im_q_79",
-      "num": "Q3",
-      "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 14,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An unconscious patient is dehydrated, has rapid deep respirations, and has a fruity breath odor. The most likely explanation is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypoglycemia"
-        },
-        {
-          "key": "b",
-          "text": "Diabetic ketoacidosis"
-        },
-        {
-          "key": "c",
-          "text": "Adrenal insufficiency"
-        },
-        {
-          "key": "d",
-          "text": "Hypercalcemia"
-        },
-        {
-          "key": "e",
-          "text": "Hypothyroidism"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
       "id": "im_q_80",
-      "num": "Q4",
+      "num": "Q50",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 14,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Indications for insulin therapy include all of the following except:",
@@ -4814,15 +6550,15 @@
     },
     {
       "id": "im_q_81",
-      "num": "Q5",
+      "num": "Q51",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 14,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Insulin secretagogues include:",
@@ -4852,15 +6588,15 @@
     },
     {
       "id": "im_q_82",
-      "num": "Q6",
+      "num": "Q52",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following oral antidiabetic drugs has an increase in body weight as a side effect?",
@@ -4890,15 +6626,15 @@
     },
     {
       "id": "im_q_83",
-      "num": "Q7",
+      "num": "Q53",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following oral antidiabetic drugs has proven cardiovascular protection?",
@@ -4928,15 +6664,15 @@
     },
     {
       "id": "im_q_84",
-      "num": "Q8",
+      "num": "Q54",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following oral antidiabetic drugs has proven renal protection?",
@@ -4966,15 +6702,15 @@
     },
     {
       "id": "im_q_85",
-      "num": "Q9",
+      "num": "Q55",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following oral antidiabetic agents is used in obese patients?",
@@ -5004,15 +6740,15 @@
     },
     {
       "id": "im_q_86",
-      "num": "Q10",
+      "num": "Q56",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which oral antidiabetic agent is suitable for a patient with renal impairment (eGFR < 30)?",
@@ -5036,21 +6772,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "DPP-4 inhibitors can be used in CKD/ESRD with dose adjustment (lecture); insulin is not an oral agent.",
       "image": null,
       "table": null
     },
     {
       "id": "im_q_87",
-      "num": "Q11",
+      "num": "Q57",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "What is a target in the management of diabetes?",
@@ -5065,7 +6801,7 @@
         },
         {
           "key": "c",
-          "text": "Postprandial blood glucose 150–180 mg/dL"
+          "text": "Postprandial blood glucose 150-180 mg/dL"
         },
         {
           "key": "d",
@@ -5074,21 +6810,21 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Manifest verified errata (DM Lecture 4 Q11): red-pen corrected from HbA1c < 6% to postprandial glucose 150-180 mg/dL.",
       "image": null,
       "table": null
     },
     {
       "id": "im_q_88",
-      "num": "Q12",
+      "num": "Q58",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following is an indication for insulin therapy in type 2 diabetes?",
@@ -5118,15 +6854,15 @@
     },
     {
       "id": "im_q_89",
-      "num": "Q13",
+      "num": "Q59",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Endo Collective",
       "incomplete": false,
       "context": null,
       "stem": "A 50-year-old female is 160 cm tall and weighs 85 kg. There is a family history of diabetes mellitus. Fasting blood glucose is 150 mg/dL on two occasions. She is asymptomatic, and physical exam shows no abnormalities. What is the treatment of choice?",
@@ -5146,21 +6882,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Three-option collective variant of the quiz item above.",
       "image": null,
       "table": null
     },
     {
       "id": "im_q_90",
-      "num": "Q14",
+      "num": "Q60",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
-      "repeated": true,
+      "repeated": false,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following would be proper treatment for a hyperglycemic episode?",
@@ -5190,15 +6926,15 @@
     },
     {
       "id": "im_q_91",
-      "num": "Q15",
+      "num": "Q61",
       "lectureId": "im_lec_4",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following drugs is a main cause of hypoglycemia?",
@@ -5227,221 +6963,35 @@
       "table": null
     },
     {
-      "id": "im_q_92",
-      "num": "Q1",
+      "id": "im_im_lec_4_q62_e963e872",
+      "num": "Q62",
       "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 16,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the dietary management of DM:",
-      "options": [
-        {
-          "key": "a",
-          "text": "90% of patients also require hypoglycaemic drug therapy"
-        },
-        {
-          "key": "b",
-          "text": "Carbohydrate intakes should be 50-55% of total calorie intake"
-        },
-        {
-          "key": "c",
-          "text": "Ice-cream and chocolates should never be consumed"
-        },
-        {
-          "key": "d",
-          "text": "Fat intake should not exceed 50% of total calorie intake"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_93",
-      "num": "Q2",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Diabetes mellitus is a disorder characterized by hyperglycemia. Which of the following is a common characteristic feature of type 2 diabetes mellitus?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Increased insulin secretion"
-        },
-        {
-          "key": "b",
-          "text": "Increased insulin resistance"
-        },
-        {
-          "key": "c",
-          "text": "Decreased hepatic glucose production"
-        },
-        {
-          "key": "d",
-          "text": "Diabetic ketoacidosis"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_94",
-      "num": "Q3",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Which statement best describes the differences between the characteristics of type 1 and type 2 diabetes?",
+      "stem": "Which of the following is not a beneficial effect of exercise in people with diabetes?",
       "options": [
         {
           "key": "a",
-          "text": "Persons with type 2 DM usually require higher doses of insulin than persons with type 1 DM"
+          "text": "Reduction of triglycerides"
         },
         {
           "key": "b",
-          "text": "Persons with type 1 diabetes rapidly develop chronic complications"
+          "text": "Increase of insulin sensitivity"
         },
         {
           "key": "c",
-          "text": "Autoimmune factors are involved in the pathogenesis of type 1 but not type 2 diabetes"
+          "text": "Help controlling hypertension"
         },
         {
           "key": "d",
-          "text": "Persons with type 1 diabetes can increase endogenous insulin production by taking oral hypoglycemic agents"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_95",
-      "num": "Q4",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 33-year-old lady with type 2 diabetes on sulphonylurea presents in early pregnancy. Which of the following is most appropriate?",
-      "options": [
-        {
-          "key": "a",
-          "text": "She needs to stop any sulphonylurea drugs she is taking"
-        },
-        {
-          "key": "b",
-          "text": "She must convert into insulin therapy"
-        },
-        {
-          "key": "c",
-          "text": "She should continue her antihypertensive and lipid lowering medications"
-        },
-        {
-          "key": "d",
-          "text": "She should terminate her pregnancy"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_96",
-      "num": "Q5",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the long-term management of diabetes:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Retinal neovascularisation resolves with better glycaemic control"
-        },
-        {
-          "key": "b",
-          "text": "Microalbuminuria suggests renal tubular dysfunction"
-        },
-        {
-          "key": "c",
-          "text": "The development of an autonomic neuropathy confers an increased risk of sudden death"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_97",
-      "num": "Q6",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An 18-year-old boy was incidentally detected to have high fasting blood glucose readings on a routine medical check-up. He had no history of osmotic symptoms but a strong family history of diabetes. BMI is 25 kg/m with normal physical examination. Repeat blood tests confirmed elevated fasting glucose (7–9 mmol/L), although post-prandial blood glucose was within normal range. Which of the following is the most appropriate management?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Exercise and weight loss"
-        },
-        {
-          "key": "b",
-          "text": "Insulin"
-        },
-        {
-          "key": "c",
-          "text": "Metformin"
-        },
-        {
-          "key": "d",
-          "text": "No medications"
+          "text": "Hypoglycaemia"
         }
       ],
       "answerKey": "d",
@@ -5451,314 +7001,35 @@
       "table": null
     },
     {
-      "id": "im_q_98",
-      "num": "Q7",
+      "id": "im_im_lec_4_q63_8e694646",
+      "num": "Q63",
       "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 17,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Pre-diabetes is the term used for individuals that do not meet the criteria for diabetes but have levels too high to be considered normal. Which of the following statements essentially characterize pre-diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fasting blood glucose from 120-130 mg/dL"
-        },
-        {
-          "key": "b",
-          "text": "Fasting blood glucose from 126-140 mg/dL"
-        },
-        {
-          "key": "c",
-          "text": "Fasting blood glucose from 110-125 mg/dL"
-        },
-        {
-          "key": "d",
-          "text": "All of the above"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_99",
-      "num": "Q8",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 50-year-old female has a BMI of 32 kg/m2 and a family history of diabetes mellitus. Fasting blood glucose is 150 mg/dL on two occasions. She is symptomatic, and physical exam shows no abnormalities. The treatment of choice is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Observation"
-        },
-        {
-          "key": "b",
-          "text": "Medical nutrition therapy"
-        },
-        {
-          "key": "c",
-          "text": "Insulin"
-        },
-        {
-          "key": "d",
-          "text": "Oral hypoglycaemic agent (Sulphonylureas)"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_100",
-      "num": "Q9",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A patient comes into the ER with blurred vision, polyuria, and pain in his legs. Labs show elevated insulin levels and high triglyceride levels. He also complains of always being thirsty. What type of diabetes does he have?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Diabetes Type 1"
-        },
-        {
-          "key": "b",
-          "text": "Diabetes Type 2"
-        },
-        {
-          "key": "c",
-          "text": "LADA"
-        },
-        {
-          "key": "d",
-          "text": "Secondary diabetes"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_101",
-      "num": "Q10",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Mr. Lotfy, a 50-year-old man, has a history of type 2 diabetes mellitus, hypertension, and hypertriglyceridemia. What is the dietary management of DM for this man?",
-      "options": [
-        {
-          "key": "a",
-          "text": "90% of patients also require hypoglycaemic drug therapy"
-        },
-        {
-          "key": "b",
-          "text": "Carbohydrate intakes should be 50-55% of total calorie intake"
-        },
-        {
-          "key": "c",
-          "text": "Ice-cream and chocolates should never be consumed"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_102",
-      "num": "Q11",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 18,
-      "type": "mcq",
-      "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Antidiabetic drugs with proven cardiovascular protection include:",
+      "stem": "Causes of hypoglycemia include all of the following except:",
       "options": [
         {
           "key": "a",
-          "text": "Sulfonylureas"
+          "text": "Glucose infusion"
         },
         {
           "key": "b",
-          "text": "DPP-4 inhibitors"
+          "text": "Insulin or sulfonylurea treatment"
         },
         {
           "key": "c",
-          "text": "GLP-1 agonist"
+          "text": "Increased activity"
         },
         {
           "key": "d",
-          "text": "Alpha glucosidase inhibitors"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_103",
-      "num": "Q12",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": true,
-      "context": null,
-      "stem": "A 25-year-old man was incidentally detected to have an elevated random blood glucose level of 15 mmol/L. He had no previous history of medical illness and no family history of diabetes. BMI was 26 kg/m2 . Physical examination was unremarkable. Investigations show Urea 7.5 mg/dL and Fasting Glucose 9.5 mmol/L. (Question incomplete in source)",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_104",
-      "num": "Q13",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 67-year-old postmenopausal woman was diagnosed with T2DM 4 years ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 9%. She is osteoporotic, lean, frail-looking, and stays alone. What is the suitable additional oral antidiabetic agent?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Mixed Insulin"
-        },
-        {
-          "key": "b",
-          "text": "Sulphonylurea"
-        },
-        {
-          "key": "c",
-          "text": "TZDs"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_105",
-      "num": "Q14",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newly diagnosed type 2 diabetic patient asks for clarification about dietary management. Which of the following is good advice?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Restrict carbohydrates and eat a high-protein diet"
-        },
-        {
-          "key": "b",
-          "text": "Avoid sucrose altogether"
-        },
-        {
-          "key": "c",
-          "text": "Less than 10% of calorie intake should be saturated fat"
-        },
-        {
-          "key": "d",
-          "text": "Caloric intake should be very consistent from one day to another"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_106",
-      "num": "Q15",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 19,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, which of the following features should be included in the routine assessment?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Blood pressure measurement"
-        },
-        {
-          "key": "b",
-          "text": "Upper limb peripheral pulses"
-        },
-        {
-          "key": "c",
-          "text": "Waist circumference"
-        },
-        {
-          "key": "d",
-          "text": "Fundoscopy"
+          "text": "Missed meal"
         }
       ],
       "answerKey": "a",
@@ -5768,377 +7039,73 @@
       "table": null
     },
     {
-      "id": "im_q_107",
-      "num": "Q16",
+      "id": "im_im_lec_4_q64_2b52223c",
+      "num": "Q64",
       "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 19,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 58-year-old lawyer known to have T2DM for 10 years and hypertension is taking metformin, glimepiride, sitagliptin, and telmisartan. His glucose and blood pressure are controlled, but he feels fatigued. What is the next investigation needed to know the reason for his condition?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Serum electrolytes"
-        },
-        {
-          "key": "b",
-          "text": "Urine analysis"
-        },
-        {
-          "key": "c",
-          "text": "Lipid profile"
-        },
-        {
-          "key": "d",
-          "text": "HbA1C"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_108",
-      "num": "Q17",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 19,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following serum measurements are not used for the diagnosis of diabetes mellitus?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fasting blood glucose"
-        },
-        {
-          "key": "b",
-          "text": "Postprandial blood glucose"
-        },
-        {
-          "key": "c",
-          "text": "Glycated Hemoglobin HbA1c"
-        },
-        {
-          "key": "d",
-          "text": "Insulin"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_109",
-      "num": "Q18",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 19,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The test for checking mean plasma glucose concentration over the previous 10–12 weeks is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hemoglobin A1c"
-        },
-        {
-          "key": "b",
-          "text": "Oral glucose tolerance test (OGTT)"
-        },
-        {
-          "key": "c",
-          "text": "Fructosamine test"
-        },
-        {
-          "key": "d",
-          "text": "Fasting plasma glucose concentration"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_110",
-      "num": "Q19",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 19,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 66-year-old woman with type 2 DM for 15 years presents with fatigue and weight loss. She was on metformin and statin therapy. On examination, she had pallor and background diabetic retinopathy. Investigations: Urea 28.2 mg/dL, Creatinine 135 μmol/L, and eGFR 42 mL/min. Which is the correct indication to stop metformin therapy in the presence of renal impairment?",
-      "options": [
-        {
-          "key": "a",
-          "text": "eGFR <15 mL/minute/1.73 m2"
-        },
-        {
-          "key": "b",
-          "text": "eGFR <30 mL/minute/1.73 m2"
-        },
-        {
-          "key": "c",
-          "text": "eGFR <45 mL/minute/1.73 m2"
-        },
-        {
-          "key": "d",
-          "text": "eGFR <60 mL/minute/1.73 m2"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_111",
-      "num": "Q20",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which one of the following antidiabetic drugs has proven cardiovascular protection?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Sulfonylureas"
-        },
-        {
-          "key": "b",
-          "text": "DPP-4 inhibitors"
-        },
-        {
-          "key": "c",
-          "text": "Glucagon-like peptide-1 agonist"
-        },
-        {
-          "key": "d",
-          "text": "Alpha glucosidase inhibitors"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_112",
-      "num": "Q21",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 54-year-old woman is overweight. Her BP is 130/85 mmHg. Random glucose is 350 mg/dL. Her fasting plasma glucose levels are 130 mg/dL and 275 mg/dL. What is the diagnostic criteria for diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "FPG >126, PPG >200 mg/dL, HbA1C >6.5%"
-        },
-        {
-          "key": "b",
-          "text": "FPG >200, PPG >126 mg/dL, HbA1C >7%"
-        },
-        {
-          "key": "c",
-          "text": "FPG <200, PPG >180 mg/dL, HbA1C >7.5%"
-        },
-        {
-          "key": "d",
-          "text": "FPG >100, PPG >300 mg/dL, HbA1C >8.5%"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_113",
-      "num": "Q22",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 25-year-old man had an elevated random blood glucose of 320 mg/dL. He has no family history of diabetes. BMI is 26 kg/m3 . Investigations: Fasting glucose 190 mg/dL, HbA1C 10%. The presence of which feature is suggestive of a diagnosis of type 1 diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "BMI of 26"
-        },
-        {
-          "key": "b",
-          "text": "Grossly elevated HbA1C levels"
-        },
-        {
-          "key": "c",
-          "text": "Lack of family history"
-        },
-        {
-          "key": "d",
-          "text": "Presence of ketonuria"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_114",
-      "num": "Q23",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 50-year-old woman with type 2 DM for 3 years presents with fatigue and weight loss. On examination, she had pallor and background retinopathy. Investigations: Creatinine 135 µmol/L and eGFR 42 mL/min. Which is the correct indication to reduce the dose of metformin in renal impairment?",
-      "options": [
-        {
-          "key": "a",
-          "text": "eGFR >90 mL/minute/1.73 m2"
-        },
-        {
-          "key": "b",
-          "text": "eGFR <15 mL/minute/1.73 m2"
-        },
-        {
-          "key": "c",
-          "text": "eGFR <45 mL/minute/1.73 m2"
-        },
-        {
-          "key": "d",
-          "text": "eGFR >60 mL/minute/1.73 m2"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_115",
-      "num": "Q24",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 33-year-old female patient presents with weight loss and fatigue of 9 months’ duration. She has polyuria and polydipsia. Labs show elevated fasting and prandial blood glucose and a positive GAD antibody titre. What type of diabetes does she have?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Diabetes Type I"
-        },
-        {
-          "key": "b",
-          "text": "Diabetes Type II"
-        },
-        {
-          "key": "c",
-          "text": "LADA"
-        },
-        {
-          "key": "d",
-          "text": "Gestational diabetes"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_116",
-      "num": "Q25",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Antidiabetic drugs with proven cardiovascular protection include:",
+      "stem": "Hypoglycemia:",
       "options": [
         {
           "key": "a",
-          "text": "Sulfonylureas"
+          "text": "Should be treated with oral glucose in conscious patients"
         },
         {
           "key": "b",
-          "text": "DPP-4 inhibitors"
+          "text": "Can only be treated with IV glucose if the patient is unconscious"
         },
         {
           "key": "c",
-          "text": "SGLT2 inhibitors"
+          "text": "Should be treated with insulin injections in both conscious and unconscious patients"
         },
         {
           "key": "d",
-          "text": "Alpha glucosidase inhibitors"
+          "text": "Is a problem for people with type 1 diabetes but not for those with type 2 diabetes"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Bank quiz key erroneously marks C (insulin injections); corrected against the lecture/clinical practice: oral glucose if conscious, IV dextrose/glucagon if unconscious.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q65_51d9a290",
+      "num": "Q65",
+      "lectureId": "im_lec_4",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is a feature of hypoglycemia?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Polyuria"
+        },
+        {
+          "key": "b",
+          "text": "Kussmaul respiration"
+        },
+        {
+          "key": "c",
+          "text": "Sweating"
+        },
+        {
+          "key": "d",
+          "text": "Abdominal pain"
         }
       ],
       "answerKey": "c",
@@ -6148,187 +7115,57 @@
       "table": null
     },
     {
-      "id": "im_q_117",
-      "num": "Q26",
+      "id": "im_im_lec_4_q66_9d3f2578",
+      "num": "Q66",
       "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 21,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Which of the following is good dietary advice for a diabetic patient?",
+      "stem": "In the dietary management of DM, 90% of patients also require hypoglycaemic drug therapy:",
       "options": [
         {
           "key": "a",
-          "text": "Restrict carbohydrates and eat a high-protein diet"
+          "text": "True"
         },
         {
           "key": "b",
-          "text": "Avoid protein and fibers"
-        },
-        {
-          "key": "c",
-          "text": "Less than 10% of caloric intake should be saturated fat"
-        },
-        {
-          "key": "d",
-          "text": "Avoid fruits and milk"
+          "text": "False"
         }
       ],
-      "answerKey": "c",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_118",
-      "num": "Q27",
+      "id": "im_im_lec_4_q67_29e663ce",
+      "num": "Q67",
       "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 21,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 61-year-old postmenopausal woman was diagnosed with T2DM 1 year ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 6.9%. She is lean, with normal cardiac and renal function. What is the most appropriate step?",
+      "stem": "In the dietary management of DM, carbohydrate intake should be 50-55% of the total calorie intake:",
       "options": [
         {
           "key": "a",
-          "text": "Add Insulin"
+          "text": "True"
         },
         {
           "key": "b",
-          "text": "Add Sulphonylurea"
-        },
-        {
-          "key": "c",
-          "text": "Add Thiazolidinedione"
-        },
-        {
-          "key": "d",
-          "text": "No treatment need to add"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_119",
-      "num": "Q28",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Antidiabetic drugs with proven cardiovascular safety include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Sulfonylureas"
-        },
-        {
-          "key": "b",
-          "text": "Insulin"
-        },
-        {
-          "key": "c",
-          "text": "Glucagon-like peptide-1 agonist"
-        },
-        {
-          "key": "d",
-          "text": "Alpha glucosidase inhibitors"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_120",
-      "num": "Q29",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 23-year-old lady with type 2 diabetes on insulin therapy presents in early pregnancy. Which of the following is most appropriate?",
-      "options": [
-        {
-          "key": "a",
-          "text": "She needs to stop her drugs she is taking"
-        },
-        {
-          "key": "b",
-          "text": "She must convert into oral therapy"
-        },
-        {
-          "key": "c",
-          "text": "She should continue her insulin"
-        },
-        {
-          "key": "d",
-          "text": "She should terminate her pregnancy"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_121",
-      "num": "Q30",
-      "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will be the advice for an obese diabetic friend with type 2 starting diet planning therapy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fibers represent 20–30%, and increase physical activity"
-        },
-        {
-          "key": "b",
-          "text": "Fibers represent 50–60%; Protein 20–30%, Fat 30%; increase physical activity"
-        },
-        {
-          "key": "c",
-          "text": "CHO represents 50–60%, Protein 20–30%, Fat 30%; decrease the fibers and physical activity"
-        },
-        {
-          "key": "d",
-          "text": "Fat represents 50–60%, Protein 20–30%; decrease the fibers and physical activity"
+          "text": "False"
         }
       ],
       "answerKey": "a",
@@ -6338,67 +7175,98 @@
       "table": null
     },
     {
-      "id": "im_q_122",
-      "num": "Q31",
+      "id": "im_im_lec_4_q68_13b5c31d",
+      "num": "Q68",
       "lectureId": "im_lec_4",
-      "section": "Previous exams on Lec 1 and 4 DM",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 22,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 14-year-old obese boy is referred from a dermatology clinic with this skin condition. What is the cause of this sign?",
+      "stem": "In the dietary management of DM, fat intake should not exceed 35% of the total calorie intake:",
       "options": [
         {
           "key": "a",
-          "text": "Lack of cleaning"
+          "text": "True"
         },
         {
           "key": "b",
-          "text": "Insulin resistance"
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_4_q69_525464b7",
+      "num": "Q69",
+      "lectureId": "im_lec_4",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In the dietary management of DM, ice cream and chocolates should never be consumed:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
         },
         {
-          "key": "c",
-          "text": "Hypothyroidism"
-        },
-        {
-          "key": "d",
-          "text": "Hypercortisolism"
+          "key": "b",
+          "text": "False"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
-      "image": "data:image/jpeg;base64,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",
+      "image": null,
       "table": null
     },
     {
-      "id": "im_q_123",
-      "num": "Q1",
+      "id": "im_im_lec_4_q70_11073dd6",
+      "num": "Q70",
       "lectureId": "im_lec_4",
-      "section": "Written Questions",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 22,
-      "type": "written",
+      "page": 0,
+      "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "Enumerate 3 types of diabetes.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "1. Type 1 Diabetes Mellitus (autoimmune β-cell destruction → absolute insulin deficiency).\n2. Type 2 Diabetes Mellitus (insulin resistance with progressive β-cell secretory defect).\n3. Gestational Diabetes Mellitus (GDM) — (also: Other specific types such as MODY, LADA, pancreatic disease, drug-induced).",
+      "stem": "In the dietary management of DM in obese patients, calorie intake should not exceed 600 Kcal/day:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "im_q_124",
-      "num": "Q2",
+      "num": "Q71",
       "lectureId": "im_lec_4",
       "section": "Written Questions",
       "subsection": null,
@@ -6406,883 +7274,97 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "F61 P1",
       "incomplete": false,
       "context": null,
-      "stem": "Outline the percentage of macronutrients in the dietary management of DM type II.",
+      "stem": "Outline the percentage of macronutrients in the dietary management of DM type II. (2 marks)",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "• Carbohydrates: 50–55% (or 45–60%) of total daily calories (mainly complex, high-fiber).\n• Fat: ≤ 30–35% of total calories (< 10% saturated fat).\n• Protein: 15–20% of total calories.",
+      "modelAnswer": "Carbohydrate 50-55% of total calorie intake; fat about 30% (not exceeding 35%, saturated fat less than 10%); protein 20-30% in the bank's diet-planning formulation (remainder of calories), with increased fiber and physical activity and weight reduction in obese patients.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_125",
-      "num": "Q1",
+      "id": "im_im_lec_4_q72_d2c8bcb1",
+      "num": "Q72",
       "lectureId": "im_lec_4",
-      "section": "Test your memory",
+      "section": "Written Questions",
       "subsection": null,
-      "page": 22,
-      "type": "mcq",
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "S62 P1",
       "incomplete": false,
       "context": null,
-      "stem": "A 67-year-old postmenopausal woman was diagnosed to have T2DM 4 years ago, on maximal-tolerated dosage of metformin. Recently, her HbA1C was 9%. She is osteoporotic, lean, frail-looking woman who stays alone. What is the suitable additional oral antidiabetic agent:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Insulin"
-        },
-        {
-          "key": "b",
-          "text": "Sulphonylurea"
-        },
-        {
-          "key": "c",
-          "text": "Thiazolidinedione"
-        },
-        {
-          "key": "d",
-          "text": "Sodium glucose cotransporter 2 inhibitor"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
+      "stem": "List causes of hypoglycemia in diabetic patients and treatment. (2 marks)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Causes: insulin or sulphonylurea treatment (excess dose), missed/delayed meal or reduced carbohydrate intake, increased physical activity, alcohol, renal impairment reducing drug/insulin clearance. Treatment: if conscious, oral fast-acting glucose/simple carbohydrate and recheck; if unconscious, IV dextrose or glucagon injection, then longer-acting carbohydrate once recovered; review and adjust the offending dose/regimen.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_126",
-      "num": "Q2",
+      "id": "im_im_lec_4_q73_b9a82209",
+      "num": "Q73",
       "lectureId": "im_lec_4",
-      "section": "Test your memory",
+      "section": "Written Questions",
       "subsection": null,
-      "page": 22,
-      "type": "mcq",
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Endo Collective",
       "incomplete": false,
       "context": null,
-      "stem": "What will be the first advice for an obese diabetic friend type 2 who will start diet planning therapy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "CHO represents 20-30%, Protein 20-30%, Fat 30%, increase the fibers and physical activity"
-        },
-        {
-          "key": "b",
-          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, decrease the fibers and physical activity"
-        },
-        {
-          "key": "c",
-          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, decrease fiber and physical activity"
-        },
-        {
-          "key": "d",
-          "text": "CHO represents 50-60%, Protein 20-30%, Fat 50%, decrease the fibers and physical activity."
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
+      "stem": "Mention 3 causes of hypoglycemia in diabetic patients and explain how to manage them.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Any 3: insulin/sulphonylurea excess, missed meal, increased exercise/activity, alcohol, renal impairment. Management: oral glucose if conscious; IV dextrose or glucagon if unconscious; recheck glucose, give longer-acting carbohydrate, and adjust therapy to prevent recurrence.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_127",
-      "num": "Q3",
+      "id": "im_im_lec_4_q74_d1bae0e6",
+      "num": "Q74",
       "lectureId": "im_lec_4",
-      "section": "Test your memory",
+      "section": "Clinical Cases",
       "subsection": null,
-      "page": 22,
-      "type": "mcq",
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "Sulphonylureas increase insulin secretion by beta cells. Sulphonylureas are the binding sulphonylurea receptor and inhibit:",
-      "options": [
-        {
-          "key": "a",
-          "text": "ATP dependent K+ channel"
-        },
-        {
-          "key": "b",
-          "text": "Voltage-gated calcium channel"
-        },
-        {
-          "key": "c",
-          "text": "GLUT-2"
-        },
-        {
-          "key": "d",
-          "text": "Increased Insulin resistance"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
+      "stem": "Patient X is a white adolescent, 15 years of age, with a five-year history of type 1 diabetes. He is on multiple daily injections of insulin glargine for his background insulin and a rapid-acting insulin analog for meal and correction boluses. He has experienced a roller-coaster effect with his glucose levels, difficulty in school due to fatigue and headaches, poor sleep at night and waking up exhausted. His morning glucose levels have ranged between 189 mg/dL and 215 mg/dL.\n\nA. What problem does the primary care physician suspect?\nB. How can it be identified/confirmed?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Nocturnal hypoglycemia (headaches, fatigue, waking exhausted and high morning glucose levels are its signs).\nB. Assess blood glucose at 3 a.m. to identify hypoglycemia; a continuous glucose sensor can assess glucose patterns and unnoticed hyperglycemia/hypoglycemia events.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_128",
-      "num": "Q4",
+      "id": "im_im_lec_4_q75_19219d0a",
+      "num": "Q75",
       "lectureId": "im_lec_4",
-      "section": "Test your memory",
+      "section": "Clinical Cases",
       "subsection": null,
-      "page": 22,
-      "type": "mcq",
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "A 60-year-old man with type 2 diabetes for 18 years ago was reviewed in the diabetes clinic. He had been on basal-bolus insulin with sub-optimal glycemic control. He had noticed deterioration in his vision over the previous 7 weeks. On examination, he had gangrene of the toe of left leg. All of the following are indications for referral to the ophthalmologist except:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Presence of diabetic foot"
-        },
-        {
-          "key": "b",
-          "text": "Long diabetes duration"
-        },
-        {
-          "key": "c",
-          "text": "Multiple blot hemorrhages"
-        },
-        {
-          "key": "d",
-          "text": "Male sex."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_129",
-      "num": "Q5",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "HbA1c 12% in 29 years old male. The presence of which one of the following clinical/biochemical features is suggestive of a diagnosis of type 1 diabetes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "BMI of 26kg/m2"
-        },
-        {
-          "key": "b",
-          "text": "Grossly elevated HbA1c levels"
-        },
-        {
-          "key": "c",
-          "text": "Lack of family history"
-        },
-        {
-          "key": "d",
-          "text": "Presence of ketonuria"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_130",
-      "num": "Q6",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The α-glucosidase gene (GAA) is a polymorphic marker for diabetic nephropathy. The GAA has been associated with type 2 diabetes and polyuria. Its role in storing the history of diabetes, with both its parents and an older brother on oral hypoglycemic agents or insulin for blood glucose control. On examination, he had BMI of 24 kg/m ², with the presence of dark hyperpigmented skin in the armpit. Investigations: random blood sugar 14.2 mmol/L, pH 7.43 (7.35–7.45), venous HCO₃ 24 mmol/L (22–27), Na 135 mmol/L (135–145), K 3.5 mmol/L (3.5–4.5), urine sugar ++ & Ketones – negative. Which one of the following clinical/biochemical features will support the diagnosis of Type 2 DM in this man?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Absence of diabetic ketoacidosis"
-        },
-        {
-          "key": "b",
-          "text": "Acanthosis nigricans"
-        },
-        {
-          "key": "c",
-          "text": "Normal BMI"
-        },
-        {
-          "key": "d",
-          "text": "Osmotic symptoms"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_131",
-      "num": "Q7",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will the first action if you were in train and asked for help a disturbed conscious person known to be diabetic?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Give him glucose."
-        },
-        {
-          "key": "b",
-          "text": "Give him insulin."
-        },
-        {
-          "key": "c",
-          "text": "Smell the patient's breathing."
-        },
-        {
-          "key": "d",
-          "text": "Leave him."
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_132",
-      "num": "Q8",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will the first advice if you see obese friend with recent history of polyuria, thirst and frequent genital infections for 3 months?",
-      "options": [
-        {
-          "key": "a",
-          "text": "To measure blood ADH"
-        },
-        {
-          "key": "b",
-          "text": "To measure blood glucose"
-        },
-        {
-          "key": "c",
-          "text": "To do urine analysis"
-        },
-        {
-          "key": "d",
-          "text": "To see nephrologist"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_133",
-      "num": "Q9",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "HbA1c 13% in 59 years old male. The presence of which one of the following clinical/biochemical feature is suggestive of starting insulin?",
-      "options": [
-        {
-          "key": "a",
-          "text": "BMI of 24kg/m2 or more"
-        },
-        {
-          "key": "b",
-          "text": "Grossly elevated HbA1c levels"
-        },
-        {
-          "key": "c",
-          "text": "presence of family history"
-        },
-        {
-          "key": "d",
-          "text": "Absence of acidosis"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_134",
-      "num": "Q10",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The follow up of diabetic hemoglobin A1C should be:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Once per year"
-        },
-        {
-          "key": "b",
-          "text": "Trice per year"
-        },
-        {
-          "key": "c",
-          "text": "Once per month"
-        },
-        {
-          "key": "d",
-          "text": "Every 3 months"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_135",
-      "num": "Q11",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 67-year-old postmenopausal woman was diagnosed to have T2DM 4 years ago, on maximal-tolerated dosage of metformin & DPP4-I. Recently, her HbA1C was 13%. She is osteoporotic, lean. What is the suitable additional oral antidiabetic agent?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Insulin."
-        },
-        {
-          "key": "b",
-          "text": "Sulphonylureas."
-        },
-        {
-          "key": "c",
-          "text": "Thiazolidinediones."
-        },
-        {
-          "key": "d",
-          "text": "Sodium glucose cotransporter 2 inhibitors."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_136",
-      "num": "Q12",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "19-year-old young girl is referred from dermatology clinic with appearance of multiple skin tags and darkening of back of her neck. What is the possible cause of this condition?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Lack of cleaning"
-        },
-        {
-          "key": "b",
-          "text": "Insulin resistance"
-        },
-        {
-          "key": "c",
-          "text": "Hypothyroidism"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_137",
-      "num": "Q13",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will the first advice if you see friend get all of a sudden nervous with sweating cold hands on checking hands?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Check blood glucose"
-        },
-        {
-          "key": "b",
-          "text": "Check serum lipid"
-        },
-        {
-          "key": "c",
-          "text": "Check thyroid gland"
-        },
-        {
-          "key": "d",
-          "text": "Check blood pressure"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_138",
-      "num": "Q14",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will the first advice if you see a 56 years old male friend who recently diagnosed with diabetes & hypertension?",
-      "options": [
-        {
-          "key": "a",
-          "text": "To measure evening blood cortisol"
-        },
-        {
-          "key": "b",
-          "text": "To measure fasting blood glucose"
-        },
-        {
-          "key": "c",
-          "text": "To measure fasting blood lipid"
-        },
-        {
-          "key": "d",
-          "text": "To see nephrologist"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_139",
-      "num": "Q15",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will the advice for obese diabetic type 2 friend, recently underwent coronary artery bypass surgery and will start diet planning therapy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fibers represents less than 20%, and reduce protein and physical activity"
-        },
-        {
-          "key": "b",
-          "text": "Fibers represents 50-60%, Protein 20-30%, Fat 30%. increase physical activity"
-        },
-        {
-          "key": "c",
-          "text": "CHO represents 50-60%, Protein 20-30%, Fat 30%, increase the fibers and reduce weight"
-        },
-        {
-          "key": "d",
-          "text": "Fat represents 50-60%, Protein 20-30%, decrease the fibers and reduce weight."
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_140",
-      "num": "Q16",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Antidiabetic drugs with proved renal safety and protection are:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Second generation Sulfonylureas."
-        },
-        {
-          "key": "b",
-          "text": "Basal Insulins."
-        },
-        {
-          "key": "c",
-          "text": "Sodium glucose cotransporter2 inhibitors."
-        },
-        {
-          "key": "d",
-          "text": "Alpha glucosidase inhibitors."
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_141",
-      "num": "Q17",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A diabetic patient with HbA1c 11.15%. What is the most appropriate management?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Sulfonylureas"
-        },
-        {
-          "key": "b",
-          "text": "DPP4i"
-        },
-        {
-          "key": "c",
-          "text": "GLP1agonist"
-        },
-        {
-          "key": "d",
-          "text": "Insulin"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_142",
-      "num": "Q18",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Diabetes mellitus is a disorder characterized by hyperglycemia. Which of the following is the common characteristic feature for type 2 diabetes mellitus?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Increased insulin secretion & Decreased glucagon secretion"
-        },
-        {
-          "key": "b",
-          "text": "Increased Insulin resistance & increased glucagon secretion"
-        },
-        {
-          "key": "c",
-          "text": "Decreased hepatic glucose production & normal insulin secretion"
-        },
-        {
-          "key": "d",
-          "text": "Decreased glucagon secretion & decreased insulin resistance."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_143",
-      "num": "Q19",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "17-year old girl is referred from dermatology clinic with multiple skin tags and hirsutism. What is the diagnosis?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Skin infection."
-        },
-        {
-          "key": "b",
-          "text": "Insulin resistance"
-        },
-        {
-          "key": "c",
-          "text": "Hypothyroidism."
-        },
-        {
-          "key": "d",
-          "text": "Hypercortithism"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_144",
-      "num": "Q20",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What will the first advice if you see thin friend with recent history of polyuria (15 liters per day), thirst and weight loss 6 months after head trauma?",
-      "options": [
-        {
-          "key": "a",
-          "text": "To measure blood cortisol"
-        },
-        {
-          "key": "b",
-          "text": "To measure blood glucose"
-        },
-        {
-          "key": "c",
-          "text": "To do urine analysis"
-        },
-        {
-          "key": "d",
-          "text": "To see nephrologist"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_145",
-      "num": "Q21",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 23-year-old lady with type 2 diabetes on DPP4 inhibitors therapy who got pregnant. Her A1C 8%. Which of the following is most appropriate treatment?",
-      "options": [
-        {
-          "key": "a",
-          "text": "She needs to stop her drugs she is taking"
-        },
-        {
-          "key": "b",
-          "text": "She must convert into insulin therapy"
-        },
-        {
-          "key": "c",
-          "text": "She should continue her oral antidiabetic drug."
-        },
-        {
-          "key": "d",
-          "text": "She should terminate her pregnancy"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_146",
-      "num": "Q22",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What is the mechanism of action of Biguanides in treating a 45 years old newly diagnosed diabetes patient?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Insulin secretion."
-        },
-        {
-          "key": "b",
-          "text": "ATP dependent K+ channel"
-        },
-        {
-          "key": "c",
-          "text": "Insulin sensitization."
-        },
-        {
-          "key": "d",
-          "text": "Urinary glucose excretion"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_147",
-      "num": "Q23",
-      "lectureId": "im_lec_4",
-      "section": "Test your memory",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A diabetic type 2 diabetic patient asks for clarification about dietary management. Which of the following is best advice?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Restrict simple carbohydrates and eat lean meat"
-        },
-        {
-          "key": "b",
-          "text": "Avoid protein and green vegetables"
-        },
-        {
-          "key": "c",
-          "text": "Use sweeteners freely for hot and cold drinks"
-        },
-        {
-          "key": "d",
-          "text": "Avoid colored fruits and milk"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
+      "stem": "A 54-year-old man with progressive arthralgia of the lower extremities, tiredness and fatigue comes to the office because his wife says his skin is darkening. He also brought him for erectile dysfunction. Past history: type 2 diabetes. Medications: metformin, repaglinide.\n\nA. What is the mechanism of repaglinide? a) Increased insulin release from the pancreas b) Peripheral insulin sensitization c) Decreased gluconeogenesis d) Increased levels of incretins (GIP, GLP)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. a) Increased insulin release from the pancreas. Repaglinide and nateglinide are insulin secretagogues that function in the same way as sulfonylureas; they can therefore cause hypoglycemia and weight gain.",
       "explanation": null,
       "image": null,
       "table": null
