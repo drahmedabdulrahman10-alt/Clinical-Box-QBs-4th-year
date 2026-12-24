@@ -1296,7 +1296,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Image missing — see source",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -1846,7 +1846,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Keyed pH in the quiz, formative and GD answer: severity of acidosis (pH/bicarbonate) matters more than glucose or ketone level.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -1884,7 +1884,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Verified errata (manifest): red-pen corrected from DKA to hyperosmolar hyperglycemic coma — elderly long-standing diabetic, severe dehydration, precipitating pneumonia.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -1922,7 +1922,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "HbA1c 12% variant of the previous question; same verified-errata key: hyperosmolar hyperglycemic coma.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -2074,7 +2074,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Verified errata (manifest): red-pen corrected from hypoglycemic coma to diabetic nephropathy — no loss of consciousness, fatigue/anorexia after 20 years of diabetes.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -2606,7 +2606,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Collective-only previous-exam item (no exam year in the bank; none invented). Stopped insulin + vomiting = DKA, not HHS.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -2796,7 +2796,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "Moodle key is wrong (keyed insulin injections); corrected to oral glucose in conscious patients per the lecture (15–20 g glucose if <70 mg/dL).",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3247,7 +3247,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Dot/blot are haemorrhages and exudates are hard (soft = cotton-wool spots); AV nipping is hypertensive. Option-order variants in the collective/formative merged as the same stem and options.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3285,7 +3285,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Case-framed variant of the retinopathy-features question; kept as a separate variant.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3361,7 +3361,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Verified errata (manifest): DM Lecture 2 Q9 red-pen corrected to b. Diabetic nephropathy.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3551,7 +3551,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Controversial: RA, PAN and SLE are also recognized causes; diabetes is the keyed/official answer.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3627,7 +3627,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Controversial/no exam year found in the bank (collective 'Previous exams' only): keyed callus by analogy with the white, hard area variant; ulcer is also a possible cause of a painful foot area.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3817,7 +3817,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "Controversial: lecture states foot examination/screening every year (keyed A); visual foot inspection at every clinic visit is also defensible.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -3893,7 +3893,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Collective key is sublingual nitrate; calling an ambulance is also defensible as a first action.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4007,7 +4007,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Controversial: as written A, C and D are all routine; keyed B on the reading that 'except' is missing (lower-limb, not upper-limb, pulses are checked).",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4045,7 +4045,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Verified errata (manifest): DM Lecture 4 Q16 red-pen corrected to c. Lipid profile.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4083,7 +4083,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Controversial OCR wording: if option B truly reads 'do not correlate' it is also true (lecture: retinopathy is silent); autonomic neuropathy is the keyed answer in all other versions.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4117,7 +4117,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Three-option variant of the long-term management question; kept as a separate variant.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4351,7 +4351,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Controversial: several options are recognized causes; diabetes mellitus is the official quiz key.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4393,7 +4393,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Controversial: several options are recognized causes; diabetes mellitus is the official quiz key. Five-option variant of the Mid 59 question.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4581,7 +4581,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Option-order variant in the formative merged as the same stem and options.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4619,7 +4619,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Quiz variant (different options) of the Mid 62 renal-protection question; lecture: SGLT2 inhibitor slows progression of kidney disease.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4640,7 +4640,7 @@
       "options": [],
       "answerKey": null,
       "modelAnswer": "A. Neuropathic, ischaemic or neuro-ischaemic diabetic foot ulcer; other causes of persistent foot ulcer (Hansen's disease, thromboangiitis obliterans/Buerger's disease, vasculitis) are much less likely. Numbness/peripheral neuropathy favours a neuropathic ulcer.\nB. Yes: severe sensory-motor (and autonomic) neuropathy with a non-healing infected heel ulcer, surrounding cellulitis and Charcot deformity, on a background of retinopathy, nephropathy (oedema, hypertension) and coronary artery disease - a 'royal flush' of diabetic complications. Pulses are present, against a purely ischaemic ulcer.\nC. Strict glycaemic control (convert to insulin), broad-spectrum antibiotics guided by ulcer swab culture/sensitivity, aggressive debridement of necrotic tissue, regular dressings and pressure offloading with appropriate footwear/insoles, footcare education (daily inspection, never walk barefoot), smoking cessation, aggressive BP control (lecture target below 130/80 mmHg with ACE inhibitor/ARB; GD text said below 120/70), continue aspirin/ACE inhibitor and add a statin. Revascularise if ischaemic; assess for osteomyelitis (probe to bone, X-ray).",
-      "explanation": "Image missing — GD investigations table and Fig. 1 (foot/fundus) absent from the text bank; screenshot needed from source.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4716,7 +4716,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Stopping the sulphonylurea (A) is also required; the keyed best answer is conversion to insulin therapy.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4754,7 +4754,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "Borderline L1/L4: included because it tests lifestyle management of impaired fasting glucose, not diagnosis.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -4898,7 +4898,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "Three-option collective variant. Frailty/living alone argues against sulphonylurea hypoglycaemia and osteoporosis against TZDs; compare the Final 59 P2 variant where DPP-4 inhibitors are offered and keyed.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5012,7 +5012,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Manifest verified errata (DM Lecture 4 Q16): red-pen corrected to lipid profile. Note metformin-associated vitamin B12 malabsorption (lecture) is not among the options.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5050,7 +5050,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Stop below 30; dose reduction/review below 45 (see the Final 61 P1 variant).",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5164,7 +5164,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Same stem as the Mid 60 item but SGLT2 inhibitors replace GLP-1 agonist in the options, so the key differs.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5202,7 +5202,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Manifest verified errata (DM Lecture 4 Q26).",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5240,7 +5240,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Manifest verified errata (DM Lecture 4 Q27); HbA1c 6.9% is at target.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5354,7 +5354,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Manifest verified errata for Mid 61 Summer Q54: 'decrease' in option C should read 'increase' the fibers and physical activity.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5392,7 +5392,7 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": "Collective 'Test your memory' variant without a DPP-4 option; SGLT2 inhibitor is the intended choice over sulphonylurea (hypoglycaemia) and TZD (fracture). Compare Final 59 P2 variant.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -5430,7 +5430,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Collective text prints 'decrease' in both B and C (no correct option); B corrected to 'increase' following the manifest errata pattern for this diet-planning item and the Mid 61 original.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -6418,7 +6418,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Creatinine printed as '2 umol/L' in the papers; corrected to 135 umol/L from the Mid 60/Final 61 versions of this case.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -6810,7 +6810,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Manifest verified errata (DM Lecture 4 Q11): red-pen corrected from HbA1c < 6% to postprandial glucose 150-180 mg/dL.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -6882,7 +6882,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "Three-option collective variant of the quiz item above.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7072,7 +7072,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "Bank quiz key erroneously marks C (insulin injections); corrected against the lecture/clinical practice: oral glucose if conscious, IV dextrose/glucagon if unconscious.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7441,7 +7441,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Sarcoidosis is a recognized infiltrative cause; cf. Quiz item where chromophile adenoma is keyed as NOT a recognized cause.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7479,7 +7479,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Lecture: glucose load should suppress GH; failure to suppress confirms acromegaly. IGF-1 here is within range (upper-normal) and prolactin is raised (co-secretion), so confirmatory GTT is the keyed next step.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7593,7 +7593,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Manifest verified errata: Pituitary Prev Q7 (Final 59) red-pen corrected from GTT to b. Insulin provocation test.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7631,7 +7631,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Quiz/Formative copies reorder the options (Sheehan / vasopressin gene / receptor gene / post-obstructive); same stem and option set, merged. Post-obstructive uropathy can also cause nephrogenic DI, but the receptor-gene mutation is the keyed answer.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7821,7 +7821,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "CONTROVERSIAL: diabetes, carpal tunnel syndrome and vision abnormalities are all listed as acromegaly complications in the lecture. Key B follows the circled answer in the Mid 62 paper.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -7897,7 +7897,7 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": "CONTROVERSIAL: all four options are recognized acromegaly complications in the lecture (diabetes 13-20%, hypertension 35%, cardiac anomalies incl. hypertrophic cardiomyopathy/heart failure, vision abnormalities). No official key or erratum was found in the bank; A is provisional and needs the official key.",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -8125,7 +8125,7 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": "Post-obstructive uropathy can also cause nephrogenic DI; the receptor-gene mutation is the keyed answer (handout answer key: c).",
+      "explanation": null,
       "image": null,
       "table": null
     },
@@ -8201,7 +8201,7 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": "Formative copy reorders the options (bitemporal hemianopia last, keyed d there); same stem and option set, merged.",
+      "explanation": null,
       "image": null,
       "table": null
     },
