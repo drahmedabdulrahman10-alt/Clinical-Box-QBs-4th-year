@@ -5,9 +5,9 @@
     "name": "Family Medicine",
     "subtitle": "FM Collective QBank",
     "totalLectures": 16,
-    "totalQuestions": 348,
-    "mcqCount": 296,
-    "writtenCount": 52
+    "totalQuestions": 349,
+    "mcqCount": 301,
+    "writtenCount": 48
   },
   "lectures": [
     {
@@ -2296,14 +2296,689 @@
       "explanation": null
     },
     {
-      "id": "fm_q_55",
+      "id": "fm_q_66",
       "num": "Q1",
       "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 28-year-old lactating mother develops an erythematous skin discoloration in the upper outer quadrant of the left breast. She has achy, influenza-like symptoms and a temperature of 38.3°C. She asks if she should stop lactating her baby. Which one of the following is not a contraindication for breastfeeding?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Breast cancer"
+        },
+        {
+          "key": "b",
+          "text": "Lithium"
+        },
+        {
+          "key": "c",
+          "text": "Mastitis"
+        },
+        {
+          "key": "d",
+          "text": "HIV"
+        },
+        {
+          "key": "e",
+          "text": "Chemotherapy"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_67",
+      "num": "Q2",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is not true about breastfeeding?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It enhances maternal-infant bonding"
+        },
+        {
+          "key": "b",
+          "text": "Breast milk is premixed; it has the right temperature and concentration"
+        },
+        {
+          "key": "c",
+          "text": "It has protective effects against enteric and other pathogens"
+        },
+        {
+          "key": "d",
+          "text": "It increases the risk for allergies compared to formula-fed infants"
+        },
+        {
+          "key": "e",
+          "text": "It helps in the faster return to pre-conceptional uterine size"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_68",
+      "num": "Q3",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Mid59 + Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are seeing a 3-month-old child that has been exclusively breast-fed. The mother wants to know if the child needs supplemental vitamins. You recommend which of the following?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vitamin D"
+        },
+        {
+          "key": "b",
+          "text": "Iron"
+        },
+        {
+          "key": "c",
+          "text": "Calcium"
+        },
+        {
+          "key": "d",
+          "text": "Vitamin C"
+        },
+        {
+          "key": "e",
+          "text": "No additional supplements are needed"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_69",
+      "num": "Q4",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 21-year-old new lactating mother came to your clinic complaining of unpleasant and painful swelling of the breasts and asked you if she should stop breastfeeding. You told her that her breasts were engorged, and you advised her to:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decrease feeding on the affected breast"
+        },
+        {
+          "key": "b",
+          "text": "Increase feeding on the affected breast"
+        },
+        {
+          "key": "c",
+          "text": "Increase feeding on the other breast"
+        },
+        {
+          "key": "d",
+          "text": "Decrease feeding on the other breast"
+        },
+        {
+          "key": "e",
+          "text": "Stop feeding on the affected side"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_70",
+      "num": "Q5",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is true about breast milk jaundice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Occurs during the first week of life"
+        },
+        {
+          "key": "b",
+          "text": "Called \"not enough milk\" jaundice"
+        },
+        {
+          "key": "c",
+          "text": "A syndrome of prolonged unconjugated hyperbilirubinemia"
+        },
+        {
+          "key": "d",
+          "text": "A syndrome of prolonged conjugated hyperbilirubinemia"
+        },
+        {
+          "key": "e",
+          "text": "Serious condition and needs urgent treatment"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_3_q6_77ed220d",
+      "num": "Q6",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is absolutely contraindicated during breastfeeding?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sedatives"
+        },
+        {
+          "key": "b",
+          "text": "Tranquilizers"
+        },
+        {
+          "key": "c",
+          "text": "Metronidazole"
+        },
+        {
+          "key": "d",
+          "text": "Chloramphenicol"
+        },
+        {
+          "key": "e",
+          "text": "Sulfonamides"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_76",
+      "num": "Q7",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A mother came to you at the primary health care with her newborn baby aged 24 days; she is asking you about the normal weight gain of her child. What is the expected rate of daily weight gain you will tell her about?",
+      "options": [
+        {
+          "key": "a",
+          "text": "20 g/day"
+        },
+        {
+          "key": "b",
+          "text": "30 g/day"
+        },
+        {
+          "key": "c",
+          "text": "40 g/day"
+        },
+        {
+          "key": "d",
+          "text": "50 g/day"
+        },
+        {
+          "key": "e",
+          "text": "60 g/day"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_3_q8_84fb67c5",
+      "num": "Q8",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A mother with a child aged 4 months came to you asking about the suitability of cow's milk as complementary feeding. When can cow's milk be introduced?",
+      "options": [
+        {
+          "key": "a",
+          "text": "4 months of age"
+        },
+        {
+          "key": "b",
+          "text": "6 months of age"
+        },
+        {
+          "key": "c",
+          "text": "8 months of age"
+        },
+        {
+          "key": "d",
+          "text": "After the first birthday"
+        },
+        {
+          "key": "e",
+          "text": "After the second birthday"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_3_q9_adb30fdf",
+      "num": "Q9",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "For a mother with positive HBV after giving birth, choose the best statement regarding breastfeeding:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Breastfeeding is absolutely contraindicated even if the neonate is appropriately vaccinated"
+        },
+        {
+          "key": "b",
+          "text": "Breastfeeding is permitted even if the neonate is not vaccinated"
+        },
+        {
+          "key": "c",
+          "text": "The mother could breastfeed in the case with HBV without any concerns"
+        },
+        {
+          "key": "d",
+          "text": "She is free to breastfeed the child if the neonate has received the appropriate recommended vaccinations against HBV"
+        },
+        {
+          "key": "e",
+          "text": "The mother cannot breastfeed if she has a chest infection"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_3_q10_4de62dea",
+      "num": "Q10",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "In which of the following situations is supplementation with formula recommended?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Neonate loses >5% of birth weight during the first 10 days of life"
+        },
+        {
+          "key": "b",
+          "text": "Neonate loses >7% of birth weight during the first 10 days of life"
+        },
+        {
+          "key": "c",
+          "text": "Neonate loses >9% of birth weight during the first 10 days of life"
+        },
+        {
+          "key": "d",
+          "text": "Neonate loses >11% of birth weight during the first 10 days of life"
+        },
+        {
+          "key": "e",
+          "text": "Neonate loses >15% of birth weight during the first 10 days of life"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_72",
+      "num": "Q11",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A mother of a 2-week-old infant comes to you to prescribe formula feeding. Choose one of the following that isn't a criterion for formula feeding.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Dehydration"
+        },
+        {
+          "key": "b",
+          "text": "Early lactogenesis"
+        },
+        {
+          "key": "c",
+          "text": "Hyperbilirubinemia"
+        },
+        {
+          "key": "d",
+          "text": "Hypoglycemia"
+        },
+        {
+          "key": "e",
+          "text": "Weight loss >10% of birth weight"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_73",
+      "num": "Q12",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Breastfeeding has a lot of advantages, so you should counsel each mother about breastfeeding. Select which of the following is a disadvantage of breastfeeding?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Breastfeeding is useful only for both infant and mother"
+        },
+        {
+          "key": "b",
+          "text": "Breast milk contains macrophages, lymphocytes, antibodies and lysozyme"
+        },
+        {
+          "key": "c",
+          "text": "Breast milk is sterile and uncontaminated"
+        },
+        {
+          "key": "d",
+          "text": "Child spacing: full breastfeeding inhibits ovulation, i.e. a natural contraceptive"
+        },
+        {
+          "key": "e",
+          "text": "Human milk is ideally suited to the needs of the human infant in both quantity and quality"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_74",
+      "num": "Q13",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Regarding the adequacy of breastfeeding, choose the wrong indicator of good breastfeeding adequacy:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bowel movements occur several times per day in the early weeks"
+        },
+        {
+          "key": "b",
+          "text": "The baby appears satisfied and sleeps 2-4 hours between feeds"
+        },
+        {
+          "key": "c",
+          "text": "The baby exhibits adequate weight gain"
+        },
+        {
+          "key": "d",
+          "text": "The baby urinates four or more times per day"
+        },
+        {
+          "key": "e",
+          "text": "The mother has a well-developed let-down reflex and feels breasts are emptied after feeding"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_75",
+      "num": "Q14",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Regarding the basic principles of complementary feeding, select the best answer.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cow's milk can be introduced into the diet after 1 year of age"
+        },
+        {
+          "key": "b",
+          "text": "Honey in the first year of life"
+        },
+        {
+          "key": "c",
+          "text": "One new food should be introduced per month to allow easy identification of food allergies"
+        },
+        {
+          "key": "d",
+          "text": "Table foods are given at 6 months"
+        },
+        {
+          "key": "e",
+          "text": "The initial complementary feeding food is rice cereal fortified with iron and is given only at 6-8 months"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_3_q15_cbd23a38",
+      "num": "Q15",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 14,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Regarding the basic principles of complementary feeding, select the best answer:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cow's milk can be introduced into the diet after 1 year of age"
+        },
+        {
+          "key": "b",
+          "text": "Honey can be given in the first year of life"
+        },
+        {
+          "key": "c",
+          "text": "One new food should be introduced per month to allow easy identification of food allergies"
+        },
+        {
+          "key": "d",
+          "text": "Table foods are given at 4 months"
+        },
+        {
+          "key": "e",
+          "text": "The initial complementary food is rice cereal fortified with iron, given only at 8 months"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_3_q16_71f06422",
+      "num": "Q16",
+      "lectureId": "fm_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61",
+      "incomplete": false,
+      "context": null,
+      "stem": "One of the following is a sign of poor suckling:",
+      "options": [
+        {
+          "key": "a",
+          "text": "The baby's chest and stomach rest against the mother's body"
+        },
+        {
+          "key": "b",
+          "text": "The baby's chin touches the breast"
+        },
+        {
+          "key": "c",
+          "text": "The baby's mouth opens wide around the breast"
+        },
+        {
+          "key": "d",
+          "text": "The baby's lips turn out"
+        },
+        {
+          "key": "e",
+          "text": "The baby's tongue protrudes under the breast"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_55",
+      "num": "Q17",
+      "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 11,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
       "stem": "What is the minimal appropriate weight gain in infants up to 3 months of age?",
       "options": [
@@ -2330,54 +3005,22 @@
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_56",
-      "num": "Q2",
-      "lectureId": "fm_lec_3",
-      "section": "Quizzes",
-      "page": 11,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "You are seeing a 3-month-old child that has been exclusively breast-fed. The mother wants to know if the child needs supplemental vitamins. You recommend which of the following?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Iron"
-        },
-        {
-          "key": "b",
-          "text": "Vitamin C"
-        },
-        {
-          "key": "c",
-          "text": "No additional supplements are needed"
-        },
-        {
-          "key": "d",
-          "text": "Calcium"
-        },
-        {
-          "key": "e",
-          "text": "Vitamin D"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_57",
-      "num": "Q3",
+      "num": "Q18",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 11,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
       "stem": "Which of the following is not a requirement of the Baby-Friendly Hospital Initiative according to World Health Organization (WHO) criteria developed to encourage breastfeeding?",
       "options": [
@@ -2395,7 +3038,7 @@
         },
         {
           "key": "d",
-          "text": "Practice rooming in so that mother and infant can be together"
+          "text": "Practice rooming-in so that mother and infant can be together"
         },
         {
           "key": "e",
@@ -2404,27 +3047,32 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_58",
-      "num": "Q4",
+      "num": "Q19",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 11,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "Which one of the following is not a contraindication to breast feeding?",
+      "stem": "Which one of the following is not a contraindication to breastfeeding?",
       "options": [
         {
           "key": "a",
-          "text": "radiopharmaceuticals"
+          "text": "Radiopharmaceuticals"
         },
         {
           "key": "b",
-          "text": "Breast Cancer"
+          "text": "Breast cancer"
         },
         {
           "key": "c",
@@ -2441,91 +3089,106 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_59",
-      "num": "Q5",
+      "num": "Q20",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 11,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "You are seeing a 5 days old female infant for a newborn well-child check. Mom reports the child is doing well, she is breast-fed. The mother is complaining of soreness of nipples. Which of the following statements is true regarding this problem?",
+      "stem": "You are seeing a 5-day-old female infant for a newborn well-child check. Mom reports the child is doing well, she is breast-fed. The mother is complaining of soreness of nipples. Which of the following statements is true regarding this problem?",
       "options": [
         {
           "key": "a",
-          "text": "the problem is due to prolonged feeding"
+          "text": "The problem is due to prolonged feeding"
         },
         {
           "key": "b",
-          "text": "encourage artificial feeding"
+          "text": "Encourage artificial feeding"
         },
         {
           "key": "c",
-          "text": "the problem could be resolved with decreasing the frequency of breastfeeding"
+          "text": "The problem could be resolved with decreasing the frequency of breastfeeding"
         },
         {
           "key": "d",
-          "text": "due to improper positioning and poor removal."
+          "text": "Due to improper positioning and poor removal"
         },
         {
           "key": "e",
-          "text": "breastfeeding in demand could be the cause"
+          "text": "Breastfeeding on demand could be the cause"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_60",
-      "num": "Q6",
+      "num": "Q21",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 12,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
       "stem": "At the start of the breastfeed, the milk is characterized by the following:",
       "options": [
         {
           "key": "a",
-          "text": "its watery"
+          "text": "It is watery"
         },
         {
           "key": "b",
-          "text": "flows as the breast is empty"
+          "text": "Flows as the breast is empty"
         },
         {
           "key": "c",
-          "text": "is called the hind milk"
+          "text": "Is called the hind milk"
         },
         {
           "key": "d",
-          "text": "its thick and full of fat"
+          "text": "It is thick and full of fat"
         },
         {
           "key": "e",
-          "text": "high in calories"
+          "text": "High in calories"
         }
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_61",
-      "num": "Q7",
+      "num": "Q22",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 12,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
       "stem": "Human colostrum is the precursor to human milk. Which of the following isn't true about colostrum?",
       "options": [
@@ -2535,7 +3198,7 @@
         },
         {
           "key": "b",
-          "text": "Increase the risk for development of Jaundice"
+          "text": "Increases the risk for development of jaundice"
         },
         {
           "key": "c",
@@ -2552,56 +3215,66 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_62",
-      "num": "Q8",
+      "num": "Q23",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 12,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
       "stem": "The following is a characteristic of mature milk:",
       "options": [
         {
           "key": "a",
-          "text": "deficient in immunoglobulins"
+          "text": "Deficient in immunoglobulins"
         },
         {
           "key": "b",
-          "text": "rich in iron"
+          "text": "Rich in iron"
         },
         {
           "key": "c",
-          "text": "rich in proteins which provides active immunity"
+          "text": "Rich in proteins which provide active immunity"
         },
         {
           "key": "d",
-          "text": "rich in common probiotics strains"
+          "text": "Rich in common probiotic strains"
         },
         {
           "key": "e",
-          "text": "deficient in lymphocytes"
+          "text": "Deficient in lymphocytes"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_63",
-      "num": "Q9",
+      "num": "Q24",
       "lectureId": "fm_lec_3",
       "section": "Quizzes",
+      "subsection": null,
       "page": 12,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "Which one of the following is not a sign of insufficient feeding of infant?",
+      "stem": "Which one of the following is not a sign of insufficient feeding of an infant?",
       "options": [
         {
           "key": "a",
@@ -2609,52 +3282,57 @@
         },
         {
           "key": "b",
-          "text": "Fewer than seven feeds per day."
+          "text": "Fewer than seven feeds per day"
         },
         {
           "key": "c",
-          "text": "Loss of <10% of weight."
+          "text": "Loss of <10% of weight"
         },
         {
           "key": "d",
-          "text": "long intervals between feedings."
+          "text": "Long intervals between feedings"
         },
         {
           "key": "e",
-          "text": "Continual hunger, crying."
+          "text": "Continual hunger, crying"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_64",
-      "num": "Q1",
+      "num": "Q25",
       "lectureId": "fm_lec_3",
-      "section": "Formatives",
+      "section": "Quizzes",
+      "subsection": null,
       "page": 12,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
       "context": null,
-      "stem": "A 7-days-old newborn male is at your office for a 1-week well-child examination. His mother gave a normal history regarding pregnancy and delivery. The mom is breastfeeding. She is concerned about the volume of milk she is producing. Which of the following is a criteria of insufficient breast milk?",
+      "stem": "A 7-day-old newborn male is at your office for a 1-week well-child examination. His mother gave a normal history regarding pregnancy and delivery. The mom is breastfeeding. She is concerned about the volume of milk she is producing. Which of the following is a criterion of insufficient breast milk?",
       "options": [
         {
           "key": "a",
-          "text": "Short intervals between feedings."
+          "text": "Short intervals between feedings"
         },
         {
           "key": "b",
-          "text": "Loss of >10% of weight."
+          "text": "Loss of >10% of weight"
         },
         {
           "key": "c",
-          "text": "More than seven feeds per day."
+          "text": "More than seven feeds per day"
         },
         {
           "key": "d",
-          "text": "The child begins to gain weight by 12-14 days."
+          "text": "The child begins to gain weight by 12-14 days"
         },
         {
           "key": "e",
@@ -2663,478 +3341,51 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_65",
-      "num": "Q2",
+      "id": "fm_fm_lec_3_q26_0079f4ce",
+      "num": "Q26",
       "lectureId": "fm_lec_3",
-      "section": "Formatives",
-      "page": 13,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
       "context": null,
-      "stem": "You are seeing a 5-day-old female infant for a newborn well-child check. Mom reports the child is doing well. She is breast-feeding and the child is latching without difficulty and nursing for 10 to 15 minutes per side. Which of the following statements is true regarding breast-feeding and the newborn?",
+      "stem": "You are seeing a 5-day-old female infant for a newborn well-child check. Mom reports the child is doing well. She is breastfeeding and the child is latching without difficulty and nursing for 10 to 15 minutes per side. Which of the following statements is true regarding breastfeeding and the newborn?",
       "options": [
         {
           "key": "a",
-          "text": "Breast-fed newborns should be given supplemental drops with vitamin D and iron since these are not supplied in breast milk."
+          "text": "Breast-fed newborns should be given supplemental drops with vitamin D and iron since these are not supplied in breast milk"
         },
         {
           "key": "b",
-          "text": "Breast-fed infants should receive fluoride supplementation since birth."
+          "text": "Breast-fed infants should receive fluoride supplementation since birth"
         },
         {
           "key": "c",
-          "text": "Breast-fed newborns should be screened for iron deficiency since iron is not supplied in breast milk."
+          "text": "Breast-fed newborns should be screened for iron deficiency since iron is not supplied in breast milk"
         },
         {
           "key": "d",
-          "text": "Breast-fed newborns should be given supplemental vitamin D drops."
+          "text": "Breast-fed newborns should be given supplemental vitamin D drops"
         },
         {
           "key": "e",
-          "text": "It is best for parents to assign a schedule to feeding the newborn so that they can keep track of feedings."
+          "text": "It is best for parents to assign a schedule to feeding the newborn so that they can keep track of feedings"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_66",
-      "num": "Q1",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 13,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A 28-year-old lactating mother develops an erythematous skin discoloration in the upper outer quadrant of the left breast. She has achy, influenza-like symptoms and temperature of 38.3° C. She asked if she should stop lactating her baby. Which one of the following is not a contraindication for breast feeding?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Breast Cancer"
-        },
-        {
-          "key": "b",
-          "text": "lithium"
-        },
-        {
-          "key": "c",
-          "text": "Mastitis"
-        },
-        {
-          "key": "d",
-          "text": "HIV"
-        },
-        {
-          "key": "e",
-          "text": "Chemotherapy"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_67",
-      "num": "Q2",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 13,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Which of the following is not true about breastfeeding?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It enhances maternal-infant bonding"
-        },
-        {
-          "key": "b",
-          "text": "Breast milk is premixed; has right temperature and concentration"
-        },
-        {
-          "key": "c",
-          "text": "It has protective effects against enteric and other pathogens"
-        },
-        {
-          "key": "d",
-          "text": "It increases the risk for allergies compared to formula fed"
-        },
-        {
-          "key": "e",
-          "text": "It helps in the faster return to pre-conceptional uterine size"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_68",
-      "num": "Q3",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 13,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "You are seeing a 3-month-old child that has been exclusively breast-fed. The mother wants to know if the child needs supplemental vitamins. You recommend which of the following?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Vitamin D"
-        },
-        {
-          "key": "b",
-          "text": "Iron"
-        },
-        {
-          "key": "c",
-          "text": "Calcium"
-        },
-        {
-          "key": "d",
-          "text": "Vitamin C"
-        },
-        {
-          "key": "e",
-          "text": "No additional supplements are needed"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_69",
-      "num": "Q4",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 13,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A 21-year-old new lactating mother came to your clinic complaining of unpleasant and painful swelling of the breasts and asked you if she should stop breastfeeding. You told her that her breasts were engorged, and you advised her to:",
-      "options": [
-        {
-          "key": "a",
-          "text": "decrease feeding on the affected breast."
-        },
-        {
-          "key": "b",
-          "text": "increase feeding on the affected breast."
-        },
-        {
-          "key": "c",
-          "text": "increase feeding on the other breast."
-        },
-        {
-          "key": "d",
-          "text": "decrease feeding on the other breast."
-        },
-        {
-          "key": "e",
-          "text": "stop feeding on the affected side"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_70",
-      "num": "Q5",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Which of the following is true about Breast milk jaundice?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Occurs during first week of life"
-        },
-        {
-          "key": "b",
-          "text": "Called not enough milk jaundice"
-        },
-        {
-          "key": "c",
-          "text": "A syndrome of prolonged unconjugated hyperbilirubinemia"
-        },
-        {
-          "key": "d",
-          "text": "A syndrome of prolonged conjugated hyperbilirubinemia"
-        },
-        {
-          "key": "e",
-          "text": "Serious condition and needs urgent treatment."
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_71",
-      "num": "Q6",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "…………………….is absolutely contraindicated during breast feeding.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Sedatives"
-        },
-        {
-          "key": "b",
-          "text": "Tranquilizers"
-        },
-        {
-          "key": "c",
-          "text": "Metronidazole"
-        },
-        {
-          "key": "d",
-          "text": "Chloramphenicol"
-        },
-        {
-          "key": "e",
-          "text": "Sulfonamides"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_72",
-      "num": "Q7",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A mother of 2 week old infants comes to you to prescribe a formula feeding. Choose one of the following that isn't a criterion for formula feeding.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Dehydration."
-        },
-        {
-          "key": "b",
-          "text": "Early Lactogenesis"
-        },
-        {
-          "key": "c",
-          "text": "Hyperbilirubinemia."
-        },
-        {
-          "key": "d",
-          "text": "Hypoglycemia."
-        },
-        {
-          "key": "e",
-          "text": "Weight loss >10% of birth weight."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_73",
-      "num": "Q8",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Breast feeding has a lot of advantages so you should counsel each mother about breast feeding. Select which of the following is a disadvantage of breast feeding?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Breast feeding is useful only for both infant and mother"
-        },
-        {
-          "key": "b",
-          "text": "Breast milk contains macrophages, lymphocytes, Antibodies and Lysozyme"
-        },
-        {
-          "key": "c",
-          "text": "Breast milk is sterile and uncontaminated."
-        },
-        {
-          "key": "d",
-          "text": "Child spacing full breastfeeding inhibits ovulation i.e. a natural contraceptive."
-        },
-        {
-          "key": "e",
-          "text": "Human milk is ideally suited to the needs of the human infant in both quantity and quality"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_74",
-      "num": "Q9",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Regarding the adequacy of breast feeding choose the wrong indicators of good breast feeding adequacy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Bowel movements occur several times per day in the early weeks."
-        },
-        {
-          "key": "b",
-          "text": "The baby appears satisfied and sleeps 2-4 hours between feeds."
-        },
-        {
-          "key": "c",
-          "text": "The baby exhibits adequate weight gain."
-        },
-        {
-          "key": "d",
-          "text": "The baby urinates four or more times per day."
-        },
-        {
-          "key": "e",
-          "text": "The mother has a well-developed let-down reflex and feels breasts are emptied after feeding."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_75",
-      "num": "Q10",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 14,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Regarding the Basic principles of complementary feeding select the best answer.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Cow's milk can be introduced into the diet after 1 year of age"
-        },
-        {
-          "key": "b",
-          "text": "Honey in first year of life"
-        },
-        {
-          "key": "c",
-          "text": "One new food should be introduced per month to allow easy identification of food allergies."
-        },
-        {
-          "key": "d",
-          "text": "Table foods are given at 6 months"
-        },
-        {
-          "key": "e",
-          "text": "The initial complementary feeding food as rice cereal fortified with iron and are given only at 6-8 months"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_76",
-      "num": "Q11",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 15,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A mother came for you at the primary health care with her newborn baby aged 24 days, she is asking you about the normal weight gain of her child. What is the expected rate of daily weight gain you will tell her about?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "30 g/day",
-      "explanation": null
-    },
-    {
-      "id": "fm_q_77",
-      "num": "Q12",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 15,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A mother with a child aged 4 months came to you asking about the suitability of cow's milk. When the cow's milk can be introduced after?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "After the first birthday",
-      "explanation": null
-    },
-    {
-      "id": "fm_q_78",
-      "num": "Q13",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 15,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "For a mother with HBV after giving birth, Choose the best as regard breastfeeding:",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "She is free to breastfeed after the neonate has received the appropriate recommended vaccinations against HBV",
-      "explanation": null
-    },
-    {
-      "id": "fm_q_79",
-      "num": "Q14",
-      "lectureId": "fm_lec_3",
-      "section": "Previous Exams",
-      "page": 15,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "What do you think in the situation that supplementation with formula is recommended?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Neonate loses > 7% of birth weight during the first 10 days of life",
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_80",
