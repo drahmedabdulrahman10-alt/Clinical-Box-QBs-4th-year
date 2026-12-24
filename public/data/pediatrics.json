@@ -5,9 +5,9 @@
     "name": "Pediatrics",
     "subtitle": "Pediatrics MED 63 Archive QBank",
     "totalLectures": 14,
-    "totalQuestions": 948,
-    "mcqCount": 451,
-    "writtenCount": 497
+    "totalQuestions": 925,
+    "mcqCount": 427,
+    "writtenCount": 498
   },
   "lectures": [
     {
@@ -13905,1596 +13905,42 @@
       "table": null
     },
     {
-      "id": "peds_q_160",
-      "num": 1,
+      "id": "peds_peds_lec_6_q1_4785236a",
+      "num": "Q1",
       "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 43,
+      "page": 0,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Mid59 + Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 12-month-old was brought to the emergency department with nausea, vomiting, and frequent watery diarrhea during the last 24 hours. The infant is drowsy with dry mucosa. Weight is 7 kg. Her pulse is 170 bpm, and blood pressure is 70/40 mmHg. The capillary refill is 4 seconds. What should be the next step in this patient's management?",
+      "stem": "A 9-month-old infant presented to the pediatric clinic with unilateral nasal purulent, malodorous bloody discharge. His father stated that his son is not responding to treatment for one month. Which of the following is the most probable diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Give ORS one spoon every 5 minutes"
-        },
-        {
-          "key": "B",
-          "text": "IV 50 ml/hour of D5 normal saline"
-        },
-        {
-          "key": "C",
-          "text": "IV 40 ml/hour of D5 0.45 normal saline"
-        },
-        {
-          "key": "D",
-          "text": "Bolus with 20 ml/kg of normal saline"
-        },
-        {
-          "key": "E",
-          "text": "IV 40 ml/hour of D10"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_161",
-      "num": 2,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 43,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 4-month-old infant was brought to the clinic because of 3 days of diarrhea and vomiting with mild fever. The stools are non-bloody, watery, and voluminous and continue even when the infant is fasting. A stool examination is negative for leukocytes, ova, and parasites. Which of the following is the most likely cause of this infant’s diarrhea?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Giardia lamblia"
-        },
-        {
-          "key": "B",
-          "text": "Campylobacter jejuni"
-        },
-        {
-          "key": "C",
-          "text": "Shigella"
-        },
-        {
-          "key": "D",
-          "text": "Escherichia coli"
-        },
-        {
-          "key": "E",
-          "text": "Rotavirus"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_162",
-      "num": 3,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 43,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-month-old infant was admitted for abdominal surgery. The patient is kept NPO (nil per os or nothing by mouth) as per instruction of the surgeon. You are called to order the recommended post-surgery intravenous maintenance fluid requirement. You are informed that the weight of the patient is 6 kg. Which of the following is the appropriate recommended fluid rate per hour?",
-      "options": [
-        {
-          "key": "A",
-          "text": "20 ml/hour"
-        },
-        {
-          "key": "B",
-          "text": "35 ml/hour"
-        },
-        {
-          "key": "C",
-          "text": "25 ml/hour"
-        },
-        {
-          "key": "D",
-          "text": "30 ml/hour"
-        },
-        {
-          "key": "E",
-          "text": "15 ml/hour"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_163",
-      "num": 4,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 43,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An 18-month-old child presented with chronic diarrhea for the last 5 months with anorexia and abdominal distension. On examination, his weight is 6.5 kg and his height is 67 cm. His older brother had similar symptoms. A blood sample is positive for anti-tissue transglutaminase. Which of the following is the most appropriate line of treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Trimethoprim/sulfamethoxazole for 2 weeks"
-        },
-        {
-          "key": "B",
-          "text": "Metronidazole for 1 month"
-        },
-        {
-          "key": "C",
-          "text": "Strict gluten-free diet"
-        },
-        {
-          "key": "D",
-          "text": "Giving protein-free food"
-        },
-        {
-          "key": "E",
-          "text": "Replacement of pancreatic enzymes"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_164",
-      "num": 5,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 44,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-year-old boy presented with fever and cough. You suspect croup but are also concerned about epiglottitis. Which of the following physical findings is most helpful in differentiating croup from epiglottitis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Dysphonia"
-        },
-        {
-          "key": "B",
-          "text": "Barky cough"
-        },
-        {
-          "key": "C",
-          "text": "Dysphagia"
-        },
-        {
-          "key": "D",
-          "text": "Drooling"
-        },
-        {
-          "key": "E",
-          "text": "Dyspnea"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_165",
-      "num": 6,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 44,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 10-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema, exudates, and an asymmetric tonsillar bulge. Which of the following is a diagnostic sign of peritonsillar abscess?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Displacement of uvula away from the affected side"
-        },
-        {
-          "key": "B",
-          "text": "Scattered vesicles on tongue, buccal mucosa, gingiva, and lips"
-        },
-        {
-          "key": "C",
-          "text": "Circumoral pallor with red, finely papular erythematous rash"
-        },
-        {
-          "key": "D",
-          "text": "Bulging of posterior or lateral pharyngeal wall"
-        },
-        {
-          "key": "E",
-          "text": "Petechiae on palate and posterior pharynx"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_166",
-      "num": 7,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 44,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old newborn presents with cyanosis. The mother reports that cyanosis improves and the baby turns pink with crying. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "B",
-          "text": "Vocal cord paralysis"
-        },
-        {
-          "key": "C",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "D",
-          "text": "Trisomy 21"
-        },
-        {
-          "key": "E",
-          "text": "Retropharyngeal abscess"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_167",
-      "num": 8,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 44,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 6-year-old child presents with headache, facial pain, fever, and cough. Examination shows nasal congestion and discharge. Which of the following are the most likely causative organisms?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Escherichia coli and alpha-hemolytic streptococci"
-        },
-        {
-          "key": "B",
-          "text": "Respiratory syncytial virus and adenovirus"
-        },
-        {
-          "key": "C",
-          "text": "Staphylococcus aureus and Proteus species"
-        },
-        {
-          "key": "D",
-          "text": "Streptococcus pneumoniae, nontypeable Haemophilus influenzae, Moraxella catarrhalis"
-        },
-        {
-          "key": "E",
-          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_168",
-      "num": 9,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 44,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 4-year-old boy presents with sudden-onset sore throat and fever. He has difficulty swallowing, labored breathing, drooling, and is sitting upright leaning forward in a tripod position. Which of the following is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Complete blood count and intravenous antibiotics"
-        },
-        {
-          "key": "B",
-          "text": "Lateral neck radiograph"
-        },
-        {
-          "key": "C",
-          "text": "Oral dexamethasone"
-        },
-        {
-          "key": "D",
-          "text": "Direct laryngoscopy in the operating room"
-        },
-        {
-          "key": "E",
-          "text": "Examination of the oral cavity"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_169",
-      "num": 10,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 45,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates. She also has circumoral pallor and a red, finely papular erythematous rash that feels like sandpaper. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Haemophilus influenzae"
-        },
-        {
-          "key": "B",
-          "text": "Group A beta-hemolytic streptococci"
-        },
-        {
-          "key": "C",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "D",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "E",
-          "text": "Staphylococcus aureus"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_170",
-      "num": 11,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 45,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old newborn presents with cyanosis. The mother reports that cyanosis improves and the baby turns pink with crying. Which of the following is the next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Pass a catheter 3 cm into the nasopharynx"
-        },
-        {
-          "key": "B",
-          "text": "Echocardiography"
-        },
-        {
-          "key": "C",
-          "text": "Laryngoscopy"
-        },
-        {
-          "key": "D",
-          "text": "Lateral X-ray of the nasopharynx"
-        },
-        {
-          "key": "E",
-          "text": "Reassurance"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_171",
-      "num": 12,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 45,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-month-old infant presents with stridor since birth. Which of the following characteristics of stridor supports the diagnosis of laryngomalacia?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Stridor increases in lateral position"
-        },
-        {
-          "key": "B",
-          "text": "Stridor increases on expiration"
-        },
-        {
-          "key": "C",
-          "text": "Stridor without change in intensity with positioning"
-        },
-        {
-          "key": "D",
-          "text": "Stridor in supine position that decreases in prone position"
-        },
-        {
-          "key": "E",
-          "text": "Stridor in prone position that decreases in supine position"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_172",
-      "num": 13,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 45,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-year-old child presents with fever, irritability, decreased oral intake, neck stiffness, torticollis, refusal to move the neck, and muffled voice. Examination shows bulging of the posterior pharyngeal wall. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Scarlet fever"
-        },
-        {
-          "key": "B",
-          "text": "Retropharyngeal abscess"
-        },
-        {
-          "key": "C",
-          "text": "Peritonsillar abscess"
-        },
-        {
-          "key": "D",
-          "text": "Hand-foot-mouth disease"
-        },
-        {
-          "key": "E",
-          "text": "Epiglottitis"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_173",
-      "num": 14,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 45,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-year-old boy presents to the emergency room with barking cough and stridor. Symptoms are worsening, and the child has difficulty breathing. His father reports a runny nose the day before. Which of the following is the most suitable first-line treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cough suppressant"
-        },
-        {
-          "key": "B",
-          "text": "Subcutaneous epinephrine"
-        },
-        {
-          "key": "C",
-          "text": "Nebulized salbutamol"
-        },
-        {
-          "key": "D",
-          "text": "Oral antibiotic"
-        },
-        {
-          "key": "E",
-          "text": "Nebulized epinephrine"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_174",
-      "num": 15,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 46,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-year-old child presents with fever, irritability, decreased oral intake, neck stiffness, torticollis, refusal to move the neck, and muffled voice. Examination shows bulging of the posterior pharyngeal wall. Incision and drainage are performed. Which of the following is the most likely result of culture and sensitivity testing?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Respiratory syncytial virus and adenovirus"
-        },
-        {
-          "key": "B",
-          "text": "Group A beta-hemolytic streptococci, anaerobes, and Staphylococcus aureus"
-        },
-        {
-          "key": "C",
-          "text": "Escherichia coli and alpha-hemolytic streptococci"
-        },
-        {
-          "key": "D",
-          "text": "Staphylococcus aureus and Proteus species"
-        },
-        {
-          "key": "E",
-          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_175",
-      "num": 16,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 46,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 9-month-old infant presents with unilateral nasal discharge that is malodorous and bloody. The father reports no response to treatment for one month. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Upper respiratory tract infection"
-        },
-        {
-          "key": "B",
-          "text": "Sinusitis"
-        },
-        {
-          "key": "C",
-          "text": "Adenoid hypertrophy"
-        },
-        {
-          "key": "D",
-          "text": "Nasal foreign body"
-        },
-        {
-          "key": "E",
-          "text": "Choanal atresia"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_176",
-      "num": 17,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 46,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-year-old child presents with fever, inflamed oropharynx, and conjunctivitis. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Adenovirus"
-        },
-        {
-          "key": "B",
-          "text": "Staphylococcus aureus"
-        },
-        {
-          "key": "C",
-          "text": "Haemophilus influenzae"
-        },
-        {
-          "key": "D",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "E",
-          "text": "Coxsackie virus"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_177",
-      "num": 18,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 46,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates with circumoral pallor and a red, finely papular erythematous rash that feels like sandpaper. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "B",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "C",
-          "text": "Haemophilus influenzae"
-        },
-        {
-          "key": "D",
-          "text": "Group A beta-hemolytic streptococci"
-        },
-        {
-          "key": "E",
-          "text": "Staphylococcus aureus"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_178",
-      "num": 19,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 46,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A toddler presents to the emergency center after choking on small objects. Examination shows drooling, moderate respiratory distress, decreased breath sounds on the right side, and intercostal retractions. Which of the following is considered the definitive diagnostic procedure?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Bronchoscopy"
-        },
-        {
-          "key": "B",
-          "text": "CBC with differential"
-        },
-        {
-          "key": "C",
-          "text": "Sputum culture and sensitivity"
-        },
-        {
-          "key": "D",
-          "text": "CT chest"
-        },
-        {
-          "key": "E",
-          "text": "Chest X-ray"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_179",
-      "num": 20,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 47,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old newborn presents with cyanosis. The mother reports that cyanosis improves and the baby turns pink with crying. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Vocal cord paralysis"
-        },
-        {
-          "key": "B",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "C",
-          "text": "Retropharyngeal abscess"
-        },
-        {
-          "key": "D",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "E",
-          "text": "Trisomy 21"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_180",
-      "num": 21,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 47,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old newborn presents with cyanosis. The mother reports that cyanosis improves and the baby turns pink with crying. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Vocal cord paralysis"
-        },
-        {
-          "key": "B",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "C",
-          "text": "Retropharyngeal abscess"
-        },
-        {
-          "key": "D",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "E",
-          "text": "Trisomy 21"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_181",
-      "num": 22,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 47,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates. A rapid strep test is positive. Which of the following is the most appropriate next step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Prescribe penicillin"
-        },
-        {
-          "key": "B",
-          "text": "Advise rest and fluids with follow-up as needed"
-        },
-        {
-          "key": "C",
-          "text": "Obtain a blood culture"
-        },
-        {
-          "key": "D",
-          "text": "Perform a second rapid strep test for confirmation"
-        },
-        {
-          "key": "E",
-          "text": "Swab the throat for culture"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_182",
-      "num": 23,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 47,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-year-old child presents with inflamed oropharynx and scattered vesicles on the tongue, buccal mucosa, gingiva, lips, and posterior pharynx. Lesions are also present on the hands, feet, and buttocks and are painful. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "B",
-          "text": "Group A beta-hemolytic streptococci"
-        },
-        {
-          "key": "C",
-          "text": "Haemophilus influenzae"
-        },
-        {
-          "key": "D",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "E",
-          "text": "Staphylococcus aureus"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_183",
-      "num": 24,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 47,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-year-old boy presents to the ER with a barking cough and stridor. The symptoms are getting worse, and the child seems to have difficulty breathing. His father gives a history of a runny nose the day before. Which of the following is the suitable first-line treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Oral antibiotic"
-        },
-        {
-          "key": "B",
-          "text": "Nebulized salbutamol"
-        },
-        {
-          "key": "C",
-          "text": "Nebulized epinephrine"
-        },
-        {
-          "key": "D",
-          "text": "Cough suppressant"
-        },
-        {
-          "key": "E",
-          "text": "Subcutaneous epinephrine"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_184",
-      "num": 25,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 48,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-day-old newborn presented with cyanosis. His mother stated that the cyanosis improved and the baby turned pink with crying. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "B",
-          "text": "Retropharyngeal abscess"
-        },
-        {
-          "key": "C",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "D",
-          "text": "Vocal cord paralysis"
-        },
-        {
-          "key": "E",
-          "text": "Trisomy 21"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_185",
-      "num": 26,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 48,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-year-old child presented with fever, inflamed oropharynx, and conjunctivitis. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Adenovirus"
-        },
-        {
-          "key": "B",
-          "text": "Haemophilus influenzae"
-        },
-        {
-          "key": "C",
-          "text": "Staphylococcus aureus"
-        },
-        {
-          "key": "D",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "E",
-          "text": "Moraxella catarrhalis"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_186",
-      "num": 27,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 48,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-year-old child presented with an inflamed oropharynx with scattered vesicles on the tongue, buccal mucosa, gingiva, lips, and posterior pharynx, as well as on the hands, feet, and buttocks, which are painful. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "B",
-          "text": "Staphylococcus aureus"
-        },
-        {
-          "key": "C",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "D",
-          "text": "Group A beta-hemolytic streptococci"
-        },
-        {
-          "key": "E",
-          "text": "Haemophilus influenzae"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_187",
-      "num": 28,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 48,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-year-old child presented with fever, irritability, decreased oral intake, neck stiffness, torticollis, refusal to move the neck, and a muffled voice. Examination showed neck stiffness, torticollis, and posterior pharyngeal wall bulging. Incision, drainage, and culture and sensitivity testing were performed. Which of the following is the most likely result of the culture and sensitivity test?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
-        },
-        {
-          "key": "B",
-          "text": "Staphylococcus aureus and Proteus species"
-        },
-        {
-          "key": "C",
-          "text": "Respiratory syncytial virus and adenovirus"
-        },
-        {
-          "key": "D",
-          "text": "GABHS, anaerobes, and Staphylococcus aureus"
-        },
-        {
-          "key": "E",
-          "text": "Escherichia coli and alpha-hemolytic streptococci"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_188",
-      "num": 29,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 48,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-year-old child presented with fever, irritability, decreased oral intake, neck stiffness, torticollis, refusal to move the neck, and a muffled voice. Examination showed bulging of the posterior pharyngeal wall. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Retropharyngeal abscess"
-        },
-        {
-          "key": "B",
-          "text": "Hand-foot-and-mouth disease"
-        },
-        {
-          "key": "C",
-          "text": "Scarlet fever"
-        },
-        {
-          "key": "D",
-          "text": "Peritonsillar abscess"
-        },
-        {
-          "key": "E",
-          "text": "Epiglottitis"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_189",
-      "num": 30,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 49,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 6-month-old infant presents to the ER complaining of worsening wheezing. He had upper respiratory symptoms 2 days prior to presentation. The father had given him two nebulizations at home prior to arrival without improvement. On examination, you note pallor and perioral cyanosis, a respiratory rate of 60/minute, and loud wheezes throughout the chest; the examination is otherwise unremarkable. Which of the following is the most likely next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Intravenous corticosteroid"
-        },
-        {
-          "key": "B",
-          "text": "Nebulized racemic epinephrine"
-        },
-        {
-          "key": "C",
-          "text": "Intravenous antibiotic"
-        },
-        {
-          "key": "D",
-          "text": "Subcutaneous epinephrine"
-        },
-        {
-          "key": "E",
-          "text": "Humidified oxygen and intravenous fluids"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_190",
-      "num": 31,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 49,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates. A rapid strep test is positive. Which of the following is the most appropriate next step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Obtain a blood culture"
-        },
-        {
-          "key": "B",
-          "text": "Perform a second rapid strep test for confirmation"
-        },
-        {
-          "key": "C",
-          "text": "Advise rest and fluids with follow-up as needed"
-        },
-        {
-          "key": "D",
-          "text": "Prescribe penicillin"
-        },
-        {
-          "key": "E",
-          "text": "Swab the throat for culture"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_191",
-      "num": 32,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 49,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates. Examination shows circumoral pallor and a red, finely papular erythematous rash diffusely that feels like sandpaper. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "B",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "C",
-          "text": "Staphylococcus aureus"
-        },
-        {
-          "key": "D",
-          "text": "Haemophilus influenzae"
-        },
-        {
-          "key": "E",
-          "text": "Group A beta-hemolytic streptococci"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_192",
-      "num": 33,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 49,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A toddler presents to the emergency center after choking on an object. On physical examination, the patient is noted to be drooling and in moderate respiratory distress. There are decreased breath sounds on the right side with intercostal retraction. Which of the following is considered the definitive diagnostic procedure for this patient?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CBC with differential"
-        },
-        {
-          "key": "B",
-          "text": "Sputum culture and sensitivity"
-        },
-        {
-          "key": "C",
-          "text": "Bronchoscopy"
-        },
-        {
-          "key": "D",
-          "text": "CT chest"
-        },
-        {
-          "key": "E",
-          "text": "Chest X-ray"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_193",
-      "num": 34,
-      "lectureId": "peds_lec_6",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 50,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 9-month-old infant presented to the pediatric clinic with unilateral purulent, malodorous, bloody nasal discharge. His father stated that his son has not been responding to treatment for one month. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Sinusitis"
-        },
-        {
-          "key": "B",
-          "text": "Adenoid hypertrophy"
-        },
-        {
-          "key": "C",
-          "text": "Nasal foreign body"
-        },
-        {
-          "key": "D",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "E",
-          "text": "Upper respiratory tract infection"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_194",
-      "num": 1,
-      "lectureId": "peds_lec_6",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 50,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "On physical examination, a 12-hour-old newborn is noted to have a nontender swelling of the head that does not cross the suture lines. What is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Intracranial hemorrhage."
-        },
-        {
-          "key": "B",
-          "text": "Caput succedaneum."
-        },
-        {
-          "key": "C",
-          "text": "Subcutaneous scalp hematoma."
-        },
-        {
-          "key": "D",
-          "text": "Cephalohematoma."
-        },
-        {
-          "key": "E",
-          "text": "Erb’s palsy."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_195",
-      "num": 2,
-      "lectureId": "peds_lec_6",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 50,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following statements is consistent with the diagnosis of symmetrical intrauterine growth restriction (IUGR)?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Increased risk of respiratory distress syndrome."
-        },
-        {
-          "key": "B",
-          "text": "Large for gestational age (birth weight above 90th percentile)."
-        },
-        {
-          "key": "C",
-          "text": "Increased fetal movements."
-        },
-        {
-          "key": "D",
-          "text": "The circumference of the head is proportional to the rest of the body."
-        },
-        {
-          "key": "E",
-          "text": "Reduced risk of neurologic sequelae."
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_196",
-      "num": 1,
-      "lectureId": "peds_lec_6",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 50,
-      "type": "written",
-      "repeated": true,
-      "repeatCount": 4,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn infant has a blue-gray pigmented lesion on the sacral area. It is clearly demarcated and does not fade into the surrounding skin. What is the most likely diagnosis?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Mongolian spots",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_197",
-      "num": 2,
-      "lectureId": "peds_lec_6",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 50,
-      "type": "written",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A newborn has a flat, red-colored lesion on the glabella, which becomes darker when he cries. What is the most likely diagnosis? What is the best management?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "• Diagnosis: Salmon patch (nevus simplex)\n• Management: Totally benign; reassurance only, usually disappears spontaneously.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_198",
-      "num": 1,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 51,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 9-month-old infant presented to the pediatric clinic with unilateral nasal purulent, malodorous bloody discharge. His father stated that his son has not been responding to treatment for one month. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
+          "key": "a",
           "text": "Acute sinusitis"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Adenoid hypertrophy"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Choanal atresia"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Nasal foreign body"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Upper respiratory tract infection"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -15502,335 +13948,41 @@
     },
     {
       "id": "peds_q_199",
-      "num": 2,
+      "num": "Q2",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 51,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Physical examination reveals tonsillar erythema and exudates, circumoral pallor, and a red, finely papular erythematous rash diffusely that feels like sandpaper. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Coxsackie virus"
-        },
-        {
-          "key": "B",
-          "text": "Group A beta-hemolytic streptococci"
-        },
-        {
-          "key": "C",
-          "text": "Hemophilus influenzae"
-        },
-        {
-          "key": "D",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "E",
-          "text": "Staphylococcus aureus"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_200",
-      "num": 3,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 51,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Mid59 + Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 3-year-old child presented with an inflamed oropharynx with scattered vesicles on the tongue, buccal mucosa, gingiva, lips, and posterior pharynx; also, on the hands, feet, and buttocks; these tend to be painful. Which of the following is the most probable causative organism?",
+      "stem": "A 7-year-old girl presents with fever and sore throat. Physical examination reveals tonsillar erythema and exudates, circumoral pallor and red, finely papular erythematous rash diffusely that feels like sandpaper. Which of the following is the most probable causative organism?",
       "options": [
         {
-          "key": "A",
-          "text": "Adenovirus"
-        },
-        {
-          "key": "B",
+          "key": "a",
           "text": "Coxsackie virus"
         },
         {
-          "key": "C",
+          "key": "b",
           "text": "Group A beta-hemolytic streptococci"
         },
         {
-          "key": "D",
+          "key": "c",
+          "text": "Haemophilus influenzae"
+        },
+        {
+          "key": "d",
           "text": "Moraxella catarrhalis"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Staphylococcus aureus"
         }
       ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_201",
-      "num": 4,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 51,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 6-year-old child presented with headache, face pain, fever, and cough. Examination showed erythema and swelling of the nasal mucosa, nasal congestion, and discharge. There is no history of similar attacks. Which of the following is the most likely expected causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Escherichia coli and alpha streptococcus"
-        },
-        {
-          "key": "B",
-          "text": "Respiratory syncytial virus and adenovirus"
-        },
-        {
-          "key": "C",
-          "text": "Staphylococcus aureus and Proteus species"
-        },
-        {
-          "key": "D",
-          "text": "S. pneumoniae, nontypeable H. influenzae, M. catarrhalis"
-        },
-        {
-          "key": "E",
-          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_202",
-      "num": 5,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 52,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-month-old boy with respiratory difficulty is brought to the emergency department at 3 AM. His mother reports that several family members have had \"colds\" over the past week. He first developed cough and coryza 3 days ago, and the cough has become \"barky.\" On examination, he has an axillary temperature of 38°C, respiratory rate 55 breaths/min, and heart rate 140 beats/minute. Which of the following is the next step in management of this patient?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Chest radiograph"
-        },
-        {
-          "key": "B",
-          "text": "Nebulized B2 agonists"
-        },
-        {
-          "key": "C",
-          "text": "Nebulized epinephrine and corticosteroids"
-        },
-        {
-          "key": "D",
-          "text": "Parenteral antibiotics"
-        },
-        {
-          "key": "E",
-          "text": "Throat swab for rapid testing for Streptococci"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_203",
-      "num": 6,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 52,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 14-month-old girl has a 6-hour history of fever to 39.2°C and an increasingly ill appearance. She is anxious and does not want to leave her mother's arms, but she gives only a faint cry when approached. Her respiratory rate is 70 breaths/minute, and her neck is hyperextended. She has never been immunized. She is noted to be unable to drink with saliva drooling from her mouth. Which of the following is the next most appropriate step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Administer nebulized racemic epinephrine and steroids"
-        },
-        {
-          "key": "B",
-          "text": "Humidified oxygen and observation"
-        },
-        {
-          "key": "C",
-          "text": "Immediate transfer to the operating room for tracheal intubation"
-        },
-        {
-          "key": "D",
-          "text": "Obtain blood, urine, and cerebrospinal fluid cultures"
-        },
-        {
-          "key": "E",
-          "text": "Perform a complete throat examination"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_204",
-      "num": 7,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 52,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates, circumoral pallor, and a red, finely papular erythematous rash diffusely that feels like sandpaper. The mother is worried and asked you if this condition can be repeated for her girl in the future. Which of the following is the right answer?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Can be repeated every winter"
-        },
-        {
-          "key": "B",
-          "text": "Can be repeated once again"
-        },
-        {
-          "key": "C",
-          "text": "Can be repeated three times again"
-        },
-        {
-          "key": "D",
-          "text": "Can be repeated two times again"
-        },
-        {
-          "key": "E",
-          "text": "This disease gives solid immunity and no recurrence"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_205",
-      "num": 8,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 52,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An 8-year-old child has repeated episodes of nose bleeding. Past history, family history, and physical examination are unremarkable. Which of the following is the best position for the child during nasal compression?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Prone position"
-        },
-        {
-          "key": "B",
-          "text": "Supine position"
-        },
-        {
-          "key": "C",
-          "text": "Tripod position"
-        },
-        {
-          "key": "D",
-          "text": "Upright, head backward"
-        },
-        {
-          "key": "E",
-          "text": "Upright, head forward"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_206",
-      "num": 9,
-      "lectureId": "peds_lec_6",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 53,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A mother is rushed to the emergency room with her 2-day-old baby. She noticed that her baby's lips look blue and they turned pink during crying. He has difficulty feeding and breathing at the same time. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "B",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "C",
-          "text": "Retropharyngeal abscess"
-        },
-        {
-          "key": "D",
-          "text": "Trisomy 21"
-        },
-        {
-          "key": "E",
-          "text": "Vocal cord paralysis"
-        }
-      ],
-      "answerKey": "A",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -15838,83 +13990,419 @@
     },
     {
       "id": "peds_q_207",
-      "num": 10,
+      "num": "Q3",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 53,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid62",
       "incomplete": false,
       "context": null,
-      "stem": "A 5-month-old boy was seen in a follow-up clinic with a history of noisy breathing mainly during inspiration, and more prominent when he is crying. His symptoms were noted since he was one week of age. Which of the following is the least likely diagnosis?",
+      "stem": "A 5-month-old boy was seen in follow-up clinic with history of noisy breathing mainly during inspiration, more prominent when he is crying; his symptoms were noted since he was one week of age. Which of the following is the least likely diagnosis?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Laryngeal hemangioma"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Laryngeal web"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Laryngomalacia"
         },
         {
-          "key": "D",
-          "text": "Viral Croup"
+          "key": "d",
+          "text": "Viral croup"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Vocal cord paralysis"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_208",
-      "num": 11,
+      "id": "peds_peds_lec_6_q4_1f1b3984",
+      "num": "Q4",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 4-year-old child presents with fever, diffuse finely papular red rash with circumoral pallor, coated tongue with reddish swollen papillae, and follicular tonsillitis of 1-day duration. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Avian influenza"
+        },
+        {
+          "key": "b",
+          "text": "Measles"
+        },
+        {
+          "key": "c",
+          "text": "Roseola infantum"
+        },
+        {
+          "key": "d",
+          "text": "Rubella (German measles)"
+        },
+        {
+          "key": "e",
+          "text": "Scarlet fever"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q5_a940cf52",
+      "num": "Q5",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-year-old male child presented to hospital because of sudden onset of respiratory distress preceded by choking and coughing episodes while he was playing with his toys. On examination, there is diminished air entry and expiratory rhonchi over the right side. The most likely diagnosis is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Acute severe asthma"
+        },
+        {
+          "key": "b",
+          "text": "Esophageal foreign body ingestion"
+        },
+        {
+          "key": "c",
+          "text": "Foreign body aspiration"
+        },
+        {
+          "key": "d",
+          "text": "Gastro-esophageal reflux"
+        },
+        {
+          "key": "e",
+          "text": "Severe pneumonia"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q6_2716f08c",
+      "num": "Q6",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "An 8-year-old boy presents with swelling around the eye after several days of having symptoms of paranasal sinusitis. Examination revealed low-grade fever. Eye examination shows edema, erythema, and proptosis of the eye with marked limitations of eye movements. Which of the following is the most appropriate next step in your management plan?",
+      "options": [
+        {
+          "key": "a",
+          "text": "CBC and CRP"
+        },
+        {
+          "key": "b",
+          "text": "CT for orbit"
+        },
+        {
+          "key": "c",
+          "text": "Eye swab for culture and sensitivity"
+        },
+        {
+          "key": "d",
+          "text": "Hospitalize for observation till getting results of lab tests"
+        },
+        {
+          "key": "e",
+          "text": "Oral antibiotics and send home"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_206",
+      "num": "Q7",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 53,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P1",
       "incomplete": false,
       "context": null,
-      "stem": "A full-term, previously healthy, 7-month-old girl develops cough, runny nose, and low-grade fever followed by wheezing. She presents to the emergency department, where her physical exam reveals a mildly increased respiratory rate and audible wheezing. Her oxygen saturation on room air is 96 mmHg. Laboratory studies confirm your suspicion of respiratory syncytial virus (RSV) infection. Which of the following next steps is routinely recommended?",
+      "stem": "A mother is rushed to the emergency room with her 2-day-old baby. She noticed that her baby's lips look blue and they turned pink during crying. He has difficulty to feed and breathe at the same time. Which of the following is the most probable diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Nebulized albuterol"
+          "key": "a",
+          "text": "Choanal atresia"
         },
         {
-          "key": "B",
-          "text": "Nebulized epinephrine"
+          "key": "b",
+          "text": "Laryngomalacia"
         },
         {
-          "key": "C",
-          "text": "Nebulized hypertonic saline"
+          "key": "c",
+          "text": "Retropharyngeal abscess"
         },
         {
-          "key": "D",
-          "text": "Supportive care"
+          "key": "d",
+          "text": "Trisomy 21"
         },
         {
-          "key": "E",
-          "text": "Systemic corticosteroids"
+          "key": "e",
+          "text": "Vocal cord paralysis"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_204",
+      "num": "Q8",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 52,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates, circumoral pallor and red, finely papular erythematous rash diffusely that feels like sandpaper. The mother is worried and asked you if this condition can be repeated to her girl in the future. Which of the following is the right answer?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Can be repeated every winter"
+        },
+        {
+          "key": "b",
+          "text": "Can be repeated once again"
+        },
+        {
+          "key": "c",
+          "text": "Can be repeated three times again"
+        },
+        {
+          "key": "d",
+          "text": "Can be repeated two times again"
+        },
+        {
+          "key": "e",
+          "text": "This disease gives solid immunity and no recurrence"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_200",
+      "num": "Q9",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 51,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-year-old child presented with an inflamed oropharynx with scattered vesicles on the tongue, buccal mucosa, gingiva, lips, and posterior pharynx; also, on the hands, feet, and buttocks; these tend to be painful. Which of the following is the most probable causative organism?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Adenovirus"
+        },
+        {
+          "key": "b",
+          "text": "Coxsackie virus"
+        },
+        {
+          "key": "c",
+          "text": "Group A beta-hemolytic streptococci"
+        },
+        {
+          "key": "d",
+          "text": "Moraxella catarrhalis"
+        },
+        {
+          "key": "e",
+          "text": "Staphylococcus aureus"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_201",
+      "num": "Q10",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 51,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 6-year-old child presented with headache, face pain, fever, and cough. Examination showed erythema and swelling of the nasal mucosa, nasal congestion, and discharge. There is no history of similar attacks. Which of the following is the most likely expected causative organism?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Escherichia coli and alpha streptococcus"
+        },
+        {
+          "key": "b",
+          "text": "Respiratory syncytial virus and adenovirus"
+        },
+        {
+          "key": "c",
+          "text": "Staphylococcus aureus and Proteus species"
+        },
+        {
+          "key": "d",
+          "text": "S. pneumoniae, nontypeable H. influenzae, M. catarrhalis"
+        },
+        {
+          "key": "e",
+          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_202",
+      "num": "Q11",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 52,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 7-month-old boy with respiratory difficulty is brought to the emergency department at 3 AM. His mother reports that several family members have had \"colds\" over the past week. He first developed cough and coryza 3 days ago, and the cough has become \"barky.\" On examination, he has an axillary temperature of 38°C, respiratory rate 55 breaths/min, and heart rate 140 beats/minute. Which of the following is the next step in management of this patient?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Chest radiograph"
+        },
+        {
+          "key": "b",
+          "text": "Nebulized B2 agonists"
+        },
+        {
+          "key": "c",
+          "text": "Nebulized epinephrine and corticosteroids"
+        },
+        {
+          "key": "d",
+          "text": "Parenteral antibiotics"
+        },
+        {
+          "key": "e",
+          "text": "Throat swab for rapid testing for Streptococci"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_203",
+      "num": "Q12",
+      "lectureId": "peds_lec_6",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 52,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 14-month-old girl has a 6-hour history of fever to 39.2°C and an increasingly ill appearance. She is anxious and does not want to leave her mother's arms, but she gives only a faint cry when approached. Her respiratory rate is 70 breaths/minute, and her neck is hyperextended. She has never been immunized. She is noted to be unable to drink with saliva drooling from her mouth. Which of the following is the next most appropriate step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Administer nebulized racemic epinephrine and steroids"
+        },
+        {
+          "key": "b",
+          "text": "Humidified oxygen and observation"
+        },
+        {
+          "key": "c",
+          "text": "Immediate transfer to the operating room for tracheal intubation"
+        },
+        {
+          "key": "d",
+          "text": "Obtain blood, urine, and cerebrospinal fluid cultures"
+        },
+        {
+          "key": "e",
+          "text": "Perform a complete throat examination"
+        }
+      ],
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -15922,41 +14410,41 @@
     },
     {
       "id": "peds_q_209",
-      "num": 12,
+      "num": "Q13",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 53,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A full-term newborn infant is having episodes of cyanosis while trying to breathe through the nose. Cyanosis is worse when starting to feed, but he seems better and becomes pink on crying. The most important next step to quickly establish the diagnosis is:",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Direct laryngoscopy"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Echocardiogram"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Esophageal pH study"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Hyperoxia test"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Passage of catheter into nasopharynx"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -15964,41 +14452,41 @@
     },
     {
       "id": "peds_q_210",
-      "num": 13,
+      "num": "Q14",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 54,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A 3-year-old boy presents with acute onset of fever (temperature up to 39.7°C), diminished appetite, and drooling. He has been previously well. On examination, you notice that he appears very ill and prefers to sit leaning forward on his hands with his neck hyperextended. His voice is muffled. Which of the following is correct regarding the most likely diagnosis?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Anesthesiology should visualize his airway and intubate him in the operating room"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Parainfluenza virus is the most likely cause"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Racemic epinephrine should be administered immediately"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Throat examination will show bulging of the posterior pharyngeal wall"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "X-ray is essential for the diagnosis"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -16006,41 +14494,41 @@
     },
     {
       "id": "peds_q_211",
-      "num": 14,
+      "num": "Q15",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 54,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A 9-month-old infant presented to the pediatric clinic with bilateral nasal purulent, malodorous bloody discharge. His father stated that his son has not been responding to treatment for one month. Which of the following is the most probable diagnosis?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Acute sinusitis"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Adenoid hypertrophy"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Choanal atresia"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Nasal foreign body"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Upper respiratory tract infection"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -16048,41 +14536,1069 @@
     },
     {
       "id": "peds_q_212",
-      "num": 15,
+      "num": "Q16",
       "lectureId": "peds_lec_6",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 54,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A 2-month-old infant has had inspiratory stridor since the first month of life, but has been otherwise well. Physical examination is unremarkable except for moderate inspiratory stridor and retractions, which are worse when the infant is supine or agitated and better when he is prone and quiet. What is the most likely cause of these findings?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Aspirated foreign body"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Laryngomalacia"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Reactive airway disease"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Tracheoesophageal fistula"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Viral croup"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_164",
+      "num": "Q17",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 44,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-year-old boy presented with fever and cough. You suspect croup but are also concerned about epiglottitis. Which of the following physical findings is most helpful in differentiating croup from epiglottitis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Dysphonia"
+        },
+        {
+          "key": "b",
+          "text": "Barky cough"
+        },
+        {
+          "key": "c",
+          "text": "Dysphagia"
+        },
+        {
+          "key": "d",
+          "text": "Drooling"
+        },
+        {
+          "key": "e",
+          "text": "Dyspnea"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_165",
+      "num": "Q18",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 44,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 10-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema, exudates, and an asymmetric tonsillar bulge. Which of the following is a diagnostic sign of peritonsillar abscess?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Displacement of uvula away from the affected side"
+        },
+        {
+          "key": "b",
+          "text": "Scattered vesicles on tongue, buccal mucosa, gingiva, and lips"
+        },
+        {
+          "key": "c",
+          "text": "Circumoral pallor with red, finely papular erythematous rash"
+        },
+        {
+          "key": "d",
+          "text": "Bulging of posterior or lateral pharyngeal wall"
+        },
+        {
+          "key": "e",
+          "text": "Petechiae on palate and posterior pharynx"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_180",
+      "num": "Q19",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 47,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-day-old newborn presents with cyanosis. The mother reports that cyanosis improves and the baby turns pink with crying. Which of the following is the most probable diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Laryngomalacia"
+        },
+        {
+          "key": "b",
+          "text": "Vocal cord paralysis"
+        },
+        {
+          "key": "c",
+          "text": "Choanal atresia"
+        },
+        {
+          "key": "d",
+          "text": "Trisomy 21"
+        },
+        {
+          "key": "e",
+          "text": "Retropharyngeal abscess"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_167",
+      "num": "Q20",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 44,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 6-year-old child presents with headache, facial pain, fever, and cough. Examination shows nasal congestion and discharge. Which of the following are the most likely causative organisms?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Escherichia coli and alpha-hemolytic streptococci"
+        },
+        {
+          "key": "b",
+          "text": "Respiratory syncytial virus and adenovirus"
+        },
+        {
+          "key": "c",
+          "text": "Staphylococcus aureus and Proteus species"
+        },
+        {
+          "key": "d",
+          "text": "Streptococcus pneumoniae, nontypeable Haemophilus influenzae, Moraxella catarrhalis"
+        },
+        {
+          "key": "e",
+          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_168",
+      "num": "Q21",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 44,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 4-year-old boy presents with sudden-onset sore throat and fever. He has difficulty swallowing, labored breathing, drooling, and is sitting upright leaning forward in a tripod position. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Complete blood count and intravenous antibiotics"
+        },
+        {
+          "key": "b",
+          "text": "Lateral neck radiograph"
+        },
+        {
+          "key": "c",
+          "text": "Oral dexamethasone"
+        },
+        {
+          "key": "d",
+          "text": "Direct laryngoscopy in the operating room"
+        },
+        {
+          "key": "e",
+          "text": "Examination of the oral cavity"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_170",
+      "num": "Q22",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 45,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-day-old newborn presents with cyanosis. The mother reports that cyanosis improves and the baby turns pink with crying. Which of the following is the next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Pass a catheter 3 cm into the nasopharynx"
+        },
+        {
+          "key": "b",
+          "text": "Echocardiography"
+        },
+        {
+          "key": "c",
+          "text": "Laryngoscopy"
+        },
+        {
+          "key": "d",
+          "text": "Lateral X-ray of the nasopharynx"
+        },
+        {
+          "key": "e",
+          "text": "Reassurance"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_171",
+      "num": "Q23",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 45,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 2-month-old infant presents with stridor since birth. Which of the following characteristics of stridor supports the diagnosis of laryngomalacia?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Stridor increases in lateral position"
+        },
+        {
+          "key": "b",
+          "text": "Stridor increases on expiration"
+        },
+        {
+          "key": "c",
+          "text": "Stridor without change in intensity with positioning"
+        },
+        {
+          "key": "d",
+          "text": "Stridor in supine position that decreases in prone position"
+        },
+        {
+          "key": "e",
+          "text": "Stridor in prone position that decreases in supine position"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_172",
+      "num": "Q24",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 45,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-year-old child presents with fever, irritability, decreased oral intake, neck stiffness, torticollis, refusal to move the neck, and muffled voice. Examination shows bulging of the posterior pharyngeal wall. Which of the following is the most probable diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Scarlet fever"
+        },
+        {
+          "key": "b",
+          "text": "Retropharyngeal abscess"
+        },
+        {
+          "key": "c",
+          "text": "Peritonsillar abscess"
+        },
+        {
+          "key": "d",
+          "text": "Hand-foot-mouth disease"
+        },
+        {
+          "key": "e",
+          "text": "Epiglottitis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_173",
+      "num": "Q25",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 45,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 2-year-old boy presents to the emergency room with barking cough and stridor. Symptoms are worsening, and the child has difficulty breathing. His father reports a runny nose the day before. Which of the following is the most suitable first-line treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cough suppressant"
+        },
+        {
+          "key": "b",
+          "text": "Subcutaneous epinephrine"
+        },
+        {
+          "key": "c",
+          "text": "Nebulized salbutamol"
+        },
+        {
+          "key": "d",
+          "text": "Oral antibiotic"
+        },
+        {
+          "key": "e",
+          "text": "Nebulized epinephrine"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_174",
+      "num": "Q26",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 46,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-year-old child presents with fever, irritability, decreased oral intake, neck stiffness, torticollis, refusal to move the neck, and muffled voice. Examination shows bulging of the posterior pharyngeal wall. Incision and drainage are performed. Which of the following is the most likely result of culture and sensitivity testing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Respiratory syncytial virus and adenovirus"
+        },
+        {
+          "key": "b",
+          "text": "Group A beta-hemolytic streptococci, anaerobes, and Staphylococcus aureus"
+        },
+        {
+          "key": "c",
+          "text": "Escherichia coli and alpha-hemolytic streptococci"
+        },
+        {
+          "key": "d",
+          "text": "Staphylococcus aureus and Proteus species"
+        },
+        {
+          "key": "e",
+          "text": "Parainfluenza types 1, 2, 3 and Streptococcus pneumoniae"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_176",
+      "num": "Q27",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 46,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-year-old child presents with fever, inflamed oropharynx, and conjunctivitis. Which of the following is the most probable causative organism?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Adenovirus"
+        },
+        {
+          "key": "b",
+          "text": "Staphylococcus aureus"
+        },
+        {
+          "key": "c",
+          "text": "Haemophilus influenzae"
+        },
+        {
+          "key": "d",
+          "text": "Moraxella catarrhalis"
+        },
+        {
+          "key": "e",
+          "text": "Coxsackie virus"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_178",
+      "num": "Q28",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 46,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A toddler presents to the emergency center after choking on small objects. Examination shows drooling, moderate respiratory distress, decreased breath sounds on the right side, and intercostal retractions. Which of the following is considered the definitive diagnostic procedure?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bronchoscopy"
+        },
+        {
+          "key": "b",
+          "text": "CBC with differential"
+        },
+        {
+          "key": "c",
+          "text": "Sputum culture and sensitivity"
+        },
+        {
+          "key": "d",
+          "text": "CT chest"
+        },
+        {
+          "key": "e",
+          "text": "Chest X-ray"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_190",
+      "num": "Q29",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 49,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 7-year-old girl presents with fever and sore throat. Examination reveals tonsillar erythema and exudates. A rapid strep test is positive. Which of the following is the most appropriate next step?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Prescribe penicillin"
+        },
+        {
+          "key": "b",
+          "text": "Advise rest and fluids with follow-up as needed"
+        },
+        {
+          "key": "c",
+          "text": "Obtain a blood culture"
+        },
+        {
+          "key": "d",
+          "text": "Perform a second rapid strep test for confirmation"
+        },
+        {
+          "key": "e",
+          "text": "Swab the throat for culture"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_182",
+      "num": "Q30",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 47,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-year-old child presents with inflamed oropharynx and scattered vesicles on the tongue, buccal mucosa, gingiva, lips, and posterior pharynx. Lesions are also present on the hands, feet, and buttocks and are painful. Which of the following is the most probable causative organism?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Moraxella catarrhalis"
+        },
+        {
+          "key": "b",
+          "text": "Group A beta-hemolytic streptococci"
+        },
+        {
+          "key": "c",
+          "text": "Haemophilus influenzae"
+        },
+        {
+          "key": "d",
+          "text": "Coxsackie virus"
+        },
+        {
+          "key": "e",
+          "text": "Staphylococcus aureus"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q31_082b07f2",
+      "num": "Q31",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-year-old boy is brought to the physician because of a 1-week history of sore throat, cough, nasal congestion, runny nose, and sneezing. He has had difficulty sleeping at night, decreased oral intake, and one episode of non-bloody diarrhea. He began kindergarten 2 weeks ago. His temperature is 37.5°C (99.5°F). Examination shows mild erythema and swelling of the nasal mucosa, a mildly erythematous pharynx without exudates, as well as mild, non-tender anterior cervical lymphadenopathy. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cidofovir"
+        },
+        {
+          "key": "b",
+          "text": "Oseltamivir"
+        },
+        {
+          "key": "c",
+          "text": "Palivizumab"
+        },
+        {
+          "key": "d",
+          "text": "Penicillin"
+        },
+        {
+          "key": "e",
+          "text": "Supportive therapy"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q32_de15d233",
+      "num": "Q32",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-year-old boy is brought to the physician during springtime because of a malodorous discharge coming from his right nostril. He had an isolated episode of a nosebleed about 2 weeks ago, with frequent sneezing and mucus discharge mixed with blood for the last 2 weeks. He has had no fevers. Physical examination shows decreased air entry through the right nostril with associated unilateral purulent discharge. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Allergic rhinitis"
+        },
+        {
+          "key": "b",
+          "text": "Juvenile angiofibroma"
+        },
+        {
+          "key": "c",
+          "text": "Nasal foreign body"
+        },
+        {
+          "key": "d",
+          "text": "Nasal polyp"
+        },
+        {
+          "key": "e",
+          "text": "Vasomotor rhinitis"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_226",
+      "num": "Q33",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 57,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": true,
+      "context": null,
+      "stem": "A 20-month-old boy is brought to the physician by his mother because of a 2-day history of non-productive cough and other cold symptoms. He has also been hoarse. The mother states that he \"sounds like a seal.\" His temperature is 38.1°C (100.6°F), pulse is 90/min, and respirations are 36/min. Inspiratory stridor is heard on auscultation of the chest, and there are no retractions or accessory muscle use. A chest X-ray is shown. Which of the following is the most likely causal organism to account for these findings?\n\n[Clinical image missing from source]",
+      "options": [
+        {
+          "key": "a",
+          "text": "Adenoviridae"
+        },
+        {
+          "key": "b",
+          "text": "Corynebacterium diphtheriae"
+        },
+        {
+          "key": "c",
+          "text": "Moraxella catarrhalis"
+        },
+        {
+          "key": "d",
+          "text": "Mycoplasma pneumoniae"
+        },
+        {
+          "key": "e",
+          "text": "Streptococcus pyogenes"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q34_cbf99669",
+      "num": "Q34",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-week-old infant is brought to the physician by her parents because of a 4-week history of noisy breathing. The noisy breathing increases when the child is asleep and when she cries, and is sometimes noticed with feeding, but she has been gaining weight appropriately. She has had a low-grade fever and rhinorrhea for the past 4 days, and the noisy breathing has subsequently worsened. Physical examination shows an infant in mild distress with moderate inspiratory stridor. It is loudest in the supine position and lessens when prone. Which of the following is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bilateral choanal atresia"
+        },
+        {
+          "key": "b",
+          "text": "Croup"
+        },
+        {
+          "key": "c",
+          "text": "Foreign body obstruction"
+        },
+        {
+          "key": "d",
+          "text": "Laryngomalacia"
+        },
+        {
+          "key": "e",
+          "text": "Tuberculosis"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q35_0e6f6208",
+      "num": "Q35",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-year-old boy who has recently emigrated from Mexico with his family is brought to the emergency department because of a high-grade temperature, difficulty breathing, difficulty speaking, and irritability that began overnight. His temperature is 39.5°C (103.1°F), pulse is 165/min, respirations are 44/min, and blood pressure is 102/62 mm Hg. On physical examination, the patient is noted to be sitting forward on the exam table with his neck extended, mouth open, and is drooling. He has nasal flaring and uses accessory muscles when breathing. Which of the following is the most appropriate initial step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Administer intramuscular dexamethasone"
+        },
+        {
+          "key": "b",
+          "text": "Endotracheal intubation and ventilation"
+        },
+        {
+          "key": "c",
+          "text": "Examine the oropharynx with a tongue depressor"
+        },
+        {
+          "key": "d",
+          "text": "Obtain an anterior and lateral neck radiograph"
+        },
+        {
+          "key": "e",
+          "text": "Perform a throat culture"
+        },
+        {
+          "key": "f",
+          "text": "Reassure the mother that this is a fleeting viral illness"
+        },
+        {
+          "key": "g",
+          "text": "Send a blood sample for culture and sensitivity"
+        },
+        {
+          "key": "h",
+          "text": "Start an intravenous line and administer broad-spectrum antibiotics"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_230",
+      "num": "Q36",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 59,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-year-old girl is brought to the physician because of a rash. Two days prior, she had the onset of a sore throat and fever. Yesterday, she broke out in a red rash that started in the groin area and has now spread to her abdomen, arms, and legs. On examination, her throat is erythematous with enlarged exudative tonsils. There are mildly tender enlarged anterior cervical lymph nodes. She has a diffuse, erythematous finely papular rash that feels rough to the touch and involves her axilla, neck, trunk, and extremities. Additionally, there is circumoral pallor. Which of the following is the best description of the etiology of this disease?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Gram-positive bacteria that are lancet-shaped and usually grow in pairs, are encapsulated, and exhibit alpha-hemolysis on blood agar medium"
+        },
+        {
+          "key": "b",
+          "text": "Gram-positive, catalase-negative facultative anaerobes in pairs or short chains that exhibit no hemolysis (gamma) on blood agar, identified by carbohydrate fermentation"
+        },
+        {
+          "key": "c",
+          "text": "Gram-positive cocci in pairs or chains that are facultative anaerobes, contain a capsular polysaccharide, exhibit beta-hemolysis, and are resistant to a bacitracin disc"
+        },
+        {
+          "key": "d",
+          "text": "Gram-positive cocci that cannot be Lancefield-classified, exhibit alpha-hemolysis, and are part of the normal flora of the throat, nose, skin, and genitourinary tract"
+        },
+        {
+          "key": "e",
+          "text": "Gram-positive cocci that produce complete hemolysis (beta) on blood agar and exist in chains whose growth is inhibited by a bacitracin disc and are infected by a bacteriophage"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q37_2fb224bc",
+      "num": "Q37",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "An 11-year-old boy is brought to the physician by his father because of a fever and sore throat for the past 3 days. His temperature is 37.7°C (100.0°F). Physical examination shows mild anterior cervical lymphadenopathy, posterior oropharyngeal exudates, enlarged erythematous tonsils, and palatal petechiae. In the past, he has had difficulty completing a full course of medications and he is leaving for summer camp in 2 days. He has a history of eczema and asthma but has no allergies to medications. After confirming the diagnosis, which of the following is the best treatment for this patient?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A single dose of benzathine penicillin G intramuscularly"
+        },
+        {
+          "key": "b",
+          "text": "A single dose of ceftriaxone intramuscularly"
+        },
+        {
+          "key": "c",
+          "text": "A single dose of procaine penicillin G intramuscularly"
+        },
+        {
+          "key": "d",
+          "text": "Erythromycin orally for 5 days"
+        },
+        {
+          "key": "e",
+          "text": "Penicillin V orally for 5 days"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_233",
+      "num": "Q38",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 60,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A mother brings her 18-month-old daughter to the emergency department 20 minutes after the child had an episode of choking and gasping while eating potato chips. On examination, the child has an intermittent cough but is otherwise playful and in no apparent acute distress. Physical examination is normal, except for an expiratory wheeze noted in the right lung fields. Blood pressure is 95/58 mm Hg, respirations are 27/min, pulse is 107/min, and O2 saturation is 97% on room air. Chest radiograph appears normal, but expiratory films are unable to be performed due to her age. Which of the following is the most appropriate next step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Blind finger sweeps"
+        },
+        {
+          "key": "b",
+          "text": "Bronchodilator administration"
+        },
+        {
+          "key": "c",
+          "text": "Endotracheal intubation"
+        },
+        {
+          "key": "d",
+          "text": "Expectant management"
+        },
+        {
+          "key": "e",
+          "text": "Flexible bronchoscopy"
+        },
+        {
+          "key": "f",
+          "text": "Rigid bronchoscopy"
+        }
+      ],
+      "answerKey": "f",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_234",
+      "num": "Q39",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 60,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 2-day-old newborn girl, born at 38 weeks' gestation, is brought to the emergency department because of progressively worsening lethargy and poor feeding. In the emergency department, she is in severe respiratory distress and appears cyanotic. Physical examination shows grunting with nasal flaring and tachypnea. Auscultation of the chest shows a normal S1 and S2 with a regular rate and rhythm. Lung sounds are also normal. The newborn's breathing and color improve when she cries but deep inspirations are ineffective. Direct laryngoscopy is performed and shows no abnormalities. Which of the following will most likely confirm the diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "CT scan of the head with contrast"
+        },
+        {
+          "key": "b",
+          "text": "Insert a catheter through the nose"
+        },
+        {
+          "key": "c",
+          "text": "Obtain an arterial blood gas"
+        },
+        {
+          "key": "d",
+          "text": "Obtain an echocardiogram"
+        },
+        {
+          "key": "e",
+          "text": "Rhinography"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_235",
+      "num": "Q40",
+      "lectureId": "peds_lec_6",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 60,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 5-year-old boy suddenly begins coughing while eating peanuts at home. When he is brought to the emergency department, his parents state that he has been choking and gagging for the past 15 minutes. He is awake and can give his name, but he continues to cough. On physical examination, he is afebrile, respirations are 30/min, pulse is 100/min, and blood pressure is 100/68 mm Hg in his right arm while seated. He is pink and well-perfused and has no stridor, wheezing, retractions, or accessory muscle use. Which of the following is the most appropriate initial step in management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Allow the patient to clear the foreign object by spontaneous coughing"
+        },
+        {
+          "key": "b",
+          "text": "Clear the oropharynx with multiple blind sweeps with a finger"
+        },
+        {
+          "key": "c",
+          "text": "Intubate the patient"
+        },
+        {
+          "key": "d",
+          "text": "Perform emergency tracheostomy and take the patient to surgery"
+        },
+        {
+          "key": "e",
+          "text": "Position the patient and perform back blows"
+        },
+        {
+          "key": "f",
+          "text": "Stand behind the patient and perform abdominal thrusts"
+        }
+      ],
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -16090,7 +15606,7 @@
     },
     {
       "id": "peds_q_213",
-      "num": 1,
+      "num": "Q41",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
@@ -16098,7 +15614,7 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
       "stem": "Mention the most probable diagnosis of a neonate who presented with stridor since birth that increases in supine and improves in the prone position.",
@@ -16111,7 +15627,7 @@
     },
     {
       "id": "peds_q_214",
-      "num": 2,
+      "num": "Q42",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
@@ -16119,7 +15635,7 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
       "stem": "A 5-year-old child presented with fever, irritability, decreased oral intake, torticollis, refusal to move the neck, and a muffled voice. Examination showed bulging of the posterior pharyngeal wall. What is the most probable diagnosis?",
@@ -16131,40 +15647,19 @@
       "table": null
     },
     {
-      "id": "peds_q_215",
-      "num": 11,
-      "lectureId": "peds_lec_6",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 54,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-year-old child has an upper respiratory infection for 2 days then he developed barking cough, hoarseness and inspiratory stridor. Drooling, dysphagia and high-grade fever are absent. You request a plain radiograph (X-ray) of the neck. What is the radiological sign you expect to find in this child?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Steeple sign",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
       "id": "peds_q_216",
-      "num": 3,
+      "num": "Q43",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
       "page": 55,
       "type": "written",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
-      "stem": "A 3-day-old newborn presented with cyanosis. His mother stated that the cyanosis improved and the baby turned pink with crying. What is the most likely diagnosis?",
+      "stem": "A 3-day-newborn presented with cyanosis. His mother stated that cyanosis is improved, and his baby turned pink with crying. What is the most likely diagnosis?",
       "options": [],
       "answerKey": null,
       "modelAnswer": "Choanal atresia",
@@ -16173,50 +15668,29 @@
       "table": null
     },
     {
-      "id": "peds_q_217",
-      "num": 4,
+      "id": "peds_peds_lec_6_q44_07c35945",
+      "num": "Q44",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
-      "page": 55,
+      "page": 0,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
-      "stem": "A 4-year-old child is seen in the outpatient clinic with a 3-day history of fever and cold symptoms. Today he complains of right ear pain. Physical examination is remarkable for a bulging tympanic membrane with loss of light reflex and landmarks.\nA. What is the most probable diagnosis?\nB. Two days later, you see him because of persistence of ear pain, high fever, and a painful swelling behind the same ear. On examination, there is displacement of the pinna inferiorly and anteriorly and inflammation of the posterior auricular area with pain on percussion of the mastoid process. What is the most probable diagnosis?",
+      "stem": "Following your request for a plain radiograph of the neck of a 2-year-old child who presented with barking cough, the radiologist calls you to report finding of a steeple sign. The most probable diagnosis of this child is:",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. Acute otitis media\nB. Acute mastoiditis",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_218",
-      "num": 5,
-      "lectureId": "peds_lec_6",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 55,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 6-year-old girl presented with fever, sore throat, and dysphagia. Physical examination revealed tonsillar erythema and exudates with an asymmetric tonsillar bulge. She has a history of recurrent acute pharyngotonsillitis. What are the diagnostic signs for the most likely diagnosis?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Peritonsillar abscess (Diagnostic signs: asymmetric tonsillar bulge with displacement of the uvula away from the affected side, trismus, muffled 'hot potato' voice).",
+      "modelAnswer": "Croup",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "peds_q_219",
-      "num": 6,
+      "num": "Q45",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
@@ -16224,7 +15698,7 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
       "stem": "A 12-month-old infant was brought to the emergency department because of a barky cough. The mother states that over the past 3 days the child has developed a runny nose, fever, and cough. The symptoms are getting worse, and the child seems to have difficulty breathing. The cough sounds like the sound of a seal barking. What is the severe form of the most likely diagnosis characterized by?",
@@ -16236,8 +15710,50 @@
       "table": null
     },
     {
-      "id": "peds_q_220",
-      "num": 7,
+      "id": "peds_peds_lec_6_q46_2c885090",
+      "num": "Q46",
+      "lectureId": "peds_lec_6",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 16-year-old girl presented with fever, sore throat and dysphagia. Physical examination revealed tonsillar erythema and exudates with asymmetric tonsillar bulge. She has a history of recurrent acute pharyngotonsillitis. What is the diagnostic sign for the most likely diagnosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Displacement of uvula away from the affected side (peritonsillar abscess).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_6_q47_d2d366a9",
+      "num": "Q47",
+      "lectureId": "peds_lec_6",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 4-year-old previously healthy child presents to the emergency department with sudden onset of high fever, severe sore throat, difficulty swallowing, and drooling. On examination, the child is sitting in a tripod position, appears anxious, and has muffled speech. Inspiratory stridor is noted. What precautions should be taken during the examination of this patient?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Do not examine the throat unless an anesthesiologist or otolaryngologist is present (suspected epiglottitis).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_218",
+      "num": "Q48",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
@@ -16245,20 +15761,20 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
-      "stem": "A 2-day-old newborn was noticed to have chest retraction and cyanosis during feeding, soon after birth. On examination, you notice that cyanosis improves and he turns pink with crying. What is the most probable diagnosis?",
+      "stem": "A 6-year-old girl presented with fever, sore throat, and dysphagia. Physical examination revealed tonsillar erythema and exudates with an asymmetric tonsillar bulge. She has a history of recurrent acute pharyngotonsillitis. What are the diagnostic signs for the most likely diagnosis?",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Choanal atresia",
+      "modelAnswer": "Asymmetric tonsillar bulge with displacement of the uvula away from the affected side (peritonsillar abscess).",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "peds_q_221",
-      "num": 8,
+      "num": "Q49",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
@@ -16266,20 +15782,20 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
       "stem": "A 5-year-old child presented with fever, irritability, decreased oral intake, and torticollis. He was diagnosed as a case of tonsillopharyngitis one week ago. His mother reported that he refused to take his medications. You suspect a diagnosis of retropharyngeal abscess. On pharyngeal examination, what is the finding that favors your diagnosis?",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Bulging of posterior pharyngeal wall",
+      "modelAnswer": "Bulging of the posterior pharyngeal wall.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
       "id": "peds_q_222",
-      "num": 9,
+      "num": "Q50",
       "lectureId": "peds_lec_6",
       "section": "Written Questions",
       "subsection": null,
@@ -16287,579 +15803,76 @@
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
       "stem": "A 3-year-old child presented with an inflamed oropharynx with scattered vesicles on the tongue, buccal mucosa, and posterior pharynx. There are also some vesicles on the hands, feet, and buttocks which tend to be painful. What is the most likely diagnosis?",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Hand-foot-mouth Disease",
+      "modelAnswer": "Hand-foot-mouth disease.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_223",
-      "num": 9,
+      "id": "peds_peds_lec_6_q51_d815c96c",
+      "num": "Q51",
       "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 9",
-      "page": 56,
-      "type": "mcq",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
-      "stem": "A 5-year-old boy is brought to the physician because of a 1-week history of sore throat, cough, nasal congestion, runny nose, and sneezing. He has had difficulty sleeping at night, decreased oral intake, and one episode of non-bloody diarrhea. He began kindergarten 2 weeks ago. His temperature is 37.5°C (99.5°F). Examination shows mild erythema and swelling of the nasal mucosa, a mildly erythematous pharynx without exudates, as well as mild, non-tender anterior cervical lymphadenopathy. The remainder of his examination shows no abnormalities. Which of the following is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cidofovir"
-        },
-        {
-          "key": "B",
-          "text": "Oseltamivir"
-        },
-        {
-          "key": "C",
-          "text": "Palivizumab"
-        },
-        {
-          "key": "D",
-          "text": "Penicillin"
-        },
-        {
-          "key": "E",
-          "text": "Supportive therapy"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
+      "stem": "A 16-year-old student presents to the clinic complaining of fever, fatigue, headache, myalgia and abdominal pain. She complains also from sore throat that has not improved for the last 2 weeks. Physical examination reveals generalized adenopathy most prominent in the anterior and posterior cervical nodes. Throat examination reveals severe pharyngitis with tonsillar enlargement with exudate in crypt. Her temperature is 39°C. She states that she developed skin rash after 2 days of being treated with amoxicillin. A. What is the most likely diagnosis? B. Mention one laboratory investigation for diagnosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Infectious mononucleosis. B. Atypical lymphocytosis, monospot test or IgM.",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_224",
-      "num": 14,
+      "id": "peds_peds_lec_6_q52_22c15386",
+      "num": "Q52",
       "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 14",
-      "page": 56,
-      "type": "mcq",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
-      "stem": "A 5-year-old boy is brought to the physician during springtime because of a malodorous discharge coming from his right nostril. The patient has had no prior history of nasal allergies, adenotonsillitis, or upper airway obstructive symptoms, but he did have an isolated episode of a nosebleed about 2 weeks ago. His parents report that the child developed frequent sneezing and mucus discharge mixed with blood on occasions for the last 2 weeks. They thought it was a common cold. He has had no fevers. Physical examination shows decreased air entry through the right nostril with associated unilateral purulent discharge. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Allergic rhinitis"
-        },
-        {
-          "key": "B",
-          "text": "Juvenile angiofibroma"
-        },
-        {
-          "key": "C",
-          "text": "Nasal foreign body"
-        },
-        {
-          "key": "D",
-          "text": "Nasal polyp"
-        },
-        {
-          "key": "E",
-          "text": "Vasomotor rhinitis"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
+      "stem": "A 16-year-old student presents to the clinic complaining of fever, sore throat, fatigue, headache, myalgia and abdominal pain for the last 2 weeks. Physical examination reveals generalized lymphadenopathy most prominent in the anterior and posterior cervical nodes. Throat examination reveals severe tonsillar exudative enlargement. Her temperature is 39°C. She states that she developed skin rash after 2 days of being treated with amoxicillin. What is the most valuable and specific laboratory test?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "IgM to viral capsid antigen (IgM-VCA-EBV).",
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_225",
-      "num": 27,
+      "id": "peds_peds_lec_6_q53_e3aad319",
+      "num": "Q53",
       "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 27",
-      "page": 57,
-      "type": "mcq",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "A previously healthy 4-year-old girl is brought to the physician by her parents because of a 2-week history of non-productive cough, rhinorrhea, and generalized malaise. Her mother explains that the child now experiences several severe minute-long coughing spells that are followed by a harsh-sounding breath and vomiting. The girl's mother admits to smoking in the house. The patient has no history of any chronic medical conditions. She has received a few immunizations, but her mother is unsure of which ones. Her temperature is 38.2ºC (100ºF), pulse is 130/min, respirations are 32/min, and blood pressure is 90/58 mm Hg. Physical examination shows petechiae on her upper chest, neck, and face, a normal oropharynx without exudate or erythema, and no cervical lymphadenopathy. Equal bronchial breath sounds are heard bilaterally upon auscultation of the chest with normal work of breathing. Which of the following would most likely have prevented this condition?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Antiviral drugs"
-        },
-        {
-          "key": "B",
-          "text": "Immunization"
-        },
-        {
-          "key": "C",
-          "text": "Reduction of smoking in the home"
-        },
-        {
-          "key": "D",
-          "text": "Regular use of bronchodilators"
-        },
-        {
-          "key": "E",
-          "text": "Vitamin supplementation"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_226",
-      "num": 35,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 35",
-      "page": 57,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 20-month-old boy is brought to the physician by his mother because of a 2-day history of non-productive cough and other cold symptoms. He has also been hoarse. The mother states that he \"sounds like a seal.\" His temperature is 38.1ºC (100.6ºF), pulse is 90/min, and respirations are 36/min. Inspiratory stridor is heard on auscultation of the chest, and there are no retractions or accessory muscle use. A chest X-ray is shown. Which of the following is the most likely causal organism to account for these findings?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Adenoviridae"
-        },
-        {
-          "key": "B",
-          "text": "Corynebacterium diphtheriae"
-        },
-        {
-          "key": "C",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "D",
-          "text": "Mycoplasma pneumoniae"
-        },
-        {
-          "key": "E",
-          "text": "Streptococcus pyogenes"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_227",
-      "num": 102,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 102",
-      "page": 57,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 4-year-old boy is brought to the physician by his mother because the child has been ignoring her for 3 months. The boy pays no attention when she asks him a question, especially when she stands on his left side. He has had 4 ear infections during the past year. His last ear infection was 4 months ago. He plays well with other children and speaks in full sentences. His temperature is 37.1°C (98.8°F). The patient appears comfortable at rest. When the physician asks the boy to bring a toy to her, he immediately complies. Pneumatic otoscopy examination shows bilaterally dull and retracted tympanic membranes with decreased tympanic membrane movement, greater on the left. Which of the following is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Adenoidectomy"
-        },
-        {
-          "key": "B",
-          "text": "Antihistamines or decongestants"
-        },
-        {
-          "key": "C",
-          "text": "Audiogram and tympanometry"
-        },
-        {
-          "key": "D",
-          "text": "Prophylactic antibiotics"
-        },
-        {
-          "key": "E",
-          "text": "Tonsillectomy"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_228",
-      "num": 110,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 110",
-      "page": 58,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-week-old infant is brought to the physician by her parents because of a 4-week history of noisy breathing. The parents report that the noisy breathing increases when the child is asleep and when she cries. They also sometimes notice it with feeding, but she has been gaining weight appropriately. In addition, she has had a low-grade fever and rhinorrhea for the past 4 days, and the noisy breathing has subsequently worsened. Physical examination shows an infant in mild distress with moderate inspiratory stridor. It is loudest in the supine position and lessens when prone. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Bilateral choanal atresia"
-        },
-        {
-          "key": "B",
-          "text": "Croup"
-        },
-        {
-          "key": "C",
-          "text": "Foreign body obstruction"
-        },
-        {
-          "key": "D",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "E",
-          "text": "Tuberculosis"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_229",
-      "num": 126,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 126",
-      "page": 58,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-year-old boy who has recently emigrated from Mexico with his family is brought to the emergency department because of a high-grade temperature, difficulty breathing, difficulty speaking, and irritability that began overnight. He has no history of chronic medical conditions and takes no medication. He received some vaccinations in Mexico, but his mother is unsure which ones. His temperature is 39.5ºC (103.1ºF), pulse is 165/min, respirations are 44/min, and blood pressure is 102/62 mm Hg. On physical examination, the patient is noted to be sitting forward on the exam table with his neck extended, mouth open, and is drooling. He has nasal flaring and uses accessory muscles when breathing. Which of the following is the most appropriate initial step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Administer intramuscular dexamethasone"
-        },
-        {
-          "key": "B",
-          "text": "Endotracheal intubation and ventilation"
-        },
-        {
-          "key": "C",
-          "text": "Examine the oropharynx with a tongue depresser"
-        },
-        {
-          "key": "D",
-          "text": "Obtain an anterior and lateral neck radiograph"
-        },
-        {
-          "key": "E",
-          "text": "Perform a throat culture"
-        },
-        {
-          "key": "F",
-          "text": "Reassure the mother that this is a fleeting viral illness"
-        },
-        {
-          "key": "G",
-          "text": "Send a blood sample for culture and sensitivity"
-        },
-        {
-          "key": "H",
-          "text": "Start an intravenous line and administer broad-spectrum antibiotics"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_230",
-      "num": 152,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 152",
-      "page": 59,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-year-old girl is brought to the physician because of a rash. Two days prior, she had the onset of a sore throat and fever. Yesterday, she broke out in a red rash that started in the groin area and has now spread to her abdomen, arms, and legs. On examination, her throat is erythematous with enlarged exudative tonsils. There are mildly tender enlarged anterior cervical lymph nodes. She has a diffuse, erythematous finely papular rash that feels rough to the touch and involves her axilla, neck, trunk, and extremities. Additionally, there is circumoral pallor. Which of the following is the best description of the etiology of this disease?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Gram-positive bacteria that are lancet-shaped and usually grow in pairs, are encapsulated, and exhibit alpha-hemolysis on blood agar medium"
-        },
-        {
-          "key": "B",
-          "text": "Gram-positive, catalase-negative facultative anaerobes in pairs or short chains that exhibit no hemolysis (gamma) on blood agar, identified by carbohydrate fermentation"
-        },
-        {
-          "key": "C",
-          "text": "Gram-positive cocci in pairs or chains that are facultative anaerobes, contain a capsular polysaccharide, exhibit beta-hemolysis, and are resistant to a bacitracin disc"
-        },
-        {
-          "key": "D",
-          "text": "Gram-positive cocci that cannot be Lancefield-classified, exhibit alpha-hemolysis, and are part of the normal flora of the throat, nose, skin, and genitourinary tract"
-        },
-        {
-          "key": "E",
-          "text": "Gram-positive cocci that produce complete hemolysis (beta) on blood agar and exist in chains whose growth is inhibited by a bacitracin disc and are infected by a bacteriophage"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_231",
-      "num": 176,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 176",
-      "page": 59,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 20-month-old girl is brought to the physician because of a 2-day history of fever and pulling at her ear. The patient had an episode of acute otitis media 2 months ago and another one 5 months ago, both of which were adequately treated. She has no allergies to medications. Her temperature is 38.9°C (102°F). She is coughing and there is some upper airway congestion. The lungs are clear to auscultation. Otoscopy shows erythema of the right tympanic membrane with no mobility on pneumatic otoscopy. The left tympanic membrane is normal-appearing. Which of the following is the most appropriate course of pharmacotherapy?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A 5-day course of oral azithromycin"
-        },
-        {
-          "key": "B",
-          "text": "A 5- to 7-day course of oral amoxicillin"
-        },
-        {
-          "key": "C",
-          "text": "A 10-day course of high-dose oral amoxicillin."
-        },
-        {
-          "key": "D",
-          "text": "A 10-day course of oral cefuroxime axetil"
-        },
-        {
-          "key": "E",
-          "text": "An intramuscular injection of ceftriaxone"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_232",
-      "num": 219,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 219",
-      "page": 59,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "An 11-year-old boy is brought to the physician by his father because of a fever and sore throat for the past 3 days. His temperature is 37.7°C (100.0°F), blood pressure is 92/58 mm Hg, pulse is 84/min, and respirations are 16/min. Physical examination shows mild anterior cervical lymphadenopathy, posterior oropharyngeal exudates, enlarged erythematous tonsils, and palatal petechiae. In the past, he has had difficulty completing a full course of medications and he is leaving for summer camp in 2 days. He has a history of eczema and asthma but has no allergies to medications. After confirming the diagnosis, which of the following is the best treatment for this patient?",
-      "options": [
-        {
-          "key": "A",
-          "text": "A single dose of benzathine penicillin G intramuscularly"
-        },
-        {
-          "key": "B",
-          "text": "A single dose of ceftriaxone intramuscularly"
-        },
-        {
-          "key": "C",
-          "text": "A single dose of procaine penicillin G intramuscularly"
-        },
-        {
-          "key": "D",
-          "text": "Erythromycin orally for 5 days"
-        },
-        {
-          "key": "E",
-          "text": "Penicillin V orally for 5 days"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_233",
-      "num": 260,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 260",
-      "page": 60,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A mother brings her 18-month-old daughter to the emergency department 20 minutes after the child had an episode of choking and gasping while eating potato chips. On examination, the child has an intermittent cough but is otherwise playful and in no apparent acute distress. Physical examination is normal, except for an expiratory wheeze noted in the right lung fields. Blood pressure is 95/58 mm Hg, respirations are 27/min, pulse is 107/min, and O2 saturation is 97% on room air. Chest radiograph appears normal, but expiratory films are unable to be performed due to her age. Which of the following is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Blind finger sweeps"
-        },
-        {
-          "key": "B",
-          "text": "Bronchodilator administration"
-        },
-        {
-          "key": "C",
-          "text": "Endotracheal intubation"
-        },
-        {
-          "key": "D",
-          "text": "Expectant management"
-        },
-        {
-          "key": "E",
-          "text": "Flexible bronchoscopy"
-        },
-        {
-          "key": "F",
-          "text": "Rigid bronchoscopy"
-        }
-      ],
-      "answerKey": "F",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_234",
-      "num": 279,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 279",
-      "page": 60,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-day-old newborn girl, born at 38 weeks' gestation, is brought to the emergency department because of progressively worsening lethargy and poor feeding. In the emergency department, she is in severe respiratory distress and appears cyanotic. Physical examination shows grunting with nasal flaring and tachypnea. Auscultation of the chest shows a normal S1 and S2 with a regular rate and rhythm. Lung sounds are also normal. The newborn's breathing and color improve when she cries but deep inspirations are ineffective. Direct laryngoscopy is performed and shows no abnormalities. Which of the following will most likely confirm the diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CT scan of the head with contrast"
-        },
-        {
-          "key": "B",
-          "text": "Insert a catheter through the nose"
-        },
-        {
-          "key": "C",
-          "text": "Obtain an arterial blood gas"
-        },
-        {
-          "key": "D",
-          "text": "Obtain an echocardiogram"
-        },
-        {
-          "key": "E",
-          "text": "Rhinography"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_235",
-      "num": 281,
-      "lectureId": "peds_lec_6",
-      "section": "Question banks",
-      "subsection": "Question 281",
-      "page": 60,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-year-old boy suddenly begins coughing while eating peanuts at home. When he is brought to the emergency department, his parents state that he has been choking and gagging for the past 15 minutes. He is awake and can give his name, but he continues to cough. On physical examination, he is afebrile, respirations are 30/min, pulse is 100/min, and blood pressure is 100/68 mm Hg in his right arm while seated. He is pink and well-perfused and has no stridor, wheezing, retractions, or accessory muscle use. Which of the following is the most appropriate initial step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Allow the patient to clear the foreign object by spontaneous coughing"
-        },
-        {
-          "key": "B",
-          "text": "Clear the oropharynx with multiple blind sweeps with a finger"
-        },
-        {
-          "key": "C",
-          "text": "Intubate the patient"
-        },
-        {
-          "key": "D",
-          "text": "Perform emergency tracheostomy and take the patient to surgery"
-        },
-        {
-          "key": "E",
-          "text": "Position the patient and perform back blows"
-        },
-        {
-          "key": "F",
-          "text": "Stand behind the patient and perform abdominal thrusts"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
+      "stem": "A previously healthy 3-year-old boy presents to the emergency department with fever, stridor, and hoarseness. His mother reports that he has had a runny nose and mild cough for the past week. Overnight, she noted his cough had worsened and sounded \"barking.\" On examination, he has a temperature of 38.2°C, heart rate of 95/min, respiratory rate of 30/min, and pulse oximetry of 97% on room air. Pulmonary exam is significant for tachypnea and inspiratory stridor; mild retractions and nasal flaring are noted. Cardiac exam is unremarkable.\n\nA. What is the most likely diagnosis?\nB. What is the differential diagnosis for stridor?\nC. What are the common pathogens associated with this condition?\nD. What is the most appropriate treatment for this condition?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Laryngotracheobronchitis (croup).\nB. Epiglottitis, bacterial tracheitis, laryngomalacia, vocal cord paralysis, foreign body.\nC. Parainfluenza virus types 1, 2 and 3 (most common); also influenza, RSV and adenovirus.\nD. Supportive care with corticosteroid; nebulized epinephrine if moderate/severe (stridor and retractions at rest), with observation and admission if it worsens.",
       "explanation": null,
       "image": null,
       "table": null
