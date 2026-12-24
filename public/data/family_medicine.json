@@ -5,9 +5,9 @@
     "name": "Family Medicine",
     "subtitle": "FM Collective QBank",
     "totalLectures": 16,
-    "totalQuestions": 349,
-    "mcqCount": 301,
-    "writtenCount": 48
+    "totalQuestions": 351,
+    "mcqCount": 306,
+    "writtenCount": 45
   },
   "lectures": [
     {
@@ -1455,534 +1455,19 @@
       "table": null
     },
     {
-      "id": "fm_q_30",
-      "num": "Q1",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The Pale, pink vascular macules; found in nuchal area, glabella, eyelids is called:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Erythema toxicum, neonatorum"
-        },
-        {
-          "key": "b",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "c",
-          "text": "Hemangioma"
-        },
-        {
-          "key": "d",
-          "text": "Salmon patch (nevus simplex)"
-        },
-        {
-          "key": "e",
-          "text": "Mongolian spots"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_31",
-      "num": "Q2",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The diffuse edematous swelling of soft tissues of scalp; crosses suture lines is called:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Caput succedaneum"
-        },
-        {
-          "key": "b",
-          "text": "Cephalohematoma"
-        },
-        {
-          "key": "c",
-          "text": "Hemangioma"
-        },
-        {
-          "key": "d",
-          "text": "Nevus simplex"
-        },
-        {
-          "key": "e",
-          "text": "Mongolian spots"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_32",
-      "num": "Q3",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "………. is the most common cause of ambiguous genitalia:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Genitourinary anomalies"
-        },
-        {
-          "key": "b",
-          "text": "Wilms tumor"
-        },
-        {
-          "key": "c",
-          "text": "Congenital adrenal hyperplasia"
-        },
-        {
-          "key": "d",
-          "text": "Wilms tumor"
-        },
-        {
-          "key": "e",
-          "text": "Hearing loss"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_33",
-      "num": "Q4",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "To prevent Hemorrhagic disease of the newborn we must give …….",
-      "options": [
-        {
-          "key": "a",
-          "text": "Vitamin B12"
-        },
-        {
-          "key": "b",
-          "text": "Vitamin C"
-        },
-        {
-          "key": "c",
-          "text": "Vitamin A"
-        },
-        {
-          "key": "d",
-          "text": "Vitamin D"
-        },
-        {
-          "key": "e",
-          "text": "Vitamin K"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_34",
-      "num": "Q5",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "When you examine an infant 1 day old you find Blue to slate-gray macules; seen on presacral, back, posterior thighs this is called:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Erythema toxicum, neonatorum"
-        },
-        {
-          "key": "b",
-          "text": "Mongolian spots"
-        },
-        {
-          "key": "c",
-          "text": "Salmon patch (nevus simplex)"
-        },
-        {
-          "key": "d",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "e",
-          "text": "Hemangioma"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_35",
-      "num": "Q6",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "In a newborn you found Preauricular tags/pits you should search for:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Skeletal abnormality"
-        },
-        {
-          "key": "b",
-          "text": "Heart abnormality"
-        },
-        {
-          "key": "c",
-          "text": "Lung abnormality"
-        },
-        {
-          "key": "d",
-          "text": "Genitourinary abnormality"
-        },
-        {
-          "key": "e",
-          "text": "Gastrointestinal abnormality"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_36",
-      "num": "Q7",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 7,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Aniridia (hypoplasia of iris) is usually associated with:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Genitourinary anomalies"
-        },
-        {
-          "key": "b",
-          "text": "Wilms tumor"
-        },
-        {
-          "key": "c",
-          "text": "Congenital adrenal hyperplasia"
-        },
-        {
-          "key": "d",
-          "text": "Heart defects"
-        },
-        {
-          "key": "e",
-          "text": "Hearing loss"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_37",
-      "num": "Q8",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The best treatment of hemangiomas is ……….",
-      "options": [
-        {
-          "key": "a",
-          "text": "antibiotics"
-        },
-        {
-          "key": "b",
-          "text": "beta blockers"
-        },
-        {
-          "key": "c",
-          "text": "antifungals"
-        },
-        {
-          "key": "d",
-          "text": "steroids"
-        },
-        {
-          "key": "e",
-          "text": "alpha blockers"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_38",
-      "num": "Q9",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Children born to mothers with HbsAg should receive hepatitis B immune globulin (HBIG) and HBV vaccine in:",
-      "options": [
-        {
-          "key": "a",
-          "text": "First week"
-        },
-        {
-          "key": "b",
-          "text": "12 hour"
-        },
-        {
-          "key": "c",
-          "text": "72 hour"
-        },
-        {
-          "key": "d",
-          "text": "First month"
-        },
-        {
-          "key": "e",
-          "text": "48 hour"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_39",
-      "num": "Q10",
-      "lectureId": "fm_lec_2",
-      "section": "Quizzes",
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "One of the following is not a component of immediate care of the newborn",
-      "options": [
-        {
-          "key": "a",
-          "text": "Suction of the nose"
-        },
-        {
-          "key": "b",
-          "text": "Warmth of the newborn"
-        },
-        {
-          "key": "c",
-          "text": "Skin to skin contact"
-        },
-        {
-          "key": "d",
-          "text": "Give oral glucose"
-        },
-        {
-          "key": "e",
-          "text": "Clamp cut of the umbilical cord"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_40",
-      "num": "Q1",
-      "lectureId": "fm_lec_2",
-      "section": "Formatives",
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The lacy, reticulated vascular pattern over most of body when the baby is cooled; improves over first month is called:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Mongolian spots"
-        },
-        {
-          "key": "b",
-          "text": "Salmon patch"
-        },
-        {
-          "key": "c",
-          "text": "Cutis marmorata"
-        },
-        {
-          "key": "d",
-          "text": "nevus simplex"
-        },
-        {
-          "key": "e",
-          "text": "Erythema toxicum neonatorum"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_41",
-      "num": "Q2",
-      "lectureId": "fm_lec_2",
-      "section": "Formatives",
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The swelling in the scalp which does not cross suture line and may have underlying linear fracture is called:",
-      "options": [
-        {
-          "key": "a",
-          "text": "nevus simplex"
-        },
-        {
-          "key": "b",
-          "text": "Mongolian spots"
-        },
-        {
-          "key": "c",
-          "text": "Cephalohematoma"
-        },
-        {
-          "key": "d",
-          "text": "Hemangioma"
-        },
-        {
-          "key": "e",
-          "text": "Caput succedaneum"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_42",
-      "num": "Q3",
-      "lectureId": "fm_lec_2",
-      "section": "Formatives",
-      "page": 8,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "To prevent Hemorrhagic disease of the newborn we must give----------",
-      "options": [
-        {
-          "key": "a",
-          "text": "Vitamin C"
-        },
-        {
-          "key": "b",
-          "text": "Vitamin B12"
-        },
-        {
-          "key": "c",
-          "text": "Vitamin D"
-        },
-        {
-          "key": "d",
-          "text": "Vitamin K"
-        },
-        {
-          "key": "e",
-          "text": "Vitamin A"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_43",
-      "num": "Q4",
-      "lectureId": "fm_lec_2",
-      "section": "Formatives",
-      "page": 8,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Respiratory rate of the newborn range between+--------",
-      "options": [
-        {
-          "key": "a",
-          "text": "80-100 breaths per minute"
-        },
-        {
-          "key": "b",
-          "text": "30-50 breaths per minute"
-        },
-        {
-          "key": "c",
-          "text": "100-110 breaths per minute"
-        },
-        {
-          "key": "d",
-          "text": "40-60 breaths per minute"
-        },
-        {
-          "key": "e",
-          "text": "50-80 breaths per minute"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
       "id": "fm_q_44",
       "num": "Q1",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 9,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
-      "stem": "On newborn examination, decrease movement and asymmetric Moro reflex may indicate:",
+      "stem": "On newborn examination, decreased movement and asymmetric Moro reflex may indicate:",
       "options": [
         {
           "key": "a",
@@ -2007,35 +1492,166 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_45",
+      "id": "fm_q_48",
       "num": "Q2",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 9,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": ".......... is not associated with phenylketonuria:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fair hair"
+        },
+        {
+          "key": "b",
+          "text": "Fair skin"
+        },
+        {
+          "key": "c",
+          "text": "Blue eyes"
+        },
+        {
+          "key": "d",
+          "text": "Tooth abnormalities"
+        },
+        {
+          "key": "e",
+          "text": "Macrocephaly"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_49",
+      "num": "Q3",
+      "lectureId": "fm_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "................... is not considered as one of the common presentations of classic galactosemia:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Direct jaundice"
+        },
+        {
+          "key": "b",
+          "text": "Hepatomegaly"
+        },
+        {
+          "key": "c",
+          "text": "Normal weight gain"
+        },
+        {
+          "key": "d",
+          "text": "Cataract"
+        },
+        {
+          "key": "e",
+          "text": "Seizures"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_45",
+      "num": "Q4",
+      "lectureId": "fm_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "FM Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "On neonate examination, you found a bright red, sharply demarcated hemangioma. Select the best method for treatment of this case.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Beta blockers"
+        },
+        {
+          "key": "b",
+          "text": "Embolization"
+        },
+        {
+          "key": "c",
+          "text": "Pulsed laser"
+        },
+        {
+          "key": "d",
+          "text": "Steroids"
+        },
+        {
+          "key": "e",
+          "text": "Surgical excision"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_2_q5_e4bdeb0e",
+      "num": "Q5",
+      "lectureId": "fm_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
       "stem": "On neonate examination, you found a bright red sharply demarcated hemangioma, select the best method for treatment of this case.",
       "options": [
         {
           "key": "a",
-          "text": "beta agonists"
+          "text": "Beta agonists"
         },
         {
           "key": "b",
-          "text": "embolization"
+          "text": "Embolization"
         },
         {
           "key": "c",
-          "text": "pulsed laser"
+          "text": "Pulsed laser"
         },
         {
           "key": "d",
-          "text": "steroid"
+          "text": "Steroid"
         },
         {
           "key": "e",
@@ -2044,19 +1660,24 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_46",
-      "num": "Q3",
+      "num": "Q6",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 9,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "The characteristic finding of caput succedaneum on examination is",
+      "stem": "The characteristic finding of caput succedaneum on examination is:",
       "options": [
         {
           "key": "a",
@@ -2081,128 +1702,64 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_47",
-      "num": "Q4",
-      "lectureId": "fm_lec_2",
-      "section": "Previous Exams",
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "On hearing loss screening of the newborn, identify the correct statement.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Complete hearing test should be done after 3 months of age if didn't pass screening"
-        },
-        {
-          "key": "b",
-          "text": "Craniofacial anomalies may predispose permanent hearing loss"
-        },
-        {
-          "key": "c",
-          "text": "Early detection and intervention doesn't improve speech and language"
-        },
-        {
-          "key": "d",
-          "text": "it should be done for high risk baby only"
-        },
-        {
-          "key": "e",
-          "text": "Should be done before 3 months' old"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_48",
-      "num": "Q5",
-      "lectureId": "fm_lec_2",
-      "section": "Previous Exams",
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "…………………….. is not associated with phenylketonuria:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fair hair"
-        },
-        {
-          "key": "b",
-          "text": "fair skin"
-        },
-        {
-          "key": "c",
-          "text": "blue eyes"
-        },
-        {
-          "key": "d",
-          "text": "tooth abnormalities"
-        },
-        {
-          "key": "e",
-          "text": "macrocephaly"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_49",
-      "num": "Q6",
-      "lectureId": "fm_lec_2",
-      "section": "Previous Exams",
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "……………….is not considered as one of the common presentations of classic galactosemia:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Direct Jaundice"
-        },
-        {
-          "key": "b",
-          "text": "Hepatomegaly"
-        },
-        {
-          "key": "c",
-          "text": "Normal weight gain"
-        },
-        {
-          "key": "d",
-          "text": "Cataract"
-        },
-        {
-          "key": "e",
-          "text": "Seizures"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_50",
       "num": "Q7",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 9,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "FM Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Regarding a baby diagnosed with classic galactosemia, select the most accurate answer.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Galactose-1-phosphate uridyltransferase deficiency"
+        },
+        {
+          "key": "b",
+          "text": "Good weight gain"
+        },
+        {
+          "key": "c",
+          "text": "Never begins prenatally"
+        },
+        {
+          "key": "d",
+          "text": "No lactose reverses neurodevelopmental problems"
+        },
+        {
+          "key": "e",
+          "text": "Predisposition to E. coli sepsis"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_2_q8_7f953c4d",
+      "num": "Q8",
+      "lectureId": "fm_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
       "stem": "Regarding a baby diagnosed with classic galactosemia, select most accurate answer.",
       "options": [
@@ -2229,71 +1786,786 @@
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_51",
-      "num": "Q8",
-      "lectureId": "fm_lec_2",
-      "section": "Previous Exams",
-      "page": 10,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Regarding APGAR score, choose the best applicable from the following.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "An infant with a score of 0–3 requires immediate resuscitation.",
-      "explanation": null
-    },
-    {
-      "id": "fm_q_52",
+      "id": "fm_q_47",
       "num": "Q9",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
-      "page": 10,
-      "type": "written",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "Select the range of the normal respiratory rate of the newborn.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "40–60 breaths per minute",
-      "explanation": null
+      "stem": "On hearing loss screening of the newborn, identify the correct statement.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Complete hearing test should be done after 3 months of age if the baby didn't pass screening"
+        },
+        {
+          "key": "b",
+          "text": "Craniofacial anomalies may predispose to permanent hearing loss"
+        },
+        {
+          "key": "c",
+          "text": "Early detection and intervention doesn't improve speech and language"
+        },
+        {
+          "key": "d",
+          "text": "It should be done for high-risk babies only"
+        },
+        {
+          "key": "e",
+          "text": "Should be done before 3 months old"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_53",
+      "id": "fm_q_51",
       "num": "Q10",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 10,
-      "type": "written",
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
       "context": null,
-      "stem": "In a neonate case with firm, yellow-white papules/pustules with erythematous base; peaks on second day of life. What do think this description is for?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Erythema toxicum neonatorum",
-      "explanation": null
+      "stem": "Regarding APGAR score, choose the best applicable sentence from the following:",
+      "options": [
+        {
+          "key": "a",
+          "text": "There are 10 signs to be evaluated"
+        },
+        {
+          "key": "b",
+          "text": "The Apgar score is a practical method of systematically assessing newborn infants one hour after birth"
+        },
+        {
+          "key": "c",
+          "text": "An infant with a score of 0-3 requires immediate resuscitation"
+        },
+        {
+          "key": "d",
+          "text": "The 1-minute score gives an idea of what was going on after resuscitation"
+        },
+        {
+          "key": "e",
+          "text": "Infants with score 5-7 at ≥5 minutes have worse neurologic outcome"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_54",
+      "id": "fm_q_52",
       "num": "Q11",
       "lectureId": "fm_lec_2",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "Select the range of the normal respiratory rate of the newborn:",
+      "options": [
+        {
+          "key": "a",
+          "text": "20-40 breaths per minute"
+        },
+        {
+          "key": "b",
+          "text": "30-50 breaths per minute"
+        },
+        {
+          "key": "c",
+          "text": "40-60 breaths per minute"
+        },
+        {
+          "key": "d",
+          "text": "50-70 breaths per minute"
+        },
+        {
+          "key": "e",
+          "text": "60-80 breaths per minute"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_53",
+      "num": "Q12",
+      "lectureId": "fm_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a neonate case with firm, yellow-white papules/pustules with an erythematous base that peaks on the second day of life, what do you think this description is for?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "b",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "c",
+          "text": "Salmon patch (nevus simplex)"
+        },
+        {
+          "key": "d",
+          "text": "Erythema toxicum neonatorum"
+        },
+        {
+          "key": "e",
+          "text": "Hemangioma"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_54",
+      "num": "Q13",
+      "lectureId": "fm_lec_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "On examination of a newborn who came with his mother to the primary health care, you found diffuse edematous swelling of the soft tissues of the scalp that crosses suture lines. What is your diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cephalohematoma"
+        },
+        {
+          "key": "b",
+          "text": "Caput succedaneum"
+        },
+        {
+          "key": "c",
+          "text": "Skull fracture"
+        },
+        {
+          "key": "d",
+          "text": "Subperiosteal hemorrhage"
+        },
+        {
+          "key": "e",
+          "text": "Cutis marmorata"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_30",
+      "num": "Q14",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The pale, pink vascular macules found in the nuchal area, glabella, and eyelids are called:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Erythema toxicum neonatorum"
+        },
+        {
+          "key": "b",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "c",
+          "text": "Hemangioma"
+        },
+        {
+          "key": "d",
+          "text": "Salmon patch (nevus simplex)"
+        },
+        {
+          "key": "e",
+          "text": "Mongolian spots"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_31",
+      "num": "Q15",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The diffuse edematous swelling of the soft tissues of the scalp that crosses suture lines is called:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Caput succedaneum"
+        },
+        {
+          "key": "b",
+          "text": "Cephalohematoma"
+        },
+        {
+          "key": "c",
+          "text": "Hemangioma"
+        },
+        {
+          "key": "d",
+          "text": "Nevus simplex"
+        },
+        {
+          "key": "e",
+          "text": "Mongolian spots"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_32",
+      "num": "Q16",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "............. is the most common cause of ambiguous genitalia:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Genitourinary anomalies"
+        },
+        {
+          "key": "b",
+          "text": "Wilms tumor"
+        },
+        {
+          "key": "c",
+          "text": "Congenital adrenal hyperplasia"
+        },
+        {
+          "key": "d",
+          "text": "Wilms tumor"
+        },
+        {
+          "key": "e",
+          "text": "Hearing loss"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_42",
+      "num": "Q17",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "To prevent hemorrhagic disease of the newborn, we must give:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vitamin B12"
+        },
+        {
+          "key": "b",
+          "text": "Vitamin C"
+        },
+        {
+          "key": "c",
+          "text": "Vitamin A"
+        },
+        {
+          "key": "d",
+          "text": "Vitamin D"
+        },
+        {
+          "key": "e",
+          "text": "Vitamin K"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_2_q18_76e62cb9",
+      "num": "Q18",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "When you examine a 1-day-old infant, you find blue to slate-gray macules on the presacral area, back, and posterior thighs. This is called:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Erythema toxicum neonatorum"
+        },
+        {
+          "key": "b",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "c",
+          "text": "Salmon patch (nevus simplex)"
+        },
+        {
+          "key": "d",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "e",
+          "text": "Hemangioma"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_35",
+      "num": "Q19",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a newborn, if you find preauricular tags or pits, you should search for:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Skeletal abnormality"
+        },
+        {
+          "key": "b",
+          "text": "Heart abnormality"
+        },
+        {
+          "key": "c",
+          "text": "Lung abnormality"
+        },
+        {
+          "key": "d",
+          "text": "Genitourinary abnormality"
+        },
+        {
+          "key": "e",
+          "text": "Gastrointestinal abnormality"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_36",
+      "num": "Q20",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 7,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Aniridia (hypoplasia of the iris) is usually associated with:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Genitourinary anomalies"
+        },
+        {
+          "key": "b",
+          "text": "Wilms tumor"
+        },
+        {
+          "key": "c",
+          "text": "Congenital adrenal hyperplasia"
+        },
+        {
+          "key": "d",
+          "text": "Heart defects"
+        },
+        {
+          "key": "e",
+          "text": "Hearing loss"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_37",
+      "num": "Q21",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The best treatment of hemangiomas is ..........",
+      "options": [
+        {
+          "key": "a",
+          "text": "Antibiotics"
+        },
+        {
+          "key": "b",
+          "text": "Beta blockers"
+        },
+        {
+          "key": "c",
+          "text": "Antifungals"
+        },
+        {
+          "key": "d",
+          "text": "Steroids"
+        },
+        {
+          "key": "e",
+          "text": "Alpha blockers"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_38",
+      "num": "Q22",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Children born to mothers with HbsAg should receive hepatitis B immune globulin (HBIG) and HBV vaccine in:",
+      "options": [
+        {
+          "key": "a",
+          "text": "First week"
+        },
+        {
+          "key": "b",
+          "text": "12 hours"
+        },
+        {
+          "key": "c",
+          "text": "72 hours"
+        },
+        {
+          "key": "d",
+          "text": "First month"
+        },
+        {
+          "key": "e",
+          "text": "48 hours"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_39",
+      "num": "Q23",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "One of the following is not a component of immediate care of the newborn:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Suction of the nose"
+        },
+        {
+          "key": "b",
+          "text": "Warmth of the newborn"
+        },
+        {
+          "key": "c",
+          "text": "Skin-to-skin contact"
+        },
+        {
+          "key": "d",
+          "text": "Give oral glucose"
+        },
+        {
+          "key": "e",
+          "text": "Clamp and cut the umbilical cord"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_40",
+      "num": "Q24",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The lacy, reticulated vascular pattern over most of the body when the baby is cooled, which improves over the first month, is called:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "b",
+          "text": "Salmon patch"
+        },
+        {
+          "key": "c",
+          "text": "Cutis marmorata"
+        },
+        {
+          "key": "d",
+          "text": "Nevus simplex"
+        },
+        {
+          "key": "e",
+          "text": "Erythema toxicum neonatorum"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_41",
+      "num": "Q25",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The swelling in the scalp which does not cross suture lines and may have underlying linear fracture is called:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nevus simplex"
+        },
+        {
+          "key": "b",
+          "text": "Mongolian spots"
+        },
+        {
+          "key": "c",
+          "text": "Cephalohematoma"
+        },
+        {
+          "key": "d",
+          "text": "Hemangioma"
+        },
+        {
+          "key": "e",
+          "text": "Caput succedaneum"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_43",
+      "num": "Q26",
+      "lectureId": "fm_lec_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 8,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Respiratory rate of the newborn ranges between:",
+      "options": [
+        {
+          "key": "a",
+          "text": "80-100 breaths per minute"
+        },
+        {
+          "key": "b",
+          "text": "30-50 breaths per minute"
+        },
+        {
+          "key": "c",
+          "text": "100-110 breaths per minute"
+        },
+        {
+          "key": "d",
+          "text": "40-60 breaths per minute"
+        },
+        {
+          "key": "e",
+          "text": "50-80 breaths per minute"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_2_q27_12c5310a",
+      "num": "Q27",
+      "lectureId": "fm_lec_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "F60",
+      "incomplete": false,
       "context": null,
-      "stem": "On examination of a newborn who came with his mother to the primary health care, you found diffuse edematous swelling of soft tissues of scalp; crosses suture lines what is your diagnosis?",
+      "stem": "A congenital anomaly of the iris that is associated with Wilms tumor is called __________.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Caput succedaneum",
-      "explanation": null
+      "modelAnswer": "Aniridia",
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_66",

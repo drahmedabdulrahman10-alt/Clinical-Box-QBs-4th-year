@@ -9,9 +9,9 @@
       "subtitle": "FM Collective QBank",
       "file": "data/family_medicine.json",
       "totalLectures": 16,
-      "totalQuestions": 349,
-      "mcqCount": 301,
-      "writtenCount": 48
+      "totalQuestions": 351,
+      "mcqCount": 306,
+      "writtenCount": 45
     },
     {
       "id": "psychiatry",
