@@ -47,9 +47,9 @@
       "subtitle": "Pediatrics MED 63 Archive QBank",
       "file": "data/pediatrics.json",
       "totalLectures": 14,
-      "totalQuestions": 893,
-      "mcqCount": 468,
-      "writtenCount": 425
+      "totalQuestions": 948,
+      "mcqCount": 451,
+      "writtenCount": 497
     },
     {
       "id": "obgyn",

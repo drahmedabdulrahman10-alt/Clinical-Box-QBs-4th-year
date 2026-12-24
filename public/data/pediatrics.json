@@ -5,9 +5,9 @@
     "name": "Pediatrics",
     "subtitle": "Pediatrics MED 63 Archive QBank",
     "totalLectures": 14,
-    "totalQuestions": 893,
-    "mcqCount": 468,
-    "writtenCount": 425
+    "totalQuestions": 948,
+    "mcqCount": 451,
+    "writtenCount": 497
   },
   "lectures": [
     {
@@ -11427,840 +11427,42 @@
       "table": null
     },
     {
-      "id": "peds_q_118",
-      "num": 1,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 31,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-month-old term infant born with no complications via spontaneous vaginal delivery is brought to the emergency center via ambulance with CPR in progress. According to the mother, the patient was in his usual state of good health until 4 A.M. when she found him cyanotic and not breathing. At midnight the infant was fed 4 ounces of formula without any difficulty and then placed to sleep in a crib. At 4 A.M. the mother returned and found the child unresponsive. She immediately called emergency medical services and began CPR. The child was pronounced dead on arrival to the emergency department. Which of the following is the most probable diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Laryngomalacia"
-        },
-        {
-          "key": "B",
-          "text": "Bacterial Epiglottitis"
-        },
-        {
-          "key": "C",
-          "text": "Sudden infant death syndrome"
-        },
-        {
-          "key": "D",
-          "text": "Choanal atresia"
-        },
-        {
-          "key": "E",
-          "text": "Aortic stenosis"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_119",
-      "num": 2,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 31,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 6-month-old infant presents to the physician with a 3-day history of upper respiratory tract infection, wheezy cough, and dyspnea. On physical examination, the patient has a temperature of 39°C (102°F), respirations of 60 breaths/min, nasal flaring, and accessory muscle usage. The patient appears to be air hungry, and the oxygen saturation is 92%. Which of the following is the most probable causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Pseudomonas"
-        },
-        {
-          "key": "B",
-          "text": "Coxsackievirus"
-        },
-        {
-          "key": "C",
-          "text": "Moraxella catarrhalis"
-        },
-        {
-          "key": "D",
-          "text": "Parainfluenza virus"
-        },
-        {
-          "key": "E",
-          "text": "Respiratory syncytial virus"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_120",
-      "num": 3,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 31,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A child presented to the emergency room with cough and respiratory distress. Chest X-ray showed pneumonia. A CBC was done and showed eosinophilia. Which of the following is the most probable pathogen?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Fungal"
-        },
-        {
-          "key": "B",
-          "text": "Viruses"
-        },
-        {
-          "key": "C",
-          "text": "Chlamydia"
-        },
-        {
-          "key": "D",
-          "text": "Parasite"
-        },
-        {
-          "key": "E",
-          "text": "Bacteria"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_121",
-      "num": 4,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 31,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "To diagnose a case of cystic fibrosis, a patient has typical clinical features of cystic fibrosis (CF) and which of the following?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Decreased nasal potential difference"
-        },
-        {
-          "key": "B",
-          "text": "Identification of single CF mutation"
-        },
-        {
-          "key": "C",
-          "text": "Increased sweat chloride test on 2 separate days"
-        },
-        {
-          "key": "D",
-          "text": "Family history of cystic fibrosis"
-        },
-        {
-          "key": "E",
-          "text": "Positive screen of newborn"
-        }
-      ],
-      "answerKey": "C",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_122",
-      "num": 5,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 32,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 34-week gestational age baby presented on the second day of birth with fever, irritability, and poor feeding. HR 130/min, RR 45/min. Blood pressure and capillary refill were normal. Blood glucose is 52 mg/dL. A blood culture sample was sent to the lab. What is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Perform lumbar puncture"
-        },
-        {
-          "key": "B",
-          "text": "Give paracetamol syrup"
-        },
-        {
-          "key": "C",
-          "text": "Wait for blood culture result before starting treatment"
-        },
-        {
-          "key": "D",
-          "text": "Assure the mother and send the baby home"
-        },
-        {
-          "key": "E",
-          "text": "Start IV ampicillin and aminoglycoside"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_123",
-      "num": 6,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 32,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-week-old infant presents with irritability, poor feeding, temperature of 38.9°C, and grunting. Physical examination reveals a bulging fontanel and delayed capillary refill. A few hours later, the baby developed seizures. Which of the following is the most appropriate next diagnostic step?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CBC"
-        },
-        {
-          "key": "B",
-          "text": "Serum electrolytes"
-        },
-        {
-          "key": "C",
-          "text": "CRP"
-        },
-        {
-          "key": "D",
-          "text": "Lumbar puncture"
-        },
-        {
-          "key": "E",
-          "text": "Chest X-ray"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_124",
-      "num": 7,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 32,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following TORCH infections is correctly matched to an associated finding?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CMV: maculopapular rash"
-        },
-        {
-          "key": "B",
-          "text": "Herpes simplex: chorioretinitis"
-        },
-        {
-          "key": "C",
-          "text": "Toxoplasma: cataract"
-        },
-        {
-          "key": "D",
-          "text": "Varicella: hearing loss"
-        },
-        {
-          "key": "E",
-          "text": "Rubella: patent ductus arteriosus"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_125",
-      "num": 8,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 32,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 5-day-old infant, who was delivered vaginally after a prolonged premature rupture of membranes, presents with fever, seizures, refusal to feed, and lethargy. His CSF examination shows protein 300 mg/dL, sugar 10 mg/dL, and WBC 5,000/mm³. Which of the following is the most likely causative organism?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Mycoplasma pneumoniae"
-        },
-        {
-          "key": "B",
-          "text": "Hemophilus influenzae"
-        },
-        {
-          "key": "C",
-          "text": "Chlamydia trachomatis"
-        },
-        {
-          "key": "D",
-          "text": "Group B streptococci"
-        },
-        {
-          "key": "E",
-          "text": "Staphylococcus aureus"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_126",
-      "num": 9,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 32,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 7-day-old preterm baby of 31 weeks' gestation, delivered by cesarean section, was given IV nutrition during the first week of life then started on enteral feeding. The baby was noticed to be lethargic, with attacks of apnea and bloody stool. Two days later, abdominal distension was observed with further deterioration of the general condition. Which of the following carries the greatest risk factor for development of this condition?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Cesarean section delivery"
-        },
-        {
-          "key": "B",
-          "text": "The postnatal age of the baby at which he is catching this disease"
-        },
-        {
-          "key": "C",
-          "text": "Initial feeding with IV nutrition"
-        },
-        {
-          "key": "D",
-          "text": "Presence of bloody stool"
-        },
-        {
-          "key": "E",
-          "text": "Prematurity"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_127",
-      "num": 10,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 33,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A full-term small for gestational age male newborn was admitted to the NICU. Maternal history was unremarkable. Physical examination reveals height, weight, and head circumference less than the 5th percentile for his gestational age. CBC reveals thrombocytopenia. Head CT scan reveals periventricular calcifications. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital toxoplasmosis"
-        },
-        {
-          "key": "B",
-          "text": "Congenital cytomegalovirus infection"
-        },
-        {
-          "key": "C",
-          "text": "Congenital rubella syndrome"
-        },
-        {
-          "key": "D",
-          "text": "Treponema pallidum infection"
-        },
-        {
-          "key": "E",
-          "text": "Congenital varicella syndrome"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_128",
-      "num": 11,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 33,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-week-old neonate born to a 35-year-old mother presented with seizures, hydrocephalus, and chorioretinitis. CT brain shows intracranial calcifications. Which of the following is your most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital varicella syndrome"
-        },
-        {
-          "key": "B",
-          "text": "Congenital rubella syndrome"
-        },
-        {
-          "key": "C",
-          "text": "Treponema pallidum infection"
-        },
-        {
-          "key": "D",
-          "text": "Congenital cytomegalovirus infection"
-        },
-        {
-          "key": "E",
-          "text": "Congenital toxoplasmosis"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_129",
-      "num": 12,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 33,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 20-day-old neonate born to a 23-year-old mother presented with microcephaly and bilateral cataracts. A murmur was heard on auscultation of the heart. Which of the following is your most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital rubella syndrome"
-        },
-        {
-          "key": "B",
-          "text": "Treponema pallidum infection"
-        },
-        {
-          "key": "C",
-          "text": "Down syndrome"
-        },
-        {
-          "key": "D",
-          "text": "Congenital varicella syndrome"
-        },
-        {
-          "key": "E",
-          "text": "Congenital toxoplasmosis"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_130",
-      "num": 13,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 33,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 10-day-old infant develops fever (39°C), vomiting, and irritability. His heart rate is 170/min and respiratory rate is 40/min. The infant's anterior fontanelle is full. The baby became hypotonic and lethargic with capillary refill > 3 seconds. Blood and CSF samples were sent for culture. Which of the following is the most appropriate next step for treatment?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Start with IV ampicillin and a third-generation cephalosporin"
-        },
-        {
-          "key": "B",
-          "text": "Give IV ampicillin and ceftriaxone"
-        },
-        {
-          "key": "C",
-          "text": "Wait until you receive the culture results and decide about treatment"
-        },
-        {
-          "key": "D",
-          "text": "Start with IV ampicillin and aminoglycoside"
-        },
-        {
-          "key": "E",
-          "text": "Start with IM second-generation cephalosporin"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_131",
-      "num": 14,
-      "lectureId": "peds_lec_5",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 33,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 2-week-old infant develops fever (38.9°C), vomiting, and irritability. His heart rate is 170/min and respiratory rate is 40/min. The infant's anterior fontanelle is full, but there is no nuchal rigidity. The baby is lethargic and hypotonic with grunting and capillary refill > 3 seconds. Which of the following is the most appropriate next step for diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CRP"
-        },
-        {
-          "key": "B",
-          "text": "CBC"
-        },
-        {
-          "key": "C",
-          "text": "Chest X-ray"
-        },
-        {
-          "key": "D",
-          "text": "Lumbar puncture"
-        },
-        {
-          "key": "E",
-          "text": "Serum electrolytes"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_132",
-      "num": 1,
-      "lectureId": "peds_lec_5",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 34,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 34-week gestational age baby presented on the second day of birth with fever, irritability, and poor feeding. HR 130/min, RR 45/min. Blood pressure and capillary refill were normal. Blood glucose is 52 mg/dL. A sample for blood culture was sent to the lab. What is the most appropriate next step in management?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Perform lumbar puncture"
-        },
-        {
-          "key": "B",
-          "text": "Give paracetamol syrup"
-        },
-        {
-          "key": "C",
-          "text": "Wait for the result of blood culture before starting treatment"
-        },
-        {
-          "key": "D",
-          "text": "Assure the mother and send the baby home"
-        },
-        {
-          "key": "E",
-          "text": "Start IV ampicillin and aminoglycoside"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_133",
-      "num": 2,
-      "lectureId": "peds_lec_5",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 34,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-week-old infant presents with irritability, poor feeding, temperature of 38.9°C, and grunting. Physical examination reveals a bulging fontanel and delayed capillary refill. A few hours later, the baby developed seizures. Which of the following is the most appropriate next step for diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CBC"
-        },
-        {
-          "key": "B",
-          "text": "Serum electrolytes"
-        },
-        {
-          "key": "C",
-          "text": "CRP"
-        },
-        {
-          "key": "D",
-          "text": "Lumbar puncture"
-        },
-        {
-          "key": "E",
-          "text": "Chest X-ray"
-        }
-      ],
-      "answerKey": "D",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_134",
-      "num": 3,
-      "lectureId": "peds_lec_5",
-      "section": "Lecture's questions",
-      "subsection": null,
-      "page": 34,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following TORCH infections is correctly matched to an associated finding?",
-      "options": [
-        {
-          "key": "A",
-          "text": "CMV: maculopapular rash"
-        },
-        {
-          "key": "B",
-          "text": "Herpes simplex: chorioretinitis"
-        },
-        {
-          "key": "C",
-          "text": "Toxoplasma: cataract"
-        },
-        {
-          "key": "D",
-          "text": "Varicella: hearing loss"
-        },
-        {
-          "key": "E",
-          "text": "Rubella: patent ductus arteriosus"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_135",
-      "num": 1,
-      "lectureId": "peds_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 34,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "During a physical examination, a 4-day-old boy is noted to have evidence of intrauterine growth retardation and a raised bluish papular eruption (\"blueberry muffin\" rash). There is a machinery heart murmur on cardiac auscultation. His mother received no prenatal care. What is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Congenital rubella"
-        },
-        {
-          "key": "B",
-          "text": "Congenital syphilis"
-        },
-        {
-          "key": "C",
-          "text": "Cytomegalovirus"
-        },
-        {
-          "key": "D",
-          "text": "Herpes simplex"
-        },
-        {
-          "key": "E",
-          "text": "Varicella"
-        }
-      ],
-      "answerKey": "A",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_136",
-      "num": 2,
-      "lectureId": "peds_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 35,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A full-term newborn is noted to have purple spots and is admitted to the neonatal unit. Pregnancy had been complicated by a mild febrile illness at nine weeks. Serial ultrasounds had shown growth retardation. Delivery was uncomplicated, and Apgar scores were 8 at 1 minute and 9 at 5 minutes. On examination, the weight was 2.2 kg and head circumference 31 cm. Temperature was 36.8°C, respiratory rate 40/min, and HR 120/min. No murmur. Oxygen saturations were 94–96% in air. There were profuse non-blanching purple spots over the trunk and limbs. The liver was enlarged 4 cm and spleen 3 cm below costal margins. What is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Alloimmune thrombocytopenia"
-        },
-        {
-          "key": "B",
-          "text": "Congenital CMV infection"
-        },
-        {
-          "key": "C",
-          "text": "Congenital rubella"
-        },
-        {
-          "key": "D",
-          "text": "Congenital syphilis"
-        },
-        {
-          "key": "E",
-          "text": "Congenital toxoplasmosis"
-        }
-      ],
-      "answerKey": "B",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
       "id": "peds_q_137",
-      "num": 3,
+      "num": "Q1",
       "lectureId": "peds_lec_5",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 35,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
       "stem": "An infant is born prematurely and is small for gestational age. At birth, the infant is obviously ill with jaundice, fever, hepatosplenomegaly, and rashes. Neurologic involvement is prominent, with hydrocephalus, intracranial calcifications, and seizures. The mother has a cat and continues to clean the cat's litter box during the pregnancy. Which of the following is the most likely causative agent?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Cytomegalovirus"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Herpes simplex"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Rubella virus"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Toxoplasma"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Treponema pallidum"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -12268,41 +11470,41 @@
     },
     {
       "id": "peds_q_138",
-      "num": 4,
+      "num": "Q2",
       "lectureId": "peds_lec_5",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 35,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "F60 P1",
       "incomplete": false,
       "context": null,
-      "stem": "A 20-day-old neonate, born to a 23-year-old mother, has microcephaly and bilateral cataracts. A murmur was heard on auscultation of the heart. Which of the following is the most likely underlying congenital infection?",
+      "stem": "A 20-day-old neonate, born to a 23-year-old mother, has microcephaly & bilateral cataracts. Murmur was heard on auscultation of the heart. Which of the following is the most likely underlying congenital infection?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Cytomegalovirus"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Herpes"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Parvovirus"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Rubella"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Toxoplasma"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -12310,41 +11512,209 @@
     },
     {
       "id": "peds_q_139",
-      "num": 5,
+      "num": "Q3",
       "lectureId": "peds_lec_5",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 35,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "F60 P1",
       "incomplete": false,
       "context": null,
-      "stem": "A 10-day-old infant develops fever (40°C), vomiting, and irritability. His heart rate is 170/min and RR is 40/min. The infant's anterior fontanelle is full. The baby became hypotonic and lethargic. Blood and CSF samples were sent for culture. Which of the following is the most appropriate next step for treatment?",
+      "stem": "A 10-day-old infant develops fever 40 °C, vomiting, and irritability. His heart rate is 170/min, RR is 40/min. The infant's anterior fontanelle is full. The baby became hypotonic and lethargic. Blood and CSF samples were sent for culture. Which of the following is the most appropriate next step for treatment?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Give IV ampicillin and ceftriaxone"
         },
         {
-          "key": "B",
-          "text": "Start with IM second-generation cephalosporin"
+          "key": "b",
+          "text": "Start with IM second generation cephalosporin"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Start with IV ampicillin and aminoglycoside"
         },
         {
-          "key": "D",
+          "key": "d",
+          "text": "Start with IV ampicillin and third generation cephalosporin"
+        },
+        {
+          "key": "e",
+          "text": "Wait till you receive the culture results and decide about treatment"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_136",
+      "num": "Q4",
+      "lectureId": "peds_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 35,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A full-term newborn is noted to have purple spots and is admitted to the neonatal unit. Pregnancy had been complicated by a mild febrile illness at nine weeks. Serial ultrasounds had shown growth retardation. Delivery was uncomplicated, and Apgar scores were 8 at 1 minute and 9 at 5 minutes. On examination the weight was 2.2 kg and head circumference 31 cm. Temperature was 36.8°C, respiratory rate 40/min, HR 120/min. No murmur. Oxygen saturations were 94-96% in air. There were profuse non-blanching purple spots over the trunk and limbs. The liver and spleen were enlarged. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Alloimmune thrombocytopenia"
+        },
+        {
+          "key": "b",
+          "text": "Congenital CMV infection"
+        },
+        {
+          "key": "c",
+          "text": "Congenital rubella"
+        },
+        {
+          "key": "d",
+          "text": "Congenital syphilis"
+        },
+        {
+          "key": "e",
+          "text": "Congenital toxoplasmosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q5_2208253a",
+      "num": "Q5",
+      "lectureId": "peds_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 35,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 20-day-old neonate, born to a 23-year-old mother, has microcephaly and bilateral cataracts. Murmur was heard on auscultation of the heart. Which of the following is the most likely underlying congenital infection?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cytomegalovirus"
+        },
+        {
+          "key": "b",
+          "text": "Herpes"
+        },
+        {
+          "key": "c",
+          "text": "Parvovirus"
+        },
+        {
+          "key": "d",
+          "text": "Rubella"
+        },
+        {
+          "key": "e",
+          "text": "Toxoplasma"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q6_6c1be56a",
+      "num": "Q6",
+      "lectureId": "peds_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 35,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 10-day-old infant develops fever 40°C, vomiting, and irritability. His heart rate is 170/min and RR is 40/min. The infant's anterior fontanelle is full. The baby became hypotonic and lethargic. Blood and CSF samples were sent for culture. Which of the following is the most appropriate next step for treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give IV ampicillin and ceftriaxone"
+        },
+        {
+          "key": "b",
+          "text": "Start with IM second-generation cephalosporin"
+        },
+        {
+          "key": "c",
+          "text": "Start with IV ampicillin and aminoglycoside"
+        },
+        {
+          "key": "d",
           "text": "Start with IV ampicillin and third-generation cephalosporin"
         },
         {
-          "key": "E",
-          "text": "Wait until you receive the culture results and decide about treatment."
+          "key": "e",
+          "text": "Wait until you receive the culture results and decide about treatment"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_135",
+      "num": "Q7",
+      "lectureId": "peds_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 34,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Midterm QBank",
+      "incomplete": false,
+      "context": null,
+      "stem": "During a physical examination, a 4-day-old boy is noted to have evidence of intrauterine growth retardation and a raised bluish papular eruption (\"blueberry muffin\" rash). There is a machinery heart murmur on cardiac auscultation. His mother received no prenatal care. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Congenital rubella"
+        },
+        {
+          "key": "b",
+          "text": "Congenital syphilis"
+        },
+        {
+          "key": "c",
+          "text": "Cytomegalovirus"
+        },
+        {
+          "key": "d",
+          "text": "Herpes simplex"
+        },
+        {
+          "key": "e",
+          "text": "Varicella"
+        }
+      ],
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -12352,167 +11722,41 @@
     },
     {
       "id": "peds_q_140",
-      "num": 6,
+      "num": "Q8",
       "lectureId": "peds_lec_5",
-      "section": "Previous exams",
+      "section": "Quizzes",
       "subsection": null,
       "page": 36,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "Examination of a newborn after delivery showed limb malformations and deformations, cutaneous scars, microcephaly, chorioretinitis, cataracts, and cortical atrophy. Which of the following maternal infections can cause these manifestations in the newborn?",
       "options": [
         {
-          "key": "A",
-          "text": "Herpes."
+          "key": "a",
+          "text": "Herpes"
         },
         {
-          "key": "B",
-          "text": "Rubella."
+          "key": "b",
+          "text": "Rubella"
         },
         {
-          "key": "C",
-          "text": "Syphilis."
+          "key": "c",
+          "text": "Syphilis"
         },
         {
-          "key": "D",
-          "text": "Toxoplasmosis."
+          "key": "d",
+          "text": "Toxoplasmosis"
         },
         {
-          "key": "E",
-          "text": "Varicella."
+          "key": "e",
+          "text": "Varicella"
         }
       ],
-      "answerKey": "E",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_141",
-      "num": 1,
-      "lectureId": "peds_lec_5",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 36,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Name two of the triad for the congenital rubella syndrome.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Cataracts, Sensorineural deafness, Congenital heart disease (PDA) — any two.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_142",
-      "num": 2,
-      "lectureId": "peds_lec_5",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 36,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Mention two risk factors for neonatal sepsis in a newborn.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Prematurity / low birth weight, prolonged rupture of membranes (PROM >18h), maternal fever / chorioamnionitis, invasive procedures — any two.",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_143",
-      "num": 3,
-      "lectureId": "peds_lec_5",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 36,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 3-week-old newborn, delivered at 30 weeks' gestation, presents with irritability, poor feeding, temperature of 38.9°C, and grunting. Physical examination reveals a bulging fontanel and delayed capillary refill. List 2 risk factors for this newborn's diagnosis:",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Diagnosis: Neonatal sepsis.\nRisk factors: Prematurity (30 weeks' gestation), prolonged NICU stay / invasive catheters / maternal infection (any two).",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_144",
-      "num": 4,
-      "lectureId": "peds_lec_5",
-      "section": "Written Questions",
-      "subsection": null,
-      "page": 36,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "You are called to examine a 2-day-old newborn delivered at 33 weeks' gestational age. Pregnancy was uncomplicated up to 36 hours before delivery when the membranes ruptured. The mother was admitted the following day and developed a fever of 38.6°C. On examination, the baby is lethargic, hypothermic, has poor perfusion, and grunting. There is no hepatosplenomegaly. A. What is the most likely diagnosis? [1 mark] B. Outline investigations that could help you in establishing the diagnosis? [2 marks] C. What is the treatment of the most likely diagnosis? [2 marks]",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "A. Early-onset neonatal sepsis.\nB. Blood culture (gold standard), CBC with differential (WBC/I:T ratio, platelets), CRP/ESR, lumbar puncture (CSF analysis & culture), urine/swab cultures.\nC. Empiric IV antibiotics (ampicillin + aminoglycoside/gentamicin or 3rd-gen cephalosporin) + supportive NICU care (thermoregulation, fluids, respiratory support).",
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "peds_q_145",
-      "num": 28,
-      "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 28",
-      "page": 37,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A premature male neonate weighing 1,190 g (2 lb 10 oz) is found to have a machine-like heart murmur. He is diagnosed with a patent ductus arteriosus on echocardiogram and is successfully treated with indomethacin. Oral intake is started on the third day of life, and shortly thereafter the infant develops feeding intolerance and abdominal distention. By day 4 he has a rapidly decreasing platelet count. An abdominal radiograph shows distended loops of bowel throughout the abdomen, and there is intramural air in some of the loops. He does not have air in the biliary tree or pneumoperitoneum. Which of the following is the most likely diagnosis?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Intussusception"
-        },
-        {
-          "key": "B",
-          "text": "Malrotation with Ladd bands"
-        },
-        {
-          "key": "C",
-          "text": "Meconium ileus"
-        },
-        {
-          "key": "D",
-          "text": "Mesenteric embolus"
-        },
-        {
-          "key": "E",
-          "text": "Necrotizing enterocolitis"
-        }
-      ],
-      "answerKey": "E",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -12520,41 +11764,41 @@
     },
     {
       "id": "peds_q_146",
-      "num": 29,
+      "num": "Q9",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 29",
+      "section": "Quizzes",
+      "subsection": null,
       "page": 37,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
       "stem": "A 2,000 g (4.4 lb) female infant is born at term to a 16-year-old girl, gravida 1, para 0, via spontaneous vaginal delivery. The mother has had no prenatal care. She did not smoke or drink alcohol during her pregnancy. Apgar scores are 5 and 6 at 1 and 5 minutes, respectively. Eye examination shows bilateral white pupillary reflexes. Cardiac examination shows an apical heave, a loud machine-like continuous murmur with a thrill at the upper left sternal border, and bounding peripheral pulses. A chest X-ray shows a large heart and increased pulmonary vascular markings. Which of the following maternal infections is most likely the cause of the infant's condition?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Herpes simplex"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Human papillomavirus"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Rubella"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Syphilis"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Varicella"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "c",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
@@ -12562,562 +11806,2100 @@
     },
     {
       "id": "peds_q_147",
-      "num": 92,
+      "num": "Q10",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 92",
+      "section": "Quizzes",
+      "subsection": null,
       "page": 37,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Midterm QBank",
       "incomplete": false,
       "context": null,
-      "stem": "A 5-day-old infant is brought to the emergency department by his mother because of poor feeding and irritability for the past 2 days; he has had irregular breathing and blue hands and feet for the past 4 hours. He was delivered at term to a 19-year-old woman, gravida 1, para 1. The mother received regular prenatal care beginning at approximately 10 weeks' gestation and says that the pregnancy was uneventful, but labor was prolonged and the membranes had ruptured 20 hours before the neonate was delivered. He had an uneventful course in the nursery and was discharged with the mother at 36 hours of age. He appears irritable and is grunting. His weight is 3.3 kg (7 lb 4 ounces); head circumference is 35 cm (14.2 in). His temperature is 35.6ºC (96.1ºF), pulse is 85/min, and respirations are 75/min. Examination shows a bulging anterior fontanelle. There are mild suprasternal retractions. There is cyanosis of the hands and feet. The rest of the examination is within normal limits. Which of the following is the most likely diagnosis?",
+      "stem": "A 5-day-old infant is brought to the emergency department by his mother because of poor feeding and irritability for the past 2 days; he has had irregular breathing and blue hands and feet for the past 4 hours. He was delivered at term to a 19-year-old woman, gravida 1, para 1. The mother received regular prenatal care beginning at approximately 10 weeks' gestation and says that the pregnancy was uneventful, but labor was prolonged and the membranes had ruptured 20 hours before the neonate was delivered. He had an uneventful course in the nursery and was discharged with the mother at 36 hours of age. He appears irritable and is grunting. His weight is 3.3 kg (7 lb 4 ounces); head circumference is 35 cm (14.2 in). His temperature is 35.6°C (96.1°F), pulse is 85/min, and respirations are 75/min. Examination shows a bulging anterior fontanelle. There are mild suprasternal retractions. There is cyanosis of the hands and feet. The rest of the examination is within normal limits. Which of the following is the most likely diagnosis?",
       "options": [
         {
-          "key": "A",
+          "key": "a",
           "text": "Congenital rubella"
         },
         {
-          "key": "B",
+          "key": "b",
           "text": "Congenital syphilis"
         },
         {
-          "key": "C",
+          "key": "c",
           "text": "Congenital toxoplasmosis"
         },
         {
-          "key": "D",
+          "key": "d",
           "text": "Cyanotic congenital heart disease"
         },
         {
-          "key": "E",
+          "key": "e",
           "text": "Neonatal sepsis"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_148",
-      "num": 99,
+      "id": "peds_peds_lec_5_q11_3b05250e",
+      "num": "Q11",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 99",
-      "page": 38,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "An 11-month-old infant is brought to the physician by her parents because of an abdominal mass. Physical examination shows a small bulge at the umbilicus, approximately 1 cm in diameter, which pops out when the girl cries. The contents of the bulge can be easily reduced. It is not painful, and the girl is otherwise asymptomatic. She is reaching all developmental milestones. Which of the following is the most appropriate next step in management?",
+      "stem": "A 34-week GA baby presented on second day of birth with fever, irritability, and poor feeding. HR 130/m, RR 45/m. Blood pressure and capillary refill were normal. Blood glucose is 52 mg/dl. A sample for blood culture sent to lab. What is the most appropriate next step in management?",
       "options": [
         {
-          "key": "A",
-          "text": "Elective surgical repair"
+          "key": "a",
+          "text": "Give paracetamol syrup"
         },
         {
-          "key": "B",
-          "text": "External pressure with abdominal binding"
+          "key": "b",
+          "text": "Assure the mother and send the baby home"
         },
         {
-          "key": "C",
-          "text": "No therapy unless the mass persists beyond age 5 years"
+          "key": "c",
+          "text": "Wait for the result of blood culture before start of treatment"
         },
         {
-          "key": "D",
-          "text": "Observation until 2 years of age"
+          "key": "d",
+          "text": "Perform lumbar puncture"
         },
         {
-          "key": "E",
-          "text": "Urgent surgical repair"
+          "key": "e",
+          "text": "Start IV ampicillin and aminoglycoside"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_149",
-      "num": 130,
+      "id": "peds_peds_lec_5_q12_8f0ca2f0",
+      "num": "Q12",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 130",
-      "page": 38,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A newborn girl born at 37 weeks' gestation is admitted to the neonatal intensive care unit because of abdominal distention with no apparent external anal opening. Further evaluation shows a significant distance between a blind rectal pouch and where the anus would be externally. There is no perineal or vaginal fistula present and urinalysis is negative for meconium. Prior to performing a diverting colostomy surgery, the infant must be evaluated for the presence of additional malformations. Which of the following is most likely to be present?",
+      "stem": "A 3-week-old infant presents with irritability, poor feeding, temperature of 38.9°C, and grunting. Physical examination reveals a bulging fontanel, delayed capillary refill, and grunting. Few hours later the baby developed seizures. Which of the following is the most appropriate next step for diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Malrotation of the intestines"
+          "key": "a",
+          "text": "Chest X ray"
         },
         {
-          "key": "B",
-          "text": "Renal agenesis with a presacral lipoma"
+          "key": "b",
+          "text": "CBC"
         },
         {
-          "key": "C",
-          "text": "Supernumerary toes and fingers"
+          "key": "c",
+          "text": "Serum electrolytes"
         },
         {
-          "key": "D",
-          "text": "Tethered cord"
+          "key": "d",
+          "text": "Lumbar puncture"
         },
         {
-          "key": "E",
-          "text": "Tetralogy of Fallot"
+          "key": "e",
+          "text": "CRP"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_150",
-      "num": 143,
+      "id": "peds_q_134",
+      "num": "Q13",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 143",
-      "page": 38,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 34,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 39-year-old woman, gravida 1, para 0, at 33 weeks' gestation comes to the emergency department because of 3 hours of painful contractions. The patient's pregnancy has been complicated by first-trimester vaginal bleeding. She had a loop electrosurgical excision procedure (LEEP) several years ago due to an abnormal Pap test. Vital signs are within normal limits. The fetal heart rate is 140/min with moderate variability and no decelerations. Tocodynamometry shows contractions every 4 minutes. Digital cervical examination shows the cervix to be 3 cm dilated and 80% effaced. Bedside ultrasound shows the fetus to be in cephalic presentation. Intramuscular betamethasone and intravenous penicillin are administered. Administration of which of the following is the most appropriate next step in management of this patient?",
+      "stem": "Which of the following TORCH infections is correctly matched to an associated finding?",
       "options": [
         {
-          "key": "A",
-          "text": "Indomethacin"
+          "key": "a",
+          "text": "Rubella: patent ductus arteriosus"
         },
         {
-          "key": "B",
-          "text": "Magnesium sulfate"
+          "key": "b",
+          "text": "Varicella: snuffle"
         },
         {
-          "key": "C",
-          "text": "Nifedipine"
+          "key": "c",
+          "text": "Congenital syphilis: periventricular calcifications"
         },
         {
-          "key": "D",
-          "text": "Progesterone"
+          "key": "d",
+          "text": "Herpes simplex: chorioretinitis"
         },
         {
-          "key": "E",
-          "text": "Terbutaline"
+          "key": "e",
+          "text": "CMV: maculopapular rash"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_151",
-      "num": 157,
+      "id": "peds_peds_lec_5_q14_30d19fbc",
+      "num": "Q14",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 157",
-      "page": 39,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 34,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 10-day-old girl is brought to the physician by her parents because of yellowish skin discoloration, which they noted over the past 2–3 days. She was born at 39 weeks' gestation to a 29-year-old woman, gravida 1, para 1, whose blood type is A-positive. Birth weight was 3,600 g (7 lb 15 oz). Apgar scores were 9 and 9 at 1 and 5 minutes, respectively, and the baby and mother were discharged after 24 hours. Breastfeeding was going well for the first day. She had her 72-hour postnatal pediatric visit, and everything was noted to be well at that time. Weight at that visit was 3,520 g (7 lb 12 oz). Physical examination shows jaundice down to the mid-thoracic area, and she is otherwise pink and well-perfused. Temperature is 37.5°C (99.5°F), respirations are 30/min, pulse is 120/min, and blood pressure is 65/40 mm Hg. Liver is palpated 1 cm below the right costal margin and a spleen tip is just palpable. There are no known blood or liver diseases in the family. Which of the following is the most likely cause of this infant's condition?",
+      "stem": "Which of the following TORCH infections is correctly matched to an associated finding?",
       "options": [
         {
-          "key": "A",
-          "text": "Breast milk jaundice"
+          "key": "a",
+          "text": "CMV: maculopapular rash"
         },
         {
-          "key": "B",
-          "text": "Breastfeeding jaundice"
+          "key": "b",
+          "text": "Herpes simplex: chorioretinitis"
         },
         {
-          "key": "C",
-          "text": "Glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+          "key": "c",
+          "text": "Toxoplasma: cataract"
         },
         {
-          "key": "D",
-          "text": "Physiologic jaundice"
+          "key": "d",
+          "text": "Varicella: hearing loss"
         },
         {
-          "key": "E",
-          "text": "Rh incompatibility"
+          "key": "e",
+          "text": "Rubella: patent ductus arteriosus"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_152",
-      "num": 181,
+      "id": "peds_q_130",
+      "num": "Q15",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 181",
-      "page": 39,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 33,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 10-day-old newborn male is brought to the emergency department because of grossly bloody stools, vomiting, and poor feeding for the past 12 hours. He was born at 34 weeks' gestation via a normal vaginal delivery. Birth weight was 2,030 g (4 lb 8 oz). Apgar scores were 3 and 8 at 1 and 5 minutes, respectively. Passage of meconium occurred within 24 hours. He has been taking formula from a bottle well. His temperature is 38.2ºC (100ºF), blood pressure is 60/35 mm Hg, pulse is 170/min, and respirations are 38/min. Physical examination shows abdominal distension, a large area of erythematous, warm, indurated abdominal wall, and decreased bowel sounds. Abdominal X-ray shows multiple dilated loops of bowel and gas in a linear pattern along the thickened bowel wall. Free air is seen on lateral decubitus view. Which of the following is the most appropriate next step in management?",
+      "stem": "A 10-day-old infant develops fever 39C, vomiting, and irritability. His heart rate is 170/min, and RR is 40/min. The infant's anterior fontanelle is full. The baby became hypotonic, lethargic with capillary refill > 3 seconds. Blood and CSF samples were sent for culture. Which of the following is the most appropriate next step for treatment?",
       "options": [
         {
-          "key": "A",
-          "text": "Abdominal decompression"
+          "key": "a",
+          "text": "Start with IV ampicillin and third generation cephalosporin"
         },
         {
-          "key": "B",
-          "text": "Broad-spectrum antibiotics with anaerobic coverage"
+          "key": "b",
+          "text": "Give IV ampicillin and ceftriaxone"
         },
         {
-          "key": "C",
-          "text": "Electrolyte repletion"
+          "key": "c",
+          "text": "Wait till you receive the culture results and decide about treatment"
         },
         {
-          "key": "D",
-          "text": "Enteral feeding"
+          "key": "d",
+          "text": "Start with IV ampicillin and aminoglycoside"
         },
         {
-          "key": "E",
-          "text": "Parenteral nutrition"
-        },
-        {
-          "key": "F",
-          "text": "Serial abdominal X-ray"
-        },
-        {
-          "key": "G",
-          "text": "Surgical resection"
+          "key": "e",
+          "text": "Start with IM Second generation cephalosporin"
         }
       ],
-      "answerKey": "G",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_153",
-      "num": 206,
+      "id": "peds_peds_lec_5_q16_3fcb0ab9",
+      "num": "Q16",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 206",
-      "page": 40,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 22-day-old newborn born at 29 weeks' gestation has been on increasing nasogastric feedings, which have been tolerated well. The rest of his maintenance fluid has been provided by total parenteral nutrition. He had been intubated during the first week of life for surfactant therapy due to respiratory distress syndrome and successful treatment of a patent ductus arteriosus with indomethacin. Today, the baby had bloody gastric residuals and abdominal distension. His pulse is 180/min, respirations are 62/min, blood pressure is 48/30 mm Hg, and oxygen saturation is 89% on room air. Examination shows absent bowel sounds. Laboratory studies show: WBC 16,600 with 60% PMNs and 8% immature PMNs, Platelets 105,000, Hgb 8.6 g/dL, and Serum glucose 28 mg/dL. Based on the most likely diagnosis, which of the following would be an expected radiographic finding?",
+      "stem": "A 2-week-old infant develops fever, 38.9C, vomiting, and irritability. His heart rate is 170/min, and RR is 40/min. The infant's anterior fontanelle is full, but there is no nuchal (neck-related) rigidity. The baby is lethargic, hypotonic with grunting and capillary refill > 3 seconds. A blood sample was sent for culture. Which of the following is the most appropriate next step for diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Dilated rectosigmoid with line of demarcation with normal caliber proximal bowel"
+          "key": "a",
+          "text": "CRP"
         },
         {
-          "key": "B",
-          "text": "Epigastric double-bubble sign with no distal bowel gas"
+          "key": "b",
+          "text": "CBC"
         },
         {
-          "key": "C",
-          "text": "Intraluminal ground glass appearance of small bowel in right lower quadrant"
+          "key": "c",
+          "text": "Chest X-ray"
         },
         {
-          "key": "D",
-          "text": "Intramural intestinal gas in the distal ileum and proximal colon"
+          "key": "d",
+          "text": "Lumbar puncture"
         },
         {
-          "key": "E",
-          "text": "Intraperitoneal calcifications"
+          "key": "e",
+          "text": "Serum electrolytes"
         }
       ],
-      "answerKey": "D",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_154",
-      "num": 208,
+      "id": "peds_q_128",
+      "num": "Q17",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 208",
-      "page": 40,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 33,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A newborn girl is born at 39 weeks' gestation to an obese 40-year-old woman with a past medical history of hypothyroidism and cocaine use. Physical examination of the newborn shows an open neural tube defect. Further evaluations show a right-sided double ureter and a moderate-size membranous ventricular septal defect. Which of the following maternal conditions most likely resulted in these findings?",
+      "stem": "A 2-week-old neonate born for a 35-year-old mother presented with seizures, hydrocephalus and chorioretinitis. CT brain shows intracranial calcifications. Which of the following is your most likely diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Cocaine abuse"
+          "key": "a",
+          "text": "Congenital varicella syndrome"
         },
         {
-          "key": "B",
-          "text": "Diabetes mellitus"
+          "key": "b",
+          "text": "Congenital rubella syndrome"
         },
         {
-          "key": "C",
-          "text": "Hypothyroidism"
+          "key": "c",
+          "text": "Treponema pallidum infection"
         },
         {
-          "key": "D",
-          "text": "Iodine deficiency"
+          "key": "d",
+          "text": "Congenital cytomegalovirus infection"
         },
         {
-          "key": "E",
-          "text": "Syphilis"
+          "key": "e",
+          "text": "Congenital toxoplasmosis"
         }
       ],
-      "answerKey": "B",
+      "answerKey": "e",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_155",
-      "num": 212,
+      "id": "peds_q_129",
+      "num": "Q18",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 212",
-      "page": 40,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 33,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 17-year-old girl with a history of Hashimoto thyroiditis is brought to the emergency department because of yellow skin discoloration and abdominal pain for the past 3 days. Her initial serum total bilirubin level was 8 mg/dL and direct bilirubin was 5 mg/dL. Ultrasound showed a dilated common bile duct and multiple gallstones. An ERCP was performed and a stone was extracted. One week later, she returns for follow-up. She denies any abdominal pain and her skin discoloration has greatly improved. Abdominal examination shows mild tenderness in the right upper quadrant. Repeat laboratory studies show a total bilirubin of 2.5 mg/dL and direct bilirubin of 1.5 mg/dL. Both AST and ALT are within normal limits. Which of the following is the next best step in management?",
+      "stem": "A 20-Day-old neonate born for a 23-year-old mother presented with microcephaly and bilateral cataracts. Murmur was heard on auscultation of the heart. Which of the following is your most likely diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Cholecystectomy"
+          "key": "a",
+          "text": "Congenital rubella syndrome"
         },
         {
-          "key": "B",
-          "text": "Evaluate for autoimmune hepatitis"
+          "key": "b",
+          "text": "Treponema pallidum infection"
         },
         {
-          "key": "C",
-          "text": "Initiate treatment with ursodeoxycholic acid"
+          "key": "c",
+          "text": "Down syndrome"
         },
         {
-          "key": "D",
-          "text": "Obtain hepatic B serologic studies"
+          "key": "d",
+          "text": "Congenital varicella syndrome"
         },
         {
-          "key": "E",
-          "text": "Repeat the ERCP"
+          "key": "e",
+          "text": "Congenital toxoplasmosis"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_156",
-      "num": 229,
+      "id": "peds_peds_lec_5_q19_325d6015",
+      "num": "Q19",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 229",
-      "page": 41,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 10-month-old boy is brought to the physician because of a 1-day history of a red rash that developed suddenly on the chest and spread to the arms and face. For the past 4 days, the child had a fever up to 40ºC (104ºF) that resolved 1 day ago. His temperature is now 37.8ºC (100ºF). Examination shows a diffuse, erythematous macular rash on the trunk, face, and limbs. There are no pustules or excoriations. Which of the following is the most likely cause of this child's condition?",
+      "stem": "A 30-year-old woman delivered a full-term infant weighing 3.4 kg after prolonged rupture of the membranes (20 hours). Labor was prolonged. Although the infant had initial Apgar scores of 7 at 1-minute and 9 at 5-minutes, it later had difficulty with temperature stability, loss of neonatal reflexes and tachycardia. What is the most likely etiology for this set of clinical events?",
       "options": [
         {
-          "key": "A",
-          "text": "Human herpesvirus 6"
+          "key": "a",
+          "text": "Transient tachypnea of the newborn"
         },
         {
-          "key": "B",
-          "text": "Measles"
+          "key": "b",
+          "text": "Respiratory distress syndrome"
         },
         {
-          "key": "C",
-          "text": "Parvovirus B19"
+          "key": "c",
+          "text": "Heart failure"
         },
         {
-          "key": "D",
-          "text": "Rubella"
+          "key": "d",
+          "text": "Neonatal sepsis"
         },
         {
-          "key": "E",
-          "text": "Varicella"
+          "key": "e",
+          "text": "Erythroblastosis fetalis"
         }
       ],
-      "answerKey": "A",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_157",
-      "num": 269,
+      "id": "peds_q_125",
+      "num": "Q20",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 269",
-      "page": 41,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 32,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 3-day-old newborn born at 39 weeks' gestation is brought to the physician because of yellow discoloration of the skin. The newborn's mother reports nipple soreness during breastfeeding. He has had two wet diapers per day and one stool since discharge. Physical examination shows dry mucous membranes and jaundice. Weight measurement shows he has lost 14% of his birth weight. Hemoglobin is 16 g/dL, serum total bilirubin is 16 mg/dL, and direct bilirubin is 1.1 mg/dL. The mother's blood type is A-positive and the infant is O-positive. Which of the following is the most likely diagnosis?",
+      "stem": "A 5-day-old infant, who was delivered vaginally after a prolonged premature rupture of membranes, presents with fever, seizures, refusal to feed and lethargy. His CSF examination shows protein 300 mg/dL, sugar 10 mg/dL and WBC 5,000/mm3. Which of the following is the most likely causative organism?",
       "options": [
         {
-          "key": "A",
-          "text": "Breast milk jaundice"
+          "key": "a",
+          "text": "Mycoplasma pneumonia"
         },
         {
-          "key": "B",
-          "text": "Crigler-Najjar syndrome"
+          "key": "b",
+          "text": "Hemophilus influenzae"
         },
         {
-          "key": "C",
-          "text": "Inadequate caloric intake"
+          "key": "c",
+          "text": "Chlamydia trachomatis"
         },
         {
-          "key": "D",
-          "text": "Isoimmunization"
+          "key": "d",
+          "text": "Group B streptococci"
         },
         {
-          "key": "E",
-          "text": "Polycythemia"
+          "key": "e",
+          "text": "Staphylococcus aureus"
         }
       ],
-      "answerKey": "C",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_158",
-      "num": 271,
+      "id": "peds_q_127",
+      "num": "Q21",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 271",
-      "page": 41,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 33,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A female infant is born at 39 weeks' gestation via uncomplicated vaginal delivery. The newborn is taken to the NICU because of respiratory distress. The mother did not receive routine prenatal care. The newborn's respirations are 65/min and oxygen saturation is 70% on room air. She appears lethargic and cyanotic. Physical examination shows grunting with nasal flaring. Lung auscultation shows decreased air entry over the left lung field. An arterial blood gas shows PaO2 of 55 mmHg. A chest X-ray shows abdominal contents in the thoracic cavity. Which of the following is the most appropriate next step in management?",
+      "stem": "A full-term small for gestational age male newborn was admitted to NICU. Maternal history was unremarkable. Physical examination reveals height, weight, and head circumference less than 5th percentile for his gestational age. CBC reveals thrombocytopenia. Head CT scan reveals periventricular calcifications. Which of the following is the most likely diagnosis?",
       "options": [
         {
-          "key": "A",
-          "text": "Bag-and-mask ventilation"
+          "key": "a",
+          "text": "Congenital toxoplasmosis"
         },
         {
-          "key": "B",
-          "text": "Chest tube placement immediately"
+          "key": "b",
+          "text": "Congenital cytomegalovirus infection"
         },
         {
-          "key": "C",
-          "text": "Extracorporeal membrane oxygenation"
+          "key": "c",
+          "text": "Congenital rubella syndrome"
         },
         {
-          "key": "D",
-          "text": "High-pressure ventilation"
+          "key": "d",
+          "text": "Treponema pallidum infection"
         },
         {
-          "key": "E",
-          "text": "Nasogastric suction"
-        },
-        {
-          "key": "F",
-          "text": "Surfactant"
-        },
-        {
-          "key": "G",
-          "text": "Surgery immediately"
+          "key": "e",
+          "text": "Congenital varicella syndrome"
         }
       ],
-      "answerKey": "E",
+      "answerKey": "b",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "peds_q_159",
-      "num": 294,
+      "id": "peds_peds_lec_5_q22_e7216369",
+      "num": "Q22",
       "lectureId": "peds_lec_5",
-      "section": "Question banks",
-      "subsection": "Question 294",
-      "page": 42,
-      "type": "mcq",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Written",
       "incomplete": false,
       "context": null,
-      "stem": "A 15-year-old girl is brought to the physician because of a rash for 2 days that started on her face and rapidly spread to her body. She had a low-grade fever and sore throat 5 days ago. She is visiting from Eastern Europe and is sexually active. Her temperature is 38.2ºC (100.8ºF). Examination shows an erythematous macular and papular rash on the face and body. There are punctate hemorrhagic spots on the soft palate. Retroauricular, posterior cervical, and post-occipital lymph nodes are enlarged and tender. There is moderate edema and tenderness of the interphalangeal joints on her hands and feet. Which of the following tests is most appropriate in this patient?",
-      "options": [
-        {
-          "key": "A",
-          "text": "Anti-Borrelia antibody titer"
-        },
-        {
-          "key": "B",
-          "text": "Antinuclear antibody titer"
-        },
-        {
-          "key": "C",
-          "text": "Rheumatoid factor titer"
-        },
-        {
-          "key": "D",
-          "text": "Striated muscle biopsy"
-        },
-        {
-          "key": "E",
-          "text": "Urine pregnancy test"
-        }
-      ],
-      "answerKey": "E",
-      "modelAnswer": null,
+      "stem": "Enumerate the risk factors for neonatal sepsis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Prematurity (most important), chorioamnionitis, intrapartum (maternal) fever, prolonged rupture of membranes. Late-onset risk factors: central venous catheter and mechanical ventilation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q23_fd7d2141",
+      "num": "Q23",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the most common causative organisms of neonatal sepsis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Early onset: Group B Streptococcus and E. coli. Late onset: staphylococci (coagulase-negative staph, Staph. aureus), Candida, E. coli, Klebsiella.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q24_47b7f1e8",
+      "num": "Q24",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How is the initial diagnosis of neonatal sepsis made?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Clinically — treatment must begin early, before culture results are available.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q25_362fd532",
+      "num": "Q25",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the non-specific signs and symptoms of neonatal sepsis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Irritability, lethargy, poor feeding, temperature changes (fever or hypothermia), tachypnea, apnea, hypotension, poor perfusion, delayed capillary refill >3 seconds.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q26_0eae5a34",
+      "num": "Q26",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the specific signs of neonatal meningitis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Often no signs of meningism. Early phase: general (non-specific) symptoms and vomiting. Late phase: bulging fontanelle, shrill crying, seizures, stupor.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q27_86be9d55",
+      "num": "Q27",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the specific signs of neonatal pneumonia.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Tachypnea with intercostal/sternal retractions and nasal flaring; reduced oxygen saturation with cyanosis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q28_f89ee7e4",
+      "num": "Q28",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the components of the sepsis workup in a neonate.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "CBC with differential and platelets (leucocytosis/leucopenia, neutropenia, thrombocytopenia), blood culture, urinalysis and urine culture, chest X-ray, and lumbar puncture only if severe signs.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q29_0f0280f5",
+      "num": "Q29",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the severe signs that indicate lumbar puncture in a neonate with suspected sepsis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Lethargy, hypotonia, apnea, abnormal neurological findings, or clinical deterioration.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q30_c28748d2",
+      "num": "Q30",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the first-line antibiotic regimen for neonatal sepsis without meningitis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "IV ampicillin + aminoglycoside (e.g. gentamicin), continued until 48-72-hour cultures are negative; proven sepsis is treated 10-14 days IV. Late-onset sepsis: vancomycin + aminoglycoside or 3rd-generation cephalosporin.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q31_805d8590",
+      "num": "Q31",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What antibiotic regimen is used when meningitis is confirmed or suspected in a neonate?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Ampicillin + 3rd-generation cephalosporin (cefotaxime or ceftazidime, NOT ceftriaxone); meningitis is treated 14-21 days IV.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q32_b9f03bca",
+      "num": "Q32",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What does the acronym TORCH stand for?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "T = Toxoplasmosis, O = Other (syphilis, varicella, HIV, parvovirus B19), R = Rubella, C = Cytomegalovirus (CMV), H = Herpes simplex.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q33_8bd43c0f",
+      "num": "Q33",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "When are TORCH infections typically acquired, and what growth finding is common?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Typically acquired in the first or second trimester; most affected infants have intrauterine growth retardation (IUGR).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q34_0b5cb97a",
+      "num": "Q34",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the two main routes of toxoplasmosis transmission to a pregnant woman?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1) Ingestion of undercooked/raw meat containing tissue cysts. 2) Ingestion of water or food contaminated with oocysts excreted by infected cats (fecal contamination — the most common form).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q35_84013a1e",
+      "num": "Q35",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What preventive advice should be given to pregnant women regarding toxoplasmosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Do not change/clean cat litter while pregnant.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q36_595ee04e",
+      "num": "Q36",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical findings of congenital toxoplasmosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Jaundice, hepatosplenomegaly, thrombocytopenia, anemia, microcephaly, chorioretinitis, hydrocephalus, intracranial calcifications (diffuse/scattered), seizures.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q37_0186a052",
+      "num": "Q37",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the classic triad of congenital toxoplasmosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hydrocephalus, intracranial calcifications (diffuse/scattered), chorioretinitis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q38_31e26560",
+      "num": "Q38",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the long-term outcomes of congenital toxoplasmosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Psychomotor retardation, seizure disorder, visual impairments.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q39_ca798fc4",
+      "num": "Q39",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the treatment options for congenital toxoplasmosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Maternal: spiramycin during pregnancy (reduces transmission). Infant: pyrimethamine + sulfadiazide + leucovorin.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q40_b2111005",
+      "num": "Q40",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "At what gestational age does maternal rubella infection cause the most severe congenital findings?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "When maternal infection occurs in the first 8 weeks of gestation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q41_b7a6f1c4",
+      "num": "Q41",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the classic findings of congenital rubella syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Blueberry muffin spots, thrombocytopenia, PDA, peripheral pulmonary artery stenosis, cataracts, congenital hearing loss, hepatosplenomegaly.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q42_4b187327",
+      "num": "Q42",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are blueberry muffin spots and what do they represent?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Multiple blue/purple skin marks or nodules due to clusters of blood-producing cells in the skin (extramedullary hematopoiesis/erythropoiesis).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q43_474cbf29",
+      "num": "Q43",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the classic triad of congenital rubella syndrome?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Cataracts, congenital (sensorineural) hearing loss/deafness, and cardiac defects (PDA / peripheral pulmonary artery stenosis).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q44_5ca9b61f",
+      "num": "Q44",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the long-term outcomes of congenital rubella.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hearing loss, persistent growth retardation, microcephaly, mental and motor retardation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q45_b43960af",
+      "num": "Q45",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which type of maternal CMV infection carries a higher risk of severe congenital disease?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Primary CMV infection (higher risk than reactivation).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q46_3062d582",
+      "num": "Q46",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical findings of congenital CMV infection.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hepatosplenomegaly, jaundice, periventricular calcifications, IUGR, chorioretinitis, microcephaly, thrombocytopenia, hemolytic anemia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q47_be7eaa78",
+      "num": "Q47",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What distinguishes CMV intracranial calcifications from toxoplasmosis calcifications?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "CMV: periventricular calcifications. Toxoplasmosis: diffuse/scattered (generalized) calcifications.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q48_a5467925",
+      "num": "Q48",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the long-term outcomes of congenital CMV infection.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Sensorineural hearing loss, neuromuscular abnormalities, intellectual disability.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q49_8e470896",
+      "num": "Q49",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the clinical presentations of neonatal herpes simplex infection by timing.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Keratoconjunctivitis and skin lesions at 5-14 days; disseminated disease at 5-7 days; CNS disease (meningoencephalitis) at 3-4 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q50_cc72a2f2",
+      "num": "Q50",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best diagnostic test for neonatal herpes simplex?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "PCR of any body fluid.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q51_678fcfde",
+      "num": "Q51",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the treatment for neonatal herpes simplex infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "IV acyclovir as soon as possible (ASAP).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q52_9580e4da",
+      "num": "Q52",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the prevention strategy for neonatal herpes simplex?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Elective Cesarean section when active disease or visible lesions are identified (not 100% effective).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q53_73b945e7",
+      "num": "Q53",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the long-term outcomes of neonatal herpes simplex infection.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Microcephaly, spasticity, deafness, blindness, seizure disorder, psychomotor retardation, death.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q54_6e19b231",
+      "num": "Q54",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Under what timing condition does neonatal varicella occur, and what is the treatment?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Neonatal varicella is seen when delivery occurs around maternal varicella infection; give VZIG (varicella zoster immune globulin) if the mother develops varicella 5 days before to 2 days after delivery.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q55_f18693cf",
+      "num": "Q55",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Enumerate the findings of congenital varicella syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Limb malformations/deformations, cutaneous scars, microcephaly, chorioretinitis, cataracts, cortical atrophy.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q56_f30d8b9c",
+      "num": "Q56",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "During which trimester is congenital varicella syndrome associated with fetal infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "First or second trimester.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q57_3a55bc20",
+      "num": "Q57",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Compare between the five TORCH infections and their most characteristic distinguishing findings.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Toxoplasmosis: hydrocephalus + generalized/diffuse calcifications + chorioretinitis. Rubella: cataracts + deafness + heart defects (PDA). CMV: microcephaly + periventricular calcifications, petechiae/thrombocytopenia, hepatosplenomegaly, sensorineural hearing loss. Herpes: skin vesicles, keratoconjunctivitis, acute meningoencephalitis. Varicella: limb malformations + cutaneous scars.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q58_a34fc26b",
+      "num": "Q58",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "List the major risk factors for neonatal sepsis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Early onset: chorioamnionitis, premature/prolonged rupture of membranes, maternal (intrapartum) fever, prematurity. Late onset: central venous catheter, mechanical ventilation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q59_3cae76d0",
+      "num": "Q59",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the most common organisms responsible for neonatal sepsis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Early onset: Group B Streptococci, E. coli. Late onset: staphylococci (coagulase-negative staph, Staph. aureus), Candida, E. coli, Klebsiella.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q60_e392ddab",
+      "num": "Q60",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Why is the initial diagnosis of neonatal sepsis primarily clinical?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Because it is important to begin treatment early, even before culture results are available; signs are non-specific.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q61_95d89cba",
+      "num": "Q61",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the nonspecific signs and symptoms of neonatal sepsis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Irritability, lethargy, poor feeding, temperature changes (fever and hypothermia both possible), tachypnea, apnea, hypotension, poor perfusion, delayed capillary refill >3 seconds.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q62_f581009d",
+      "num": "Q62",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the specific symptoms of neonatal meningitis in the late phase?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Bulging fontanelles, shrill crying, seizures, stupor (often no signs of meningism).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q63_73408c74",
+      "num": "Q63",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Describe the respiratory signs associated with neonatal pneumonia.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Tachypnea with intercostal/sternal retractions and nasal flaring; reduced oxygen saturation with cyanosis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q64_28c44079",
+      "num": "Q64",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What tests are included in the sepsis workup for neonates?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "CBC with differential and platelets, blood culture, urinalysis and urine culture, chest X-ray; lumbar puncture only for neonates with severe signs.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q65_bbd71a8e",
+      "num": "Q65",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "When is a lumbar puncture indicated in the evaluation of neonatal sepsis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Only in neonates with severe signs: lethargy, hypotonia, apnea, abnormal neurological findings, or clinical deterioration.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q66_2f1705c9",
+      "num": "Q66",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the initial antibiotic regimen for neonatal sepsis without evidence of meningitis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "IV ampicillin + aminoglycoside until 48-72-hour cultures are negative (proven sepsis 10-14 days IV).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q67_8222d2fc",
+      "num": "Q67",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does the treatment regimen change if meningitis is suspected?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Add/use a 3rd-generation cephalosporin (cefotaxime or ceftazidime, not ceftriaxone) with ampicillin; meningitis is treated 14-21 days IV.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q68_3699b0a2",
+      "num": "Q68",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "How does maternal infection with Toxoplasmosis occur?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Ingestion of undercooked/raw meat containing tissue cysts, or ingestion of water/food contaminated with oocysts excreted by infected cats (fecal contamination).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q69_b0907a24",
+      "num": "Q69",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the primary mode of transmission for Toxoplasmosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Ingestion of water or food contaminated with oocysts excreted by infected cats (fecal contamination) is the most common form.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q70_fe8a08ee",
+      "num": "Q70",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What advice should be given to pregnant women to prevent Toxoplasmosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Do not change/clean cat litter while pregnant.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q71_204f36b8",
+      "num": "Q71",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "List the clinical findings associated with congenital Toxoplasmosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Jaundice, hepatosplenomegaly, thrombocytopenia, anemia, microcephaly, chorioretinitis, hydrocephalus, intracranial calcifications, seizures.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q72_1d6fd9e4",
+      "num": "Q72",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the long-term outcomes for infants with congenital Toxoplasmosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Psychomotor retardation, seizure disorder, visual impairments.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q73_c935a97f",
+      "num": "Q73",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Describe the triad of congenital Toxoplasmosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hydrocephalus, intracranial (diffuse/scattered) calcifications, chorioretinitis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q74_ff01dec8",
+      "num": "Q74",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the recommended treatment for maternal Toxoplasmosis during pregnancy?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Spiramycin (reduces the likelihood of transmission significantly).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q75_1ea5400e",
+      "num": "Q75",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the treatment regimen for infants with congenital Toxoplasmosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Pyrimethamine + sulfadiazide + leucovorin.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q76_9002b164",
+      "num": "Q76",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the classic findings of congenital rubella when maternal infection occurs in the first 8 weeks of gestation?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Blueberry muffin spots, thrombocytopenia, PDA, peripheral pulmonary artery stenosis, cataracts, congenital hearing loss, hepatosplenomegaly.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q77_ae3b1614",
+      "num": "Q77",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "Describe the cardiac abnormalities associated with congenital rubella.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Patent ductus arteriosus (PDA) and peripheral pulmonary artery stenosis.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q78_15e6e4ec",
+      "num": "Q78",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are blueberry muffin spots, and what causes them?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Multiple blue/purple skin marks/nodules caused by clusters of blood-producing cells in the skin (extramedullary hematopoiesis).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q79_ee388e18",
+      "num": "Q79",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the 4 long-term outcomes of congenital rubella?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hearing loss, persistent growth retardation, microcephaly, mental and motor retardation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q80_91894af5",
+      "num": "Q80",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the clinical findings of congenital CMV infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Hepatosplenomegaly, jaundice, periventricular calcifications, IUGR, chorioretinitis, microcephaly, thrombocytopenia, hemolytic anemia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q81_215e0601",
+      "num": "Q81",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the long-term outcomes of congenital CMV infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Sensorineural hearing loss, neuromuscular abnormalities, intellectual disability.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q82_7ca628eb",
+      "num": "Q82",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the clinical manifestations of neonatal herpes simplex infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Keratoconjunctivitis, skin lesions (5-14 days), CNS disease (3-4 weeks), disseminated disease (5-7 days).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q83_8d6e7cbb",
+      "num": "Q83",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best diagnostic test for neonatal herpes simplex infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "PCR of any body fluid.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q84_b233bd1b",
+      "num": "Q84",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the recommended treatment for neonatal herpes simplex infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "IV acyclovir as soon as possible.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q85_a4f6e55d",
+      "num": "Q85",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the recommended method for preventing neonatal herpes simplex infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Elective Cesarean section when active disease or visible lesions are identified (not 100% effective).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q86_8fc4305c",
+      "num": "Q86",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the best treatment of neonatal herpes simplex infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "IV acyclovir as soon as possible (ASAP).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q87_07601913",
+      "num": "Q87",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the neonatal complications of maternal varicella infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Neonatal varicella when delivery occurs around the time of maternal infection; congenital varicella (1st/2nd trimester) causes limb malformations, cutaneous scars, microcephaly, chorioretinitis, cataracts and cortical atrophy.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q88_f7fbe2f1",
+      "num": "Q88",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the recommended treatment for neonatal varicella infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "VZIG (varicella zoster immune globulin) if the mother develops varicella 5 days before to 2 days after delivery.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_141",
+      "num": "Q89",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 36,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "Name two of the triad for the congenital rubella syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Any two of: cataract, hearing loss, PDA.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_q_142",
+      "num": "Q90",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 36,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention two risk factors for neonatal sepsis in a newborn.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Any two of: prematurity, chorioamnionitis, intrapartum fever, prolonged rupture of membranes.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q91_2c47efb7",
+      "num": "Q91",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Aside from blood culture, complete blood count (CBC), differential and platelets, what additional laboratory investigations should be included in the workup of the most likely diagnosis?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Urinalysis and urine culture; lumbar puncture.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q92_53ebefd2",
+      "num": "Q92",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Regarding neonatal varicella, when to treat the neonate with varicella zoster immune globulin (VZIG)?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "If the mother develops varicella 5 days before to 2 days after delivery.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q93_37cbdd7c",
+      "num": "Q93",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the main clinical manifestations of Congenital Rubella Syndrome?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Blueberry muffin spots, thrombocytopenia, PDA, peripheral pulmonary artery stenosis, cataracts, congenital hearing loss, hepatosplenomegaly; outcomes include hearing loss, growth retardation, microcephaly, mental/motor retardation.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q94_32bce20b",
+      "num": "Q94",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Hyperfocus Fine Print",
+      "incomplete": false,
+      "context": null,
+      "stem": "Mention the organism in TORCH infections that causes cataract.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Rubella.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q95_1728abc4",
+      "num": "Q95",
+      "lectureId": "peds_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Written",
+      "incomplete": false,
+      "context": null,
+      "stem": "What are the risk factors of neonatal infection?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Prematurity, chorioamnionitis, intrapartum fever, prolonged rupture of membranes (PROM).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q96_4dd288e4",
+      "num": "Q96",
+      "lectureId": "peds_lec_5",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are called to examine a 2-day-old newborn delivered at 33 weeks' gestational age. Pregnancy was uncomplicated up to 36 hours before delivery when the membranes ruptured. The mother was admitted the following day and developed a fever of 38.6°C. On examination the baby is lethargic, hypothermic, has poor perfusion and grunting. There is no hepato-splenomegaly.\n\nA. What is the most likely diagnosis? (1 mark)\nB. Outline investigations that could help you in establishing the diagnosis? (2 marks)\nC. What is the treatment of the most likely diagnosis? (2 marks)",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Neonatal sepsis (early onset: <72 hours, maternal source — PROM and maternal fever). B. CBC, differential and platelets; blood culture, urinalysis and urine culture; chest X-ray; lumbar puncture. C. If no evidence of meningitis: ampicillin + aminoglycoside until 48-72-hour cultures are negative. If meningitis is suspected/possible: ampicillin + 3rd-generation cephalosporin (not ceftriaxone).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "peds_peds_lec_5_q97_ac3a48c8",
+      "num": "Q97",
+      "lectureId": "peds_lec_5",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 3-week-old newborn, delivered at 30 weeks' gestation, presents with irritability, poor feeding, temperature of 38.9°C, and grunting. Physical examination reveals a bulging fontanel and delayed capillary refill.\n\nList 2 risk factors for this newborn's diagnosis.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Diagnosis: neonatal sepsis (late onset by age, >72 hours, with meningitis signs). Risk factors (any two): prematurity, chorioamnionitis, intrapartum fever, prolonged rupture of membranes.",
       "explanation": null,
       "image": null,
       "table": null
