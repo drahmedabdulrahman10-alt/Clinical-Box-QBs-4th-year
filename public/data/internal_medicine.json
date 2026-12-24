@@ -10,9 +10,9 @@
       "Tropical Medicine"
     ],
     "totalLectures": 55,
-    "totalQuestions": 1672,
-    "mcqCount": 1396,
-    "writtenCount": 276
+    "totalQuestions": 1676,
+    "mcqCount": 1399,
+    "writtenCount": 277
   },
   "lectures": [
     {
@@ -3214,974 +3214,16 @@
       "table": null
     },
     {
-      "id": "im_q_41",
-      "num": "Q1",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include blood pressure monitoring:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_42",
-      "num": "Q2",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include checking lower limb peripheral pulses:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_43",
-      "num": "Q3",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include body weight measurement:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_44",
-      "num": "Q4",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include urinalysis:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_45",
-      "num": "Q5",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include visual acuity and fundoscopy:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_46",
-      "num": "Q6",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the dietary management of DM, 90% of patients also require hypoglycemic drug therapy:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_47",
-      "num": "Q7",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the dietary management of DM, carbohydrate intake should be 50-55% of the total calorie intake:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_48",
-      "num": "Q8",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 9,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the dietary management of DM, fat intake should not exceed 35% of the total calorie intake:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_49",
-      "num": "Q9",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the dietary management of DM, ice cream and chocolates should never be consumed:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_50",
-      "num": "Q10",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the dietary management of DM in obese patients, calorie intake should not exceed 600 Kcal/day:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_51",
-      "num": "Q11",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Regarding the investigation of renal disease:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Urinary albumin/creatinine ratio of 1 mg/mmol indicates glomerular disease."
-        },
-        {
-          "key": "b",
-          "text": "Renal biopsy is mandatory in chronic renal failure."
-        },
-        {
-          "key": "c",
-          "text": "A urinary protein/creatinine ratio of 50 mg/mmol indicates glomerular disease."
-        },
-        {
-          "key": "d",
-          "text": "Creatinine clearance is calculated from the ratio of the urinary and plasma concentrations."
-        },
-        {
-          "key": "e",
-          "text": "A random urinary pH of 4 suggests renal tubular acidosis (RTA)."
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_52",
-      "num": "Q12",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "In the long-term management of diabetes:",
-      "options": [
-        {
-          "key": "a",
-          "text": "The development of an autonomic neuropathy confers an increased risk of sudden death."
-        },
-        {
-          "key": "b",
-          "text": "Retinal neovascularization should resolve with better glycemic control."
-        },
-        {
-          "key": "c",
-          "text": "Microalbuminuria suggests renal tubular dysfunction."
-        },
-        {
-          "key": "d",
-          "text": "Visual symptoms correlate well with the severity of retinal disease."
-        },
-        {
-          "key": "e",
-          "text": "Microaneurysms are usually only visible with fluorescein angiography."
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_53",
-      "num": "Q13",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Recognized causes of a generalized polyneuropathy include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Vitamin B12 deficiency and folate deficiency."
-        },
-        {
-          "key": "b",
-          "text": "Bronchial carcinoma."
-        },
-        {
-          "key": "c",
-          "text": "Rheumatoid arthritis."
-        },
-        {
-          "key": "d",
-          "text": "Diabetes mellitus."
-        },
-        {
-          "key": "e",
-          "text": "Amiodarone therapy."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_54",
-      "num": "Q14",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Recognized causes of mononeuritis multiplex include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Rheumatoid arthritis."
-        },
-        {
-          "key": "b",
-          "text": "Systemic lupus erythematosus."
-        },
-        {
-          "key": "c",
-          "text": "Polyarteritis nodosa."
-        },
-        {
-          "key": "d",
-          "text": "Diabetes mellitus."
-        },
-        {
-          "key": "e",
-          "text": "Sarcoidosis."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_55",
-      "num": "Q15",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 10,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of diabetic retinopathy include 'dot' and 'blot' retinal hemorrhages:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_56",
-      "num": "Q16",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of diabetic retinopathy include arteriolar spasm with arteriovenous nipping:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_57",
-      "num": "Q17",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of diabetic retinopathy include soft and hard exudates:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_58",
-      "num": "Q18",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of diabetic retinopathy include venous dilatation and increased venous tortuosity:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_59",
-      "num": "Q19",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of diabetic retinopathy include microaneurysms:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_60",
-      "num": "Q20",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of the metabolic syndrome (syndrome X) include hyperuricemia:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_61",
-      "num": "Q21",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of the metabolic syndrome (syndrome X) include hypertension:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_62",
-      "num": "Q22",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of the metabolic syndrome (syndrome X) include hyperinsulinemia:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_63",
-      "num": "Q23",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of the metabolic syndrome (syndrome X) include hypertriglyceridemia:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_64",
-      "num": "Q24",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 11,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of the metabolic syndrome (syndrome X) include central obesity:",
-      "options": [
-        {
-          "key": "a",
-          "text": "True"
-        },
-        {
-          "key": "b",
-          "text": "False"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_65",
-      "num": "Q25",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following peripheral nerve lesions is correctly matched with its pattern of sensory loss?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Lateral palm and thumb, index and half of ring finger - ulnar nerve."
-        },
-        {
-          "key": "b",
-          "text": "Dorsum of thumb - radial nerve."
-        },
-        {
-          "key": "c",
-          "text": "Medial palm and little finger, half ring finger - median nerve."
-        },
-        {
-          "key": "d",
-          "text": "Lateral border of thigh - obturator nerve."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_66",
-      "num": "Q26",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Typical features of the nephrotic syndrome include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypertension and polyuria."
-        },
-        {
-          "key": "b",
-          "text": "Generalized edema and pleural effusions."
-        },
-        {
-          "key": "c",
-          "text": "Urinary sodium concentration > 20 mmol/L."
-        },
-        {
-          "key": "d",
-          "text": "Bilateral renal angle pain."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_67",
-      "num": "Q27",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The clinical features of diabetic retinopathy include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Soft and hard haemorrhages"
-        },
-        {
-          "key": "b",
-          "text": "Venous dilatation and increased venous tortuosity"
-        },
-        {
-          "key": "c",
-          "text": "Arteriolar spasm with arteriovenous nipping"
-        },
-        {
-          "key": "d",
-          "text": "'Dot' and 'blot' retinal exudates"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_68",
-      "num": "Q28",
-      "lectureId": "im_lec_3",
-      "section": "Quizzes and formatives",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A diabetic patient for 20 years with blood glucose not controlled most of the time. Typical features of the nephrotic syndrome include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypoalbuminaemia and proteinuria > 1.5 g/day"
-        },
-        {
-          "key": "b",
-          "text": "Generalized oedema and pleural effusions"
-        },
-        {
-          "key": "c",
-          "text": "Hypertension and polyuria"
-        },
-        {
-          "key": "d",
-          "text": "Bilateral renal angle pain"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_69",
-      "num": "Q1",
-      "lectureId": "im_lec_3",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 12,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 62-year-old lady known to have uncontrolled diabetes for 7 months presents with a painful area in her right foot. What is a possible cause of this presentation?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Ulcer"
-        },
-        {
-          "key": "b",
-          "text": "Callus"
-        },
-        {
-          "key": "c",
-          "text": "Lymphatic obstruction"
-        },
-        {
-          "key": "d",
-          "text": "Hypoalbuminemia"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": "data:image/jpeg;base64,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",
-      "table": null
-    },
-    {
       "id": "im_q_70",
-      "num": "Q2",
+      "num": "Q1",
       "lectureId": "im_lec_3",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 12,
       "type": "mcq",
-      "repeated": true,
+      "repeated": false,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Mid59 + Formative",
       "incomplete": false,
       "context": null,
       "stem": "The clinical features of diabetic retinopathy include:",
@@ -4205,21 +3247,287 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Dot/blot are haemorrhages and exudates are hard (soft = cotton-wool spots); AV nipping is hypertensive. Option-order variants in the collective/formative merged as the same stem and options.",
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_71",
-      "num": "Q3",
+      "id": "im_q_75",
+      "num": "Q2",
       "lectureId": "im_lec_3",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 13,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 48-year-old man with type 2 diabetes for 17 years was reviewed in the diabetes clinic. He had been on basal-bolus insulin with sub-optimal glycemic control. The clinical features of diabetic retinopathy include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Arteriolar spasm with arteriovenous nipping"
+        },
+        {
+          "key": "b",
+          "text": "Venous dilatation and increased venous tortuosity"
+        },
+        {
+          "key": "c",
+          "text": "Soft and hard hemorrhages"
+        },
+        {
+          "key": "d",
+          "text": "'Dot' and 'blot' retinal exudates"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Case-framed variant of the retinopathy-features question; kept as a separate variant.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q3_dcb9682b",
+      "num": "Q3",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 P1",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 60-year-old man with type 2 diabetes for 18 years was reviewed in the diabetes clinic. He had been on basal-bolus insulin with sub-optimal glycemic control. He had noticed deterioration in his vision over the previous 7 weeks. On examination, he had gangrene of the toe of left leg. All of the following are indications for referral to the ophthalmologist except:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Presence of diabetic foot"
+        },
+        {
+          "key": "b",
+          "text": "Long diabetes duration"
+        },
+        {
+          "key": "c",
+          "text": "Multiple blot hemorrhages"
+        },
+        {
+          "key": "d",
+          "text": "Male sex"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_72",
+      "num": "Q4",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 56-year-old man with a history of diabetes for 20 years recently complains of fatigue, anorexia, and repeated fasting blood glucose of 60 mg/dL or less without loss of consciousness. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoglycemic coma"
+        },
+        {
+          "key": "b",
+          "text": "Diabetic nephropathy"
+        },
+        {
+          "key": "c",
+          "text": "Hyperosmolar Hyperglycemic State"
+        },
+        {
+          "key": "d",
+          "text": "Diabetic Ketoacidosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Verified errata (manifest): DM Lecture 2 Q9 red-pen corrected to b. Diabetic nephropathy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q5_85bf966b",
+      "num": "Q5",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "Typical features of the nephrotic syndrome in a diabetic male for 15 years include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bilateral renal angle pain"
+        },
+        {
+          "key": "b",
+          "text": "Generalized edema and pleural effusions"
+        },
+        {
+          "key": "c",
+          "text": "Hypertension and polyuria"
+        },
+        {
+          "key": "d",
+          "text": "Urinary sodium concentration > 20 mmol/L"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q6_f93fadd9",
+      "num": "Q6",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 62-year-old man known to have diabetes and hypertension for 15 years, presenting with frothy urine, oliguria and bilateral loin pain. Lab results: albumin in urine (random) 751 mg/L (up to 20), creatinine in urine 67 mg/dL (39-259), albumin/creatinine ratio 1120.90 mg albumin/g creatinine (normal <30, micro 30-300, clinical >300). What is your opinion?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Normal albuminuria"
+        },
+        {
+          "key": "b",
+          "text": "Microalbuminuria"
+        },
+        {
+          "key": "c",
+          "text": "Macroalbuminuria"
+        },
+        {
+          "key": "d",
+          "text": "Increase serum creatinine"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "ACR above 300 mg/g is severely increased (A3) albuminuria in the lecture.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q7_205ec90c",
+      "num": "Q7",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the mechanism of ACE inhibitor benefit for microalbuminuria?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Dilation of afferent arteriole increases glomerular filtration rate (GFR)"
+        },
+        {
+          "key": "b",
+          "text": "Dilation of efferent arteriole decreases glomerular hypertension"
+        },
+        {
+          "key": "c",
+          "text": "Decreased BP protects the tubules"
+        },
+        {
+          "key": "d",
+          "text": "Aldosterone inhibition affects the kidney"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q8_3978f3aa",
+      "num": "Q8",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Antidiabetic drugs with proved renal safety and protection are:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Second generation sulfonylureas"
+        },
+        {
+          "key": "b",
+          "text": "Basal insulins"
+        },
+        {
+          "key": "c",
+          "text": "Sodium glucose cotransporter 2 inhibitors"
+        },
+        {
+          "key": "d",
+          "text": "Alpha glucosidase inhibitors"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Lecture: SGLT2 inhibitor slows progression of kidney disease.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_71",
+      "num": "Q9",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 13,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
       "stem": "A recognized cause of mononeuritis multiplex is:",
@@ -4243,40 +3551,154 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
+      "explanation": "Controversial: RA, PAN and SLE are also recognized causes; diabetes is the keyed/official answer.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q10_db733082",
+      "num": "Q10",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "The follow up of diabetic neuropathy should be:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Once per year"
+        },
+        {
+          "key": "b",
+          "text": "Twice per year"
+        },
+        {
+          "key": "c",
+          "text": "Once per month"
+        },
+        {
+          "key": "d",
+          "text": "Every 2 months"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Lecture screening: nerves and feet yearly.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_69",
+      "num": "Q11",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 12,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 62-year-old lady known to have uncontrolled diabetes for 7 months presents with a painful area in her right foot. What is a possible cause of this presentation?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Ulcer"
+        },
+        {
+          "key": "b",
+          "text": "Callus"
+        },
+        {
+          "key": "c",
+          "text": "Lymphatic obstruction"
+        },
+        {
+          "key": "d",
+          "text": "Hypoalbuminemia"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Controversial/no exam year found in the bank (collective 'Previous exams' only): keyed callus by analogy with the white, hard area variant; ulcer is also a possible cause of a painful foot area.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q12_9938d196",
+      "num": "Q12",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 62-year-old lady known to have diabetes for 7 months, presenting with painful white and hard area in outer side of big toe of left foot. What are the possible causes of this presentation?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Ulcer"
+        },
+        {
+          "key": "b",
+          "text": "Callus"
+        },
+        {
+          "key": "c",
+          "text": "Lymphatic obstruction"
+        },
+        {
+          "key": "d",
+          "text": "Gangrene"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_72",
-      "num": "Q4",
+      "id": "im_q_76",
+      "num": "Q13",
       "lectureId": "im_lec_3",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 13,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid59",
       "incomplete": false,
       "context": null,
-      "stem": "A 56-year-old man with a history of diabetes for 20 years recently complains of fatigue, anorexia, and repeated fasting blood glucose of 60 mg/dL or less without loss of consciousness. What is the suspected diagnosis?",
+      "stem": "A 62-year-old lady known to be diabetic for 20 years on irregular treatment presents with painful right foot swelling. What are the possible causes of this presentation?",
       "options": [
         {
           "key": "a",
-          "text": "Hypoglycemic coma"
+          "text": "Infection"
         },
         {
           "key": "b",
-          "text": "Diabetic nephropathy"
+          "text": "Gout"
         },
         {
           "key": "c",
-          "text": "Hyperosmolar Hyperglycemic State"
+          "text": "Lymphatic obstruction"
         },
         {
           "key": "d",
-          "text": "Diabetic Ketoacidosis"
+          "text": "Hypoalbuminemia"
         }
       ],
       "answerKey": "a",
@@ -4287,15 +3709,15 @@
     },
     {
       "id": "im_q_73",
-      "num": "Q5",
+      "num": "Q14",
       "lectureId": "im_lec_3",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 13,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid62",
       "incomplete": false,
       "context": null,
       "stem": "A 52-year-old diabetic female noticed blackish discoloration of her left big toe, discharging a bad-smelling secretion. Seeking your opinion regarding her toe, what is the most appropriate next step?",
@@ -4324,27 +3746,829 @@
       "table": null
     },
     {
-      "id": "im_q_74",
-      "num": "Q6",
+      "id": "im_im_lec_3_q15_6522e5cb",
+      "num": "Q15",
       "lectureId": "im_lec_3",
-      "section": "Previous exams",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 13,
+      "page": 0,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
       "incomplete": false,
       "context": null,
-      "stem": "Typical features of the nephrotic syndrome include:",
+      "stem": "A 52-year-old diabetic female noticed that her left big toe slightly deviated laterally, which is painless on walking. Taking your opinion regarding her toe:",
       "options": [
         {
           "key": "a",
-          "text": "Bilateral renal angle pain"
+          "text": "Needs medical treatment"
         },
         {
           "key": "b",
-          "text": "Generalized edema and pleural effusions"
+          "text": "Needs surgical treatment"
+        },
+        {
+          "key": "c",
+          "text": "Needs both medical and surgical treatment"
+        },
+        {
+          "key": "d",
+          "text": "Needs follow up"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q16_ac9f6816",
+      "num": "Q16",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "The follow up of diabetic foot should be:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Once per year"
+        },
+        {
+          "key": "b",
+          "text": "Every clinic visit"
+        },
+        {
+          "key": "c",
+          "text": "Once per month"
+        },
+        {
+          "key": "d",
+          "text": "Every 3 months"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Controversial: lecture states foot examination/screening every year (keyed A); visual foot inspection at every clinic visit is also defensible.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q17_f5d8344b",
+      "num": "Q17",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which one of the following is considered a diabetes macro-vascular complication?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetic retinopathy"
+        },
+        {
+          "key": "b",
+          "text": "Myocardial infarction"
+        },
+        {
+          "key": "c",
+          "text": "Renal failure"
+        },
+        {
+          "key": "d",
+          "text": "Lactic acidosis"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q18_3173a812",
+      "num": "Q18",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first action if you are a doctor and asked for help for a 56-year-old man with severe retrosternal chest pain and he is known to be diabetic and hypertensive?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give him intravenous glucose"
+        },
+        {
+          "key": "b",
+          "text": "Give him subcutaneous insulin"
+        },
+        {
+          "key": "c",
+          "text": "Give him sublingual nitrate"
+        },
+        {
+          "key": "d",
+          "text": "Call ambulance"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Collective key is sublingual nitrate; calling an ambulance is also defensible as a first action.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q19_951e0084",
+      "num": "Q19",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first action if you were in ER and dealing with a disturbed conscious person who is diabetic (random 170 and fasting 130 mg/dL), hypertensive on irregular treatment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Give him fluid"
+        },
+        {
+          "key": "b",
+          "text": "Send him to do CT brain"
+        },
+        {
+          "key": "c",
+          "text": "Assess the kidney function test"
+        },
+        {
+          "key": "d",
+          "text": "Measure the blood pressure"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Glucose values argue against a hypo/hyperglycaemic coma; cerebrovascular disease is the macrovascular point tested. Lecture: urgent CT/MRI brain in stroke, after checking glucose.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q20_ab02ff58",
+      "num": "Q20",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What will be the first advice if you assess a 58-year-old female friend with uncontrolled diabetes (A1C 10%) most of days and hypertension (160/98 mmHg) who developed frequent attacks of hypoglycemia associated with bilateral loin pain?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To measure fasting lipids"
+        },
+        {
+          "key": "b",
+          "text": "To measure kidney functions"
+        },
+        {
+          "key": "c",
+          "text": "To measure fasting blood glucose"
+        },
+        {
+          "key": "d",
+          "text": "To measure thyroid functions"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q21_8f270b25",
+      "num": "Q21",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, which of the following features should be included in the routine assessment?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Blood pressure measurement"
+        },
+        {
+          "key": "b",
+          "text": "Upper limb peripheral pulses"
+        },
+        {
+          "key": "c",
+          "text": "Waist circumference"
+        },
+        {
+          "key": "d",
+          "text": "Fundoscopy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Controversial: as written A, C and D are all routine; keyed B on the reading that 'except' is missing (lower-limb, not upper-limb, pulses are checked).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q22_3740a2e9",
+      "num": "Q22",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 58-year-old lawyer known to have T2DM for 10 years and hypertension is taking metformin, glimepiride, sitagliptin, and telmisartan. His glucose and blood pressure are controlled, but he feels fatigued. What is the next investigation needed to know the reason for his condition?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Serum electrolytes"
+        },
+        {
+          "key": "b",
+          "text": "Urine analysis"
+        },
+        {
+          "key": "c",
+          "text": "Lipid profile"
+        },
+        {
+          "key": "d",
+          "text": "HbA1C"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Verified errata (manifest): DM Lecture 4 Q16 red-pen corrected to c. Lipid profile.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_52",
+      "num": "Q23",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "In the long-term management of diabetes:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Retinal neovascularisation resolves with better glycaemic control"
+        },
+        {
+          "key": "b",
+          "text": "Visual symptoms do not correlate with the severity of retinal disease"
+        },
+        {
+          "key": "c",
+          "text": "Microalbuminuria suggests renal tubular dysfunction"
+        },
+        {
+          "key": "d",
+          "text": "The development of an autonomic neuropathy confers an increased risk of sudden death"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Controversial OCR wording: if option B truly reads 'do not correlate' it is also true (lecture: retinopathy is silent); autonomic neuropathy is the keyed answer in all other versions.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q24_78c93681",
+      "num": "Q24",
+      "lectureId": "im_lec_3",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Endo Collective",
+      "incomplete": false,
+      "context": null,
+      "stem": "In the long-term management of diabetes:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Retinal neovascularisation resolves with better glycaemic control"
+        },
+        {
+          "key": "b",
+          "text": "Microalbuminuria suggests renal tubular dysfunction"
+        },
+        {
+          "key": "c",
+          "text": "The development of an autonomic neuropathy confers an increased risk of sudden death"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Three-option variant of the long-term management question; kept as a separate variant.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_41",
+      "num": "Q25",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include blood pressure monitoring:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_42",
+      "num": "Q26",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include checking lower limb peripheral pulses:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_43",
+      "num": "Q27",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include body weight measurement:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_44",
+      "num": "Q28",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include urinalysis:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_45",
+      "num": "Q29",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 9,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a typical diabetic patient attending the diabetic follow-up clinic, the routine assessment should include visual acuity and fundoscopy:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q30_63b9e163",
+      "num": "Q30",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "In the long-term management of diabetes:",
+      "options": [
+        {
+          "key": "a",
+          "text": "The development of an autonomic neuropathy confers an increased risk of sudden death"
+        },
+        {
+          "key": "b",
+          "text": "Retinal neovascularization should resolve with better glycemic control"
+        },
+        {
+          "key": "c",
+          "text": "Microalbuminuria suggests renal tubular dysfunction"
+        },
+        {
+          "key": "d",
+          "text": "Visual symptoms correlate well with the severity of retinal disease"
+        },
+        {
+          "key": "e",
+          "text": "Microaneurysms are usually only visible with fluorescein angiography"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_53",
+      "num": "Q31",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Recognized causes of a generalized polyneuropathy include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vitamin B12 deficiency and folate deficiency"
+        },
+        {
+          "key": "b",
+          "text": "Bronchial carcinoma"
+        },
+        {
+          "key": "c",
+          "text": "Rheumatoid arthritis"
+        },
+        {
+          "key": "d",
+          "text": "Diabetes mellitus"
+        },
+        {
+          "key": "e",
+          "text": "Amiodarone therapy"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Controversial: several options are recognized causes; diabetes mellitus is the official quiz key.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_54",
+      "num": "Q32",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Recognized causes of mononeuritis multiplex include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Rheumatoid arthritis"
+        },
+        {
+          "key": "b",
+          "text": "Systemic lupus erythematosus"
+        },
+        {
+          "key": "c",
+          "text": "Polyarteritis nodosa"
+        },
+        {
+          "key": "d",
+          "text": "Diabetes mellitus"
+        },
+        {
+          "key": "e",
+          "text": "Sarcoidosis"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Controversial: several options are recognized causes; diabetes mellitus is the official quiz key. Five-option variant of the Mid 59 question.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_55",
+      "num": "Q33",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 10,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The clinical features of diabetic retinopathy include 'dot' and 'blot' retinal hemorrhages:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_56",
+      "num": "Q34",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 11,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The clinical features of diabetic retinopathy include arteriolar spasm with arteriovenous nipping:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_57",
+      "num": "Q35",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 11,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The clinical features of diabetic retinopathy include soft and hard exudates:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_58",
+      "num": "Q36",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 11,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The clinical features of diabetic retinopathy include venous dilatation and increased venous tortuosity:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_59",
+      "num": "Q37",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 11,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The clinical features of diabetic retinopathy include microaneurysms:",
+      "options": [
+        {
+          "key": "a",
+          "text": "True"
+        },
+        {
+          "key": "b",
+          "text": "False"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_68",
+      "num": "Q38",
+      "lectureId": "im_lec_3",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 12,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A diabetic patient for 20 years with blood glucose not controlled most of the time. Typical features of the nephrotic syndrome include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypoalbuminaemia and proteinuria > 1.5 g/day"
+        },
+        {
+          "key": "b",
+          "text": "Generalized oedema and pleural effusions"
         },
         {
           "key": "c",
@@ -4352,89 +4576,72 @@
         },
         {
           "key": "d",
-          "text": "Urinary sodium concentration > 20 mmol/L"
+          "text": "Bilateral renal angle pain"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Option-order variant in the formative merged as the same stem and options.",
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_75",
-      "num": "Q7",
+      "id": "im_im_lec_3_q39_f661aef0",
+      "num": "Q39",
       "lectureId": "im_lec_3",
-      "section": "Previous exams",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 13,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 48-year-old man with type 2 diabetes for 17 years was reviewed in the diabetes clinic. He had been on basal-bolus insulin with sub-optimal glycemic control. The clinical features of diabetic retinopathy include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Arteriolar spasm with arteriovenous nipping"
-        },
-        {
-          "key": "b",
-          "text": "Venous dilatation and increased venous tortuosity"
-        },
-        {
-          "key": "c",
-          "text": "Soft and hard hemorrhages"
-        },
-        {
-          "key": "d",
-          "text": "Dot and blot retinal exudates"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_76",
-      "num": "Q8",
-      "lectureId": "im_lec_3",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 13,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
-      "stem": "A 62-year-old lady known to be diabetic for 20 years on irregular treatment presents with painful right foot swelling. What are the possible causes of this presentation?",
+      "stem": "Oral antidiabetic drugs with proved renal protection:",
       "options": [
         {
           "key": "a",
-          "text": "Infection"
+          "text": "Metformin"
         },
         {
           "key": "b",
-          "text": "Gout"
+          "text": "Sulfonylureas"
         },
         {
           "key": "c",
-          "text": "Lymphatic obstruction"
+          "text": "DPP-4 inhibitors"
         },
         {
           "key": "d",
-          "text": "Hypoalbuminemia"
+          "text": "SGLT2 inhibitors"
         }
       ],
-      "answerKey": "a",
+      "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null,
-      "image": "data:image/jpeg;base64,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",
+      "explanation": "Quiz variant (different options) of the Mid 62 renal-protection question; lecture: SGLT2 inhibitor slows progression of kidney disease.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_3_q40_8a8e94de",
+      "num": "Q40",
+      "lectureId": "im_lec_3",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": true,
+      "context": null,
+      "stem": "Diabetic foot ulcer: A 55-year-old man with type 2 diabetes mellitus of 15 years' duration is hospitalized for control of his diabetes and management of a non-healing ulcer on the left heel, which developed following a thorn prick 2 months earlier. He also complains of numbness in his feet. His left first and second toes were amputated 2 years ago and he had laser therapy for diabetic retinopathy last year. He takes metformin and glibenclamide, as well as aspirin and enalapril. Examination: febrile and pale, xanthelasma palpebrarum, bilateral pitting oedema, pulse 100/min, BP 160/90 mmHg supine and 150/80 mmHg standing, popliteal/posterior tibial/dorsalis pedis pulsations present in both lower limbs, absent ankle jerks with decreased vibration sense and proprioception, swollen left foot with dry skin, a non-healing 3x3 cm ulcer on the left heel with foul-smelling pus discharge and surrounding erythema and swelling, flattening of the arch with Charcot deformity, and non-proliferative diabetic retinopathy with laser photocoagulation scars in both eyes. (The GD investigations table and Fig. 1 are absent from the text bank.)\n\nA. What would your differential diagnosis include before examining the patient?\nB. Have examination and initial investigations narrowed down your differential diagnosis? What complications does he have?\nC. How will you treat this patient?",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. Neuropathic, ischaemic or neuro-ischaemic diabetic foot ulcer; other causes of persistent foot ulcer (Hansen's disease, thromboangiitis obliterans/Buerger's disease, vasculitis) are much less likely. Numbness/peripheral neuropathy favours a neuropathic ulcer.\nB. Yes: severe sensory-motor (and autonomic) neuropathy with a non-healing infected heel ulcer, surrounding cellulitis and Charcot deformity, on a background of retinopathy, nephropathy (oedema, hypertension) and coronary artery disease - a 'royal flush' of diabetic complications. Pulses are present, against a purely ischaemic ulcer.\nC. Strict glycaemic control (convert to insulin), broad-spectrum antibiotics guided by ulcer swab culture/sensitivity, aggressive debridement of necrotic tissue, regular dressings and pressure offloading with appropriate footwear/insoles, footcare education (daily inspection, never walk barefoot), smoking cessation, aggressive BP control (lecture target below 130/80 mmHg with ACE inhibitor/ARB; GD text said below 120/70), continue aspirin/ACE inhibitor and add a statin. Revascularise if ischaemic; assess for osteomyelitis (probe to bone, X-ray).",
+      "explanation": "Image missing — GD investigations table and Fig. 1 (foot/fundus) absent from the text bank; screenshot needed from source.",
+      "image": null,
       "table": null
     },
     {
