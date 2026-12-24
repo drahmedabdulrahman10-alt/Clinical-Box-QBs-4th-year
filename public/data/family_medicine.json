@@ -5,9 +5,9 @@
     "name": "Family Medicine",
     "subtitle": "FM Collective QBank",
     "totalLectures": 16,
-    "totalQuestions": 346,
-    "mcqCount": 290,
-    "writtenCount": 56
+    "totalQuestions": 348,
+    "mcqCount": 296,
+    "writtenCount": 52
   },
   "lectures": [
     {
@@ -157,528 +157,17 @@
   ],
   "questions": [
     {
-      "id": "fm_q_1",
-      "num": "Q1",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 2,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "-------------- is the third step of The Five A's protocol for counseling:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Assist"
-        },
-        {
-          "key": "b",
-          "text": "Assess"
-        },
-        {
-          "key": "c",
-          "text": "Advice"
-        },
-        {
-          "key": "d",
-          "text": "Ask"
-        },
-        {
-          "key": "e",
-          "text": "Arrange"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_2",
-      "num": "Q2",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 2,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A woman comes anxious about the result about her breast mammogram:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Tell her the result and ignore her anxiety to end this situation."
-        },
-        {
-          "key": "b",
-          "text": "Encourage the patient to talk about his feelings."
-        },
-        {
-          "key": "c",
-          "text": "Dont ask about the things that are causing the anxiety."
-        },
-        {
-          "key": "d",
-          "text": "Let the nurse tell her the result and give her another date."
-        },
-        {
-          "key": "e",
-          "text": "Tell her relative about the results and ask him to reassure her."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_3",
-      "num": "Q3",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 2,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "About If you say for the anxious patient Any patient in your situation might react in this way, this--------------:",
-      "options": [
-        {
-          "key": "a",
-          "text": "is not allowed to be said for this patient"
-        },
-        {
-          "key": "b",
-          "text": "can validate the patients response"
-        },
-        {
-          "key": "c",
-          "text": "will worsen the patients condition"
-        },
-        {
-          "key": "d",
-          "text": "could be a cause for the patient to leave the clinic"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_4",
-      "num": "Q4",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 2,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Family medicine is a specialty that provide .......",
-      "options": [
-        {
-          "key": "a",
-          "text": "Care for the poor families in primary care that not able to go to specialist."
-        },
-        {
-          "key": "b",
-          "text": "Care to chronic disease of elderly family members."
-        },
-        {
-          "key": "c",
-          "text": "Continuing care to some of family members."
-        },
-        {
-          "key": "d",
-          "text": "Continuing and comprehensive care for all individual and diseases."
-        },
-        {
-          "key": "e",
-          "text": "Care to the mother for family planning methods."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_5",
-      "num": "Q5",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 2,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "If the patient is angry and complaining that he has been waiting for a long time:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Leave the clinic for some time until the patient is calm."
-        },
-        {
-          "key": "b",
-          "text": "Refuse to examine the patient and refer him to the other clinic."
-        },
-        {
-          "key": "c",
-          "text": "Stay calm and dont be frightened and let the patient express his feelings."
-        },
-        {
-          "key": "d",
-          "text": "Wait for the nurse to calm the patient first then examine him."
-        },
-        {
-          "key": "e",
-          "text": "Examine the patient rapidly to save his time."
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_6",
-      "num": "Q6",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "One of the following is not a characteristic of family physician:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Awareness of all the factors that may aid or hinder an individuals recovery from illness."
-        },
-        {
-          "key": "b",
-          "text": "Able to early identification of disease while it is in its undifferentiated stage"
-        },
-        {
-          "key": "c",
-          "text": "Facilitates the patients access to the whole health care system"
-        },
-        {
-          "key": "d",
-          "text": "Able to use effectively the knowledge of interpersonal relations in the management of patients."
-        },
-        {
-          "key": "e",
-          "text": "The commitment of family physician to patients stopped at the end of illness"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_7",
-      "num": "Q7",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "One of the following is not a function of primary care:",
-      "options": [
-        {
-          "key": "a",
-          "text": "It serves a coordinative function for all the health care needs of the patient."
-        },
-        {
-          "key": "b",
-          "text": "It is last-contact care, serving as a point of entry for the patient into the health care system."
-        },
-        {
-          "key": "c",
-          "text": "It assumes continuing responsibility for individual patient follow-up and community health problems."
-        },
-        {
-          "key": "d",
-          "text": "It is a highly personalized type of care."
-        },
-        {
-          "key": "e",
-          "text": "It is comprehensive care, drawing from all the traditional major disciplines for its functional content."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_8",
-      "num": "Q8",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The five A's protocol for primary care physicians to efficiently assess and counsel patients about:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Depression"
-        },
-        {
-          "key": "b",
-          "text": "Heart diseases"
-        },
-        {
-          "key": "c",
-          "text": "Smoking"
-        },
-        {
-          "key": "d",
-          "text": "Diabetes"
-        },
-        {
-          "key": "e",
-          "text": "Hypertension"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_9",
-      "num": "Q9",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 3,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "The term comprehensive medical care requires:",
-      "options": [
-        {
-          "key": "a",
-          "text": "A continuing responsibility"
-        },
-        {
-          "key": "b",
-          "text": "An awareness of all the factors that may aid or hinder an individuals recovery from illness."
-        },
-        {
-          "key": "c",
-          "text": "facilitates the patients access to the whole health care system"
-        },
-        {
-          "key": "d",
-          "text": "A feeling of security that the patient gains just by knowing he or she can touch the physician"
-        },
-        {
-          "key": "e",
-          "text": "An ability to use effectively the knowledge of interpersonal relations in the management of patients."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_10",
-      "num": "Q10",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "To strength your patient communication skills you should not:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Offer concrete feedback"
-        },
-        {
-          "key": "b",
-          "text": "Minimize distractions and interruptions"
-        },
-        {
-          "key": "c",
-          "text": "Engage in active listening"
-        },
-        {
-          "key": "d",
-          "text": "Maintain eye contact"
-        },
-        {
-          "key": "e",
-          "text": "Cross your arms"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_11",
-      "num": "Q11",
-      "lectureId": "fm_lec_1",
-      "section": "Quizzes",
-      "page": 3,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "\"I strongly recommend that you quit smoking\" this is a statement to apply……….. from the 5 As",
-      "options": [
-        {
-          "key": "a",
-          "text": "Advice"
-        },
-        {
-          "key": "b",
-          "text": "Assess"
-        },
-        {
-          "key": "c",
-          "text": "Ask"
-        },
-        {
-          "key": "d",
-          "text": "Arrange"
-        },
-        {
-          "key": "e",
-          "text": "Assist"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_12",
-      "num": "Q1",
-      "lectureId": "fm_lec_1",
-      "section": "Formatives",
-      "page": 4,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "If you say for the anxious patient \"Any patient in your situation might react in this way\",---------:",
-      "options": [
-        {
-          "key": "a",
-          "text": "could be a cause for the patient to leave the clinic"
-        },
-        {
-          "key": "b",
-          "text": "will worsen the patient's condition"
-        },
-        {
-          "key": "c",
-          "text": "can validate the patient's response"
-        },
-        {
-          "key": "d",
-          "text": "this couldn't help the patient to tell everything about his condition"
-        },
-        {
-          "key": "e",
-          "text": "is not allowed to be said for this patient"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_13",
-      "num": "Q2",
-      "lectureId": "fm_lec_1",
-      "section": "Formatives",
-      "page": 4,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "One of the following is not a function of primary care:",
-      "options": [
-        {
-          "key": "a",
-          "text": "It is a comprehensive care, drawing from all the traditional major disciplines for its functional content."
-        },
-        {
-          "key": "b",
-          "text": "It is a highly personalized type of care."
-        },
-        {
-          "key": "c",
-          "text": "It serves a coordinative function for all the health care needs of the patient."
-        },
-        {
-          "key": "d",
-          "text": "It is last-contact care, serving as a point of entry for the patient into the health care system."
-        },
-        {
-          "key": "e",
-          "text": "It assumes continuing responsibility for individual patient follow-up and community health problems."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_14",
-      "num": "Q3",
-      "lectureId": "fm_lec_1",
-      "section": "Formatives",
-      "page": 4,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The family physician must be an outstanding diagnostician as:",
-      "options": [
-        {
-          "key": "a",
-          "text": "problems are usually seen in their well differentiated state"
-        },
-        {
-          "key": "b",
-          "text": "problems are usually seen in their early stage"
-        },
-        {
-          "key": "c",
-          "text": "symptoms seen at this stage are often clear"
-        },
-        {
-          "key": "d",
-          "text": "problems are usually seen in their late state"
-        },
-        {
-          "key": "e",
-          "text": "problems are seen after referral from the specialists"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
       "id": "fm_q_15",
       "num": "Q1",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 4,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
       "stem": "The term comprehensive medical care requires:",
       "options": [
@@ -692,32 +181,37 @@
         },
         {
           "key": "c",
-          "text": "An ability to use effectively the knowledge of interpersonal relations in the management of patients."
+          "text": "An ability to use effectively the knowledge of interpersonal relations in the management of patients"
         },
         {
           "key": "d",
-          "text": "An awareness of all the factors that may aid or hinder an individual's recovery from illness."
+          "text": "An awareness of all the factors that may aid or hinder an individual's recovery from illness"
         },
         {
           "key": "e",
-          "text": "facilitates the patient's access to the whole health care system"
+          "text": "Facilitates the patient's access to the whole health care system"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_16",
       "num": "Q2",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 4,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
-      "stem": "…… is the second step of The Five A's protocol for counseling.",
+      "stem": ".............. is the second step of The Five A's protocol for counseling.",
       "options": [
         {
           "key": "a",
@@ -742,130 +236,150 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_17",
+      "id": "fm_fm_lec_1_q3_37318d18",
       "num": "Q3",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
-      "page": 5,
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
-      "stem": "For anxious patient:",
+      "stem": "For an anxious patient, the physician should:",
       "options": [
         {
           "key": "a",
-          "text": "Don't ask him about the things that are causing the anxiety"
+          "text": "Not ask him about the things that are causing the anxiety"
         },
         {
           "key": "b",
-          "text": "Encourage the patient to talk about his feelings."
+          "text": "Encourage the patient to talk about his feelings"
         },
         {
           "key": "c",
-          "text": "Reasonable reassurance could exaggerate the condition"
+          "text": "Note that reasonable reassurance could exaggerate the condition"
         },
         {
           "key": "d",
-          "text": "If you validate the patient's response this could worsen the condition"
+          "text": "Be aware that validating the patient's response could worsen the condition"
         },
         {
           "key": "e",
-          "text": "Say \"I will not address your concerns.\" To help him to ignore the anxiety reasons."
+          "text": "Say \"I will not address your concerns\" to help him ignore the reasons for anxiety"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_18",
+      "id": "fm_fm_lec_1_q4_592026b0",
       "num": "Q4",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
-      "page": 5,
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
-      "stem": "In primary care, this is provided by physicians specifically trained for:",
+      "stem": "In primary care, services are provided by physicians specifically trained for:",
       "options": [
         {
           "key": "a",
-          "text": "the ill persons or those with an undiagnosed sign, symptom"
+          "text": "Ill persons or those with an undiagnosed sign, symptom"
         },
         {
           "key": "b",
-          "text": "the ill persons as \"well differentiated patient\""
+          "text": "Ill persons as a \"well-differentiated patient\""
         },
         {
           "key": "c",
-          "text": "the ill persons with limited age groups"
+          "text": "Ill persons with limited age groups"
         },
         {
           "key": "d",
-          "text": "the ill persons with limited problem origin"
+          "text": "Ill persons with limited problem origin"
         },
         {
           "key": "e",
-          "text": "the ill persons or those with an undiagnosed sign or symptom"
+          "text": "Ill persons or those with an undiagnosed sign or symptom"
         }
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_19",
       "num": "Q5",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
       "stem": "Accessibility:",
       "options": [
         {
           "key": "a",
-          "text": "is the longitudinal relationship between physician and patient:"
+          "text": "Is the longitudinal relationship between physician and patient"
         },
         {
           "key": "b",
-          "text": "results from the physician's knowledge of the patients, seeing them earlier for acute problems"
+          "text": "Results from the physician's knowledge of the patients, seeing them earlier for acute problems"
         },
         {
           "key": "c",
-          "text": "requires an awareness of all the factors that may aid or hinder an individual's recovery from illness"
+          "text": "Requires an awareness of all the factors that may aid or hinder an individual's recovery from illness"
         },
         {
           "key": "d",
-          "text": "is the ability to use effectively the knowledge of interpersonal relations in the management of patients."
+          "text": "Is the ability to use effectively the knowledge of interpersonal relations in the management of patients"
         },
         {
           "key": "e",
-          "text": "is the feeling of security that the patient gains just by knowing that he or she can \"touch\" the physician, in person or by phone"
+          "text": "Is the feeling of security that the patient gains just by knowing that he or she can \"touch\" the physician, in person or by phone"
         }
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_20",
       "num": "Q6",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
-      "stem": "When dealing with angry patient, the following is true:",
+      "stem": "When dealing with an angry patient, the following is true:",
       "options": [
         {
           "key": "a",
@@ -873,110 +387,125 @@
         },
         {
           "key": "b",
-          "text": "The doctor should know that the patient is really angry."
+          "text": "The doctor should know that the patient is really angry"
         },
         {
           "key": "c",
-          "text": "The doctor should ignore the idea \"the patient is just acting angry to test my response\"."
+          "text": "The doctor should ignore the idea \"the patient is just acting angry to test my response\""
         },
         {
           "key": "d",
-          "text": "Letting the patient to express his feelings is a good action"
+          "text": "Letting the patient express his feelings is a good action"
         },
         {
           "key": "e",
-          "text": "Addressing the patient's anger in a reasonable way is not a good response."
+          "text": "Addressing the patient's anger in a reasonable way is not a good response"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_21",
       "num": "Q7",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 5,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
       "stem": "A 45-year-old woman came to you at the family health center and she was anxious about the result of her breast mammogram. How can you deal with this situation?",
       "options": [
         {
           "key": "a",
-          "text": "Don't ask about the cause of his anxiety that you know the reason"
+          "text": "Don't ask about the cause of her anxiety since you already know the reason"
         },
         {
           "key": "b",
-          "text": "Tell her the result and ignore her anxiety to end this situation."
+          "text": "Tell her the result and ignore her anxiety to end the situation"
         },
         {
           "key": "c",
-          "text": "Encourage the patient to talk about her feelings."
+          "text": "Encourage the patient to talk about her feelings"
         },
         {
           "key": "d",
-          "text": "Let the nurse to tell her the result and give her another date."
+          "text": "Let the nurse tell her the result and give her another date"
         },
         {
           "key": "e",
-          "text": "Tell her \"Any patient in your situation will react in a better way than you\""
+          "text": "Tell her \"Any patient in your situation would react in a better way than you\""
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_22",
       "num": "Q8",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "As medicine becomes more specialized and complex one of the following isn't a role of the family physician?",
+      "stem": "As medicine becomes more specialized and complex, which of the following is not a role of the family physician?",
       "options": [
         {
           "key": "a",
-          "text": "Facilitates the patient's access to the whole health care system."
+          "text": "Facilitates the patient's access to the whole health care system"
         },
         {
           "key": "b",
-          "text": "Family physician's commitment to patients cease by the end of illness."
+          "text": "Family physician's commitment to patients ceases by the end of illness"
         },
         {
           "key": "c",
-          "text": "Interprets the activities of this system to the patient."
+          "text": "Interprets the activities of this system to the patient"
         },
         {
           "key": "d",
-          "text": "The ability to diagnose the diseases in its undifferentiated stage."
+          "text": "The ability to diagnose the diseases in its undifferentiated stage"
         },
         {
           "key": "e",
-          "text": "The integrator of health services."
+          "text": "The integrator of health services"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_23",
       "num": "Q9",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "You are a family physician and interested in doctor patient relationship, one of the following will weaken your patient communication skills.",
+      "stem": "You are a family physician and interested in the doctor-patient relationship. One of the following will weaken your patient communication skills:",
       "options": [
         {
           "key": "a",
@@ -988,7 +517,7 @@
         },
         {
           "key": "c",
-          "text": "Ignore the patient correction or add to your responses"
+          "text": "Ignore the patient correction or additions to your responses"
         },
         {
           "key": "d",
@@ -1001,19 +530,66 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_24",
+      "id": "fm_fm_lec_1_q10_1685da67",
       "num": "Q10",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "F61",
+      "incomplete": false,
       "context": null,
-      "stem": "Families receiving continuing comprehensive care as a principle of family medicine have a lot of advantages for families, select one from the following that is a disadvantage of comprehensive care?",
+      "stem": "You are a family physician and interested in the doctor-patient relationship. One of the following will weaken your patient communication skills:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Seek to minimize distractions and interruptions"
+        },
+        {
+          "key": "b",
+          "text": "Engage in active listening"
+        },
+        {
+          "key": "c",
+          "text": "Be deliberate about the nonverbal cues you send"
+        },
+        {
+          "key": "d",
+          "text": "Offer concrete feedback"
+        },
+        {
+          "key": "e",
+          "text": "Ignore the patient correction or additions to your responses"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_1_q11_ea4ebc74",
+      "num": "Q11",
+      "lectureId": "fm_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Families receiving continuing comprehensive care as a principle of family medicine have many advantages. Which of the following is considered a disadvantage of comprehensive care?",
       "options": [
         {
           "key": "a",
@@ -1025,121 +601,858 @@
         },
         {
           "key": "c",
-          "text": "Improves quality of care."
+          "text": "Improved quality of care"
         },
         {
           "key": "d",
-          "text": "Increase the physician visits."
+          "text": "Increase in physician visits"
         },
         {
           "key": "e",
-          "text": "Preventing complications that could require hospitalization."
+          "text": "Preventing complications that could require hospitalization"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_25",
-      "num": "Q11",
+      "num": "Q12",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 6,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "Choose the correct steps of the 5 A's protocol for patient counselling.",
+      "stem": "Choose the correct steps of the Five A's protocol for patient counseling:",
       "options": [
         {
           "key": "a",
-          "text": "Advise - Assess - Ask - Assist - Arrange."
+          "text": "Advise - Assess - Ask - Assist - Arrange"
         },
         {
           "key": "b",
-          "text": "Arrange - Ask - Advice - Assess – Assist."
+          "text": "Arrange - Ask - Advise - Assess - Assist"
         },
         {
           "key": "c",
-          "text": "Ask - Advise - Assess - Assist - Arrange."
+          "text": "Ask - Advise - Assess - Assist - Arrange"
         },
         {
           "key": "d",
-          "text": "Ask - Assess - Advise - Assist - Arrange."
+          "text": "Ask - Assess - Advise - Assist - Arrange"
         },
         {
           "key": "e",
-          "text": "Ask - Assist - Advise - Assess - Arrange."
+          "text": "Ask - Assist - Advise - Assess - Arrange"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_26",
-      "num": "Q12",
-      "lectureId": "fm_lec_1",
-      "section": "Previous Exams",
-      "page": 6,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The best statement that applies for the family physician is the physician who …",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "is dealing with the undifferentiated case",
-      "explanation": null
-    },
-    {
-      "id": "fm_q_27",
+      "id": "fm_fm_lec_1_q13_7083612c",
       "num": "Q13",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
-      "page": 6,
-      "type": "written",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "FM Midterm QBank",
+      "incomplete": false,
       "context": null,
-      "stem": "Choose the best statement that applies for the continuing responsibility in primary health care:",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "is the longitudinal relationship between physician and patient or results from the physician's knowledge of the patients, seeing them earlier for acute problems",
-      "explanation": null
+      "stem": "Which of the following is the best statement that applies to the family physician?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Has no relation with patients regarding complications"
+        },
+        {
+          "key": "b",
+          "text": "Deals with the undifferentiated problems only after diagnosis by the specialist"
+        },
+        {
+          "key": "c",
+          "text": "Has a first contact with the case along with the other health facilities as he is working at the primary level"
+        },
+        {
+          "key": "d",
+          "text": "Has no ability to communicate"
+        },
+        {
+          "key": "e",
+          "text": "Is available at the start of illness to manage, but dealing with chronic cases is handled by other specialties"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_28",
+      "id": "fm_q_27",
       "num": "Q14",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
+      "subsection": null,
       "page": 6,
-      "type": "written",
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
       "context": null,
-      "stem": "The family physician is dealing with a smoker patient \"Do you think you have a chance of quitting successfully?\" this is a statement to apply …… from the 5 As.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Assess",
-      "explanation": null
+      "stem": "Choose the best statement that applies to the \"continuing responsibility\" in primary health care:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Requires an awareness of all the factors that may aid or hinder an individual's recovery from illness"
+        },
+        {
+          "key": "b",
+          "text": "Results from the physician's knowledge of the patients, seeing them earlier for acute problems"
+        },
+        {
+          "key": "c",
+          "text": "Is the longitudinal relationship between physician and patient"
+        },
+        {
+          "key": "d",
+          "text": "Is the ability to effectively use the knowledge of interpersonal relations in the management of patients"
+        },
+        {
+          "key": "e",
+          "text": "Is the feeling of security that the patient gains just by knowing that he or she can \"touch\" the physician, in person or by phone"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_29",
+      "id": "fm_fm_lec_1_q15_dddc9f83",
       "num": "Q15",
       "lectureId": "fm_lec_1",
       "section": "Previous Exams",
-      "page": 6,
-      "type": "written",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
       "context": null,
-      "stem": "When dealing with angry patient, what is true from the following?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Letting the patient to express his feelings is a good action",
-      "explanation": null
+      "stem": "The family physician is dealing with a smoker patient and asks: \"Do you think you have a chance of quitting successfully?\" This is a statement to apply which step of the Five A's?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Arrange"
+        },
+        {
+          "key": "b",
+          "text": "Assist"
+        },
+        {
+          "key": "c",
+          "text": "Advise"
+        },
+        {
+          "key": "d",
+          "text": "Assess"
+        },
+        {
+          "key": "e",
+          "text": "Ask"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_29",
+      "num": "Q16",
+      "lectureId": "fm_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "When dealing with an angry patient, what is true from the following?",
+      "options": [
+        {
+          "key": "a",
+          "text": "If the doctor stays calm, this could increase the patient's anger"
+        },
+        {
+          "key": "b",
+          "text": "The doctor should know that the patient is really angry"
+        },
+        {
+          "key": "c",
+          "text": "The doctor should ignore the idea that the patient is just acting angry to test my response"
+        },
+        {
+          "key": "d",
+          "text": "Letting the patient express his feelings is a good action"
+        },
+        {
+          "key": "e",
+          "text": "Addressing the patient's anger in a reasonable way is not a good response"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_26",
+      "num": "Q17",
+      "lectureId": "fm_lec_1",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 6,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "The best statement that applies for the family physician is the physician who:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Has no relation with patients regarding complications"
+        },
+        {
+          "key": "b",
+          "text": "Is dealing with the undifferentiated problems"
+        },
+        {
+          "key": "c",
+          "text": "Has a first contact with the case after diagnosis by the specialist"
+        },
+        {
+          "key": "d",
+          "text": "Has no ability to communicate with the other health facilities as he is working at the primary level"
+        },
+        {
+          "key": "e",
+          "text": "Is available at the start of illness to manage, but dealing with chronic cases is handled by other specialties"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_1",
+      "num": "Q18",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 2,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": ".............. is the third step of The Five A's protocol for counseling:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Assist"
+        },
+        {
+          "key": "b",
+          "text": "Assess"
+        },
+        {
+          "key": "c",
+          "text": "Advise"
+        },
+        {
+          "key": "d",
+          "text": "Ask"
+        },
+        {
+          "key": "e",
+          "text": "Arrange"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_2",
+      "num": "Q19",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 2,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A woman comes anxious about the result of her breast mammogram:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Tell her the result and ignore her anxiety to end this situation"
+        },
+        {
+          "key": "b",
+          "text": "Encourage the patient to talk about her feelings"
+        },
+        {
+          "key": "c",
+          "text": "Don't ask about the things that are causing the anxiety"
+        },
+        {
+          "key": "d",
+          "text": "Let the nurse tell her the result and give her another date"
+        },
+        {
+          "key": "e",
+          "text": "Tell her relative about the results and ask him to reassure her"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_12",
+      "num": "Q20",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "If you say to the anxious patient \"Any patient in your situation might react in this way\", this:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Is not allowed to be said for this patient"
+        },
+        {
+          "key": "b",
+          "text": "Can validate the patient's response"
+        },
+        {
+          "key": "c",
+          "text": "Will worsen the patient's condition"
+        },
+        {
+          "key": "d",
+          "text": "Could be a cause for the patient to leave the clinic"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_4",
+      "num": "Q21",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 2,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Family medicine is a specialty that provides:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Care for poor families in primary care who are not able to go to a specialist"
+        },
+        {
+          "key": "b",
+          "text": "Care for chronic diseases of elderly family members"
+        },
+        {
+          "key": "c",
+          "text": "Continuing care to some family members"
+        },
+        {
+          "key": "d",
+          "text": "Continuing and comprehensive care for all individuals and diseases"
+        },
+        {
+          "key": "e",
+          "text": "Care to the mother for family planning methods"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_5",
+      "num": "Q22",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 2,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "If the patient is angry and complaining that he has been waiting for a long time:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Leave the clinic for some time until the patient is calm"
+        },
+        {
+          "key": "b",
+          "text": "Refuse to examine the patient and refer him to another clinic"
+        },
+        {
+          "key": "c",
+          "text": "Stay calm, don't be frightened, and let the patient express his feelings"
+        },
+        {
+          "key": "d",
+          "text": "Wait for the nurse to calm the patient first, then examine him"
+        },
+        {
+          "key": "e",
+          "text": "Examine the patient rapidly to save his time"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_6",
+      "num": "Q23",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "One of the following is not a characteristic of the family physician:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Awareness of all the factors that may aid or hinder an individual's recovery from illness"
+        },
+        {
+          "key": "b",
+          "text": "Able to early identification of disease while it is in its undifferentiated stage"
+        },
+        {
+          "key": "c",
+          "text": "Facilitates the patient's access to the whole health care system"
+        },
+        {
+          "key": "d",
+          "text": "Able to use effectively the knowledge of interpersonal relations in the management of patients"
+        },
+        {
+          "key": "e",
+          "text": "The commitment of the family physician to patients stopped at the end of illness"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_13",
+      "num": "Q24",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "One of the following is not a function of primary care:",
+      "options": [
+        {
+          "key": "a",
+          "text": "It serves a coordinative function for all the health care needs of the patient"
+        },
+        {
+          "key": "b",
+          "text": "It is last-contact care, serving as a point of entry for the patient into the health care system"
+        },
+        {
+          "key": "c",
+          "text": "It assumes continuing responsibility for individual patient follow-up and community health problems"
+        },
+        {
+          "key": "d",
+          "text": "It is a highly personalized type of care"
+        },
+        {
+          "key": "e",
+          "text": "It is comprehensive care, drawing from all the traditional major disciplines for its functional content"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_8",
+      "num": "Q25",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The Five A's protocol for primary care physicians to efficiently assess and counsel patients about:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Depression"
+        },
+        {
+          "key": "b",
+          "text": "Heart diseases"
+        },
+        {
+          "key": "c",
+          "text": "Smoking"
+        },
+        {
+          "key": "d",
+          "text": "Diabetes"
+        },
+        {
+          "key": "e",
+          "text": "Hypertension"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_1_q26_fe5b2fb6",
+      "num": "Q26",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The term comprehensive medical care requires:",
+      "options": [
+        {
+          "key": "a",
+          "text": "A continuing responsibility"
+        },
+        {
+          "key": "b",
+          "text": "An awareness of all the factors that may aid or hinder an individual's recovery from illness"
+        },
+        {
+          "key": "c",
+          "text": "Facilitates the patient's access to the whole health care system"
+        },
+        {
+          "key": "d",
+          "text": "A feeling of security that the patient gains just by knowing he or she can \"touch\" the physician"
+        },
+        {
+          "key": "e",
+          "text": "An ability to use effectively the knowledge of interpersonal relations in the management of patients"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_10",
+      "num": "Q27",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 3,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "To strengthen your patient communication skills you should not:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Offer concrete feedback"
+        },
+        {
+          "key": "b",
+          "text": "Minimize distractions and interruptions"
+        },
+        {
+          "key": "c",
+          "text": "Engage in active listening"
+        },
+        {
+          "key": "d",
+          "text": "Maintain eye contact"
+        },
+        {
+          "key": "e",
+          "text": "Cross your arms"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_1_q28_cb74c7e0",
+      "num": "Q28",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "\"I strongly recommend that you quit smoking\" — this is a statement to apply which step of the Five A's?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Advise"
+        },
+        {
+          "key": "b",
+          "text": "Assess"
+        },
+        {
+          "key": "c",
+          "text": "Ask"
+        },
+        {
+          "key": "d",
+          "text": "Arrange"
+        },
+        {
+          "key": "e",
+          "text": "Assist"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_1_q29_208b4460",
+      "num": "Q29",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "If you say to the anxious patient \"Any patient in your situation might react in this way\", this:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Could be a cause for the patient to leave the clinic"
+        },
+        {
+          "key": "b",
+          "text": "Will worsen the patient's condition"
+        },
+        {
+          "key": "c",
+          "text": "Can validate the patient's response"
+        },
+        {
+          "key": "d",
+          "text": "Couldn't help the patient to tell everything about his condition"
+        },
+        {
+          "key": "e",
+          "text": "Is not allowed to be said for this patient"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_1_q30_f1069a1a",
+      "num": "Q30",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "One of the following is not a function of primary care:",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is comprehensive care, drawing from all the traditional major disciplines for its functional content"
+        },
+        {
+          "key": "b",
+          "text": "It is a highly personalized type of care"
+        },
+        {
+          "key": "c",
+          "text": "It serves a coordinative function for all the health care needs of the patient"
+        },
+        {
+          "key": "d",
+          "text": "It is last-contact care, serving as a point of entry for the patient into the health care system"
+        },
+        {
+          "key": "e",
+          "text": "It assumes continuing responsibility for individual patient follow-up and community health problems"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_q_14",
+      "num": "Q31",
+      "lectureId": "fm_lec_1",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 4,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The family physician must be an outstanding diagnostician as:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Problems are usually seen in their well-differentiated state"
+        },
+        {
+          "key": "b",
+          "text": "Problems are usually seen in their early stage"
+        },
+        {
+          "key": "c",
+          "text": "Symptoms seen at this stage are often clear"
+        },
+        {
+          "key": "d",
+          "text": "Problems are usually seen in their late state"
+        },
+        {
+          "key": "e",
+          "text": "Problems are seen after referral from the specialists"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_30",
