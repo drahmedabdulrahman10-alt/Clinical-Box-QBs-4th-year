@@ -19,6 +19,8 @@ export interface SubjectsIndex {
   brand: string;
   version: string;
   subjects: SubjectIndexEntry[];
+  contentVersion?: string;
+  subjectVersions?: Record<string, string>;
 }
 
 export interface Lecture {
@@ -56,7 +58,13 @@ export interface Question {
   modelAnswer: string | null;
   explanation: string | null;
   image?: string | null;
+  imageMissing?: boolean;
   table?: string[][] | null;
+  sourceTags?: string[] | null;
+  displaySource?: string | null;
+  subQuestions?: string[] | null;
+  isCase?: boolean;
+  archived?: boolean;
 }
 
 export interface SubjectMeta {
@@ -146,6 +154,20 @@ export interface PersistedState {
   notes: Record<string, string>;
   /** question.id -> custom answer key override (normalized lowercase option key) */
   customKeys: Record<string, string>;
+  /** question.id -> compact text snapshot kept locally so removed questions stay resolvable offline */
+  archivedSnapshots?: Record<string, ArchivedQuestionSnapshot>;
+}
+
+export interface ArchivedQuestionSnapshot {
+  question: Question;
+  subjectId: string;
+  subjectCode: string;
+  subjectName: string;
+  lectureId: string;
+  lectureCode?: string;
+  lectureTitle?: string;
+  divisionTitle?: string;
+  savedAt: number;
 }
 
 export type StatusFilter =

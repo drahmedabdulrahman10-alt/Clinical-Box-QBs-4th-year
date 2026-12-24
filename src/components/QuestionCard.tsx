@@ -124,6 +124,19 @@ export function QuestionCard({
         </div>
       )}
 
+      {/* Archived / Removed Question Banner */}
+      {question.archived && (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="mb-3.5 flex items-start gap-2 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs text-[var(--ink-heading)]"
+        >
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--amber)]" />
+          <div>
+            <span className="font-bold">Archived / Removed from lecture:</span> This question was replaced in a newer lecture update. Your saved progress, notes, and Wrong Bank entry are preserved.
+          </div>
+        </div>
+      )}
+
       {/* Header Row: Badges + Tools */}
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -135,6 +148,11 @@ export function QuestionCard({
           <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--navy)] px-2 text-[11px] font-bold text-white">
             {displayNum}
           </span>
+          {question.archived && (
+            <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--amber)]/45 bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#92400E] dark:text-[var(--amber)]">
+              Removed
+            </span>
+          )}
           {showSubjectBadge && enriched.subjectCode && (
             <span
               title={[
@@ -169,14 +187,23 @@ export function QuestionCard({
               {question.subsection}
             </span>
           )}
-          {question.examTag && (
-            <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
-              {question.examTag}
+          {(question.displaySource || question.examTag || (question.sourceTags && question.sourceTags.length > 0)) && (
+            <span
+              title={
+                Array.isArray(question.sourceTags) && question.sourceTags.length > 0
+                  ? `Sources: ${question.sourceTags.join(', ')}`
+                  : undefined
+              }
+              className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]"
+            >
+              {question.displaySource || question.examTag || question.sourceTags!.join(' · ')}
             </span>
           )}
-          <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
-            p.{question.page}
-          </span>
+          {question.page > 0 && (
+            <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
+              p.{question.page}
+            </span>
+          )}
           {question.type === 'tf' && (
             <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-bold text-[var(--ink-heading)]">
               T / F
@@ -383,6 +410,7 @@ export function QuestionCard({
       <QuestionMedia
         questionLabel={displayNum}
         image={question.image}
+        imageMissing={question.imageMissing}
         table={question.table}
       />
 

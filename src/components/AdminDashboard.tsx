@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Eye,
   EyeOff,
+  FileEdit,
   FileSpreadsheet,
   Image as ImageIcon,
   Inbox,
@@ -33,20 +34,23 @@ import type {
 import {
   buildAdminReportCsv,
   buildAdminReportJson,
+  checkAdminSession,
   computeAdminOverview,
   computeDailyActivity,
   computeMostStudiedRanking,
   computeSubjectAndDivisionBreakdown,
   computeTopMissedQuestions,
-  isAdminUnlocked,
+  fetchServerAdminTelemetry,
   isCloudSyncConfigured,
-  setAdminUnlocked,
+  loginAdminPasscode,
+  logoutAdminSession,
+  toggleServerReportStatus,
   triggerFileDownload,
-  verifyAdminPasscode,
 } from '../utils/analytics.ts';
+import { AdminLectureQuestionsTab } from './AdminLectureQuestionsTab.tsx';
 import { ClinicalBoxLogo } from './ClinicalBoxLogo.tsx';
 
-type AdminTab = 'overview' | 'content' | 'performance' | 'inbox';
+type AdminTab = 'overview' | 'content' | 'performance' | 'inbox' | 'lectures';
 
 interface AdminDashboardProps {
   subjectsIndex: SubjectIndexEntry[];
@@ -57,6 +61,7 @@ interface AdminDashboardProps {
   reports: AdminReport[];
   onToggleReportStatus: (reportId: string) => void;
   onJumpToQuestion: (subjectId: string, lectureId: string | undefined, questionId: string) => void;
+  onCatalogUpdated: () => Promise<void>;
   onExitAdmin: () => void;
   onNotify: (msg: string) => void;
 }
@@ -70,14 +75,24 @@ export function AdminDashboard({
   reports,
   onToggleReportStatus,
   onJumpToQuestion,
+  onCatalogUpdated,
   onExitAdmin,
   onNotify,
 }: AdminDashboardProps) {
-  const [unlocked, setUnlocked] = useState<boolean>(() => isAdminUnlocked());
+  const [unlocked, setUnlocked] = useState<boolean>(false);
+  const [checkingSession, setCheckingSession] = useState<boolean>(true);
+  const [serverAuthAvailable, setServerAuthAvailable] = useState<boolean>(true);
+  const [serverAuthConfigured, setServerAuthConfigured] = useState<boolean>(true);
+  const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
   const [passcodeInput, setPasscodeInput] = useState('');
   const [showPasscode, setShowPasscode] = useState(false);
   const [passcodeError, setPasscodeError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+
+  // Server-side telemetry & reports state (falls back cleanly to local device props when offline)
+  const [telemetryMode, setTelemetryMode] = useState<'server' | 'local'>('local');
+  const [serverAnalytics, setServerAnalytics] = useState<AnalyticsStore | null>(null);
+  const [serverReports, setServerReports] = useState<AdminReport[] | null>(null);
 
   // Reports Inbox Filters
   const [inboxSubjectFilter, setInboxSubjectFilter] = useState<string>('all');
@@ -85,30 +100,90 @@ export function AdminDashboard({
 
   const cloudSync = isCloudSyncConfigured();
 
+  const loadServerTelemetry = useCallback(async () => {
+    const res = await fetchServerAdminTelemetry();
+    if (res.ok) {
+      setTelemetryMode('server');
+      setServerAnalytics({ version: 1, events: res.events });
+      setServerReports(res.reports);
+    } else {
+      setTelemetryMode('local');
+    }
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void checkAdminSession().then((status) => {
+      if (!active) return;
+      setServerAuthAvailable(status.serverAvailable);
+      setServerAuthConfigured(status.configured);
+      setUnlocked(status.authenticated);
+      setCheckingSession(false);
+      if (status.authenticated) {
+        void loadServerTelemetry();
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [loadServerTelemetry]);
+
+  const effectiveAnalytics = telemetryMode === 'server' && serverAnalytics ? serverAnalytics : analytics;
+  const effectiveReports = telemetryMode === 'server' && serverReports ? serverReports : reports;
+
   const overview = useMemo(
-    () => computeAdminOverview(subjectsIndex, loadedSubjects, persisted, analytics, reports),
-    [subjectsIndex, loadedSubjects, persisted, analytics, reports]
+    () =>
+      computeAdminOverview(
+        subjectsIndex,
+        loadedSubjects,
+        persisted,
+        effectiveAnalytics,
+        effectiveReports
+      ),
+    [subjectsIndex, loadedSubjects, persisted, effectiveAnalytics, effectiveReports]
   );
 
   const breakdown = useMemo(
-    () => computeSubjectAndDivisionBreakdown(subjectsIndex, loadedSubjects, persisted, analytics),
-    [subjectsIndex, loadedSubjects, persisted, analytics]
+    () =>
+      computeSubjectAndDivisionBreakdown(
+        subjectsIndex,
+        loadedSubjects,
+        persisted,
+        effectiveAnalytics
+      ),
+    [subjectsIndex, loadedSubjects, persisted, effectiveAnalytics]
   );
 
   const hardestQuestions = useMemo(
-    () => computeTopMissedQuestions(subjectsIndex, loadedSubjects, persisted, analytics, 20),
-    [subjectsIndex, loadedSubjects, persisted, analytics]
+    () =>
+      computeTopMissedQuestions(
+        subjectsIndex,
+        loadedSubjects,
+        persisted,
+        effectiveAnalytics,
+        20
+      ),
+    [subjectsIndex, loadedSubjects, persisted, effectiveAnalytics]
   );
 
   const studiedRanking = useMemo(
-    () => computeMostStudiedRanking(subjectsIndex, loadedSubjects, persisted, analytics),
-    [subjectsIndex, loadedSubjects, persisted, analytics]
+    () =>
+      computeMostStudiedRanking(
+        subjectsIndex,
+        loadedSubjects,
+        persisted,
+        effectiveAnalytics
+      ),
+    [subjectsIndex, loadedSubjects, persisted, effectiveAnalytics]
   );
 
-  const dailyActivity = useMemo(() => computeDailyActivity(analytics, 14), [analytics]);
+  const dailyActivity = useMemo(
+    () => computeDailyActivity(effectiveAnalytics, 14),
+    [effectiveAnalytics]
+  );
 
   const filteredReports = useMemo(() => {
-    return reports.filter((r) => {
+    return effectiveReports.filter((r) => {
       if (inboxStatusFilter !== 'all' && r.status !== inboxStatusFilter) return false;
       if (inboxSubjectFilter !== 'all') {
         if (inboxSubjectFilter === 'general') {
@@ -119,28 +194,47 @@ export function AdminDashboard({
       }
       return true;
     });
-  }, [reports, inboxStatusFilter, inboxSubjectFilter]);
+  }, [effectiveReports, inboxStatusFilter, inboxSubjectFilter]);
 
-  const handleUnlockSubmit = (e: React.FormEvent) => {
+  const handleToggleReport = async (reportId: string) => {
+    if (telemetryMode === 'server') {
+      const updated = await toggleServerReportStatus(reportId);
+      if (updated) {
+        setServerReports((prev) =>
+          prev ? prev.map((r) => (r.id === reportId ? updated : r)) : [updated]
+        );
+      }
+    }
+    onToggleReportStatus(reportId);
+  };
+
+  const handleUnlockSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!passcodeInput.trim()) {
       setPasscodeError('Please enter the admin passcode.');
       return;
     }
-    if (verifyAdminPasscode(passcodeInput)) {
-      setAdminUnlocked(true);
+    setIsLoggingIn(true);
+    setPasscodeError(null);
+    const result = await loginAdminPasscode(passcodeInput);
+    setIsLoggingIn(false);
+    if (result.ok) {
       setUnlocked(true);
       setPasscodeInput('');
       setPasscodeError(null);
       onNotify('Admin Analytics Dashboard unlocked');
+      void loadServerTelemetry();
     } else {
-      setPasscodeError('Invalid passcode. Access denied.');
+      setPasscodeError(result.error);
     }
   };
 
   const handleLock = () => {
-    setAdminUnlocked(false);
+    void logoutAdminSession();
     setUnlocked(false);
+    setServerAnalytics(null);
+    setServerReports(null);
+    setTelemetryMode('local');
     setPasscodeInput('');
     setPasscodeError(null);
     onNotify('Admin Dashboard locked');
@@ -152,7 +246,7 @@ export function AdminDashboard({
       breakdown,
       hardestQuestions,
       dailyActivity,
-      reports,
+      reports: effectiveReports,
     });
     const dateStamp = new Date().toISOString().slice(0, 10);
     triggerFileDownload(json, `clinical-box-admin-report-${dateStamp}.json`, 'application/json');
@@ -164,7 +258,7 @@ export function AdminDashboard({
       overview,
       breakdown,
       hardestQuestions,
-      reports,
+      reports: effectiveReports,
     });
     const dateStamp = new Date().toISOString().slice(0, 10);
     triggerFileDownload(csv, `clinical-box-admin-report-${dateStamp}.csv`, 'text/csv;charset=utf-8');
@@ -174,6 +268,14 @@ export function AdminDashboard({
   // ============================================================
   // Passcode Gate View
   // ============================================================
+  if (checkingSession) {
+    return (
+      <main className="mx-auto flex min-h-[calc(100vh-62px)] w-full max-w-[460px] flex-col items-center justify-center px-4 py-12 text-xs font-semibold text-[var(--ink-muted)]">
+        Checking Admin session...
+      </main>
+    );
+  }
+
   if (!unlocked) {
     return (
       <main className="mx-auto flex min-h-[calc(100vh-62px)] w-full max-w-[460px] flex-col justify-center px-4 py-12">
@@ -185,12 +287,34 @@ export function AdminDashboard({
                 Admin Analytics Access
               </h1>
               <p className="text-xs text-[var(--ink-muted)]">
-                Protected workspace · Passcode required
+                Protected workspace · Verified server-side
               </p>
             </div>
           </div>
 
-          <form onSubmit={handleUnlockSubmit} className="space-y-4" noValidate>
+          {!serverAuthAvailable && (
+            <div
+              role="alert"
+              className="mb-4 flex items-start gap-2 rounded-[9px] border border-[var(--amber)]/40 bg-[var(--amber-soft)] px-3 py-2 text-xs font-medium text-[#92400E] dark:text-[var(--amber)]"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>Admin authentication API is unreachable. Ensure the Worker/API server is running.</span>
+            </div>
+          )}
+
+          {serverAuthAvailable && !serverAuthConfigured && (
+            <div
+              role="alert"
+              className="mb-4 flex items-start gap-2 rounded-[9px] border border-[var(--amber)]/40 bg-[var(--amber-soft)] px-3 py-2 text-xs font-medium text-[#92400E] dark:text-[var(--amber)]"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                Server passcode is not configured. Set the <code className="font-mono font-bold">ADMIN_PASSCODE_HASH</code> environment secret.
+              </span>
+            </div>
+          )}
+
+          <form onSubmit={(e) => void handleUnlockSubmit(e)} className="space-y-4" noValidate>
             <div>
               <label
                 htmlFor="cb-admin-passcode"
@@ -249,10 +373,11 @@ export function AdminDashboard({
 
               <button
                 type="submit"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-[var(--navy)] px-4 text-xs font-semibold text-white transition-colors hover:bg-[var(--navy-hover)] cursor-pointer"
+                disabled={isLoggingIn}
+                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-[var(--navy)] px-4 text-xs font-semibold text-white transition-colors hover:bg-[var(--navy-hover)] disabled:opacity-60 cursor-pointer"
               >
                 <ShieldCheck className="h-4 w-4" />
-                <span>Unlock Dashboard</span>
+                <span>{isLoggingIn ? 'Verifying...' : 'Unlock Dashboard'}</span>
               </button>
             </div>
           </form>
@@ -288,12 +413,17 @@ export function AdminDashboard({
             </h1>
             <span
               className={`inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-0.5 text-[11px] font-semibold ${
-                cloudSync
+                telemetryMode === 'server' || cloudSync
                   ? 'border-[var(--emerald)]/35 bg-[var(--emerald-soft)] text-[var(--emerald)]'
                   : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--ink-heading)]'
               }`}
             >
-              {cloudSync ? (
+              {telemetryMode === 'server' ? (
+                <>
+                  <Cloud className="h-3 w-3" />
+                  <span>Server Telemetry Live</span>
+                </>
+              ) : cloudSync ? (
                 <>
                   <Cloud className="h-3 w-3" />
                   <span>Live Cloud Sync Mode</span>
@@ -301,13 +431,13 @@ export function AdminDashboard({
               ) : (
                 <>
                   <Database className="h-3 w-3" />
-                  <span>Local Preview Mode</span>
+                  <span>Local Device Telemetry Only (Offline)</span>
                 </>
               )}
             </span>
           </div>
           <p className="mt-1 text-xs text-[var(--ink-muted)]">
-            Content metrics across {overview.totalSubjects} subjects · Student performance telemetry · Reports &amp; feedback inbox
+            Content metrics across {overview.totalSubjects} subjects · {telemetryMode === 'server' ? 'Cross-device server telemetry' : 'Local-device telemetry only'} · Per-lecture updates &amp; reports
           </p>
         </div>
 
@@ -346,7 +476,7 @@ export function AdminDashboard({
         </div>
       )}
 
-      {/* 4-Tab Navigation */}
+      {/* 5-Tab Navigation */}
       <div
         role="tablist"
         aria-label="Admin Dashboard Sections"
@@ -362,6 +492,7 @@ export function AdminDashboard({
               label: `Reports Inbox (${overview.openReportsCount} open)`,
               icon: Inbox,
             },
+            { id: 'lectures', label: 'Lecture Questions', icon: FileEdit },
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
@@ -874,7 +1005,7 @@ export function AdminDashboard({
                 onChange={(e) => setInboxSubjectFilter(e.target.value)}
                 className="h-8 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-2.5 text-xs font-semibold text-[var(--ink-heading)]"
               >
-                <option value="all">All Subjects ({reports.length})</option>
+                <option value="all">All Subjects ({effectiveReports.length})</option>
                 <option value="general">General / No Subject</option>
                 {subjectsIndex.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -885,7 +1016,7 @@ export function AdminDashboard({
             </div>
 
             <div className="text-xs font-semibold text-[var(--ink-muted)] tabular-nums">
-              Showing {filteredReports.length} of {reports.length} messages
+              Showing {filteredReports.length} of {effectiveReports.length} messages
             </div>
           </div>
 
@@ -954,7 +1085,7 @@ export function AdminDashboard({
 
                         <button
                           type="button"
-                          onClick={() => onToggleReportStatus(rep.id)}
+                          onClick={() => void handleToggleReport(rep.id)}
                           className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors cursor-pointer ${
                             isResolved
                               ? 'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-heading)] hover:border-[var(--amber)] hover:text-[var(--amber)]'
@@ -994,6 +1125,18 @@ export function AdminDashboard({
             </div>
           )}
         </section>
+      )}
+
+      {/* ============================================================ */}
+      {/* TAB 5: PER-LECTURE QUESTION UPDATES (IMPORT / EXPORT / ROLLBACK) */}
+      {/* ============================================================ */}
+      {activeTab === 'lectures' && (
+        <AdminLectureQuestionsTab
+          subjectsIndex={subjectsIndex}
+          loadedSubjects={loadedSubjects}
+          onCatalogUpdated={onCatalogUpdated}
+          onNotify={onNotify}
+        />
       )}
     </main>
   );

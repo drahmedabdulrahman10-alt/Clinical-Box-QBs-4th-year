@@ -4,6 +4,7 @@ import type {
   AdminReport,
   AnalyticsStore,
   AppScreen,
+  ArchivedQuestionSnapshot,
   EnrichedQuestion,
   ExamConfig,
   ExamResultSummary,
@@ -57,8 +58,10 @@ import {
 import {
   downloadStateAsJson,
   fetchAllSubjectsData,
+  fetchArchivedQuestions,
   fetchSubjectData,
   fetchSubjectsIndex,
+  invalidateCatalogCache,
   isNoticeDismissed,
   isOnboardingDone,
   loadActiveExamSession,
@@ -110,6 +113,7 @@ export default function App() {
   // Data loading & memory cache
   const [subjectsIndex, setSubjectsIndex] = useState<SubjectsIndex | null>(null);
   const [loadedSubjects, setLoadedSubjects] = useState<Record<string, SubjectData>>({});
+  const [serverArchivedMap, setServerArchivedMap] = useState<Record<string, ArchivedQuestionSnapshot>>({});
   const [isLoadingIndex, setIsLoadingIndex] = useState(true);
   const [indexError, setIndexError] = useState<string | null>(null);
   const [isLoadingWorkspace, setIsLoadingWorkspace] = useState(false);
@@ -312,6 +316,21 @@ export default function App() {
     }
   }, [subjectsIndex, loadedSubjects, showToast]);
 
+  // Refresh live catalog from server after an Admin lecture publish or rollback
+  const handleCatalogUpdated = useCallback(async () => {
+    invalidateCatalogCache();
+    setServerArchivedMap({});
+    try {
+      const idx = await fetchSubjectsIndex(true);
+      setSubjectsIndex(idx);
+      const { loaded } = await fetchAllSubjectsData(idx, true);
+      setLoadedSubjects(loaded);
+      prefetchAllSubjectsInBackground(idx);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to refresh updated catalog');
+    }
+  }, [showToast]);
+
   // Ensure restored active Exam / Mistakes Quiz subject JSON is loaded on reload
   useEffect(() => {
     if (!examSession || !subjectsIndex) return;
@@ -445,7 +464,45 @@ export default function App() {
     return ids.size > 0 ? ids : null;
   }, [scope, examSession, reviewQuestionIds]);
 
-  // Build enriched global questions list for Global Wrong / Global Saved
+  // Resolve missing question IDs referenced by Wrong Bank, Saved, or Notes from server archive
+  const referencedMissingIds = useMemo(() => {
+    if (!subjectsIndex || Object.keys(loadedSubjects).length === 0) return [];
+    const activeIds = new Set<string>();
+    for (const data of Object.values(loadedSubjects)) {
+      for (const q of data.questions) activeIds.add(q.id);
+    }
+    const candidateIds = new Set<string>();
+    for (const [id, v] of Object.entries(persisted.wrongBank)) if (v) candidateIds.add(id);
+    for (const [id, v] of Object.entries(persisted.saved)) if (v) candidateIds.add(id);
+    for (const [id, v] of Object.entries(persisted.notes)) if (v && v.trim()) candidateIds.add(id);
+
+    const missing: string[] = [];
+    for (const id of candidateIds) {
+      if (!activeIds.has(id) && !serverArchivedMap[id]) {
+        missing.push(id);
+      }
+    }
+    return missing;
+  }, [subjectsIndex, loadedSubjects, persisted.wrongBank, persisted.saved, persisted.notes, serverArchivedMap]);
+
+  useEffect(() => {
+    if (referencedMissingIds.length === 0) return;
+    let active = true;
+    void fetchArchivedQuestions(referencedMissingIds).then((fetched) => {
+      if (!active || Object.keys(fetched).length === 0) return;
+      setServerArchivedMap((prev) => ({ ...prev, ...fetched }));
+    });
+    return () => {
+      active = false;
+    };
+  }, [referencedMissingIds]);
+
+  const resolvedArchivedById = useMemo<Record<string, ArchivedQuestionSnapshot>>(() => {
+    const localSnaps = persisted.archivedSnapshots || {};
+    return { ...localSnaps, ...serverArchivedMap };
+  }, [persisted.archivedSnapshots, serverArchivedMap]);
+
+  // Build enriched global questions list for Global Wrong / Global Saved (including archived items)
   const globalCollection = useMemo(() => {
     if (!scope || scope.kind === 'subject') {
       return { questions: [] as EnrichedQuestion[], countsBySubject: {} as Record<string, number> };
@@ -453,6 +510,7 @@ export default function App() {
     const list: EnrichedQuestion[] = [];
     const countsBySubject: Record<string, number> = {};
     const subjectsList = subjectsIndex?.subjects || [];
+    const seenIds = new Set<string>();
 
     for (const entry of subjectsList) {
       const data = loadedSubjects[entry.id];
@@ -461,6 +519,7 @@ export default function App() {
       let count = 0;
 
       for (const q of data.questions) {
+        seenIds.add(q.id);
         const include =
           scope.kind === 'global_wrong'
             ? Boolean(persisted.wrongBank[q.id])
@@ -487,6 +546,28 @@ export default function App() {
       countsBySubject[entry.id] = count;
     }
 
+    // Include removed/archived questions referenced by the student's Wrong Bank or Saved list
+    const targetMap = scope.kind === 'global_wrong' ? persisted.wrongBank : persisted.saved;
+    for (const [qId, active] of Object.entries(targetMap)) {
+      if (!active || seenIds.has(qId)) continue;
+      const snap = resolvedArchivedById[qId];
+      if (!snap) continue;
+      seenIds.add(qId);
+      countsBySubject[snap.subjectId] = (countsBySubject[snap.subjectId] || 0) + 1;
+      list.push({
+        ...snap.question,
+        archived: true,
+        subjectId: snap.subjectId,
+        subjectCode: snap.subjectCode,
+        subjectShortName: snap.subjectCode,
+        subjectName: snap.subjectName,
+        lectureCode: snap.lectureCode,
+        lectureTitle: snap.lectureTitle,
+        lectureFullTitle: snap.lectureTitle,
+        divisionTitle: snap.divisionTitle,
+      });
+    }
+
     return { questions: list, countsBySubject };
   }, [
     scope,
@@ -496,14 +577,49 @@ export default function App() {
     persisted.saved,
     pinnedMasteredMap,
     activeGlobalQuizOrReviewIds,
+    resolvedArchivedById,
   ]);
 
   // All questions currently in the workspace scope
   const workspaceQuestions = useMemo<(Question | EnrichedQuestion)[]>(() => {
     if (!scope) return [];
-    if (scope.kind === 'subject') return currentSubjectData?.questions || [];
+    if (scope.kind === 'subject') {
+      const base = currentSubjectData?.questions || [];
+      if (
+        !examSession &&
+        (filter.status === 'wrong' || filter.status === 'saved' || filter.status === 'notes')
+      ) {
+        const activeIds = new Set(base.map((q) => q.id));
+        const extraArchived: Question[] = [];
+        const checkMap =
+          filter.status === 'wrong'
+            ? persisted.wrongBank
+            : filter.status === 'saved'
+              ? persisted.saved
+              : persisted.notes;
+        for (const [qId, val] of Object.entries(checkMap)) {
+          if (!val || (typeof val === 'string' && !val.trim()) || activeIds.has(qId)) continue;
+          const snap = resolvedArchivedById[qId];
+          if (snap && snap.subjectId === scope.subjectId) {
+            extraArchived.push({ ...snap.question, archived: true });
+          }
+        }
+        if (extraArchived.length > 0) return [...base, ...extraArchived];
+      }
+      return base;
+    }
     return globalCollection.questions;
-  }, [scope, currentSubjectData, globalCollection.questions]);
+  }, [
+    scope,
+    currentSubjectData,
+    globalCollection.questions,
+    examSession,
+    filter.status,
+    persisted.wrongBank,
+    persisted.saved,
+    persisted.notes,
+    resolvedArchivedById,
+  ]);
 
   // Stats for Sidebar
   const workspaceStats = useMemo(() => {
@@ -559,6 +675,45 @@ export default function App() {
       };
     },
     [findQuestionContext, scope, filter.lectureId]
+  );
+
+  const buildArchivedSnapshotPatch = useCallback(
+    (
+      prev: PersistedState,
+      questionId: string,
+      shouldKeep: boolean
+    ): Pick<PersistedState, 'archivedSnapshots'> => {
+      if (!shouldKeep) return { archivedSnapshots: prev.archivedSnapshots };
+      const ctx = findQuestionContext(questionId);
+      if (!ctx) return { archivedSnapshots: prev.archivedSnapshots };
+      const subjData = loadedSubjects[ctx.subjectId];
+      const lec = subjData?.lectures.find((l) => l.id === ctx.question.lectureId);
+      const { image: rawImage, ...restQ } = ctx.question;
+      const compactImage =
+        rawImage && !rawImage.startsWith('data:') ? rawImage : null;
+      const snapshot: ArchivedQuestionSnapshot = {
+        question: {
+          ...restQ,
+          image: compactImage,
+          ...(rawImage && rawImage.startsWith('data:') ? { imageMissing: true } : {}),
+        },
+        subjectId: ctx.subjectId,
+        subjectCode: subjData?.subject.code || ctx.subjectId.toUpperCase(),
+        subjectName: subjData?.subject.name || ctx.subjectId,
+        lectureId: ctx.question.lectureId,
+        lectureCode: lec?.code,
+        lectureTitle: lec?.shortTitle || lec?.title,
+        divisionTitle: lec?.group ? formatDivisionLabel(lec.group) : undefined,
+        savedAt: Date.now(),
+      };
+      return {
+        archivedSnapshots: {
+          ...(prev.archivedSnapshots || {}),
+          [questionId]: snapshot,
+        },
+      };
+    },
+    [findQuestionContext, loadedSubjects]
   );
 
   // Study Mode: select MCQ/TF option
@@ -619,6 +774,7 @@ export default function App() {
           return {
             ...answeredState,
             ...buildSessionPatch(prev, questionId, 'study'),
+            ...buildArchivedSnapshotPatch(prev, questionId, Boolean(answeredState.wrongBank[questionId])),
           };
         }
 
@@ -647,6 +803,7 @@ export default function App() {
     [
       findQuestionContext,
       buildSessionPatch,
+      buildArchivedSnapshotPatch,
       persisted.answers,
       persisted.writtenGrades,
       persisted.wrongBank,
@@ -707,10 +864,14 @@ export default function App() {
         }
       }
 
-      setPersisted((prev) => ({
-        ...applyWrittenGrade(prev, questionId, grade, { allowRepeatIncrement }),
-        ...buildSessionPatch(prev, questionId, 'study'),
-      }));
+      setPersisted((prev) => {
+        const graded = applyWrittenGrade(prev, questionId, grade, { allowRepeatIncrement });
+        return {
+          ...graded,
+          ...buildSessionPatch(prev, questionId, 'study'),
+          ...buildArchivedSnapshotPatch(prev, questionId, Boolean(graded.wrongBank[questionId])),
+        };
+      });
       if (ctx) {
         recordQuestionAnswered({
           questionId,
@@ -726,6 +887,7 @@ export default function App() {
     [
       findQuestionContext,
       buildSessionPatch,
+      buildArchivedSnapshotPatch,
       persisted.answers,
       persisted.writtenGrades,
       persisted.wrongBank,
@@ -755,16 +917,18 @@ export default function App() {
     (questionId: string) => {
       setPersisted((prev) => {
         const nextSaved = { ...prev.saved };
-        if (nextSaved[questionId]) delete nextSaved[questionId];
+        const saving = !nextSaved[questionId];
+        if (!saving) delete nextSaved[questionId];
         else nextSaved[questionId] = true;
         return {
           ...prev,
           ...buildSessionPatch(prev, questionId, 'study'),
+          ...buildArchivedSnapshotPatch(prev, questionId, saving),
           saved: nextSaved,
         };
       });
     },
-    [buildSessionPatch]
+    [buildSessionPatch, buildArchivedSnapshotPatch]
   );
 
   const handleMarkMastered = useCallback(
@@ -868,11 +1032,12 @@ export default function App() {
         return {
           ...prev,
           ...buildSessionPatch(prev, questionId, 'study'),
+          ...buildArchivedSnapshotPatch(prev, questionId, Boolean(value && value.trim())),
           notes: nextNotes,
         };
       });
     },
-    [buildSessionPatch]
+    [buildSessionPatch, buildArchivedSnapshotPatch]
   );
 
   const handleSetCustomKey = useCallback(
@@ -1776,6 +1941,7 @@ export default function App() {
             onJumpToQuestion={(subjectId, lectureId, questionId) => {
               void handleJumpToReportedQuestion(subjectId, lectureId, questionId);
             }}
+            onCatalogUpdated={handleCatalogUpdated}
             onExitAdmin={handleExitToHub}
             onNotify={showToast}
           />

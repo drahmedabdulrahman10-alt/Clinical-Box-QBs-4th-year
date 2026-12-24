@@ -37,15 +37,11 @@ export const WEB3FORMS_ACCESS_KEY =
   readViteEnv(() => import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) ||
   '3026d0a8-431d-4cd2-923c-3c0d3e96d26a';
 
-export const ADMIN_PASSCODE =
-  readViteEnv(() => import.meta.env.VITE_ADMIN_PASSCODE) || 'CB2026';
-
 export const SUPABASE_URL = readViteEnv(() => import.meta.env.VITE_SUPABASE_URL).replace(/\/+$/, '');
 export const SUPABASE_ANON_KEY = readViteEnv(() => import.meta.env.VITE_SUPABASE_ANON_KEY);
 
 export const ADMIN_REPORTS_STORAGE_KEY = 'cb_admin_reports';
 export const ADMIN_ANALYTICS_STORAGE_KEY = 'cb_admin_analytics_v1';
-export const ADMIN_SESSION_UNLOCK_KEY = 'cb_admin_unlocked';
 const SESSION_ID_KEY = 'cb_anon_session_id';
 
 const MAX_STORED_EVENTS = 5000;
@@ -61,27 +57,6 @@ export function isCloudSyncConfigured(): boolean {
   return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 }
 
-export function isAdminUnlocked(): boolean {
-  try {
-    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(ADMIN_SESSION_UNLOCK_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-export function setAdminUnlocked(unlocked: boolean): void {
-  try {
-    if (typeof sessionStorage === 'undefined') return;
-    if (unlocked) {
-      sessionStorage.setItem(ADMIN_SESSION_UNLOCK_KEY, '1');
-    } else {
-      sessionStorage.removeItem(ADMIN_SESSION_UNLOCK_KEY);
-    }
-  } catch {
-    // ignore storage errors
-  }
-}
-
 export function normalizePasscodeInput(raw: string): string {
   return raw
     .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
@@ -90,11 +65,107 @@ export function normalizePasscodeInput(raw: string): string {
     .trim();
 }
 
-export function verifyAdminPasscode(input: string, expected: string = ADMIN_PASSCODE): boolean {
-  const cleanInput = normalizePasscodeInput(input);
-  const cleanExpected = normalizePasscodeInput(expected);
-  if (!cleanInput || !cleanExpected) return false;
-  return cleanInput === cleanExpected || cleanInput.toUpperCase() === cleanExpected.toUpperCase();
+export async function checkAdminSession(): Promise<{
+  authenticated: boolean;
+  configured: boolean;
+  serverAvailable: boolean;
+}> {
+  try {
+    const res = await fetch('/api/admin/auth/session', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      return { authenticated: false, configured: false, serverAvailable: false };
+    }
+    const data = (await res.json()) as { authenticated?: boolean; configured?: boolean };
+    return {
+      authenticated: Boolean(data.authenticated),
+      configured: Boolean(data.configured),
+      serverAvailable: true,
+    };
+  } catch {
+    return { authenticated: false, configured: false, serverAvailable: false };
+  }
+}
+
+export async function loginAdminPasscode(
+  passcode: string
+): Promise<{ ok: true } | { ok: false; error: string; status: number }> {
+  try {
+    const res = await fetch('/api/admin/auth/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ passcode: normalizePasscodeInput(passcode) }),
+    });
+    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    if (!res.ok || !data.ok) {
+      return {
+        ok: false,
+        status: res.status,
+        error: data.error || 'Invalid passcode. Access denied.',
+      };
+    }
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      error: 'Unable to reach server for authentication. Check your connection.',
+    };
+  }
+}
+
+export async function logoutAdminSession(): Promise<void> {
+  try {
+    await fetch('/api/admin/auth/logout', {
+      method: 'POST',
+      credentials: 'same-origin',
+    });
+  } catch {
+    // Ignore logout network errors
+  }
+}
+
+export async function fetchServerAdminTelemetry(): Promise<{
+  ok: true;
+  events: AnalyticsEvent[];
+  reports: AdminReport[];
+} | { ok: false }> {
+  try {
+    const res = await fetch('/api/admin/telemetry', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    if (!res.ok) return { ok: false };
+    const data = (await res.json()) as {
+      ok?: boolean;
+      events?: AnalyticsEvent[];
+      reports?: AdminReport[];
+    };
+    if (!data.ok || !Array.isArray(data.events) || !Array.isArray(data.reports)) {
+      return { ok: false };
+    }
+    return { ok: true, events: data.events, reports: data.reports };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export async function toggleServerReportStatus(reportId: string): Promise<AdminReport | null> {
+  try {
+    const res = await fetch(`/api/admin/reports/${encodeURIComponent(reportId)}`, {
+      method: 'PATCH',
+      credentials: 'same-origin',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { ok?: boolean; report?: AdminReport };
+    return data.ok && data.report ? data.report : null;
+  } catch {
+    return null;
+  }
 }
 
 export function toLocalDateKey(timestamp: number): string {
@@ -290,6 +361,17 @@ export function logAnalyticsEvent(
   store.events.push(event);
   saveAnalyticsStore(store);
 
+  if (typeof fetch === 'function' && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+    void fetch('/api/telemetry/event', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(event),
+    }).catch(() => {
+      // Silent fallback when offline or static-only host
+    });
+  }
+
   void syncToSupabaseTable('qbank_analytics_events', {
     event_id: event.id,
     event_type: event.type,
@@ -441,6 +523,17 @@ export async function submitContactReport(
     const sentReport: AdminReport = { ...baseReport, deliveryStatus: 'sent' };
     prependAdminReport(sentReport);
     logReportOnce(sentReport);
+
+    if (typeof fetch === 'function') {
+      void fetch('/api/reports', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sentReport),
+      }).catch(() => {
+        // Silent fallback
+      });
+    }
 
     void syncToSupabaseTable('qbank_reports', {
       report_id: sentReport.id,

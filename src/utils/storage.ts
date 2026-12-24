@@ -135,6 +135,8 @@ export function setNoticeDismissed(dismissed: boolean): void {
 let subjectsIndexCache: SubjectsIndex | null = null;
 const subjectDataCache = new Map<string, SubjectData>();
 let backgroundPrefetchStarted = false;
+let liveVersionCache: { contentVersion: string; subjectVersions: Record<string, string> } | null = null;
+const archivedQuestionCache = new Map<string, import('../types/qbank.ts').ArchivedQuestionSnapshot>();
 
 export function getVersionedDataUrl(
   filePath: string,
@@ -144,6 +146,51 @@ export function getVersionedDataUrl(
   const baseUrl = `/${cleanPath}`;
   const hash = hashes[cleanPath];
   return hash ? `${baseUrl}?v=${encodeURIComponent(hash)}` : baseUrl;
+}
+
+export function invalidateCatalogCache(): void {
+  subjectsIndexCache = null;
+  subjectDataCache.clear();
+  liveVersionCache = null;
+  backgroundPrefetchStarted = false;
+  if (typeof window !== 'undefined' && 'caches' in window) {
+    void window.caches
+      .delete('qbank-live-catalog-cache')
+      .catch(() => {
+        // Ignore cache cleanup errors
+      });
+  }
+}
+
+async function fetchLiveCatalogVersion(): Promise<{
+  contentVersion: string;
+  subjectVersions: Record<string, string>;
+} | null> {
+  try {
+    const res = await fetch('/api/catalog/version', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) return null;
+    const data = (await res.json()) as {
+      contentVersion?: string;
+      subjectVersions?: Record<string, string>;
+    };
+    if (typeof data?.contentVersion !== 'string') return null;
+    const normalized = {
+      contentVersion: data.contentVersion,
+      subjectVersions:
+        data.subjectVersions && typeof data.subjectVersions === 'object'
+          ? data.subjectVersions
+          : {},
+    };
+    liveVersionCache = normalized;
+    return normalized;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchJsonWithOfflineFallback<T>(filePath: string, label: string): Promise<T> {
@@ -168,8 +215,34 @@ async function fetchJsonWithOfflineFallback<T>(filePath: string, label: string):
   return (await res.json()) as T;
 }
 
-export async function fetchSubjectsIndex(): Promise<SubjectsIndex> {
-  if (subjectsIndexCache) return subjectsIndexCache;
+export async function fetchSubjectsIndex(forceRefresh = false): Promise<SubjectsIndex> {
+  if (subjectsIndexCache && !forceRefresh) return subjectsIndexCache;
+
+  const liveVer = await fetchLiveCatalogVersion();
+  const apiUrl = liveVer
+    ? `/api/catalog/subjects?v=${encodeURIComponent(liveVer.contentVersion)}`
+    : '/api/catalog/subjects';
+
+  try {
+    const res = await fetch(apiUrl, { credentials: 'same-origin' });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = (await res.json()) as SubjectsIndex;
+      if (data && Array.isArray(data.subjects)) {
+        if (data.contentVersion) {
+          liveVersionCache = {
+            contentVersion: data.contentVersion,
+            subjectVersions: data.subjectVersions || {},
+          };
+        }
+        subjectsIndexCache = data;
+        return data;
+      }
+    }
+  } catch {
+    // Fall back to static JSON when API is unreachable / pure static offline host
+  }
+
   const data = await fetchJsonWithOfflineFallback<SubjectsIndex>(
     'data/subjects.json',
     'subjects index'
@@ -178,9 +251,33 @@ export async function fetchSubjectsIndex(): Promise<SubjectsIndex> {
   return data;
 }
 
-export async function fetchSubjectData(subjectId: string, filePath?: string): Promise<SubjectData> {
+export async function fetchSubjectData(
+  subjectId: string,
+  filePath?: string,
+  forceRefresh = false
+): Promise<SubjectData> {
   const cached = subjectDataCache.get(subjectId);
-  if (cached) return cached;
+  if (cached && !forceRefresh) return cached;
+
+  const subjectVer =
+    liveVersionCache?.subjectVersions?.[subjectId] || liveVersionCache?.contentVersion;
+  const apiUrl = subjectVer
+    ? `/api/catalog/subjects/${encodeURIComponent(subjectId)}?v=${encodeURIComponent(subjectVer)}`
+    : `/api/catalog/subjects/${encodeURIComponent(subjectId)}`;
+
+  try {
+    const res = await fetch(apiUrl, { credentials: 'same-origin' });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = (await res.json()) as SubjectData;
+      if (data && data.subject && Array.isArray(data.lectures) && Array.isArray(data.questions)) {
+        subjectDataCache.set(subjectId, data);
+        return data;
+      }
+    }
+  } catch {
+    // Fall back to static JSON when API is unreachable / offline
+  }
 
   let targetFile = filePath;
   if (!targetFile) {
@@ -200,16 +297,60 @@ export function getCachedSubjectData(subjectId: string): SubjectData | undefined
 }
 
 /**
+ * Fetches archived (previously removed) questions from the server so student Wrong Bank,
+ * Saved, and Notes entries remain resolvable after a lecture `replace` update.
+ */
+export async function fetchArchivedQuestions(
+  ids: string[]
+): Promise<Record<string, import('../types/qbank.ts').ArchivedQuestionSnapshot>> {
+  const uniqueIds = Array.from(new Set(ids.map((id) => id.trim()).filter(Boolean)));
+  if (uniqueIds.length === 0) return {};
+
+  const out: Record<string, import('../types/qbank.ts').ArchivedQuestionSnapshot> = {};
+  const missing: string[] = [];
+  for (const id of uniqueIds) {
+    const cached = archivedQuestionCache.get(id);
+    if (cached) out[id] = cached;
+    else missing.push(id);
+  }
+  if (missing.length === 0) return out;
+
+  try {
+    const res = await fetch('/api/questions/archived', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids: missing }),
+    });
+    if (!res.ok) return out;
+    const data = (await res.json()) as {
+      ok?: boolean;
+      archived?: Record<string, import('../types/qbank.ts').ArchivedQuestionSnapshot>;
+    };
+    if (data?.archived && typeof data.archived === 'object') {
+      for (const [qId, snap] of Object.entries(data.archived)) {
+        archivedQuestionCache.set(qId, snap);
+        out[qId] = snap;
+      }
+    }
+  } catch {
+    // Offline fallback relies on locally cached snapshots
+  }
+  return out;
+}
+
+/**
  * Loads all subjects resiliently using Promise.allSettled so Global Wrong Bank
  * and Global Saved Questions continue working offline with any cached subjects
  * even if an unvisited subject is temporarily unreachable offline.
  */
 export async function fetchAllSubjectsData(
-  index: SubjectsIndex
+  index: SubjectsIndex,
+  forceRefresh = false
 ): Promise<{ loaded: Record<string, SubjectData>; failedIds: string[] }> {
   const settled = await Promise.allSettled(
     index.subjects.map(async (entry) => {
-      const data = await fetchSubjectData(entry.id, entry.file);
+      const data = await fetchSubjectData(entry.id, entry.file, forceRefresh);
       return [entry.id, data] as const;
     })
   );
@@ -234,9 +375,8 @@ export async function fetchAllSubjectsData(
 }
 
 /**
- * Quietly warms the Service Worker runtime cache (`qbank-data-cache`) for all 6 subjects
- * during browser idle time without parsing or holding all 6,314 questions in JS heap memory.
- * Guarantees 100% offline readiness across all rotations after the first online session.
+ * Quietly warms the Service Worker runtime cache for all 6 subjects during browser idle time
+ * using the live version-stamped API URLs so updates bust stale caches automatically.
  */
 export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
   if (backgroundPrefetchStarted || typeof window === 'undefined') return;
@@ -247,7 +387,14 @@ export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
   }
   backgroundPrefetchStarted = true;
 
-  const urls = index.subjects.map((s) => getVersionedDataUrl(s.file));
+  const isLiveIndex = Boolean(index.contentVersion);
+  const urls = index.subjects.map((s) => {
+    if (isLiveIndex) {
+      const sVer = index.subjectVersions?.[s.id] || index.contentVersion!;
+      return `/api/catalog/subjects/${encodeURIComponent(s.id)}?v=${encodeURIComponent(sVer)}`;
+    }
+    return getVersionedDataUrl(s.file);
+  });
 
   const runWarmup = async () => {
     let allSucceeded = true;
@@ -258,8 +405,6 @@ export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
       }
       try {
         const res = await fetch(url, { credentials: 'same-origin' });
-        // Consume response body as arrayBuffer and discard immediately so Workbox caches it
-        // without retaining 6.5 MB of parsed objects in the React heap.
         if (res.ok) {
           await res.arrayBuffer();
         } else {
@@ -276,8 +421,13 @@ export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
       (typeof navigator === 'undefined' || navigator.onLine !== false)
     ) {
       try {
-        const activeUrls = new Set([getVersionedDataUrl('data/subjects.json'), ...urls]);
-        const cache = await window.caches.open('qbank-data-cache');
+        const cacheName = isLiveIndex ? 'qbank-live-catalog-cache' : 'qbank-data-cache';
+        const activeUrls = new Set(
+          isLiveIndex
+            ? [`/api/catalog/subjects?v=${encodeURIComponent(index.contentVersion!)}`, ...urls]
+            : [getVersionedDataUrl('data/subjects.json'), ...urls]
+        );
+        const cache = await window.caches.open(cacheName);
         const keys = await cache.keys();
         await Promise.all(
           keys.map((req) => {

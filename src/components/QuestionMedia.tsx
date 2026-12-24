@@ -1,14 +1,25 @@
 import { useEffect, useState } from 'react';
-import { X, ZoomIn } from 'lucide-react';
+import { ImageOff, X, ZoomIn } from 'lucide-react';
 
 interface QuestionMediaProps {
   questionLabel: string;
   image?: string | null;
+  imageMissing?: boolean;
   table?: string[][] | null;
 }
 
-export function QuestionMedia({ questionLabel, image, table }: QuestionMediaProps) {
+export function QuestionMedia({
+  questionLabel,
+  image,
+  imageMissing = false,
+  table,
+}: QuestionMediaProps) {
   const [zoomed, setZoomed] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    setLoadFailed(false);
+  }, [image]);
 
   useEffect(() => {
     if (!zoomed) return;
@@ -19,10 +30,11 @@ export function QuestionMedia({ questionLabel, image, table }: QuestionMediaProp
     return () => window.removeEventListener('keydown', onKey);
   }, [zoomed]);
 
-  const hasImage = Boolean(image && image.trim());
+  const hasImage = Boolean(image && image.trim()) && !loadFailed;
+  const showMissingPlaceholder = Boolean(imageMissing || (image && image.trim() && loadFailed));
   const hasTable = Boolean(table && table.length > 0 && table.some((row) => row.length > 0));
 
-  if (!hasImage && !hasTable) return null;
+  if (!hasImage && !showMissingPlaceholder && !hasTable) return null;
 
   const headerRow = hasTable ? table![0] : [];
   const bodyRows = hasTable ? table!.slice(1) : [];
@@ -36,6 +48,7 @@ export function QuestionMedia({ questionLabel, image, table }: QuestionMediaProp
               src={image!}
               alt={`Clinical figure for ${questionLabel}`}
               loading="lazy"
+              onError={() => setLoadFailed(true)}
               onClick={() => setZoomed(true)}
               className="max-h-[320px] w-auto max-w-full cursor-zoom-in rounded-[6px] object-contain"
             />
@@ -50,6 +63,23 @@ export function QuestionMedia({ questionLabel, image, table }: QuestionMediaProp
             <span>Zoom</span>
           </button>
         </figure>
+      )}
+
+      {!hasImage && showMissingPlaceholder && (
+        <div
+          role="note"
+          className="flex items-center gap-3 rounded-[10px] border border-dashed border-[var(--amber)]/55 bg-[var(--amber-soft)] px-4 py-3 text-xs text-[#92400E] dark:text-[var(--amber)]"
+        >
+          <ImageOff className="h-5 w-5 shrink-0" />
+          <div>
+            <div className="font-bold">Clinical image missing from source</div>
+            <div className="text-[11.5px] opacity-90">
+              {loadFailed
+                ? 'The referenced image could not be loaded.'
+                : 'This question references a figure that was not embedded in the imported source file.'}
+            </div>
+          </div>
+        </div>
       )}
 
       {hasTable && (

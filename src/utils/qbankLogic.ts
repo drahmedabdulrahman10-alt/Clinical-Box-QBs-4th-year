@@ -661,23 +661,28 @@ export function clearSavedQuestions(
 export function computeSubjectStatsByPrefix(
   subjectId: string,
   totalQuestions: number,
-  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
+  state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'> & {
+    archivedSnapshots?: PersistedState['archivedSnapshots'];
+  }
 ): { solved: number; wrong: number; saved: number; total: number; pct: number } {
   const prefix = getSubjectIdPrefix(subjectId);
+  const belongsToSubject = (id: string) =>
+    id.startsWith(prefix) || state.archivedSnapshots?.[id]?.subjectId === subjectId;
+
   const solvedIds = new Set<string>();
   for (const id of Object.keys(state.answers)) {
-    if (id.startsWith(prefix) && state.answers[id]) solvedIds.add(id);
+    if (belongsToSubject(id) && state.answers[id]) solvedIds.add(id);
   }
   for (const id of Object.keys(state.writtenGrades)) {
-    if (id.startsWith(prefix) && state.writtenGrades[id]) solvedIds.add(id);
+    if (belongsToSubject(id) && state.writtenGrades[id]) solvedIds.add(id);
   }
   let wrong = 0;
   for (const [id, v] of Object.entries(state.wrongBank)) {
-    if (v && id.startsWith(prefix)) wrong++;
+    if (v && belongsToSubject(id)) wrong++;
   }
   let saved = 0;
   for (const [id, v] of Object.entries(state.saved)) {
-    if (v && id.startsWith(prefix)) saved++;
+    if (v && belongsToSubject(id)) saved++;
   }
   const solved = solvedIds.size;
   const pct = totalQuestions > 0 ? Math.min(100, Math.round((solved / totalQuestions) * 100)) : 0;
@@ -813,7 +818,14 @@ export function filterQuestions<T extends Question>(
       const inSection = q.section.toLowerCase().includes(query);
       const inSubsection = q.subsection ? q.subsection.toLowerCase().includes(query) : false;
       const inExamTag = q.examTag ? q.examTag.toLowerCase().includes(query) : false;
-      const inPage = `p.${q.page}`.includes(query) || `p ${q.page}`.includes(query);
+      const inDisplaySource = q.displaySource ? q.displaySource.toLowerCase().includes(query) : false;
+      const inSourceTags = Array.isArray(q.sourceTags)
+        ? q.sourceTags.some((t) => t.toLowerCase().includes(query))
+        : false;
+      const inSubQuestions = Array.isArray(q.subQuestions)
+        ? q.subQuestions.some((sq) => sq.toLowerCase().includes(query))
+        : false;
+      const inPage = q.page > 0 && (`p.${q.page}`.includes(query) || `p ${q.page}`.includes(query));
       const inContext = q.context ? q.context.toLowerCase().includes(query) : false;
       const inOptions = q.options.some(
         (opt) => opt.text.toLowerCase().includes(query) || opt.key.toLowerCase() === query
@@ -848,6 +860,9 @@ export function filterQuestions<T extends Question>(
         !inSection &&
         !inSubsection &&
         !inExamTag &&
+        !inDisplaySource &&
+        !inSourceTags &&
+        !inSubQuestions &&
         !inPage &&
         !inContext &&
         !inOptions &&
@@ -929,18 +944,28 @@ export function formatQuestionForCopy(
   writtenAnswers: Record<string, string>
 ): string {
   const lines: string[] = [];
-  const headerParts = [formatQuestionNum(q.num), q.section, `p.${q.page}`];
+  const headerParts = [formatQuestionNum(q.num), q.section];
+  if (q.page > 0) {
+    headerParts.push(`p.${q.page}`);
+  }
   if (q.subsection && !q.context) {
     headerParts.push(q.subsection);
   }
-  if (q.examTag) {
-    headerParts.push(q.examTag);
+  const sourceLabel =
+    q.displaySource ||
+    q.examTag ||
+    (Array.isArray(q.sourceTags) && q.sourceTags.length > 0 ? q.sourceTags.join(' · ') : null);
+  if (sourceLabel) {
+    headerParts.push(sourceLabel);
   }
   if (q.repeated) {
     headerParts.push(q.repeatCount > 1 ? `Repeated ×${q.repeatCount}` : 'Repeated');
   }
   if (q.incomplete) {
     headerParts.push('Incomplete in source');
+  }
+  if (q.archived) {
+    headerParts.push('Archived / Removed from lecture');
   }
   lines.push(`[${headerParts.join(' · ')}]`);
 
@@ -952,6 +977,12 @@ export function formatQuestionForCopy(
   }
 
   lines.push(q.stem);
+
+  if (Array.isArray(q.subQuestions) && q.subQuestions.length > 0) {
+    for (const sub of q.subQuestions) {
+      lines.push(`  ${sub}`);
+    }
+  }
 
   if (q.type !== 'written' && q.options.length > 0) {
     for (const opt of q.options) {
@@ -1315,6 +1346,33 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     };
   }
 
+  const sanitizeArchivedSnapshots = (
+    val: unknown
+  ): Record<string, import('../types/qbank.ts').ArchivedQuestionSnapshot> | undefined => {
+    if (!val || typeof val !== 'object' || Array.isArray(val)) return undefined;
+    const out: Record<string, import('../types/qbank.ts').ArchivedQuestionSnapshot> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+      const entry = v as Record<string, unknown>;
+      if (!entry.question || typeof entry.question !== 'object') continue;
+      if (typeof entry.subjectId !== 'string' || typeof entry.lectureId !== 'string') continue;
+      out[k] = {
+        question: entry.question as Question,
+        subjectId: entry.subjectId,
+        subjectCode: typeof entry.subjectCode === 'string' ? entry.subjectCode : entry.subjectId.toUpperCase(),
+        subjectName: typeof entry.subjectName === 'string' ? entry.subjectName : entry.subjectId,
+        lectureId: entry.lectureId,
+        lectureCode: typeof entry.lectureCode === 'string' ? entry.lectureCode : undefined,
+        lectureTitle: typeof entry.lectureTitle === 'string' ? entry.lectureTitle : undefined,
+        divisionTitle: typeof entry.divisionTitle === 'string' ? entry.divisionTitle : undefined,
+        savedAt: typeof entry.savedAt === 'number' && Number.isFinite(entry.savedAt) ? entry.savedAt : Date.now(),
+      };
+    }
+    return Object.keys(out).length > 0 ? out : undefined;
+  };
+
+  const archivedSnapshots = sanitizeArchivedSnapshots(obj.archivedSnapshots);
+
   return {
     version: 1,
     theme,
@@ -1329,6 +1387,7 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     wrongMeta: sanitizeWrongMetaMap(obj.wrongMeta),
     notes: sanitizeStringMap(obj.notes),
     customKeys: sanitizeStringMap(obj.customKeys),
+    ...(archivedSnapshots ? { archivedSnapshots } : {}),
   };
 }
 
@@ -1426,6 +1485,11 @@ export function mergePersistedStates(
       : current.lastSession;
   })();
 
+  const mergedSnapshots =
+    current.archivedSnapshots || imported.archivedSnapshots
+      ? { ...(current.archivedSnapshots || {}), ...(imported.archivedSnapshots || {}) }
+      : undefined;
+
   return {
     version: 1,
     theme: current.theme,
@@ -1440,6 +1504,7 @@ export function mergePersistedStates(
     wrongMeta: mergedWrongMeta,
     notes: { ...current.notes, ...imported.notes },
     customKeys: { ...current.customKeys, ...imported.customKeys },
+    ...(mergedSnapshots ? { archivedSnapshots: mergedSnapshots } : {}),
   };
 }
 
