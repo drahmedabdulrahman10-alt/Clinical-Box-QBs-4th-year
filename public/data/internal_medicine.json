@@ -10,9 +10,9 @@
       "Tropical Medicine"
     ],
     "totalLectures": 55,
-    "totalQuestions": 1680,
-    "mcqCount": 1400,
-    "writtenCount": 280
+    "totalQuestions": 1667,
+    "mcqCount": 1386,
+    "writtenCount": 281
   },
   "lectures": [
     {
@@ -7370,73 +7370,149 @@
       "table": null
     },
     {
-      "id": "im_q_148",
+      "id": "im_q_177",
       "num": "Q1",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 23,
+      "page": 28,
       "type": "mcq",
       "repeated": true,
       "repeatCount": 2,
-      "examTag": null,
+      "examTag": "Mid59 + Mid61",
       "incomplete": false,
       "context": null,
-      "stem": "In acromegaly:",
+      "stem": "A 28-year-old woman presented to the ER with severe anemia as a result of postpartum hemorrhage. What is the first clinical presentation of Sheehan syndrome?",
       "options": [
         {
           "key": "a",
-          "text": "Excess growth hormone is secreted by the posterior pituitary."
+          "text": "Inability to lactate"
         },
         {
           "key": "b",
-          "text": "Approximately 10% of patients have diabetes mellitus."
+          "text": "Amenorrhea"
         },
         {
           "key": "c",
-          "text": "Hypotension is commonly found."
+          "text": "Orthostatic hypotension"
         },
         {
           "key": "d",
-          "text": "Life expectancy is unaffected."
+          "text": "Cold intolerance"
         }
       ],
-      "answerKey": "b",
+      "answerKey": "a",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_149",
+      "id": "im_q_167",
       "num": "Q2",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 26,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 60-year-old man complains of diluted urine and increased urine output (about 6 liters/day) for 2 months. Which of the following is a recognized cause of hypopituitarism?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Chromophile adenoma"
+        },
+        {
+          "key": "b",
+          "text": "Sarcoidosis"
+        },
+        {
+          "key": "c",
+          "text": "Back injury"
+        },
+        {
+          "key": "d",
+          "text": "Diuretics"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Sarcoidosis is a recognized infiltrative cause; cf. Quiz item where chromophile adenoma is keyed as NOT a recognized cause.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_168",
+      "num": "Q3",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 26,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 45-year-old woman presented to the diabetes clinic with worsening glycemic control. She had recently been diagnosed with carpal tunnel syndrome. On examination, she had a coarse facial appearance, increased inter-dentate space, together with relatively big hands and feet. Investigations: IGF-1 102 nmol/L (16-118), prolactin 610 mU/L (45-375), FT4 12.5 pmol/L (11.5-22.7), and TSH 1.5 mU/L (0.35-4.5). Which of the following is the most appropriate next step in her investigations?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Domperidone test"
+        },
+        {
+          "key": "b",
+          "text": "Glucose tolerance test"
+        },
+        {
+          "key": "c",
+          "text": "Insulin tolerance test"
+        },
+        {
+          "key": "d",
+          "text": "Start bromocriptine"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Lecture: glucose load should suppress GH; failure to suppress confirms acromegaly. IGF-1 here is within range (upper-normal) and prolactin is raised (co-secretion), so confirmatory GTT is the keyed next step.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_149",
+      "num": "Q4",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 23,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "Mid60 + Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Expected findings in cranial diabetes insipidus include:",
       "options": [
         {
           "key": "a",
-          "text": "A sex-linked recessive mode of inheritance."
+          "text": "A sex-linked recessive mode of inheritance"
         },
         {
           "key": "b",
-          "text": "Urine with low specific gravity."
+          "text": "Urine with low specific gravity"
         },
         {
           "key": "c",
-          "text": "Hypotonic urine following the administration of desmopressin."
+          "text": "Hypotonic urine following the administration of desmopressin (vasopressin)"
         },
         {
           "key": "d",
-          "text": "An increase in weight during a water deprivation test."
+          "text": "An increase in weight during a water deprivation test"
         }
       ],
       "answerKey": "b",
@@ -7446,54 +7522,130 @@
       "table": null
     },
     {
-      "id": "im_q_150",
-      "num": "Q3",
+      "id": "im_q_171",
+      "num": "Q5",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 23,
+      "page": 27,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
       "incomplete": false,
       "context": null,
-      "stem": "The most likely electrolyte abnormalities in Addison's disease will be:",
+      "stem": "Which of the following signs or symptoms are seen in both primary and secondary adrenal insufficiency?",
       "options": [
         {
           "key": "a",
-          "text": "High serum Na+"
+          "text": "Hyperpigmentation"
         },
         {
           "key": "b",
-          "text": "Low serum K+ and high serum Na+"
+          "text": "Hirsutism"
         },
         {
           "key": "c",
-          "text": "Low serum Na+ and high serum K+"
+          "text": "Normal response to the rapid ACTH-stimulation test"
         },
         {
           "key": "d",
-          "text": "Low serum K+"
+          "text": "Weakness"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Secondary (pituitary ACTH-deficiency) insufficiency: pale complexion, decreased pigment, aldosterone preserved. Weakness/malaise is common to both.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_172",
+      "num": "Q6",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 27,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a 13-year-old boy presented with short stature (height 109 cm, weight 27 kg), what is the best way to assess growth hormone?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Glucose tolerance test"
+        },
+        {
+          "key": "b",
+          "text": "Insulin provocation test"
+        },
+        {
+          "key": "c",
+          "text": "Short synacthen test"
+        },
+        {
+          "key": "d",
+          "text": "Dexamethasone suppression test"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Manifest verified errata: Pituitary Prev Q7 (Final 59) red-pen corrected from GTT to b. Insulin provocation test.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_157",
+      "num": "Q7",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 24,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 3,
+      "examTag": "F59 P2 + Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 24-year-old male presents with polyuria of about 10 liters per day. Which of the following are causes of nephrogenic diabetes insipidus?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Post-obstructive uropathy"
+        },
+        {
+          "key": "b",
+          "text": "Mutations in the vasopressin gene"
+        },
+        {
+          "key": "c",
+          "text": "Mutations in the vasopressin (ADH) receptor gene"
+        },
+        {
+          "key": "d",
+          "text": "Sheehan's syndrome"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Quiz/Formative copies reorder the options (Sheehan / vasopressin gene / receptor gene / post-obstructive); same stem and option set, merged. Post-obstructive uropathy can also cause nephrogenic DI, but the receptor-gene mutation is the keyed answer.",
       "image": null,
       "table": null
     },
     {
       "id": "im_q_151",
-      "num": "Q4",
+      "num": "Q8",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 23,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 2,
+      "examTag": "F59 P2 + Quiz",
       "incomplete": false,
       "context": null,
       "stem": "The most likely visual field defect in a patient with acromegaly complaining of persistent headache is:",
@@ -7522,54 +7674,396 @@
       "table": null
     },
     {
-      "id": "im_q_152",
-      "num": "Q5",
+      "id": "im_q_176",
+      "num": "Q9",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
       "subsection": null,
-      "page": 23,
+      "page": 28,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P2",
       "incomplete": false,
       "context": null,
-      "stem": "In a pituitary tumor, which of the following is wrong?",
+      "stem": "A 29-year-old man presents with a 4-week history of polyuria and extreme thirst. The patient denies difficulty voiding, hesitancy, or hematuria, although the urine is very dilute. The patient maintains a good diet and has no weight loss. No findings are found on urine dipstick. What is the most appropriate investigation (gold standard) for Diabetes Insipidus?",
       "options": [
         {
           "key": "a",
-          "text": "The commonest visual field defect is a homonymous hemianopia."
+          "text": "Serum osmolality"
         },
         {
           "key": "b",
-          "text": "Skull radiology may show a 'double floor' of the pituitary fossa."
+          "text": "Fasting plasma glucose"
         },
         {
           "key": "c",
-          "text": "The commonest hormone produced by a secreting tumor is prolactin."
+          "text": "Magnetic resonance imaging (MRI) scan of the head"
         },
         {
           "key": "d",
-          "text": "Headaches may be the only presenting symptom."
+          "text": "Water deprivation test"
         }
       ],
-      "answerKey": "a",
+      "answerKey": "d",
       "modelAnswer": null,
       "explanation": null,
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_153",
-      "num": "Q6",
+      "id": "im_q_178",
+      "num": "Q10",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 28,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 25-year-old lady complains of becoming overweight, gaining 8 kg over the past 12 months. She is constantly hungry, her voice has become rough and husky, and she needs to buy larger shoes every 3 months. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Acromegaly"
+        },
+        {
+          "key": "c",
+          "text": "Cushing syndrome"
+        },
+        {
+          "key": "d",
+          "text": "Menopause"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_179",
+      "num": "Q11",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 28,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 28-year-old woman presented to the ER with a severe headache, vomiting, and diplopia. She has had two convulsive attacks. What is the most likely diagnosis in this case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cushing's syndrome"
+        },
+        {
+          "key": "b",
+          "text": "Sheehan syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Pituitary adenoma"
+        },
+        {
+          "key": "d",
+          "text": "Cerebral infarction"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Lecture covers headache/visual deficits from larger pituitary tumors compressing the optic chiasm; vomiting/diplopia/convulsions (mass/apoplexy picture) are not detailed in the handout.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_180",
+      "num": "Q12",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 29,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is considered an acromegaly complication?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetes Type 2"
+        },
+        {
+          "key": "b",
+          "text": "Carpal tunnel syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Lymphoma"
+        },
+        {
+          "key": "d",
+          "text": "Blurred vision"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "CONTROVERSIAL: diabetes, carpal tunnel syndrome and vision abnormalities are all listed as acromegaly complications in the lecture. Key B follows the circled answer in the Mid 62 paper.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_182",
+      "num": "Q13",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 29,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 28-year-old female presented to the ER with a severe headache and inability to lactate following postpartum hemorrhage. What is the most likely diagnosis in this case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cushing syndrome"
+        },
+        {
+          "key": "b",
+          "text": "Sheehan syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Pituitary adenoma"
+        },
+        {
+          "key": "d",
+          "text": "Cerebral hemorrhage"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_5_q14_fd493fa9",
+      "num": "Q14",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is recognized as a complication of acromegaly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Diabetes Type 2"
+        },
+        {
+          "key": "b",
+          "text": "Hypertension"
+        },
+        {
+          "key": "c",
+          "text": "Heart failure"
+        },
+        {
+          "key": "d",
+          "text": "Blurred vision"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "CONTROVERSIAL: all four options are recognized acromegaly complications in the lecture (diabetes 13-20%, hypertension 35%, cardiac anomalies incl. hypertrophic cardiomyopathy/heart failure, vision abnormalities). No official key or erratum was found in the bank; A is provisional and needs the official key.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_5_q15_36a8e765",
+      "num": "Q15",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 25-year-old lady complaining of becoming overweight. She has gained 10 kg in weight over the past 12 months. Also she has blurred vision. She said that her husband left her because she got not pretty than before. What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Acromegaly"
+        },
+        {
+          "key": "c",
+          "text": "Cushing syndrome"
+        },
+        {
+          "key": "d",
+          "text": "Menopause"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_5_q16_b5226810",
+      "num": "Q16",
+      "lectureId": "im_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the findings you will suspect in a case of pituitary tumor before going to do investigations?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The patient c/o weight loss with BMI 18 kg/m2"
+        },
+        {
+          "key": "b",
+          "text": "The patient c/o of frequent attacks of headache"
+        },
+        {
+          "key": "c",
+          "text": "The patient c/o of frequent attacks of hypoglycemia"
+        },
+        {
+          "key": "d",
+          "text": "The patient c/o of hypotension"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_148",
+      "num": "Q17",
+      "lectureId": "im_lec_5",
+      "section": "Quizzes",
       "subsection": null,
       "page": 23,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "In acromegaly:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Excess growth hormone is secreted by the posterior pituitary"
+        },
+        {
+          "key": "b",
+          "text": "Approximately 10% of patients have diabetes mellitus"
+        },
+        {
+          "key": "c",
+          "text": "Hypotension is commonly found"
+        },
+        {
+          "key": "d",
+          "text": "Life expectancy is unaffected"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Lecture gives diabetes in 13-20% (impaired glucose tolerance 80%); 'approximately 10%' is the only true option.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_152",
+      "num": "Q18",
+      "lectureId": "im_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 23,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "In a pituitary tumor, which of the following is wrong?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The commonest visual field defect is a homonymous hemianopia"
+        },
+        {
+          "key": "b",
+          "text": "Skull radiology may show a 'double floor' of the pituitary fossa"
+        },
+        {
+          "key": "c",
+          "text": "The commonest hormone produced by a secreting tumor is prolactin"
+        },
+        {
+          "key": "d",
+          "text": "Headaches may be the only presenting symptom"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Lecture: prolactin tumors 50-60% (commonest); larger tumors compress the optic chiasm causing visual deficits (bitemporal, not homonymous).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_q_153",
+      "num": "Q19",
+      "lectureId": "im_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 23,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following is NOT a recognized cause of hypopituitarism?",
@@ -7599,15 +8093,15 @@
     },
     {
       "id": "im_q_154",
-      "num": "Q7",
+      "num": "Q20",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 24,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following are causes of nephrogenic diabetes insipidus?",
@@ -7631,21 +8125,21 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Post-obstructive uropathy can also cause nephrogenic DI; the receptor-gene mutation is the keyed answer (handout answer key: c).",
       "image": null,
       "table": null
     },
     {
       "id": "im_q_155",
-      "num": "Q8",
+      "num": "Q21",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 24,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "The first clinical presentation of Sheehan syndrome is:",
@@ -7675,15 +8169,15 @@
     },
     {
       "id": "im_q_156",
-      "num": "Q9",
+      "num": "Q22",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 24,
       "type": "mcq",
       "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "A 40-year-old female complains of frequent changes to her ring and shoes due to an increase in their size. What is the most likely visual field defect in a patient with acromegaly complaining of persistent headache?",
@@ -7707,1032 +8201,27 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Formative copy reorders the options (bitemporal hemianopia last, keyed d there); same stem and option set, merged.",
       "image": null,
       "table": null
     },
     {
-      "id": "im_q_157",
-      "num": "Q10",
+      "id": "im_im_lec_5_q23_e2dd8b62",
+      "num": "Q23",
       "lectureId": "im_lec_5",
-      "section": "Quizzes and formatives",
+      "section": "Clinical Cases",
       "subsection": null,
-      "page": 24,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 24-year-old male presents with polyuria of about 10 liters per day. Which of the following are causes of nephrogenic diabetes insipidus?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Sheehan's syndrome"
-        },
-        {
-          "key": "b",
-          "text": "Mutations in the vasopressin gene"
-        },
-        {
-          "key": "c",
-          "text": "Mutations in the vasopressin (ADH) receptor gene"
-        },
-        {
-          "key": "d",
-          "text": "Post-obstructive uropathy"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_158",
-      "num": "Q1",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 24,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 33-year-old housewife has been diagnosed with thyrotoxicosis. What is the most likely cause?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Toxic multinodular goiter"
-        },
-        {
-          "key": "b",
-          "text": "Toxic nodule"
-        },
-        {
-          "key": "c",
-          "text": "Graves' disease"
-        },
-        {
-          "key": "d",
-          "text": "Thyrotoxicosis factitia"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_159",
-      "num": "Q2",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 24,
-      "type": "mcq",
+      "page": 0,
+      "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "A 63-year-old woman presented to her GP with palpitations and weight loss. On examination, she had bilateral tremors, no eye signs of Graves’ orbitopathy (GO), and atrial fibrillation (AF) with a ventricular rate of 130–140 beats/minute. What is the most likely cause of her complaints?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Toxic multinodular goiter."
-        },
-        {
-          "key": "b",
-          "text": "Toxic nodule"
-        },
-        {
-          "key": "c",
-          "text": "Graves' disease."
-        },
-        {
-          "key": "d",
-          "text": "Thyrotoxicosis factitia"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_160",
-      "num": "Q3",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 25,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 35-year-old woman presented to her GP with increasing anxiety, palpitations, weight loss, and irregular menstrual periods. On examination, she had bilateral tremors, proptosis, and a palpable small goitre. What is the best screening test for thyroid function?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Serum T4"
-        },
-        {
-          "key": "b",
-          "text": "Serum T3"
-        },
-        {
-          "key": "c",
-          "text": "Serum TSH"
-        },
-        {
-          "key": "d",
-          "text": "Anti-TPO antibody"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_161",
-      "num": "Q4",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 25,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A woman who was 10 weeks pregnant presented with nausea, vomiting, and palpitations for 2 weeks. She had a family history of thyroid dysfunction. On examination, she was dehydrated with tachycardia and bilateral tremors. She also had proptosis and a small palpable goitre with an audible bruit. TFT results: free T4 40.5 pmol/L (11.5–22.7), TSH <0.01 mU/L (0.35–5.5). Which one of the following investigations will be most useful to plan her further management?",
-      "options": [
-        {
-          "key": "a",
-          "text": "β-hCG levels"
-        },
-        {
-          "key": "b",
-          "text": "Thyroid ultrasound"
-        },
-        {
-          "key": "c",
-          "text": "Thyroid uptake scan"
-        },
-        {
-          "key": "d",
-          "text": "TSH receptor antibody"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_162",
-      "num": "Q5",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 25,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 22-year-old university student has been diagnosed with Graves’ thyrotoxicosis and was started on carbimazole therapy. She was quite keen to know her chance of disease relapse. Which one of the following rates is correct for the relapse of Graves’ disease?",
-      "options": [
-        {
-          "key": "a",
-          "text": "< 10%"
-        },
-        {
-          "key": "b",
-          "text": "< 20%"
-        },
-        {
-          "key": "c",
-          "text": "< 30%"
-        },
-        {
-          "key": "d",
-          "text": "> 50%"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_163",
-      "num": "Q6",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 25,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 33-year-old woman, who was 4 weeks pregnant, presented with palpitations, increased sweating, and panic episodes. On examination, she had a heart rate of 122 beats/minute, bilateral tremors, and a small goitre. She was diagnosed as having Graves’ disease. Which is the first choice treatment for her disease?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Radioiodine"
-        },
-        {
-          "key": "b",
-          "text": "Thyroidectomy"
-        },
-        {
-          "key": "c",
-          "text": "Propylthiouracil"
-        },
-        {
-          "key": "d",
-          "text": "Carbimazole"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_164",
-      "num": "Q7",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 25,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Subclinical hyperthyroidism occurs when there is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Low TSH with normal T4 and T3"
-        },
-        {
-          "key": "b",
-          "text": "Low TSH with increased T4 and T3"
-        },
-        {
-          "key": "c",
-          "text": "Low TSH with decreased T4 and T3"
-        },
-        {
-          "key": "d",
-          "text": "Normal TSH with decreased T4 and T3"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_165",
-      "num": "Q8",
-      "lectureId": "im_lec_5",
-      "section": "Lecture’s questions",
-      "subsection": null,
-      "page": 26,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is not a clinical feature of thyroid storm?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fever"
-        },
-        {
-          "key": "b",
-          "text": "Delirium"
-        },
-        {
-          "key": "c",
-          "text": "Coma"
-        },
-        {
-          "key": "d",
-          "text": "Normal pulse rate"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_166",
-      "num": "Q1",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 26,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Mid 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 28-year-old woman presented to the ER with severe anemia as a result of postpartum hemorrhage. What is the first clinical presentation of Sheehan syndrome? (Mid 59)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Inability to lactate"
-        },
-        {
-          "key": "b",
-          "text": "Amenorrhea"
-        },
-        {
-          "key": "c",
-          "text": "Orthostatic hypotension"
-        },
-        {
-          "key": "d",
-          "text": "Cold intolerance"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_167",
-      "num": "Q2",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 26,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 60-year-old man complains of diluted urine and increased urine output (about 6 liters/day) for 2 months. Which of the following is a recognized cause of hypopituitarism? (Mid 59)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Chromophile adenoma"
-        },
-        {
-          "key": "b",
-          "text": "Sarcoidosis"
-        },
-        {
-          "key": "c",
-          "text": "Back injury"
-        },
-        {
-          "key": "d",
-          "text": "Diuretics"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_168",
-      "num": "Q3",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 26,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 60",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 45-year-old woman presented to the diabetes clinic with worsening glycemic control. She had recently been diagnosed with carpal tunnel syndrome. On examination, she had a coarse facial appearance, increased inter-dentate space, together with relatively big hands and feet. Investigations: IGF-1 102 nmol/L (16–118), prolactin 610 mU/L (45–375), FT4 12.5 pmol/L (11.5–22.7), and TSH 1.5 mU/L (0.35–4.5). Which of the following is the most appropriate next step in her investigations? (Mid 60)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Domperidone test"
-        },
-        {
-          "key": "b",
-          "text": "Glucose tolerance test"
-        },
-        {
-          "key": "c",
-          "text": "Insulin tolerance test"
-        },
-        {
-          "key": "d",
-          "text": "Start bromocriptine"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_169",
-      "num": "Q4",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 27,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Mid 60",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 17-year-old boy was referred to the endocrine clinic with features of short height and weight gain. On examination, he had increased BMI and central adiposity together with purple striae on the lower abdomen. Investigations: 24-hour urine free cortisol 268 nmol/24 hours (Normal <146); Low-dose dexamethasone suppression test (LDDST) 48-hour cortisol 380 nmol/L (Normal <50); ACTH 56.7 ng/L (Normal <51). Which of the following is the most appropriate next step in his management? (Mid 60)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Bilateral inferior petrosal sinus sampling (BIPSS)"
-        },
-        {
-          "key": "b",
-          "text": "CT abdomen"
-        },
-        {
-          "key": "c",
-          "text": "CT abdomen and thorax"
-        },
-        {
-          "key": "d",
-          "text": "MRI of the pituitary"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_170",
-      "num": "Q5",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 27,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": "Mid 60",
-      "incomplete": false,
-      "context": null,
-      "stem": "Expected findings in cranial diabetes insipidus include: (Mid 60)",
-      "options": [
-        {
-          "key": "a",
-          "text": "A sex-linked recessive mode of inheritance"
-        },
-        {
-          "key": "b",
-          "text": "Urine with low specific gravity"
-        },
-        {
-          "key": "c",
-          "text": "Hypotonic urine following the administration of desmopressin (vasopressin)"
-        },
-        {
-          "key": "d",
-          "text": "An increase in weight during a water deprivation test"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_171",
-      "num": "Q6",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 27,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 60",
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following signs or symptoms are seen in both primary and secondary adrenal insufficiency? (Mid 60)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hyperpigmentation"
-        },
-        {
-          "key": "b",
-          "text": "Hirsutism"
-        },
-        {
-          "key": "c",
-          "text": "Normal response to the rapid ACTH-stimulation test"
-        },
-        {
-          "key": "d",
-          "text": "Weakness"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_172",
-      "num": "Q7",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 27,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Final 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "In a 13-year-old boy presented with short stature (height 109 cm, weight 27 kg), what is the best way to assess growth hormone? (Final 59)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Glucose tolerance test"
-        },
-        {
-          "key": "b",
-          "text": "Insulin provocation test"
-        },
-        {
-          "key": "c",
-          "text": "Short synacthen test"
-        },
-        {
-          "key": "d",
-          "text": "Dexamethasone suppression test"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_173",
-      "num": "Q8",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 27,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Final 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 24-year-old male presents with polyuria of about 10 liters per day. Which of the following are causes of nephrogenic diabetes insipidus? (Final 59)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Post-obstructive uropathy"
-        },
-        {
-          "key": "b",
-          "text": "Mutations in the vasopressin gene"
-        },
-        {
-          "key": "c",
-          "text": "Mutations in the vasopressin (ADH) receptor gene"
-        },
-        {
-          "key": "d",
-          "text": "Sheehan's syndrome"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_174",
-      "num": "Q9",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 27,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": "Final 59",
-      "incomplete": false,
-      "context": null,
-      "stem": "The most likely visual field defect in a patient with acromegaly complaining of persistent headache is: (Final 59)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Bitemporal hemianopia."
-        },
-        {
-          "key": "b",
-          "text": "Unilateral blindness"
-        },
-        {
-          "key": "c",
-          "text": "Left homonymous hemianopsia."
-        },
-        {
-          "key": "d",
-          "text": "Right homonymous hemianopsia"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_175",
-      "num": "Q10",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 28,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Final 60",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 17-year-old boy was referred to the endocrine clinic with features of short height and weight gain. On examination, he had increased BMI and central adiposity together with purple striae on the lower abdomen. Investigations: 24-hour urine free cortisol 268 nmol/24 hours (Normal <146); Low-dose dexamethasone suppression test (LDDST) 48-hour cortisol 380 nmol/L (Normal <50); ACTH 56.7 ng/L (Normal <51). Which of the following is the most appropriate next step in his management? (Final 60)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Bilateral inferior petrosal sinus sampling (BIPSS)"
-        },
-        {
-          "key": "b",
-          "text": "CT abdomen"
-        },
-        {
-          "key": "c",
-          "text": "CT abdomen and thorax"
-        },
-        {
-          "key": "d",
-          "text": "MRI of the pituitary"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_176",
-      "num": "Q11",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 28,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Final 60",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 29-year-old man presents with a 4-week history of polyuria and extreme thirst. The patient denies difficulty voiding, hesitancy, or hematuria, although the urine is very dilute. The patient maintains a good diet and has no weight loss. No findings are found on urine dipstick. What is the most appropriate investigation (gold standard) for Diabetes Insipidus? (Final 60)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Serum osmolality"
-        },
-        {
-          "key": "b",
-          "text": "Fasting plasma glucose"
-        },
-        {
-          "key": "c",
-          "text": "Magnetic resonance imaging (MRI) scan of the head"
-        },
-        {
-          "key": "d",
-          "text": "Water deprivation test"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_177",
-      "num": "Q12",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 28,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": "Mid 61",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 28-year-old woman presented to the ER with severe anemia as a result of postpartum hemorrhage. What is the first clinical presentation of Sheehan syndrome? (Mid 61)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Inability to lactate"
-        },
-        {
-          "key": "b",
-          "text": "Amenorrhea"
-        },
-        {
-          "key": "c",
-          "text": "Orthostatic hypotension"
-        },
-        {
-          "key": "d",
-          "text": "Cold intolerance"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_178",
-      "num": "Q13",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 28,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 62",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 25-year-old lady complains of becoming overweight, gaining 8 kg over the past 12 months. She is constantly hungry, her voice has become rough and husky, and she needs to buy larger shoes every 3 months. What is the most likely diagnosis? (Mid 62)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hypothyroidism"
-        },
-        {
-          "key": "b",
-          "text": "Acromegaly"
-        },
-        {
-          "key": "c",
-          "text": "Cushing syndrome"
-        },
-        {
-          "key": "d",
-          "text": "Menopause"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_179",
-      "num": "Q14",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 28,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 62",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 28-year-old woman presented to the ER with a severe headache, vomiting, and diplopia. She has had two convulsive attacks. What is the most likely diagnosis in this case? (Mid 62)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Cushing’s syndrome."
-        },
-        {
-          "key": "b",
-          "text": "Sheehan syndrome"
-        },
-        {
-          "key": "c",
-          "text": "Pituitary adenoma."
-        },
-        {
-          "key": "d",
-          "text": "Cerebral infarction"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_180",
-      "num": "Q15",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 29,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Mid 62",
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is considered an acromegaly complication? (Mid 62)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Diabetes Type 2"
-        },
-        {
-          "key": "b",
-          "text": "Carpal tunnel syndrome"
-        },
-        {
-          "key": "c",
-          "text": "Lymphoma"
-        },
-        {
-          "key": "d",
-          "text": "Blurred vision"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_181",
-      "num": "Q16",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 29,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Summer midterm 61",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 17-year-old boy was referred to the endocrine clinic with features of short height and weight loss. On examination, he had a decreased BMI (less than 18 kg/m2 ) and hypotension, together with hyperpigmentation in an old scar on his abdomen. Investigations showed 24-hour urine free cortisol of 40 nmol/24 hours (<146). Which of the following is the most appropriate next step in his management? (Summer midterm 61)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Bilateral inferior petrosal sinus sampling (BIPSS) and repeat serum cortisol level at night"
-        },
-        {
-          "key": "b",
-          "text": "ACTH level"
-        },
-        {
-          "key": "c",
-          "text": "CT abdomen and thorax"
-        },
-        {
-          "key": "d",
-          "text": "MRI of the pituitary"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_182",
-      "num": "Q17",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 29,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Summer midterm 61",
-      "incomplete": false,
-      "context": null,
-      "stem": "A 28-year-old female presented to the ER with a severe headache and inability to lactate following postpartum hemorrhage. What is the most likely diagnosis in this case? (Summer midterm 61)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Cushing syndrome"
-        },
-        {
-          "key": "b",
-          "text": "Sheehan syndrome"
-        },
-        {
-          "key": "c",
-          "text": "Pituitary adenoma"
-        },
-        {
-          "key": "d",
-          "text": "Cerebral hemorrhage"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null
-    },
-    {
-      "id": "im_q_183",
-      "num": "Q18",
-      "lectureId": "im_lec_5",
-      "section": "Previous exams",
-      "subsection": null,
-      "page": 29,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": "Summer midterm 61",
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following is recognized as a complication of acromegaly? (Summer midterm 61)",
-      "options": [
-        {
-          "key": "a",
-          "text": "Diabetes Type 2"
-        },
-        {
-          "key": "b",
-          "text": "Hypertension"
-        },
-        {
-          "key": "c",
-          "text": "Heart failure"
-        },
-        {
-          "key": "d",
-          "text": "Blurred vision"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
+      "stem": "A 48-year-old man with hypertension and diabetes comes to the office because he has daytime somnolence and his wife complains that he snores. Shoe, hat, and ring size started increasing over the last 1 to 2 years. He also has body odor and erectile dysfunction. Medications: lisinopril, metformin. Examination: soft, sweaty, mushy handshake; large nose, lips, and jaw; teeth widely spaced; cardiovascular 3/6 pansystolic murmur radiating to axilla. HbA1c 8%.\n\nA. What is the best initial test? a. Insulin-like growth factor (IGF) b. GH c. MRI head d. Glucose suppression test\nB. When is GH release maximal? a. On waking b. 30 minutes before waking c. Middle of the night d. Before sleep\nC. If GH is an anti-insulin that raises glucose and free fatty acid levels, why does it produce another hormone called insulin-like growth factor? What is insulin-like about it? a. Effect on hormone-sensitive lipase b. Effect on protein synthesis c. Effect on lipids\nD. What is the mechanism of the carpal tunnel syndrome? a. Abnormal protein growth in the canal b. Sodium alteration c. Potassium alteration\nE. What cancer should you test the patient for? a. Colon b. Lung c. Prostate d. Gastric\nF. Which of the following will most likely resolve after removing the pituitary gland? a. Hyperlipidemia b. Carpal tunnel c. Cardiomyopathy d. Joint abnormality",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "A. a. Insulin-like growth factor (IGF) — best initial test; MRI only after biochemical confirmation (lecture: best initial test is IGF-1, confirmatory test is glucose suppression of GH).\nB. c. Middle of the night — deep sleep stimulates normal GH release (GD key; diurnal timing is not detailed in the handout).\nC. b. Effect on protein synthesis — IGF is insulin-like, not GH; IGF increases protein synthesis and amino acid uptake, while GH is anti-insulin for glucose/lipids.\nD. a. Abnormal protein growth in the canal — protein expansion compresses the median nerve; carpal tunnel syndrome is the most common neuropathy in acromegaly.\nE. a. Colon — excess colonic polyp formation increases colon cancer risk (lecture lists colonic polyps as a complication).\nF. a. Hyperlipidemia — lipid abnormality from the anti-insulin effect of GH resolves as GH falls; carpal tunnel, cardiomyopathy and joint changes are permanent protein growth. Most common cause of death in acromegaly is cardiovascular disease/cardiomyopathy.",
       "explanation": null,
       "image": null,
       "table": null
