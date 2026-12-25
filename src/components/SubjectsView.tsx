@@ -1,6 +1,10 @@
 import { Search } from 'lucide-react';
 import type { PersistedState, SubjectData, SubjectIndexEntry } from '../types/qbank.ts';
-import { computeSubjectStats, computeSubjectStatsByPrefix } from '../utils/qbankLogic.ts';
+import {
+  computeSubjectStats,
+  computeSubjectStatsByPrefix,
+  getSubjectQuestionCounts,
+} from '../utils/qbankLogic.ts';
 import { getSubjectTheme } from '../utils/subjectTheme.ts';
 import { SubjectIcon } from './SubjectIcon.tsx';
 
@@ -19,7 +23,10 @@ export function SubjectsView({
   onOpenSubject,
   onOpenSearch,
 }: SubjectsViewProps) {
-  const totalQuestionsAll = subjects.reduce((sum, s) => sum + s.totalQuestions, 0);
+  const totalQuestionsAll = subjects.reduce(
+    (sum, s) => sum + getSubjectQuestionCounts(s, loadedSubjects[s.id]).totalQuestions,
+    0
+  );
 
   return (
     <main className="mx-auto w-full max-w-[960px] px-4 pb-24 pt-5 sm:px-6 lg:pb-12 lg:pt-7">
@@ -52,9 +59,10 @@ export function SubjectsView({
         {subjects.map((subj) => {
           const token = getSubjectTheme(subj.id, persisted.theme);
           const data = loadedSubjects[subj.id];
+          const counts = getSubjectQuestionCounts(subj, data);
           const stats = data
             ? computeSubjectStats(data.questions, persisted)
-            : computeSubjectStatsByPrefix(subj.id, subj.totalQuestions, persisted);
+            : computeSubjectStatsByPrefix(subj.id, counts.totalQuestions, persisted);
 
           return (
             <button
@@ -74,7 +82,7 @@ export function SubjectsView({
                   {subj.name === 'Obstetrics & Gynecology' ? 'OB & GYN' : subj.name}
                 </div>
                 <div className="mt-1 text-[12px] font-medium text-[var(--ink-muted)] tabular-nums">
-                  {subj.totalLectures} Lectures · {subj.totalQuestions.toLocaleString()} Qs
+                  {subj.totalLectures} Lectures · {counts.totalQuestions.toLocaleString()} Qs
                 </div>
               </div>
 

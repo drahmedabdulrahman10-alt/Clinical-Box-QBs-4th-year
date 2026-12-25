@@ -1,4 +1,5 @@
 import type { ExamSession, PersistedState, SubjectData, SubjectsIndex } from '../types/qbank.ts';
+import { normalizeSubjectData } from './caseUtils.ts';
 import { DEFAULT_PERSISTED_STATE, sanitizePersistedState } from './qbankLogic.ts';
 
 declare const __DATA_HASHES__: Record<string, string> | undefined;
@@ -205,9 +206,30 @@ export async function fetchSubjectData(subjectId: string, filePath?: string): Pr
     targetFile = entry.file;
   }
 
-  const data = await fetchJsonWithOfflineFallback<SubjectData>(targetFile, `subject "${subjectId}"`);
-  subjectDataCache.set(subjectId, data);
-  return data;
+  let data = await fetchJsonWithOfflineFallback<SubjectData>(targetFile, `subject "${subjectId}"`);
+
+  // Strictly dev-only fixture hook (statically stripped by Vite in production builds)
+  if (
+    typeof import.meta.env !== 'undefined' &&
+    import.meta.env.DEV &&
+    subjectId === 'internal_medicine' &&
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('fixture') === 'grouped_cases'
+  ) {
+    const { GROUPED_CASE_IM_FIXTURES } = await import('../fixtures/groupedCaseFixtures.ts');
+    const existingIds = new Set(data.questions.map((q) => q.id));
+    const extras = GROUPED_CASE_IM_FIXTURES.filter((f) => !existingIds.has(f.id));
+    if (extras.length > 0) {
+      data = {
+        ...data,
+        questions: [...data.questions, ...(extras as unknown as SubjectData['questions'])],
+      };
+    }
+  }
+
+  const normalized = normalizeSubjectData(data);
+  subjectDataCache.set(subjectId, normalized);
+  return normalized;
 }
 
 export function getCachedSubjectData(subjectId: string): SubjectData | undefined {

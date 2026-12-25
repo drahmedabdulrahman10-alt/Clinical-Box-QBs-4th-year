@@ -24,7 +24,48 @@ import type {
   WrongSortOption,
   WrittenGrade,
 } from '../types/qbank.ts';
+import {
+  countAtomicQuestions,
+  expandQuestionsToLeaves,
+  expandQuestionToLeaves,
+  findStudyItemForQuestionId,
+  getCaseProgress,
+  getNormalizedSubQuestions,
+  getQuestionLeafCount,
+  getSubjectQuestionCounts,
+  indexToSubLabel,
+  isCaseQuestion,
+  isGroupedCase,
+  isLegacyCase,
+  isWrittenLikeQuestion,
+  migrateLegacyCaseProgress,
+  normalizeQuestion,
+  normalizeSubjectData,
+  orderExamQuestionsKeepingCasesGrouped,
+  subQuestionToLeaf,
+} from './caseUtils.ts';
 import { formatValidPage, normalizeSourceName } from './sourceNormalization.ts';
+
+export {
+  countAtomicQuestions,
+  expandQuestionsToLeaves,
+  expandQuestionToLeaves,
+  findStudyItemForQuestionId,
+  getCaseProgress,
+  getNormalizedSubQuestions,
+  getQuestionLeafCount,
+  getSubjectQuestionCounts,
+  indexToSubLabel,
+  isCaseQuestion,
+  isGroupedCase,
+  isLegacyCase,
+  isWrittenLikeQuestion,
+  migrateLegacyCaseProgress,
+  normalizeQuestion,
+  normalizeSubjectData,
+  orderExamQuestionsKeepingCasesGrouped,
+  subQuestionToLeaf,
+};
 
 export const GLOBAL_WRONG_EXAM_ID = 'global_wrong';
 
@@ -104,14 +145,15 @@ export interface LectureDivisionGroup {
  */
 export function getLectureDivisions(
   lectures: Lecture[],
-  questions: Pick<Question, 'lectureId'>[],
+  questions: (Pick<Question, 'lectureId'> & Partial<Pick<Question, 'type' | 'subQuestions'>>)[],
   preferredOrder?: string[]
 ): LectureDivisionGroup[] {
   if (lectures.length === 0) return [];
 
   const qCountByLecture = new Map<string, number>();
   for (const q of questions) {
-    qCountByLecture.set(q.lectureId, (qCountByLecture.get(q.lectureId) || 0) + 1);
+    const weight = q.type ? getQuestionLeafCount(q as Pick<Question, 'type' | 'subQuestions'>) : 1;
+    qCountByLecture.set(q.lectureId, (qCountByLecture.get(q.lectureId) || 0) + weight);
   }
 
   const byGroup = new Map<string, Lecture[]>();
@@ -186,13 +228,23 @@ export function getEffectiveAnswerKey(
 }
 
 /**
- * Checks whether a question is solved (has an MCQ/TF answer or a Written self-grade).
+ * Checks whether a question is solved (has an MCQ/TF answer, a Written/Legacy-Case self-grade,
+ * or all sub-questions solved for a Grouped Case).
  */
 export function isQuestionSolved(
-  question: Pick<Question, 'id' | 'type'>,
+  question: Pick<Question, 'id' | 'type' | 'subQuestions'>,
   state: Pick<PersistedState, 'answers' | 'writtenGrades'>
 ): boolean {
-  if (question.type === 'written') {
+  if (isGroupedCase(question)) {
+    const subs = getNormalizedSubQuestions(question as Question);
+    if (subs.length === 0) return false;
+    return subs.every((sub) =>
+      sub.type === 'written'
+        ? Boolean(state.writtenGrades[sub.id])
+        : Boolean(normalizeKey(state.answers[sub.id]))
+    );
+  }
+  if (isWrittenLikeQuestion(question)) {
     return Boolean(state.writtenGrades[question.id]);
   }
   return Boolean(normalizeKey(state.answers[question.id]));
@@ -203,11 +255,11 @@ export function isQuestionSolved(
  * Returns null if unanswered or if no effective answer key exists.
  */
 export function evaluateMcqAnswer(
-  question: Pick<Question, 'id' | 'type' | 'answerKey'>,
+  question: Pick<Question, 'id' | 'type' | 'answerKey' | 'subQuestions'>,
   selectedKey: string | null | undefined,
   customKeys: Record<string, string>
 ): boolean | null {
-  if (question.type === 'written') return null;
+  if (question.type === 'written' || question.type === 'case') return null;
   const normSelected = normalizeKey(selectedKey);
   const effectiveKey = getEffectiveAnswerKey(question, customKeys);
   if (!normSelected || !effectiveKey) return null;
@@ -418,7 +470,7 @@ export function markQuestionMastered(
         };
 
   const isWritten = questionType
-    ? questionType === 'written'
+    ? questionType === 'written' || questionType === 'case'
     : Boolean(state.writtenGrades[questionId]) && !state.answers[questionId];
 
   if (isWritten) {
@@ -471,17 +523,26 @@ export function addQuestionsToWrongBank(
 }
 
 /**
- * Counts how many questions belonging to a specific lecture have recorded progress
- * (an answered MCQ/T&F question or a studied/mastered Written flashcard).
+ * Counts how many atomic questions (expanding grouped cases to their sub-questions)
+ * belonging to a specific lecture have recorded progress.
  */
 export function countLectureProgress(
-  questions: Pick<Question, 'id' | 'lectureId' | 'type'>[],
+  questions: (Pick<Question, 'id' | 'lectureId' | 'type'> & Partial<Pick<Question, 'subQuestions'>>)[],
   lectureId: string,
   state: Pick<PersistedState, 'answers' | 'writtenGrades'>
 ): number {
   let count = 0;
   for (const q of questions) {
-    if (q.lectureId === lectureId && isQuestionSolved(q, state)) {
+    if (q.lectureId !== lectureId) continue;
+    if (isGroupedCase(q)) {
+      for (const sub of getNormalizedSubQuestions(q as Question)) {
+        const subSolved =
+          sub.type === 'written'
+            ? Boolean(state.writtenGrades[sub.id])
+            : Boolean(normalizeKey(state.answers[sub.id]));
+        if (subSolved) count += 1;
+      }
+    } else if (isQuestionSolved(q, state)) {
       count += 1;
     }
   }
@@ -490,18 +551,24 @@ export function countLectureProgress(
 
 /**
  * Clears ONLY MCQ/T&F answers and Written flashcard mastery/progress for questions
- * belonging to `lectureId`. Preserves Wrong Bank, Starred/Saved bookmarks, personal Notes,
+ * (including both parent case IDs and all sub-question IDs) belonging to `lectureId`.
+ * Preserves Wrong Bank, Starred/Saved bookmarks, personal Notes,
  * custom model answers, custom keys, and all other lectures/subjects untouched.
  */
 export function resetLectureProgress(
   state: PersistedState,
-  questions: Pick<Question, 'id' | 'lectureId'>[],
+  questions: (Pick<Question, 'id' | 'lectureId'> & Partial<Pick<Question, 'type' | 'subQuestions'>>)[],
   lectureId: string
 ): PersistedState {
   const lectureQuestionIds = new Set<string>();
   for (const q of questions) {
     if (q.lectureId === lectureId) {
       lectureQuestionIds.add(q.id);
+      if (q.type === 'case' && isGroupedCase(q as Pick<Question, 'type' | 'subQuestions'>)) {
+        for (const sub of getNormalizedSubQuestions(q as Question)) {
+          lectureQuestionIds.add(sub.id);
+        }
+      }
     }
   }
 
@@ -540,23 +607,38 @@ export function resetLectureProgress(
 }
 
 /**
- * Computes subject-level counts (solved, wrong, saved) from a list of questions and persisted state.
+ * Computes subject-level counts (solved, wrong, saved) across atomic leaf questions
+ * so every sub-question of a Grouped Case is counted individually.
  */
 export function computeSubjectStats(
-  questions: Pick<Question, 'id' | 'type'>[],
+  questions: (Pick<Question, 'id' | 'type'> & Partial<Pick<Question, 'subQuestions'>>)[],
   state: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>
 ): { solved: number; wrong: number; saved: number; total: number; pct: number } {
   let solved = 0;
   let wrong = 0;
   let saved = 0;
+  let total = 0;
 
   for (const q of questions) {
-    if (isQuestionSolved(q, state)) solved++;
-    if (state.wrongBank[q.id]) wrong++;
-    if (state.saved[q.id]) saved++;
+    if (isGroupedCase(q)) {
+      for (const sub of getNormalizedSubQuestions(q as Question)) {
+        total += 1;
+        const subSolved =
+          sub.type === 'written'
+            ? Boolean(state.writtenGrades[sub.id])
+            : Boolean(normalizeKey(state.answers[sub.id]));
+        if (subSolved) solved++;
+        if (state.wrongBank[sub.id]) wrong++;
+        if (state.saved[sub.id]) saved++;
+      }
+    } else {
+      total += 1;
+      if (isQuestionSolved(q, state)) solved++;
+      if (state.wrongBank[q.id]) wrong++;
+      if (state.saved[q.id]) saved++;
+    }
   }
 
-  const total = questions.length;
   const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
   return { solved, wrong, saved, total, pct };
 }
@@ -773,7 +855,9 @@ export function sortWrongQuestions<T extends Pick<Question, 'id'>>(
 }
 
 /**
- * Filters questions by lecture, section, status, and search query, and applies optional shuffle or Wrong Bank sorting.
+ * Filters questions by lecture, section, status (including 'cases'), and search query,
+ * and applies optional shuffle or Wrong Bank sorting.
+ * For Grouped Cases, filters sub-questions independently while preserving their original labels.
  */
 export function filterQuestions<T extends Question>(
   questions: T[],
@@ -807,38 +891,181 @@ export function filterQuestions<T extends Question>(
     );
   }
 
-  const matched = questions.filter((q) => {
-    if (divisionLectureIds && !divisionLectureIds.has(q.lectureId)) return false;
-    if (filter.lectureId !== 'all' && q.lectureId !== filter.lectureId) return false;
+  const checkMetaMatches = (q: T): boolean => {
+    const formattedNum = formatQuestionNum(q.num).toLowerCase();
+    const rawNum = String(q.num).toLowerCase();
+    const inStem = q.stem.toLowerCase().includes(query);
+    const inNum = formattedNum.includes(query) || rawNum.includes(query);
+    const inSection = q.section.toLowerCase().includes(query);
+    const inSubsection = q.subsection ? q.subsection.toLowerCase().includes(query) : false;
+    const inExamTag = q.examTag ? q.examTag.toLowerCase().includes(query) : false;
+    const inDisplaySource = q.displaySource ? q.displaySource.toLowerCase().includes(query) : false;
+    const inSourceTags = Array.isArray(q.sourceTags)
+      ? q.sourceTags.some((t) => t.toLowerCase().includes(query))
+      : false;
+    const inPage = `p.${q.page}`.includes(query) || `p ${q.page}`.includes(query);
+    const inContext = q.context ? q.context.toLowerCase().includes(query) : false;
+    const inOptions = q.options.some(
+      (opt) => opt.text.toLowerCase().includes(query) || opt.key.toLowerCase() === query
+    );
+    const inLegacySubs = Array.isArray(q.legacySubQuestions)
+      ? q.legacySubQuestions.some((s) => s.toLowerCase().includes(query))
+      : false;
+    const inNote = (state.notes[q.id] || '').toLowerCase().includes(query);
+    const inWritten = (state.writtenAnswers[q.id] || '').toLowerCase().includes(query);
+    const inModel = (q.modelAnswer || '').toLowerCase().includes(query);
+    const inExplanation = (q.explanation || '').toLowerCase().includes(query);
+
+    const enriched = q as Partial<EnrichedQuestion>;
+    const lec = lectureById?.get(q.lectureId);
+    const lectureTitleText = (enriched.lectureTitle || lec?.shortTitle || '').toLowerCase();
+    const lectureFullTitleText = (enriched.lectureFullTitle || lec?.title || '').toLowerCase();
+    const lectureCodeText = (enriched.lectureCode || lec?.code || '').toLowerCase();
+    const subjectNameText = (enriched.subjectName || '').toLowerCase();
+    const subjectShortText = (enriched.subjectShortName || enriched.subjectCode || '').toLowerCase();
+    const divisionTitleText = (
+      enriched.divisionTitle || (lec?.group ? formatDivisionLabel(lec.group) : '')
+    ).toLowerCase();
+
+    const inLectureMeta =
+      lectureTitleText.includes(query) ||
+      lectureFullTitleText.includes(query) ||
+      lectureCodeText.includes(query);
+    const inSubjectMeta =
+      subjectNameText.includes(query) || subjectShortText.includes(query);
+    const inDivisionMeta = divisionTitleText.includes(query);
+
+    return (
+      inStem ||
+      inNum ||
+      inSection ||
+      inSubsection ||
+      inExamTag ||
+      inDisplaySource ||
+      inSourceTags ||
+      inPage ||
+      inContext ||
+      inOptions ||
+      inLegacySubs ||
+      inNote ||
+      inWritten ||
+      inModel ||
+      inExplanation ||
+      inLectureMeta ||
+      inSubjectMeta ||
+      inDivisionMeta
+    );
+  };
+
+  const matched: T[] = [];
+
+  for (const q of questions) {
+    if (divisionLectureIds && !divisionLectureIds.has(q.lectureId)) continue;
+    if (filter.lectureId !== 'all' && q.lectureId !== filter.lectureId) continue;
     if (
       filter.section !== 'all' &&
       q.section !== filter.section &&
       normalizeSourceName(q.section) !== filter.section
     ) {
-      return false;
+      continue;
+    }
+
+    if (isGroupedCase(q)) {
+      if (query && pageMatch && String(q.page) !== pageMatch[1]) continue;
+      const parentMatchesQuery = !query || Boolean(pageMatch) || checkMetaMatches(q);
+      const subs = getNormalizedSubQuestions(q);
+      const survivingSubs = subs.filter((sub) => {
+        switch (filter.status) {
+          case 'mcq':
+            if (sub.type !== 'mcq' && sub.type !== 'tf') return false;
+            break;
+          case 'written':
+            if (sub.type !== 'written') return false;
+            break;
+          case 'repeated':
+            if (!sub.repeated) return false;
+            break;
+          case 'saved':
+            if (!state.saved[sub.id]) return false;
+            break;
+          case 'wrong':
+            if (!state.wrongBank[sub.id] && !pinnedWrongIds?.has(sub.id)) return false;
+            break;
+          case 'unanswered': {
+            const subSolved =
+              sub.type === 'written'
+                ? Boolean(state.writtenGrades[sub.id])
+                : Boolean(normalizeKey(state.answers[sub.id]));
+            if (subSolved) return false;
+            break;
+          }
+          case 'notes':
+            if (!(state.notes[sub.id] || '').trim()) return false;
+            break;
+          case 'cases':
+          case 'all':
+          default:
+            break;
+        }
+
+        if (query && !pageMatch && !parentMatchesQuery) {
+          const inSubQ = sub.question.toLowerCase().includes(query);
+          const inSubOpts = sub.options.some(
+            (opt) => opt.text.toLowerCase().includes(query) || opt.key.toLowerCase() === query
+          );
+          const inSubExp = (sub.explanation || '').toLowerCase().includes(query);
+          const inSubModel = (sub.modelAnswer || '').toLowerCase().includes(query);
+          const inSubSrc = (sub.displaySource || '').toLowerCase().includes(query);
+          const inSubNote = (state.notes[sub.id] || '').toLowerCase().includes(query);
+          const inSubWritten = (state.writtenAnswers[sub.id] || '').toLowerCase().includes(query);
+          const inSubLabel = sub.label.toLowerCase() === query;
+          return (
+            inSubQ ||
+            inSubOpts ||
+            inSubExp ||
+            inSubModel ||
+            inSubSrc ||
+            inSubNote ||
+            inSubWritten ||
+            inSubLabel
+          );
+        }
+        return true;
+      });
+
+      if (survivingSubs.length === 0) continue;
+      if (survivingSubs.length === subs.length && q.subQuestions) {
+        matched.push(q);
+      } else {
+        matched.push({ ...q, subQuestions: survivingSubs });
+      }
+      continue;
     }
 
     switch (filter.status) {
+      case 'cases':
+        if (!isCaseQuestion(q)) continue;
+        break;
       case 'mcq':
-        if (q.type !== 'mcq' && q.type !== 'tf') return false;
+        if (q.type !== 'mcq' && q.type !== 'tf') continue;
         break;
       case 'written':
-        if (q.type !== 'written') return false;
+        if (!isWrittenLikeQuestion(q)) continue;
         break;
       case 'repeated':
-        if (!q.repeated) return false;
+        if (!q.repeated) continue;
         break;
       case 'saved':
-        if (!state.saved[q.id]) return false;
+        if (!state.saved[q.id]) continue;
         break;
       case 'wrong':
-        if (!state.wrongBank[q.id] && !pinnedWrongIds?.has(q.id)) return false;
+        if (!state.wrongBank[q.id] && !pinnedWrongIds?.has(q.id)) continue;
         break;
       case 'unanswered':
-        if (isQuestionSolved(q, state)) return false;
+        if (isQuestionSolved(q, state)) continue;
         break;
       case 'notes':
-        if (!(state.notes[q.id] || '').trim()) return false;
+        if (!(state.notes[q.id] || '').trim()) continue;
         break;
       case 'all':
       default:
@@ -847,67 +1074,14 @@ export function filterQuestions<T extends Question>(
 
     if (query) {
       if (pageMatch) {
-        return String(q.page) === pageMatch[1];
-      }
-      const formattedNum = formatQuestionNum(q.num).toLowerCase();
-      const rawNum = String(q.num).toLowerCase();
-      const inStem = q.stem.toLowerCase().includes(query);
-      const inNum = formattedNum.includes(query) || rawNum.includes(query);
-      const inSection = q.section.toLowerCase().includes(query);
-      const inSubsection = q.subsection ? q.subsection.toLowerCase().includes(query) : false;
-      const inExamTag = q.examTag ? q.examTag.toLowerCase().includes(query) : false;
-      const inPage = `p.${q.page}`.includes(query) || `p ${q.page}`.includes(query);
-      const inContext = q.context ? q.context.toLowerCase().includes(query) : false;
-      const inOptions = q.options.some(
-        (opt) => opt.text.toLowerCase().includes(query) || opt.key.toLowerCase() === query
-      );
-      const inNote = (state.notes[q.id] || '').toLowerCase().includes(query);
-      const inWritten = (state.writtenAnswers[q.id] || '').toLowerCase().includes(query);
-      const inModel = (q.modelAnswer || '').toLowerCase().includes(query);
-      const inExplanation = (q.explanation || '').toLowerCase().includes(query);
-
-      const enriched = q as Partial<EnrichedQuestion>;
-      const lec = lectureById?.get(q.lectureId);
-      const lectureTitleText = (enriched.lectureTitle || lec?.shortTitle || '').toLowerCase();
-      const lectureFullTitleText = (enriched.lectureFullTitle || lec?.title || '').toLowerCase();
-      const lectureCodeText = (enriched.lectureCode || lec?.code || '').toLowerCase();
-      const subjectNameText = (enriched.subjectName || '').toLowerCase();
-      const subjectShortText = (enriched.subjectShortName || enriched.subjectCode || '').toLowerCase();
-      const divisionTitleText = (
-        enriched.divisionTitle || (lec?.group ? formatDivisionLabel(lec.group) : '')
-      ).toLowerCase();
-
-      const inLectureMeta =
-        lectureTitleText.includes(query) ||
-        lectureFullTitleText.includes(query) ||
-        lectureCodeText.includes(query);
-      const inSubjectMeta =
-        subjectNameText.includes(query) || subjectShortText.includes(query);
-      const inDivisionMeta = divisionTitleText.includes(query);
-
-      if (
-        !inStem &&
-        !inNum &&
-        !inSection &&
-        !inSubsection &&
-        !inExamTag &&
-        !inPage &&
-        !inContext &&
-        !inOptions &&
-        !inNote &&
-        !inWritten &&
-        !inModel &&
-        !inExplanation &&
-        !inLectureMeta &&
-        !inSubjectMeta &&
-        !inDivisionMeta
-      ) {
-        return false;
+        if (String(q.page) !== pageMatch[1]) continue;
+      } else if (!checkMetaMatches(q)) {
+        continue;
       }
     }
 
-    return true;
-  });
+    matched.push(q);
+  }
 
   if (filter.shuffledIds && filter.shuffledIds.length > 0) {
     const orderMap = new Map<string, number>();
@@ -963,7 +1137,7 @@ export function paginateItems<T>(
 }
 
 /**
- * Formats a single question for clipboard copy, respecting the `withAnswer` (نسخ بالإجابة) toggle.
+ * Formats a single question (or Grouped/Legacy Case) for clipboard copy, respecting the `withAnswer` toggle.
  */
 export function formatQuestionForCopy(
   q: Question,
@@ -981,8 +1155,8 @@ export function formatQuestionForCopy(
   if (q.subsection && !q.context) {
     headerParts.push(q.subsection);
   }
-  if (q.examTag) {
-    headerParts.push(q.examTag);
+  if (q.examTag || q.displaySource) {
+    headerParts.push(String(q.examTag || q.displaySource));
   }
   if (q.repeated) {
     headerParts.push(q.repeatCount > 1 ? `Repeated ×${q.repeatCount}` : 'Repeated');
@@ -1000,6 +1174,56 @@ export function formatQuestionForCopy(
   }
 
   lines.push(q.stem);
+
+  if (isGroupedCase(q)) {
+    const subs = getNormalizedSubQuestions(q);
+    for (let i = 0; i < subs.length; i++) {
+      const sub = subs[i];
+      lines.push('');
+      lines.push(`${sub.label}. ${sub.question}`);
+      if (sub.type !== 'written' && sub.options.length > 0) {
+        for (const opt of sub.options) {
+          lines.push(`  ${opt.key.toUpperCase()}) ${opt.text}`);
+        }
+        if (withAnswer) {
+          const effKey = getEffectiveAnswerKey(
+            { id: sub.id, answerKey: sub.answerKey },
+            customKeys
+          );
+          if (effKey) {
+            const matched = sub.options.find((o) => normalizeKey(o.key) === effKey);
+            lines.push(`  Answer: ${effKey.toUpperCase()}${matched ? ` — ${matched.text}` : ''}`);
+          } else {
+            lines.push('  Answer: Not set');
+          }
+          if (sub.explanation) {
+            lines.push(`  Explanation: ${sub.explanation}`);
+          }
+        }
+      } else if (sub.type === 'written' && withAnswer) {
+        const answerText = sub.modelAnswer || writtenAnswers[sub.id]?.trim();
+        if (answerText) {
+          lines.push(`  Model Answer: ${answerText}`);
+        }
+      }
+    }
+    return lines.join('\n');
+  }
+
+  if (isLegacyCase(q)) {
+    if (q.legacySubQuestions && q.legacySubQuestions.length > 0) {
+      for (let i = 0; i < q.legacySubQuestions.length; i++) {
+        lines.push(`${indexToSubLabel(i)}. ${q.legacySubQuestions[i]}`);
+      }
+    }
+    if (withAnswer) {
+      const answerText = q.modelAnswer || writtenAnswers[q.id]?.trim();
+      if (answerText) {
+        lines.push(`Model Answer: ${answerText}`);
+      }
+    }
+    return lines.join('\n');
+  }
 
   if (q.type !== 'written' && q.options.length > 0) {
     for (const opt of q.options) {
@@ -1037,7 +1261,7 @@ export function formatTopicForCopy(
   customKeys: Record<string, string>,
   writtenAnswers: Record<string, string>
 ): string {
-  const header = `Clinical Box QBank — ${topicLabel} (${questions.length} Qs)`;
+  const header = `Clinical Box QBank — ${topicLabel} (${countAtomicQuestions(questions)} Qs)`;
   const body = questions
     .map((q) => formatQuestionForCopy(q, withAnswer, customKeys, writtenAnswers))
     .join('\n\n---\n\n');
@@ -1079,9 +1303,11 @@ export function matchesExamPool(
 
 /**
  * Computes live matching counts for all 4 ExamQuestionPool options given active lecture/section/type criteria.
+ * Expands Grouped Cases so each sub-question is counted individually.
  */
 export function computeExamPoolCounts(
-  questions: Pick<Question, 'id' | 'lectureId' | 'section' | 'type' | 'incomplete' | 'options'>[],
+  questions: (Pick<Question, 'id' | 'lectureId' | 'section' | 'type' | 'incomplete' | 'options'> &
+    Partial<Pick<Question, 'subQuestions'>>)[],
   criteria: {
     lectureIds: string[];
     section: string;
@@ -1095,12 +1321,13 @@ export function computeExamPoolCounts(
   }
 
   const lecSet = new Set(criteria.lectureIds);
+  const leaves = expandQuestionsToLeaves(questions as Question[]);
   let all = 0;
   let wrong = 0;
   let unanswered = 0;
   let saved = 0;
 
-  for (const q of questions) {
+  for (const q of leaves) {
     if (lecSet.size > 0 && !lecSet.has(q.lectureId)) continue;
     if (
       criteria.section !== 'all' &&
@@ -1123,6 +1350,8 @@ export function computeExamPoolCounts(
 
 /**
  * Builds the question pool for an Exam session from ExamConfig (supports questionPool and shuffle).
+ * Expands Grouped Cases to atomic sub-question leaves and keeps same-case sub-questions
+ * contiguous and in ascending order even when shuffled.
  */
 export function buildExamPool<T extends Question>(
   questions: T[],
@@ -1137,7 +1366,8 @@ export function buildExamPool<T extends Question>(
   const lecSet = new Set(config.lectureIds);
   const pool = config.questionPool ?? 'all';
 
-  const eligible = questions.filter((q) => {
+  const leaves = expandQuestionsToLeaves(questions) as T[];
+  const eligible = leaves.filter((q) => {
     if (lecSet.size > 0 && !lecSet.has(q.lectureId)) return false;
     if (
       config.section !== 'all' &&
@@ -1152,7 +1382,11 @@ export function buildExamPool<T extends Question>(
     return true;
   });
 
-  const ordered = config.shuffle === false ? [...eligible] : shuffleArray(eligible, rng);
+  const ordered = orderExamQuestionsKeepingCasesGrouped(
+    eligible,
+    config.shuffle !== false,
+    rng
+  );
   if (config.questionCount === 'all') return ordered;
   const count = Math.max(1, Math.min(config.questionCount, ordered.length));
   return ordered.slice(0, count);
@@ -1469,6 +1703,7 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
 
   const VALID_STATUS_FILTERS = new Set<StatusFilter>([
     'all',
+    'cases',
     'mcq',
     'written',
     'repeated',
@@ -1542,6 +1777,7 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
   const confidence = sanitizeConfidenceMap(obj.confidence);
   const reviewSchedule = sanitizeReviewScheduleMap(obj.reviewSchedule);
   const dailyActivity = sanitizeDailyActivityMap(obj.dailyActivity);
+  const migratedCaseParents = sanitizeBoolMap(obj.migratedCaseParents);
 
   const sanitized: PersistedState = {
     version: 1,
@@ -1563,6 +1799,9 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
   if (Object.keys(confidence).length > 0) sanitized.confidence = confidence;
   if (Object.keys(reviewSchedule).length > 0) sanitized.reviewSchedule = reviewSchedule;
   if (Object.keys(dailyActivity).length > 0) sanitized.dailyActivity = dailyActivity;
+  if (Object.keys(migratedCaseParents).length > 0) {
+    sanitized.migratedCaseParents = migratedCaseParents;
+  }
 
   return sanitized;
 }
@@ -1579,6 +1818,7 @@ const BACKUP_MAP_KEYS = [
   'confidence',
   'reviewSchedule',
   'dailyActivity',
+  'migratedCaseParents',
 ] as const;
 
 /**
@@ -1691,6 +1931,11 @@ export function mergePersistedStates(
     }
   }
 
+  const mergedMigratedParents: Record<string, boolean> = {
+    ...(current.migratedCaseParents || {}),
+    ...(imported.migratedCaseParents || {}),
+  };
+
   const pickSession = (() => {
     if (!current.lastSession) return imported.lastSession;
     if (!imported.lastSession) return current.lastSession;
@@ -1721,6 +1966,9 @@ export function mergePersistedStates(
   if (Object.keys(mergedConfidence).length > 0) result.confidence = mergedConfidence;
   if (Object.keys(mergedSchedule).length > 0) result.reviewSchedule = mergedSchedule;
   if (Object.keys(mergedDaily).length > 0) result.dailyActivity = mergedDaily;
+  if (Object.keys(mergedMigratedParents).length > 0) {
+    result.migratedCaseParents = mergedMigratedParents;
+  }
 
   return result;
 }

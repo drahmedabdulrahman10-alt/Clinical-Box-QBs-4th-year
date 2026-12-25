@@ -6,7 +6,6 @@ import {
   Copy,
   Eye,
   EyeOff,
-  FileText,
   Flag,
   KeyRound,
   RotateCcw,
@@ -17,6 +16,7 @@ import {
 import type { EnrichedQuestion, Question } from '../types/qbank.ts';
 import { formatQuestionNum, getEffectiveAnswerKey, normalizeKey } from '../utils/qbankLogic.ts';
 import { formatValidPage, normalizeExamTag, normalizeSourceName } from '../utils/sourceNormalization.ts';
+import { CaseContextBox } from './CaseContextBox.tsx';
 import { QuestionMedia } from './QuestionMedia.tsx';
 
 interface QuestionCardProps {
@@ -369,21 +369,20 @@ export function QuestionCard({
 
       {/* Optional Context Box (Clinical Case / EMQ Theme & Shared Instruction) */}
       {question.context && (
-        <div className="mb-3.5 rounded-[10px] border border-[var(--border)] border-l-[3px] border-l-[var(--blue)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
-          <div
-            className={`mb-1 flex items-center gap-1.5 font-bold text-[var(--blue)] ${
-              question.subsection
-                ? 'text-[12px] tracking-[0.1px]'
-                : 'text-[11px] uppercase tracking-[0.5px]'
-            }`}
-          >
-            <FileText className="h-3.5 w-3.5 shrink-0" />
-            <span>{question.subsection || 'Case Scenario / Shared Context'}</span>
-          </div>
-          <p dir="auto" className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
-            {question.context}
-          </p>
-        </div>
+        <CaseContextBox
+          title={question.subsection || 'Case Scenario / Shared Context'}
+          partBadge={
+            question.subQuestionLabel
+              ? question.subQuestionTotal
+                ? `Part ${question.subQuestionLabel} · ${(question.subQuestionIndex ?? 0) + 1} of ${question.subQuestionTotal}`
+                : `Part ${question.subQuestionLabel}`
+              : null
+          }
+          context={question.context}
+          contextImage={question.contextImage}
+          contextTable={question.contextTable}
+          className="mb-3.5"
+        />
       )}
 
       {/* Stem */}

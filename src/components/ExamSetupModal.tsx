@@ -10,7 +10,9 @@ import type {
 } from '../types/qbank.ts';
 import {
   computeExamPoolCounts,
+  countAtomicQuestions,
   getLectureDivisions,
+  getQuestionLeafCount,
 } from '../utils/qbankLogic.ts';
 import { getUniqueUnifiedSources } from '../utils/sourceNormalization.ts';
 
@@ -71,10 +73,11 @@ export function ExamSetupModal({
   const questionCountByLecture = useMemo(() => {
     const map = new Map<string, number>();
     for (const q of questions) {
-      map.set(q.lectureId, (map.get(q.lectureId) || 0) + 1);
+      map.set(q.lectureId, (map.get(q.lectureId) || 0) + getQuestionLeafCount(q));
     }
     return map;
   }, [questions]);
+  const totalAtomicQuestions = useMemo(() => countAtomicQuestions(questions), [questions]);
 
   // Only show lectures that have at least 1 question in the exam builder
   const examLectures = useMemo(
@@ -433,7 +436,7 @@ export function ExamSetupModal({
                         : 'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-body)] hover:border-[var(--blue)]'
                     }`}
                   >
-                    All ({questions.length.toLocaleString()})
+                    All ({totalAtomicQuestions.toLocaleString()})
                   </button>
                   {divisions.map((div) => (
                     <button

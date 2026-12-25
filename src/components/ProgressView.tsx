@@ -7,7 +7,11 @@ import type {
   SubjectIndexEntry,
 } from '../types/qbank.ts';
 import { computeDailyPace, FINAL_START_MS } from '../utils/examCountdown.ts';
-import { computeSubjectStats, computeSubjectStatsByPrefix } from '../utils/qbankLogic.ts';
+import {
+  computeSubjectStats,
+  computeSubjectStatsByPrefix,
+  getSubjectQuestionCounts,
+} from '../utils/qbankLogic.ts';
 import { computeStudentProgressSummary } from '../utils/smartReview.ts';
 import { getSubjectTheme } from '../utils/subjectTheme.ts';
 import { SubjectIcon } from './SubjectIcon.tsx';
@@ -283,7 +287,11 @@ export function ProgressView({
               const data = loadedSubjects[subj.id];
               const st = data
                 ? computeSubjectStats(data.questions, persisted)
-                : computeSubjectStatsByPrefix(subj.id, subj.totalQuestions, persisted);
+                : computeSubjectStatsByPrefix(
+                    subj.id,
+                    getSubjectQuestionCounts(subj, data).totalQuestions,
+                    persisted
+                  );
               return (
                 <button
                   key={subj.id}

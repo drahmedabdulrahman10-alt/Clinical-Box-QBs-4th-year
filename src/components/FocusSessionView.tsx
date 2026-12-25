@@ -38,10 +38,16 @@ import type {
   WrittenGrade,
 } from '../types/qbank.ts';
 import {
+  countAtomicQuestions,
   evaluateMcqAnswer,
   formatQuestionNum,
+  getCaseProgress,
   getEffectiveAnswerKey,
+  getNormalizedSubQuestions,
+  isGroupedCase,
+  isWrittenLikeQuestion,
   normalizeKey,
+  subQuestionToLeaf,
 } from '../utils/qbankLogic.ts';
 import {
   formatValidPage,
@@ -49,7 +55,9 @@ import {
   normalizeSourceName,
 } from '../utils/sourceNormalization.ts';
 import { getSubjectTheme } from '../utils/subjectTheme.ts';
+import { CaseContextBox } from './CaseContextBox.tsx';
 import { countActiveFilters, FoldedFiltersSheet } from './FoldedFiltersSheet.tsx';
+import { GroupedCaseCard } from './GroupedCaseCard.tsx';
 import { QuestionMedia } from './QuestionMedia.tsx';
 import { SubjectIcon } from './SubjectIcon.tsx';
 import { WrittenFlashcard } from './WrittenFlashcard.tsx';
@@ -57,6 +65,7 @@ import { WrittenFlashcard } from './WrittenFlashcard.tsx';
 interface FocusSessionViewProps {
   questions: (Question | EnrichedQuestion)[];
   initialIndex: number;
+  initialSubQuestionId?: string | null;
   sessionTitle?: string;
   subjectCode?: string;
   lectureCode?: string;
@@ -69,6 +78,7 @@ interface FocusSessionViewProps {
   pinnedMasteredMap?: Record<string, PinnedMasteredEntry>;
   sessionAttempts?: Record<string, { previousPick: string | null }>;
   onChangeIndex: (index: number, q: Question | EnrichedQuestion) => void;
+  onChangeActiveSubQuestion?: (subId: string | null) => void;
   onChangeFontSize: (size: FontSizeOption) => void;
   onBack: () => void;
   onSwitchToListMode?: () => void;
@@ -95,6 +105,7 @@ interface FocusSessionViewProps {
 export function FocusSessionView({
   questions,
   initialIndex,
+  initialSubQuestionId = null,
   sessionTitle,
   lectureCode,
   persisted,
@@ -106,6 +117,7 @@ export function FocusSessionView({
   pinnedMasteredMap = {},
   sessionAttempts = {},
   onChangeIndex,
+  onChangeActiveSubQuestion,
   onChangeFontSize,
   onBack,
   onSwitchToListMode,
@@ -131,6 +143,7 @@ export function FocusSessionView({
   const [index, setIndex] = useState(() =>
     Math.max(0, Math.min(initialIndex, Math.max(0, questions.length - 1)))
   );
+  const [activeSubId, setActiveSubId] = useState<string | null>(initialSubQuestionId);
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [flippedMap, setFlippedMap] = useState<Record<string, boolean>>({});
   const [noteOpen, setNoteOpen] = useState(false);
@@ -142,6 +155,8 @@ export function FocusSessionView({
 
   const safeIndex = Math.max(0, Math.min(index, Math.max(0, questions.length - 1)));
   const current = questions[safeIndex];
+  const currentIsGrouped = Boolean(current && isGroupedCase(current));
+  const currentSubs = current && currentIsGrouped ? getNormalizedSubQuestions(current) : [];
 
   useEffect(() => {
     setIndex(Math.max(0, Math.min(initialIndex, Math.max(0, questions.length - 1))));
@@ -149,10 +164,50 @@ export function FocusSessionView({
 
   useEffect(() => {
     if (!current) return;
+    if (isGroupedCase(current)) {
+      const subs = getNormalizedSubQuestions(current);
+      const preferred =
+        initialSubQuestionId && subs.some((s) => s.id === initialSubQuestionId)
+          ? initialSubQuestionId
+          : subs[0]?.id ?? null;
+      setActiveSubId(preferred);
+      if (preferred && initialSubQuestionId === preferred) {
+        const timer = window.setTimeout(() => {
+          const el = document.getElementById(`subq-${preferred}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+        return () => window.clearTimeout(timer);
+      }
+    } else {
+      setActiveSubId(null);
+    }
     setNoteOpen(Boolean((persisted.notes[current.id] || '').trim()));
     setKeyEditorOpen(false);
     setMoreOpen(false);
-  }, [current?.id]);
+  }, [current?.id, initialSubQuestionId]);
+
+  const activeSubLeaf: (Question | EnrichedQuestion) | null = (() => {
+    if (!current || !currentIsGrouped || currentSubs.length === 0) return null;
+    const subIdx = Math.max(
+      0,
+      currentSubs.findIndex((s) => s.id === activeSubId)
+    );
+    const sub = currentSubs[subIdx];
+    const leaf = subQuestionToLeaf(current, sub, subIdx, currentSubs.length);
+    const enrichedParent = current as EnrichedQuestion;
+    return {
+      ...leaf,
+      subjectId: enrichedParent.subjectId || '',
+      subjectCode: enrichedParent.subjectCode || '',
+      subjectName: enrichedParent.subjectName || '',
+      lectureCode: enrichedParent.lectureCode || lectureCode,
+      lectureTitle: enrichedParent.lectureTitle,
+      lectureFullTitle: enrichedParent.lectureFullTitle,
+      divisionTitle: enrichedParent.divisionTitle,
+    };
+  })();
+
+  const actionTarget = activeSubLeaf || current;
 
   const goToIndex = (nextIdx: number) => {
     const clamped = Math.max(0, Math.min(questions.length - 1, nextIdx));
@@ -163,9 +218,9 @@ export function FocusSessionView({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Keyboard shortcuts: A–I / 1–9 pick option, Space reveal/flip, ArrowLeft/Right prev/next, S star
+  // Keyboard shortcuts: A–I / 1–9 pick option, Space reveal/flip, ArrowLeft/Right prev/next group, S star
   useEffect(() => {
-    if (!current) return;
+    if (!current || !actionTarget) return;
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (
@@ -190,31 +245,37 @@ export function FocusSessionView({
       }
       if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
-        onToggleSave(current.id);
+        onToggleSave(actionTarget.id);
         return;
       }
       if (e.code === 'Space') {
         e.preventDefault();
-        if (current.type === 'written') {
-          setFlippedMap((p) => ({ ...p, [current.id]: !p[current.id] }));
+        if (isWrittenLikeQuestion(actionTarget)) {
+          setFlippedMap((p) => ({ ...p, [actionTarget.id]: !p[actionTarget.id] }));
         } else {
-          setRevealedMap((p) => ({ ...p, [current.id]: !p[current.id] }));
+          setRevealedMap((p) => ({ ...p, [actionTarget.id]: !p[actionTarget.id] }));
         }
         return;
       }
-      if (current.type !== 'written' && current.options.length > 0 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (
+        !isWrittenLikeQuestion(actionTarget) &&
+        actionTarget.options.length > 0 &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey
+      ) {
         const keyLower = e.key.toLowerCase();
         const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
         let optIdx = letters.indexOf(keyLower);
         if (optIdx === -1 && /^[1-9]$/.test(keyLower)) optIdx = Number(keyLower) - 1;
-        if (optIdx >= 0 && optIdx < current.options.length) {
+        if (optIdx >= 0 && optIdx < actionTarget.options.length) {
           e.preventDefault();
           const isFresh =
             blindRetryMode &&
             isReviewQueue &&
-            !sessionAttempts[current.id] &&
-            !pinnedMasteredMap[current.id];
-          onSelectOption(current.id, current.options[optIdx].key, isFresh);
+            !sessionAttempts[actionTarget.id] &&
+            !pinnedMasteredMap[actionTarget.id];
+          onSelectOption(actionTarget.id, actionTarget.options[optIdx].key, isFresh);
         }
       }
     };
@@ -222,7 +283,7 @@ export function FocusSessionView({
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  if (!current) {
+  if (!current || !actionTarget) {
     return (
       <main className="mx-auto max-w-[760px] px-4 py-16 text-center">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-8">
@@ -243,36 +304,37 @@ export function FocusSessionView({
   }
 
   const enriched = current as EnrichedQuestion;
-  const isPinned = Boolean(pinnedMasteredMap[current.id]);
-  const attempt = sessionAttempts[current.id];
+  const isPinned = Boolean(pinnedMasteredMap[actionTarget.id]);
+  const attempt = sessionAttempts[actionTarget.id];
   const isBlindFresh = isReviewQueue && blindRetryMode && !attempt && !isPinned;
 
-  const selectedKey = isBlindFresh ? null : normalizeKey(persisted.answers[current.id]);
-  const customKeyOverride = persisted.customKeys[current.id] || null;
-  const effectiveKey = getEffectiveAnswerKey(current, persisted.customKeys);
-  const isRevealed = Boolean(revealedMap[current.id]);
+  const selectedKey = isBlindFresh ? null : normalizeKey(persisted.answers[actionTarget.id]);
+  const customKeyOverride = persisted.customKeys[actionTarget.id] || null;
+  const effectiveKey = getEffectiveAnswerKey(actionTarget, persisted.customKeys);
+  const isRevealed = Boolean(revealedMap[actionTarget.id]);
   const showFeedback = Boolean(selectedKey) || isRevealed || isPinned;
-  const isCorrect =
-    current.type === 'written'
-      ? persisted.writtenGrades[current.id] === 'got_it'
-        ? true
-        : persisted.writtenGrades[current.id] === 'need_review'
-          ? false
-          : null
-      : selectedKey && effectiveKey
-        ? selectedKey === effectiveKey
-        : null;
+  const isWrittenTarget = isWrittenLikeQuestion(actionTarget);
+  const isCorrect = isWrittenTarget
+    ? persisted.writtenGrades[actionTarget.id] === 'got_it'
+      ? true
+      : persisted.writtenGrades[actionTarget.id] === 'need_review'
+        ? false
+        : null
+    : selectedKey && effectiveKey
+      ? selectedKey === effectiveKey
+      : null;
   const isWrong = isCorrect === false;
-  const isSaved = Boolean(persisted.saved[current.id]);
-  const isInWrong = Boolean(persisted.wrongBank[current.id]);
-  const noteText = persisted.notes[current.id] || '';
-  const currentConfidence = persisted.confidence?.[current.id];
+  const isSaved = Boolean(persisted.saved[actionTarget.id]);
+  const isInWrong = Boolean(persisted.wrongBank[actionTarget.id]);
+  const noteText = persisted.notes[actionTarget.id] || '';
+  const currentConfidence = persisted.confidence?.[actionTarget.id];
 
   const unifiedSource = normalizeSourceName(current.section);
   const normExamTag = normalizeExamTag(current.examTag, unifiedSource);
   const validPage = formatValidPage(current.page);
   const effLecCode = enriched.lectureCode || lectureCode || '';
   const handoutRef = [effLecCode, validPage].filter(Boolean).join(' · ');
+  const caseProg = currentIsGrouped ? getCaseProgress(current, persisted) : null;
 
   const progressPct = questions.length > 0 ? Math.round(((safeIndex + 1) / questions.length) * 100) : 0;
   const activeFilterCount = filter ? countActiveFilters(filter) : 0;
@@ -324,8 +386,9 @@ export function FocusSessionView({
 
             <button
               type="button"
-              onClick={() => onToggleSave(current.id)}
+              onClick={() => onToggleSave(actionTarget.id)}
               aria-label={isSaved ? 'Remove bookmark' : 'Save question'}
+              title={currentIsGrouped ? `Save ${formatQuestionNum(actionTarget.num)}` : undefined}
               className={`flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[var(--bg-subtle)] cursor-pointer ${
                 isSaved ? 'text-[var(--amber)]' : 'text-[var(--ink-heading)]'
               }`}
@@ -335,7 +398,14 @@ export function FocusSessionView({
 
             <button
               type="button"
-              onClick={() => setNoteOpen((o) => !o)}
+              onClick={() => {
+                if (currentIsGrouped) {
+                  const el = document.getElementById(`subq-${actionTarget.id}`);
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                  setNoteOpen((o) => !o);
+                }
+              }}
               aria-label="Personal note"
               className={`flex h-9 w-9 items-center justify-center rounded-lg hover:bg-[var(--bg-subtle)] cursor-pointer ${
                 noteOpen || noteText.trim() ? 'text-[var(--blue)]' : 'text-[var(--ink-heading)]'
@@ -346,7 +416,7 @@ export function FocusSessionView({
 
             <button
               type="button"
-              onClick={() => onCopyReportSnippet(current)}
+              onClick={() => onCopyReportSnippet(actionTarget)}
               aria-label="Report error (copies question info and direct link)"
               title="بلّغ عن خطأ (ينسخ بيانات السؤال والرابط المباشر)"
               className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--ink-heading)] hover:bg-[var(--crimson-soft)] hover:text-[var(--crimson)] cursor-pointer"
@@ -451,7 +521,7 @@ export function FocusSessionView({
                   type="button"
                   onClick={() => {
                     setMoreOpen(false);
-                    onCopyDirectLink(current);
+                    onCopyDirectLink(actionTarget);
                   }}
                   className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
                 >
@@ -467,9 +537,9 @@ export function FocusSessionView({
                   className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[var(--ink-heading)] hover:bg-[var(--bg-hover)] cursor-pointer"
                 >
                   <Copy className="h-4 w-4 text-[var(--blue)]" />
-                  <span>Copy Question</span>
+                  <span>{currentIsGrouped ? 'Copy Whole Case' : 'Copy Question'}</span>
                 </button>
-                {current.type !== 'written' && current.options.length > 0 && (
+                {!currentIsGrouped && !isWrittenTarget && current.options.length > 0 && (
                   <button
                     type="button"
                     onClick={() => {
@@ -486,7 +556,7 @@ export function FocusSessionView({
                   type="button"
                   onClick={() => {
                     setMoreOpen(false);
-                    onOpenReportModal(current);
+                    onOpenReportModal(actionTarget);
                   }}
                   className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[var(--crimson)] hover:bg-[var(--crimson-soft)] cursor-pointer"
                 >
@@ -518,397 +588,446 @@ export function FocusSessionView({
           </div>
         )}
 
-        {/* Pinned Mastered Banner with Undo */}
-        {isPinned && (
-          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--emerald)]/40 bg-[var(--emerald-soft)] px-4 py-2.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald)]">
-              <CheckCircle2 className="h-4 w-4" />
-              <span>Mastered — removed from review · تم إتقانه</span>
-            </span>
-            {onUndoMastered && (
-              <button
-                type="button"
-                onClick={() => onUndoMastered(current.id)}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--emerald)]/40 bg-[var(--bg-surface)] px-3 text-xs font-bold text-[var(--emerald)] cursor-pointer"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>Undo</span>
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Source, Repeat, Page (never p.0) Pills */}
-        <div className="mb-3.5 flex flex-wrap items-center gap-2">
-          {enriched.subjectCode && (
-            <span
-              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-bold"
-              style={{
-                backgroundColor: getSubjectTheme(enriched.subjectId, persisted.theme).soft,
-                color: getSubjectTheme(enriched.subjectId, persisted.theme).color,
-              }}
-            >
-              <SubjectIcon subjectIdOrCode={enriched.subjectId} className="h-3.5 w-3.5" />
-              {enriched.subjectCode}
-              {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
-            </span>
-          )}
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--blue-soft)] px-3 py-1 text-[12px] font-bold text-[var(--blue)]">
-            <FileText className="h-3.5 w-3.5" />
-            {unifiedSource}
-          </span>
-          {normExamTag && (
-            <span className="inline-flex items-center rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink-heading)]">
-              {normExamTag}
-            </span>
-          )}
-          {current.repeated && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-3 py-1 text-[12px] font-bold text-[#B45309] dark:text-[var(--amber)]">
-              <Repeat className="h-3.5 w-3.5" />
-              {current.repeatCount > 1 ? `Repeated ×${current.repeatCount}` : 'Repeated'}
-            </span>
-          )}
-          {validPage && (
-            <span className="inline-flex items-center rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--ink-muted)] tabular-nums">
-              {validPage}
-            </span>
-          )}
-          {customKeyOverride && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emerald-soft)] px-2.5 py-1 text-[11.5px] font-bold text-[var(--emerald)]">
-              <KeyRound className="h-3 w-3" />
-              Custom Key: {customKeyOverride.toUpperCase()}
-            </span>
-          )}
-        </div>
-
-        {/* Custom Answer Key Override Bar */}
-        {keyEditorOpen && current.type !== 'written' && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--blue)]/35 bg-[var(--blue-soft)] px-3.5 py-2.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-bold text-[var(--ink-strong)]">Override Answer Key:</span>
-              {current.options.map((opt, optIdx) => {
-                const norm = normalizeKey(opt.key);
-                const selected = effectiveKey === norm;
-                return (
-                  <button
-                    key={`${opt.key}-${optIdx}`}
-                    type="button"
-                    onClick={() => {
-                      if (norm) onSetCustomKey(current.id, norm);
-                      setKeyEditorOpen(false);
-                    }}
-                    className={`h-8 min-w-[32px] rounded-lg border px-2 text-xs font-bold uppercase cursor-pointer ${
-                      selected
-                        ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
-                        : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-heading)]'
-                    }`}
-                  >
-                    {opt.key}
-                  </button>
-                );
-              })}
-            </div>
-            {customKeyOverride && (
-              <button
-                type="button"
-                onClick={() => {
-                  onSetCustomKey(current.id, null);
-                  setKeyEditorOpen(false);
-                }}
-                className="text-xs font-bold text-[var(--crimson)] underline cursor-pointer"
-              >
-                Restore Default
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Written Question -> 3D Flip Flashcard */}
-        {current.type === 'written' ? (
-          <div className="space-y-4">
-            <WrittenFlashcard
-              question={current}
-              isFocused={true}
-              onFocus={() => {}}
-              isFlipped={Boolean(flippedMap[current.id])}
-              onToggleFlip={(id) => setFlippedMap((p) => ({ ...p, [id]: !p[id] }))}
-              grade={persisted.writtenGrades[current.id] || null}
-              userModelAnswer={persisted.writtenAnswers[current.id] || ''}
-              isSaved={isSaved}
-              isInWrongBank={isInWrong}
-              isPinnedMastered={isPinned}
-              missedCount={persisted.wrongMeta?.[current.id]?.count ?? 0}
-              note={noteText}
-              onGrade={onGradeWritten}
-              onChangeModelAnswer={onChangeWrittenAnswer}
-              onToggleSave={onToggleSave}
-              onMarkMastered={onMarkMastered}
-              onUndoMastered={onUndoMastered}
-              onChangeNote={onChangeNote}
-              onCopySingle={onCopySingle}
-              onReportIssue={onCopyReportSnippet}
-              deckMode={true}
-            />
-          </div>
+        {currentIsGrouped ? (
+          <GroupedCaseCard
+            question={current}
+            stickyCaseStem={true}
+            lectureCode={lectureCode}
+            activeSubQuestionId={activeSubId}
+            onActivateSubQuestion={(subId) => {
+              setActiveSubId(subId);
+              onChangeActiveSubQuestion?.(subId);
+            }}
+            persisted={persisted}
+            revealedMap={revealedMap}
+            flippedMap={flippedMap}
+            onToggleReveal={(id) => setRevealedMap((p) => ({ ...p, [id]: !p[id] }))}
+            onToggleFlip={(id) => setFlippedMap((p) => ({ ...p, [id]: !p[id] }))}
+            blindRetryMode={blindRetryMode}
+            isReviewQueue={isReviewQueue}
+            pinnedMasteredMap={pinnedMasteredMap}
+            sessionAttempts={sessionAttempts}
+            onSelectOption={onSelectOption}
+            onClearOption={onClearOption}
+            onSelectConfidence={onSelectConfidence}
+            onGradeWritten={onGradeWritten}
+            onChangeWrittenAnswer={onChangeWrittenAnswer}
+            onToggleSave={onToggleSave}
+            onMarkMastered={onMarkMastered}
+            onUndoMastered={onUndoMastered}
+            onChangeNote={onChangeNote}
+            onSetCustomKey={onSetCustomKey}
+            onCopySingle={onCopySingle}
+            onCopyDirectLink={onCopyDirectLink}
+            onReportIssue={onCopyReportSnippet}
+            onOpenReportModal={onOpenReportModal}
+          />
         ) : (
-          <div className="space-y-4">
-            {/* Case Context Box */}
-            {current.context && (
-              <div className="rounded-2xl border border-[var(--border)] border-l-4 border-l-[var(--blue)] bg-[var(--bg-surface)] px-4 py-3">
-                <div className="mb-1 flex items-center gap-1.5 text-[11.5px] font-bold text-[var(--blue)]">
-                  <FileText className="h-3.5 w-3.5" />
-                  <span>{current.subsection || 'Case Scenario / Shared Context'}</span>
-                </div>
-                <p dir="auto" className="q-option-text whitespace-pre-line text-[var(--ink-heading)]">
-                  {current.context}
-                </p>
+          <>
+            {/* Pinned Mastered Banner with Undo */}
+            {isPinned && (
+              <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--emerald)]/40 bg-[var(--emerald-soft)] px-4 py-2.5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald)]">
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>Mastered — removed from review · تم إتقانه</span>
+                </span>
+                {onUndoMastered && (
+                  <button
+                    type="button"
+                    onClick={() => onUndoMastered(current.id)}
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--emerald)]/40 bg-[var(--bg-surface)] px-3 text-xs font-bold text-[var(--emerald)] cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    <span>Undo</span>
+                  </button>
+                )}
               </div>
             )}
 
-            {/* Question Stem */}
-            <h1 dir="auto" className="q-stem-text whitespace-pre-line font-bold text-[var(--ink-strong)]">
-              <span className="mr-2 text-[var(--ink-muted)] font-semibold tabular-nums">
-                {formatQuestionNum(current.num)}.
-              </span>
-              {current.stem}
-            </h1>
-
-            {/* Clinical Media (Image + Table) */}
-            <QuestionMedia
-              questionLabel={formatQuestionNum(current.num)}
-              image={current.image}
-              table={current.table}
-            />
-
-            {/* Options */}
-            {current.incomplete && current.options.length === 0 ? (
-              <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--amber)]/40 bg-[var(--amber-soft)] p-4 text-xs font-medium text-[#92400E] dark:text-[var(--amber)]">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>
-                  Incomplete in source file — options were not included in the original exam booklet.
+            {/* Source, Repeat, Page (never p.0) Pills */}
+            <div className="mb-3.5 flex flex-wrap items-center gap-2">
+              {enriched.subjectCode && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-bold"
+                  style={{
+                    backgroundColor: getSubjectTheme(enriched.subjectId, persisted.theme).soft,
+                    color: getSubjectTheme(enriched.subjectId, persisted.theme).color,
+                  }}
+                >
+                  <SubjectIcon subjectIdOrCode={enriched.subjectId} className="h-3.5 w-3.5" />
+                  {enriched.subjectCode}
+                  {enriched.lectureCode ? ` · ${enriched.lectureCode}` : ''}
                 </span>
-              </div>
-            ) : (
-              <div className="space-y-2.5" role="group" aria-label="Answer options">
-                {current.options.map((opt, idx) => {
-                  const normOpt = normalizeKey(opt.key);
-                  const isPicked = Boolean(selectedKey && normOpt === selectedKey);
-                  const isKeyOpt = Boolean(effectiveKey && normOpt === effectiveKey);
+              )}
+              {current.parentCaseId && (
+                <span className="inline-flex items-center rounded-full bg-[var(--navy)] px-2.5 py-1 text-[11.5px] font-bold text-white">
+                  Case {formatQuestionNum(current.parentCaseNum)}
+                  {current.subQuestionLabel ? ` · ${current.subQuestionLabel}` : ''}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--blue-soft)] px-3 py-1 text-[12px] font-bold text-[var(--blue)]">
+                <FileText className="h-3.5 w-3.5" />
+                {unifiedSource}
+              </span>
+              {normExamTag && (
+                <span className="inline-flex items-center rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11.5px] font-bold text-[var(--ink-heading)]">
+                  {normExamTag}
+                </span>
+              )}
+              {current.repeated && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-3 py-1 text-[12px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+                  <Repeat className="h-3.5 w-3.5" />
+                  {current.repeatCount > 1 ? `Repeated ×${current.repeatCount}` : 'Repeated'}
+                </span>
+              )}
+              {validPage && (
+                <span className="inline-flex items-center rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11.5px] font-semibold text-[var(--ink-muted)] tabular-nums">
+                  {validPage}
+                </span>
+              )}
+              {customKeyOverride && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emerald-soft)] px-2.5 py-1 text-[11.5px] font-bold text-[var(--emerald)]">
+                  <KeyRound className="h-3 w-3" />
+                  Custom Key: {customKeyOverride.toUpperCase()}
+                </span>
+              )}
+            </div>
 
-                  let wrapperStyle =
-                    'border-[var(--border)] bg-[var(--bg-surface)] hover:border-[var(--blue)]';
-                  let letterStyle =
-                    'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-heading)]';
-
-                  if (showFeedback) {
-                    if (isKeyOpt) {
-                      wrapperStyle = 'border-[var(--emerald)] bg-[var(--emerald-soft)]';
-                      letterStyle = 'border-[var(--emerald)] bg-[var(--bg-surface)] text-[var(--emerald)]';
-                    } else if (isPicked && effectiveKey && !isKeyOpt) {
-                      wrapperStyle = 'border-[var(--crimson)] bg-[var(--crimson-soft)]';
-                      letterStyle = 'border-[var(--crimson)] bg-[var(--bg-surface)] text-[var(--crimson)]';
-                    } else if (isPicked && !effectiveKey) {
-                      wrapperStyle = 'border-[var(--blue)] bg-[var(--blue-soft)]';
-                      letterStyle = 'border-[var(--blue)] bg-[var(--blue)] text-white';
-                    }
-                  }
-
-                  return (
-                    <button
-                      key={`${opt.key}-${idx}`}
-                      type="button"
-                      onClick={() => onSelectOption(current.id, opt.key, isBlindFresh)}
-                      className={`flex min-h-[54px] w-full items-center gap-3.5 rounded-2xl border-[1.5px] px-4 py-3 text-left transition-all cursor-pointer ${wrapperStyle}`}
-                    >
-                      <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[13px] font-bold uppercase ${letterStyle}`}
+            {/* Custom Answer Key Override Bar */}
+            {keyEditorOpen && !isWrittenTarget && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--blue)]/35 bg-[var(--blue-soft)] px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-xs font-bold text-[var(--ink-strong)]">Override Answer Key:</span>
+                  {current.options.map((opt, optIdx) => {
+                    const norm = normalizeKey(opt.key);
+                    const selected = effectiveKey === norm;
+                    return (
+                      <button
+                        key={`${opt.key}-${optIdx}`}
+                        type="button"
+                        onClick={() => {
+                          if (norm) onSetCustomKey(current.id, norm);
+                          setKeyEditorOpen(false);
+                        }}
+                        className={`h-8 min-w-[32px] rounded-lg border px-2 text-xs font-bold uppercase cursor-pointer ${
+                          selected
+                            ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
+                            : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink-heading)]'
+                        }`}
                       >
                         {opt.key}
-                      </span>
-                      <span dir="auto" className="q-option-text flex-1 font-medium text-[var(--ink-strong)]">
-                        {opt.text}
-                      </span>
-                      {showFeedback && isKeyOpt && (
-                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--emerald)]" aria-label="Correct option" />
-                      )}
-                      {showFeedback && isPicked && effectiveKey && !isKeyOpt && (
-                        <XCircle className="h-5 w-5 shrink-0 text-[var(--crimson)]" aria-label="Incorrect option" />
-                      )}
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
+                {customKeyOverride && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSetCustomKey(current.id, null);
+                      setKeyEditorOpen(false);
+                    }}
+                    className="text-xs font-bold text-[var(--crimson)] underline cursor-pointer"
+                  >
+                    Restore Default
+                  </button>
+                )}
               </div>
             )}
 
-            {/* Post-Answer Strip + Short Explanation (NO invented text!) + Confidence Selector */}
-            {showFeedback && (
-              <div className="space-y-3 pt-1">
-                {/* Status Bar matching 06_Solve_Question */}
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
-                  <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
-                    {isWrong ? (
-                      <>
-                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--crimson)]" />
-                        <span className="text-[var(--ink-strong)]">
-                          {isInWrong ? 'Added to Wrong Bank' : 'Incorrect'}
-                        </span>
-                      </>
-                    ) : isCorrect ? (
-                      <>
-                        <span className="h-2.5 w-2.5 rounded-full bg-[var(--emerald)]" />
-                        <span className="text-[var(--emerald)]">Correct Answer</span>
-                      </>
-                    ) : (
-                      <span className="text-[var(--blue)]">
-                        {effectiveKey
-                          ? `Correct Answer: ${effectiveKey.toUpperCase()}`
-                          : 'No stored answer key — tap Set Key'}
-                      </span>
-                    )}
-
-                    {isInWrong && (
-                      <button
-                        type="button"
-                        onClick={() => onMarkMastered(current.id)}
-                        className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--emerald)] bg-[var(--emerald-soft)] px-2.5 text-[11.5px] font-bold text-[var(--emerald)] cursor-pointer"
-                      >
-                        <Check className="h-3 w-3" />
-                        <span>أتقنته</span>
-                      </button>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setNoteOpen((o) => !o)}
-                    className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 text-xs font-bold text-[var(--ink-heading)] hover:border-[var(--blue)] cursor-pointer"
-                  >
-                    + Note
-                  </button>
-                </div>
-
-                {/* Short Explanation ONLY if present in JSON data */}
-                {current.explanation && current.explanation.trim() ? (
-                  <div className="rounded-2xl border border-[var(--blue)]/30 border-r-4 border-r-[var(--blue)] bg-[var(--blue-soft)] p-4 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span dir="rtl" className="text-[13px] font-bold text-[var(--blue)]">
-                        ليه دي الإجابة؟
-                      </span>
-                      {handoutRef && (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-heading)]">
-                          <BookOpen className="h-3 w-3 text-[var(--blue)]" />
-                          {handoutRef}
-                        </span>
-                      )}
-                    </div>
-                    <p dir="auto" className="whitespace-pre-line text-[13.5px] leading-relaxed text-[var(--ink-strong)]">
-                      {current.explanation}
-                    </p>
-                  </div>
-                ) : (
-                  effectiveKey && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-heading)]">
-                      <span>
-                        Correct Answer:{' '}
-                        <strong className="text-[var(--emerald)]">{effectiveKey.toUpperCase()}</strong>
-                      </span>
-                      {handoutRef && (
-                        <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
-                          <BookOpen className="h-3.5 w-3.5" />
-                          {handoutRef}
-                        </span>
-                      )}
-                    </div>
-                  )
+            {/* Written / Legacy Case Question -> 3D Flip Flashcard */}
+            {isWrittenTarget ? (
+              <div className="space-y-4">
+                <WrittenFlashcard
+                  question={current}
+                  isFocused={true}
+                  onFocus={() => {}}
+                  isFlipped={Boolean(flippedMap[current.id])}
+                  onToggleFlip={(id) => setFlippedMap((p) => ({ ...p, [id]: !p[id] }))}
+                  grade={persisted.writtenGrades[current.id] || null}
+                  userModelAnswer={persisted.writtenAnswers[current.id] || ''}
+                  isSaved={isSaved}
+                  isInWrongBank={isInWrong}
+                  isPinnedMastered={isPinned}
+                  missedCount={persisted.wrongMeta?.[current.id]?.count ?? 0}
+                  note={noteText}
+                  onGrade={onGradeWritten}
+                  onChangeModelAnswer={onChangeWrittenAnswer}
+                  onToggleSave={onToggleSave}
+                  onMarkMastered={onMarkMastered}
+                  onUndoMastered={onUndoMastered}
+                  onChangeNote={onChangeNote}
+                  onCopySingle={onCopySingle}
+                  onReportIssue={onCopyReportSnippet}
+                  deckMode={true}
+                />
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {/* Collapsible Case Context Box (with parent image/table) */}
+                {current.context && (
+                  <CaseContextBox
+                    title={current.subsection || 'Case Scenario / Shared Context'}
+                    partBadge={
+                      current.subQuestionLabel
+                        ? current.subQuestionTotal
+                          ? `Part ${current.subQuestionLabel} · ${(current.subQuestionIndex ?? 0) + 1} of ${current.subQuestionTotal}`
+                          : `Part ${current.subQuestionLabel}`
+                        : null
+                    }
+                    context={current.context}
+                    contextImage={current.contextImage}
+                    contextTable={current.contextTable}
+                    prominent={true}
+                  />
                 )}
 
-                {/* Confidence Selector (feeds Daily Smart Review!) */}
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-sm)]">
-                  <div dir="rtl" className="mb-2 flex items-center justify-between text-[12px] font-bold text-[var(--ink-heading)]">
-                    <span>درجة ثقتك في الإجابة؟</span>
-                    {currentConfidence && (
-                      <span className="text-[var(--emerald)]">
-                        {isWrong
-                          ? 'مجدول للمراجعة بكرة ✓'
-                          : currentConfidence === 'sure'
-                            ? 'بعد أسبوع ثم شهر ✓'
-                            : currentConfidence === 'hesitant'
-                              ? 'بعد 3 أيام ✓'
-                              : 'مجدول بكرة ✓'}
-                      </span>
-                    )}
+                {/* Question Stem */}
+                <h1 dir="auto" className="q-stem-text whitespace-pre-line font-bold text-[var(--ink-strong)]">
+                  <span className="mr-2 text-[var(--ink-muted)] font-semibold tabular-nums">
+                    {formatQuestionNum(current.num)}.
+                  </span>
+                  {current.stem}
+                </h1>
+
+                {/* Clinical Media (Image + Table) */}
+                <QuestionMedia
+                  questionLabel={formatQuestionNum(current.num)}
+                  image={current.image}
+                  table={current.table}
+                />
+
+                {/* Options */}
+                {current.incomplete && current.options.length === 0 ? (
+                  <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--amber)]/40 bg-[var(--amber-soft)] p-4 text-xs font-medium text-[#92400E] dark:text-[var(--amber)]">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>
+                      Incomplete in source file — options were not included in the original exam booklet.
+                    </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {[
-                      {
-                        id: 'sure' as AnswerConfidence,
-                        label: 'متأكد',
-                        sub: isWrong ? 'بكرة (غلط)' : 'أسبوع ← شهر',
-                        Icon: CheckCircle2,
-                        activeClass: 'border-[var(--emerald)] bg-[var(--emerald-soft)] text-[var(--emerald)]',
-                      },
-                      {
-                        id: 'hesitant' as AnswerConfidence,
-                        label: 'متردد',
-                        sub: isWrong ? 'بكرة (غلط)' : 'بعد 3 أيام',
-                        Icon: HelpCircle,
-                        activeClass: 'border-[var(--amber)] bg-[var(--amber-soft)] text-[#B45309] dark:text-[var(--amber)]',
-                      },
-                      {
-                        id: 'guessed' as AnswerConfidence,
-                        label: 'خمّنت',
-                        sub: 'بكرة',
-                        Icon: Dice5,
-                        activeClass: 'border-[var(--crimson)] bg-[var(--crimson-soft)] text-[var(--crimson)]',
-                      },
-                    ].map(({ id, label, sub, Icon, activeClass }) => {
-                      const active = currentConfidence === id;
+                ) : (
+                  <div className="space-y-2.5" role="group" aria-label="Answer options">
+                    {current.options.map((opt, idx) => {
+                      const normOpt = normalizeKey(opt.key);
+                      const isPicked = Boolean(selectedKey && normOpt === selectedKey);
+                      const isKeyOpt = Boolean(effectiveKey && normOpt === effectiveKey);
+
+                      let wrapperStyle =
+                        'border-[var(--border)] bg-[var(--bg-surface)] hover:border-[var(--blue)]';
+                      let letterStyle =
+                        'border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--ink-heading)]';
+
+                      if (showFeedback) {
+                        if (isKeyOpt) {
+                          wrapperStyle = 'border-[var(--emerald)] bg-[var(--emerald-soft)]';
+                          letterStyle = 'border-[var(--emerald)] bg-[var(--bg-surface)] text-[var(--emerald)]';
+                        } else if (isPicked && effectiveKey && !isKeyOpt) {
+                          wrapperStyle = 'border-[var(--crimson)] bg-[var(--crimson-soft)]';
+                          letterStyle = 'border-[var(--crimson)] bg-[var(--bg-surface)] text-[var(--crimson)]';
+                        } else if (isPicked && !effectiveKey) {
+                          wrapperStyle = 'border-[var(--blue)] bg-[var(--blue-soft)]';
+                          letterStyle = 'border-[var(--blue)] bg-[var(--blue)] text-white';
+                        }
+                      }
+
                       return (
                         <button
-                          key={id}
+                          key={`${opt.key}-${idx}`}
                           type="button"
-                          onClick={() => onSelectConfidence(current.id, id, isCorrect)}
-                          className={`flex min-h-[52px] flex-col items-center justify-center rounded-xl border px-2 py-1.5 transition-colors cursor-pointer ${
-                            active
-                              ? activeClass
-                              : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-heading)] hover:border-[var(--blue)]'
-                          }`}
+                          onClick={() => onSelectOption(current.id, opt.key, isBlindFresh)}
+                          className={`flex min-h-[54px] w-full items-center gap-3.5 rounded-2xl border-[1.5px] px-4 py-3 text-left transition-all cursor-pointer ${wrapperStyle}`}
                         >
-                          <span className="inline-flex items-center gap-1 text-[12.5px] font-bold">
-                            <Icon className="h-3.5 w-3.5" />
-                            <span dir="rtl">{label}</span>
+                          <span
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[13px] font-bold uppercase ${letterStyle}`}
+                          >
+                            {opt.key}
                           </span>
-                          <span dir="rtl" className="text-[10.5px] font-medium opacity-80">
-                            {sub}
+                          <span dir="auto" className="q-option-text flex-1 font-medium text-[var(--ink-strong)]">
+                            {opt.text}
                           </span>
+                          {showFeedback && isKeyOpt && (
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--emerald)]" aria-label="Correct option" />
+                          )}
+                          {showFeedback && isPicked && effectiveKey && !isKeyOpt && (
+                            <XCircle className="h-5 w-5 shrink-0 text-[var(--crimson)]" aria-label="Incorrect option" />
+                          )}
                         </button>
                       );
                     })}
                   </div>
-                </div>
+                )}
+
+                {/* Post-Answer Strip + Short Explanation (NO invented text!) + Confidence Selector */}
+                {showFeedback && (
+                  <div className="space-y-3 pt-1">
+                    {/* Status Bar matching 06_Solve_Question */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
+                      <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
+                        {isWrong ? (
+                          <>
+                            <span className="h-2.5 w-2.5 rounded-full bg-[var(--crimson)]" />
+                            <span className="text-[var(--ink-strong)]">
+                              {isInWrong ? 'Added to Wrong Bank' : 'Incorrect'}
+                            </span>
+                          </>
+                        ) : isCorrect ? (
+                          <>
+                            <span className="h-2.5 w-2.5 rounded-full bg-[var(--emerald)]" />
+                            <span className="text-[var(--emerald)]">Correct Answer</span>
+                          </>
+                        ) : (
+                          <span className="text-[var(--blue)]">
+                            {effectiveKey
+                              ? `Correct Answer: ${effectiveKey.toUpperCase()}`
+                              : 'No stored answer key — tap Set Key'}
+                          </span>
+                        )}
+
+                        {isInWrong && (
+                          <button
+                            type="button"
+                            onClick={() => onMarkMastered(current.id)}
+                            className="inline-flex h-7 items-center gap-1 rounded-full border border-[var(--emerald)] bg-[var(--emerald-soft)] px-2.5 text-[11.5px] font-bold text-[var(--emerald)] cursor-pointer"
+                          >
+                            <Check className="h-3 w-3" />
+                            <span>أتقنته</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setNoteOpen((o) => !o)}
+                        className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 text-xs font-bold text-[var(--ink-heading)] hover:border-[var(--blue)] cursor-pointer"
+                      >
+                        + Note
+                      </button>
+                    </div>
+
+                    {/* Short Explanation ONLY if present in JSON data */}
+                    {current.explanation && current.explanation.trim() ? (
+                      <div className="rounded-2xl border border-[var(--blue)]/30 border-r-4 border-r-[var(--blue)] bg-[var(--blue-soft)] p-4 space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span dir="rtl" className="text-[13px] font-bold text-[var(--blue)]">
+                            ليه دي الإجابة؟
+                          </span>
+                          {handoutRef && (
+                            <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-heading)]">
+                              <BookOpen className="h-3 w-3 text-[var(--blue)]" />
+                              {handoutRef}
+                            </span>
+                          )}
+                        </div>
+                        <p dir="auto" className="whitespace-pre-line text-[13.5px] leading-relaxed text-[var(--ink-strong)]">
+                          {current.explanation}
+                        </p>
+                      </div>
+                    ) : (
+                      effectiveKey && (
+                        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink-heading)]">
+                          <span>
+                            Correct Answer:{' '}
+                            <strong className="text-[var(--emerald)]">{effectiveKey.toUpperCase()}</strong>
+                          </span>
+                          {handoutRef && (
+                            <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
+                              <BookOpen className="h-3.5 w-3.5" />
+                              {handoutRef}
+                            </span>
+                          )}
+                        </div>
+                      )
+                    )}
+
+                    {/* Confidence Selector (feeds Daily Smart Review!) */}
+                    <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-sm)]">
+                      <div dir="rtl" className="mb-2 flex items-center justify-between text-[12px] font-bold text-[var(--ink-heading)]">
+                        <span>درجة ثقتك في الإجابة؟</span>
+                        {currentConfidence && (
+                          <span className="text-[var(--emerald)]">
+                            {isWrong
+                              ? 'مجدول للمراجعة بكرة ✓'
+                              : currentConfidence === 'sure'
+                                ? 'بعد أسبوع ثم شهر ✓'
+                                : currentConfidence === 'hesitant'
+                                  ? 'بعد 3 أيام ✓'
+                                  : 'مجدول بكرة ✓'}
+                          </span>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        {[
+                          {
+                            id: 'sure' as AnswerConfidence,
+                            label: 'متأكد',
+                            sub: isWrong ? 'بكرة (غلط)' : 'أسبوع ← شهر',
+                            Icon: CheckCircle2,
+                            activeClass: 'border-[var(--emerald)] bg-[var(--emerald-soft)] text-[var(--emerald)]',
+                          },
+                          {
+                            id: 'hesitant' as AnswerConfidence,
+                            label: 'متردد',
+                            sub: isWrong ? 'بكرة (غلط)' : 'بعد 3 أيام',
+                            Icon: HelpCircle,
+                            activeClass: 'border-[var(--amber)] bg-[var(--amber-soft)] text-[#B45309] dark:text-[var(--amber)]',
+                          },
+                          {
+                            id: 'guessed' as AnswerConfidence,
+                            label: 'خمّنت',
+                            sub: 'بكرة',
+                            Icon: Dice5,
+                            activeClass: 'border-[var(--crimson)] bg-[var(--crimson-soft)] text-[var(--crimson)]',
+                          },
+                        ].map(({ id, label, sub, Icon, activeClass }) => {
+                          const active = currentConfidence === id;
+                          return (
+                            <button
+                              key={id}
+                              type="button"
+                              onClick={() => onSelectConfidence(current.id, id, isCorrect)}
+                              className={`flex min-h-[52px] flex-col items-center justify-center rounded-xl border px-2 py-1.5 transition-colors cursor-pointer ${
+                                active
+                                  ? activeClass
+                                  : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-heading)] hover:border-[var(--blue)]'
+                              }`}
+                            >
+                              <span className="inline-flex items-center gap-1 text-[12.5px] font-bold">
+                                <Icon className="h-3.5 w-3.5" />
+                                <span dir="rtl">{label}</span>
+                              </span>
+                              <span dir="rtl" className="text-[10.5px] font-medium opacity-80">
+                                {sub}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
-          </div>
-        )}
 
-        {/* Personal Note Editor */}
-        {noteOpen && current.type !== 'written' && (
-          <div className="no-print mt-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3.5">
-            <label
-              htmlFor={`focus-note-${current.id}`}
-              className="mb-1.5 block text-[11.5px] font-bold text-[var(--ink-heading)]"
-            >
-              Personal Note / ملاحظتي الشخصية (saved locally)
-            </label>
-            <textarea
-              id={`focus-note-${current.id}`}
-              dir="auto"
-              value={noteText}
-              onChange={(e) => onChangeNote(current.id, e.target.value)}
-              placeholder="Write a pearl, mnemonic, or textbook note..."
-              className="min-h-[78px] w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg-canvas)] p-3 text-[13px] text-[var(--ink-strong)] focus:border-[var(--blue)] focus:outline-none"
-            />
-          </div>
+            {/* Personal Note Editor */}
+            {noteOpen && !isWrittenTarget && (
+              <div className="no-print mt-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3.5">
+                <label
+                  htmlFor={`focus-note-${current.id}`}
+                  className="mb-1.5 block text-[11.5px] font-bold text-[var(--ink-heading)]"
+                >
+                  Personal Note / ملاحظتي الشخصية (saved locally)
+                </label>
+                <textarea
+                  id={`focus-note-${current.id}`}
+                  dir="auto"
+                  value={noteText}
+                  onChange={(e) => onChangeNote(current.id, e.target.value)}
+                  placeholder="Write a pearl, mnemonic, or textbook note..."
+                  className="min-h-[78px] w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg-canvas)] p-3 text-[13px] text-[var(--ink-strong)] focus:border-[var(--blue)] focus:outline-none"
+                />
+              </div>
+            )}
+          </>
         )}
       </main>
 
@@ -928,7 +1047,32 @@ export function FocusSessionView({
             <span>Prev</span>
           </button>
 
-          {current.type === 'written' ? (
+          {currentIsGrouped && caseProg ? (
+            <button
+              type="button"
+              onClick={() => {
+                const nextUnanswered = currentSubs.find((s) =>
+                  s.type === 'written'
+                    ? !persisted.writtenGrades[s.id]
+                    : !normalizeKey(persisted.answers[s.id])
+                );
+                if (nextUnanswered) {
+                  setActiveSubId(nextUnanswered.id);
+                  onChangeActiveSubQuestion?.(nextUnanswered.id);
+                  const el = document.getElementById(`subq-${nextUnanswered.id}`);
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              dir="rtl"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-[13px] font-bold text-[var(--ink-strong)] shadow-[var(--shadow-sm)] tabular-nums hover:border-[var(--blue)] cursor-pointer"
+            >
+              <span>
+                {caseProg.solved} من {caseProg.total} اتحلوا
+              </span>
+            </button>
+          ) : isWrittenTarget ? (
             <button
               type="button"
               onClick={() => setFlippedMap((p) => ({ ...p, [current.id]: !p[current.id] }))}
@@ -998,6 +1142,30 @@ export function FocusSessionView({
             <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
               {questions.map((q, i) => {
                 const isCurr = i === safeIndex;
+                const grouped = isGroupedCase(q);
+                if (grouped) {
+                  const cp = getCaseProgress(q, persisted);
+                  let cls = 'border-[var(--blue)]/35 bg-[var(--bg-canvas)] text-[var(--ink-strong)]';
+                  if (isCurr) cls = 'border-[var(--blue)] bg-[var(--blue)] text-white';
+                  else if (cp.wrong > 0) cls = 'border-transparent bg-[var(--crimson-soft)] text-[var(--crimson)]';
+                  else if (cp.total > 0 && cp.solved === cp.total) cls = 'border-transparent bg-[var(--emerald-soft)] text-[var(--emerald)]';
+                  else if (cp.solved > 0) cls = 'border-transparent bg-[var(--blue-soft)] text-[var(--blue)]';
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => goToIndex(i)}
+                      title={`Case ${formatQuestionNum(q.num)} (${cp.solved}/${cp.total})`}
+                      className={`flex h-10 flex-col items-center justify-center rounded-xl border text-[11px] font-bold leading-tight tabular-nums cursor-pointer ${cls}`}
+                    >
+                      <span>{i + 1}</span>
+                      <span className="text-[9px] opacity-85">
+                        {cp.solved}/{cp.total}
+                      </span>
+                    </button>
+                  );
+                }
+
                 const wrong = Boolean(persisted.wrongBank[q.id]);
                 const solved = Boolean(persisted.answers[q.id] || persisted.writtenGrades[q.id]);
                 let cls = 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-body)]';
@@ -1026,7 +1194,7 @@ export function FocusSessionView({
           isOpen={filtersOpen}
           filter={filter}
           questionsForSources={questions}
-          matchingCount={questions.length}
+          matchingCount={countAtomicQuestions(questions)}
           onClose={() => setFiltersOpen(false)}
           onChangeFilter={onChangeFilter}
           onShuffle={onShuffle || (() => {})}

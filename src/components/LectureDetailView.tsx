@@ -21,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import type {
+  AnswerConfidence,
   FilterState,
   Lecture,
   PageSizeOption,
@@ -31,9 +32,17 @@ import type {
 } from '../types/qbank.ts';
 import {
   cleanLectureNoteText,
+  countAtomicQuestions,
   evaluateMcqAnswer,
+  expandQuestionsToLeaves,
   filterQuestions,
   formatQuestionNum,
+  getCaseProgress,
+  getEffectiveAnswerKey,
+  getNormalizedSubQuestions,
+  isGroupedCase,
+  isWrittenLikeQuestion,
+  normalizeKey,
   paginateItems,
   shuffleArray,
 } from '../utils/qbankLogic.ts';
@@ -41,6 +50,7 @@ import { getCompactLectureRowTag } from '../utils/sourceNormalization.ts';
 import { getSubjectTheme } from '../utils/subjectTheme.ts';
 import { countActiveFilters, FoldedFiltersSheet } from './FoldedFiltersSheet.tsx';
 import { HighlightText } from './GlobalSearchView.tsx';
+import { GroupedCaseCard } from './GroupedCaseCard.tsx';
 import { PaginationBar } from './PaginationBar.tsx';
 import { QuestionCard } from './QuestionCard.tsx';
 import { WrittenFlashcard } from './WrittenFlashcard.tsx';
@@ -68,6 +78,7 @@ interface LectureDetailViewProps {
   // List view card callbacks
   onSelectStudyOption: (qId: string, key: string) => void;
   onClearStudyOption: (qId: string) => void;
+  onSelectConfidence?: (qId: string, confidence: AnswerConfidence, isCorrect: boolean | null) => void;
   onGradeWritten: (qId: string, grade: WrittenGrade) => void;
   onChangeWrittenAnswer: (qId: string, val: string) => void;
   onToggleSave: (qId: string) => void;
@@ -100,6 +111,7 @@ export function LectureDetailView({
   onPrint,
   onSelectStudyOption,
   onClearStudyOption,
+  onSelectConfidence,
   onGradeWritten,
   onChangeWrittenAnswer,
   onToggleSave,
@@ -127,12 +139,18 @@ export function LectureDetailView({
     [lectureQuestions, filter, persisted]
   );
 
+  const filteredLeafCount = useMemo(
+    () => countAtomicQuestions(filteredQuestions),
+    [filteredQuestions]
+  );
+
   const lecStats = useMemo(() => {
+    const leaves = expandQuestionsToLeaves(lectureQuestions);
     let solved = 0;
     let graded = 0;
     let correct = 0;
     let writtenCount = 0;
-    for (const q of lectureQuestions) {
+    for (const q of leaves) {
       if (q.type === 'written') {
         writtenCount += 1;
         const g = persisted.writtenGrades[q.id];
@@ -150,7 +168,7 @@ export function LectureDetailView({
         }
       }
     }
-    const total = lectureQuestions.length;
+    const total = leaves.length;
     const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
     const accuracy = graded > 0 ? Math.round((correct / graded) * 100) : null;
     return { total, solved, pct, accuracy, writtenCount };
@@ -173,8 +191,16 @@ export function LectureDetailView({
     const rev: Record<string, boolean> = {};
     const flp: Record<string, boolean> = {};
     for (const q of pagination.items) {
-      if (q.type === 'written') flp[q.id] = next;
-      else rev[q.id] = next;
+      if (isGroupedCase(q)) {
+        for (const sub of getNormalizedSubQuestions(q)) {
+          if (sub.type === 'written') flp[sub.id] = next;
+          else rev[sub.id] = next;
+        }
+      } else if (isWrittenLikeQuestion(q)) {
+        flp[q.id] = next;
+      } else {
+        rev[q.id] = next;
+      }
     }
     setRevealedMap(rev);
     setFlippedMap(flp);
@@ -464,7 +490,7 @@ export function LectureDetailView({
         <div className="space-y-4">
           <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-2.5">
             <span className="text-xs font-bold text-[var(--ink-strong)]">
-              List View ({filteredQuestions.length} Qs)
+              List View ({filteredLeafCount} Qs{filteredLeafCount !== filteredQuestions.length ? ` · ${filteredQuestions.length} items` : ''})
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -504,7 +530,31 @@ export function LectureDetailView({
 
           <div className="flex flex-col gap-4">
             {pagination.items.map((q, idx) =>
-              q.type === 'written' ? (
+              isGroupedCase(q) ? (
+                <GroupedCaseCard
+                  key={q.id}
+                  question={q}
+                  displayIndex={pagination.startIndex + idx}
+                  stickyCaseStem={false}
+                  lectureCode={lecture.code}
+                  persisted={persisted}
+                  revealedMap={revealedMap}
+                  flippedMap={flippedMap}
+                  onToggleReveal={(subId) => setRevealedMap((p) => ({ ...p, [subId]: !p[subId] }))}
+                  onToggleFlip={(subId) => setFlippedMap((p) => ({ ...p, [subId]: !p[subId] }))}
+                  onSelectOption={(subId, key) => onSelectStudyOption(subId, key)}
+                  onClearOption={onClearStudyOption}
+                  onSelectConfidence={onSelectConfidence}
+                  onGradeWritten={onGradeWritten}
+                  onChangeWrittenAnswer={onChangeWrittenAnswer}
+                  onToggleSave={onToggleSave}
+                  onMarkMastered={onMarkMastered}
+                  onChangeNote={onChangeNote}
+                  onSetCustomKey={onSetCustomKey}
+                  onCopySingle={onCopySingle}
+                  onReportIssue={(target) => onReportIssue(target)}
+                />
+              ) : isWrittenLikeQuestion(q) ? (
                 <WrittenFlashcard
                   key={q.id}
                   question={q}
@@ -560,7 +610,7 @@ export function LectureDetailView({
         <section className="overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)]">
           <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
             <h2 className="text-[11.5px] font-bold uppercase tracking-[0.7px] text-[var(--ink-muted)]">
-              Questions ({filteredQuestions.length})
+              Questions ({filteredLeafCount})
             </h2>
             <button
               type="button"
@@ -574,10 +624,108 @@ export function LectureDetailView({
 
           <div className="divide-y divide-[var(--border)]">
             {filteredQuestions.map((q) => {
+              const compactTag = getCompactLectureRowTag(q);
+
+              if (isGroupedCase(q)) {
+                const cp = getCaseProgress(q, persisted);
+                const subs = getNormalizedSubQuestions(q);
+                const dotState: 'correct' | 'wrong' | 'saved' | 'partial' | 'idle' =
+                  cp.wrong > 0
+                    ? 'wrong'
+                    : cp.total > 0 && cp.correct === cp.total
+                      ? 'correct'
+                      : cp.solved > 0
+                        ? 'partial'
+                        : cp.saved > 0
+                          ? 'saved'
+                          : 'idle';
+
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => onStartStudyFocus(q.id)}
+                    className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--bg-hover)] cursor-pointer sm:items-center"
+                  >
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center sm:mt-0">
+                      {dotState === 'saved' ? (
+                        <Star className="h-4 w-4 fill-[var(--amber)] text-[var(--amber)]" aria-label="Saved" />
+                      ) : (
+                        <span
+                          className={`h-2.5 w-2.5 rounded-full ${
+                            dotState === 'correct'
+                              ? 'bg-[var(--emerald)]'
+                              : dotState === 'wrong'
+                                ? 'bg-[var(--crimson)]'
+                                : dotState === 'partial'
+                                  ? 'bg-[var(--blue)]'
+                                  : 'bg-[var(--border-strong)]'
+                          }`}
+                          aria-label={dotState}
+                        />
+                      )}
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <span
+                        dir="auto"
+                        className="line-clamp-2 block text-[13.5px] font-medium leading-snug text-[var(--ink-strong)]"
+                      >
+                        <span className="mr-1 font-bold text-[var(--ink-muted)] tabular-nums">
+                          {formatQuestionNum(q.num)} ·
+                        </span>
+                        <HighlightText text={q.stem} query={filter.search} />
+                      </span>
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center rounded-full bg-[var(--blue-soft)] px-2 py-0.5 text-[10.5px] font-bold text-[var(--blue)] tabular-nums">
+                          Case · {cp.solved}/{cp.total}
+                        </span>
+                        <div className="flex flex-wrap items-center gap-1" aria-label={`Sub-questions progress ${cp.solved} of ${cp.total}`}>
+                          {subs.map((sub) => {
+                            let subDot = 'bg-[var(--border-strong)]';
+                            if (sub.type === 'written') {
+                              const g = persisted.writtenGrades[sub.id];
+                              if (g === 'got_it') subDot = 'bg-[var(--emerald)]';
+                              else if (g === 'need_review' || persisted.wrongBank[sub.id]) subDot = 'bg-[var(--crimson)]';
+                            } else {
+                              const picked = normalizeKey(persisted.answers[sub.id]);
+                              if (picked) {
+                                const eff = normalizeKey(persisted.customKeys[sub.id]) || normalizeKey(sub.answerKey);
+                                if (eff) subDot = picked === eff ? 'bg-[var(--emerald)]' : 'bg-[var(--crimson)]';
+                                else subDot = 'bg-[var(--blue)]';
+                              } else if (persisted.wrongBank[sub.id]) {
+                                subDot = 'bg-[var(--crimson)]';
+                              }
+                            }
+                            return (
+                              <span
+                                key={sub.id}
+                                title={`${sub.label} (${sub.type.toUpperCase()})`}
+                                className={`inline-flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold ${
+                                  subDot === 'bg-[var(--border-strong)]'
+                                    ? 'bg-[var(--bg-subtle)] text-[var(--ink-muted)]'
+                                    : `${subDot} text-white`
+                                }`}
+                              >
+                                {sub.label}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    <span className="shrink-0 rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-heading)] tabular-nums">
+                      {compactTag}
+                    </span>
+                  </button>
+                );
+              }
+
               const isSaved = Boolean(persisted.saved[q.id]);
               const isWrong = Boolean(persisted.wrongBank[q.id]);
               let dotState: 'correct' | 'wrong' | 'saved' | 'idle' = 'idle';
-              if (q.type === 'written') {
+              if (isWrittenLikeQuestion(q)) {
                 const g = persisted.writtenGrades[q.id];
                 if (g === 'got_it') dotState = 'correct';
                 else if (g === 'need_review' || isWrong) dotState = 'wrong';
@@ -594,7 +742,6 @@ export function LectureDetailView({
                 }
               }
 
-              const compactTag = getCompactLectureRowTag(q);
               return (
                 <button
                   key={q.id}
@@ -643,7 +790,7 @@ export function LectureDetailView({
         isOpen={filtersOpen}
         filter={filter}
         questionsForSources={lectureQuestions}
-        matchingCount={filteredQuestions.length}
+        matchingCount={filteredLeafCount}
         onClose={() => setFiltersOpen(false)}
         onChangeFilter={(updater) => {
           setPage(1);

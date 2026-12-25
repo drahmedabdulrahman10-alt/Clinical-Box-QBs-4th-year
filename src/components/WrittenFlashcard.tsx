@@ -4,8 +4,9 @@ import {
   Check,
   CheckCircle2,
   Copy,
-  FileText,
   Flag,
+  Link as LinkIcon,
+  Repeat,
   RotateCcw,
   RotateCw,
   Star,
@@ -13,14 +14,17 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import type { EnrichedQuestion, Question, WrittenGrade } from '../types/qbank.ts';
+import { indexToSubLabel } from '../utils/caseUtils.ts';
 import { formatQuestionNum } from '../utils/qbankLogic.ts';
 import { formatValidPage, normalizeExamTag, normalizeSourceName } from '../utils/sourceNormalization.ts';
+import { CaseContextBox } from './CaseContextBox.tsx';
 import { QuestionMedia } from './QuestionMedia.tsx';
 
 interface WrittenFlashcardProps {
   question: Question | EnrichedQuestion;
   displayIndex?: number;
   showSubjectBadge?: boolean;
+  embeddedInCase?: boolean;
   isFocused: boolean;
   onFocus: () => void;
   isFlipped: boolean;
@@ -40,6 +44,7 @@ interface WrittenFlashcardProps {
   onUndoMastered?: (questionId: string) => void;
   onChangeNote: (questionId: string, value: string) => void;
   onCopySingle: (question: Question) => void;
+  onCopyDirectLink?: (question: Question) => void;
   onReportIssue?: (question: Question) => void;
   deckMode?: boolean;
 }
@@ -48,6 +53,7 @@ export function WrittenFlashcard({
   question,
   displayIndex,
   showSubjectBadge = false,
+  embeddedInCase = false,
   isFocused,
   onFocus,
   isFlipped,
@@ -67,6 +73,7 @@ export function WrittenFlashcard({
   onUndoMastered,
   onChangeNote,
   onCopySingle,
+  onCopyDirectLink,
   onReportIssue,
   deckMode = false,
 }: WrittenFlashcardProps) {
@@ -75,6 +82,8 @@ export function WrittenFlashcard({
   const displayNum = formatQuestionNum(question.num);
 
   const hasOfficialModelAnswer = Boolean(question.modelAnswer && question.modelAnswer.trim());
+  const isLegacyCaseCard = question.type === 'case' || Boolean(question.legacySubQuestions?.length);
+  const subLabel = question.subQuestionLabel;
 
   return (
     <article
@@ -125,16 +134,16 @@ export function WrittenFlashcard({
             {/* Badges & Tools */}
             <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-1.5">
-                {displayIndex !== undefined && (
+                {!embeddedInCase && displayIndex !== undefined && (
                   <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-bold text-[var(--ink-heading)] tabular-nums">
                     #{displayIndex}
                   </span>
                 )}
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--navy)] px-2 text-[11px] font-bold text-white">
-                  {displayNum}
+                  {embeddedInCase && subLabel ? subLabel : displayNum}
                 </span>
                 <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--emerald-soft)] px-2 text-[11px] font-bold text-[var(--emerald)]">
-                  Written Flashcard
+                  {isLegacyCaseCard ? 'Clinical Case' : embeddedInCase ? 'Written' : 'Written Flashcard'}
                 </span>
                 {showSubjectBadge && enriched.subjectCode && (
                   <span
@@ -163,8 +172,17 @@ export function WrittenFlashcard({
                   </span>
                 )}
                 {(() => {
+                  if (embeddedInCase) {
+                    const subTag = question.displaySource || question.examTag;
+                    return subTag ? (
+                      <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                        {subTag}
+                      </span>
+                    ) : null;
+                  }
                   const unified = normalizeSourceName(question.section);
-                  const normTag = normalizeExamTag(question.examTag, unified);
+                  const rawTag = question.displaySource || question.examTag;
+                  const normTag = normalizeExamTag(rawTag, unified);
                   const validPage = formatValidPage(question.page);
                   return (
                     <>
@@ -190,7 +208,8 @@ export function WrittenFlashcard({
                   );
                 })()}
                 {question.repeated && (
-                  <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+                  <span className="inline-flex h-[22px] items-center gap-1 rounded-[6px] bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+                    <Repeat className="h-3 w-3" />
                     {question.repeatCount > 1 ? `Repeated ×${question.repeatCount}` : 'Repeated'}
                   </span>
                 )}
@@ -248,6 +267,20 @@ export function WrittenFlashcard({
                   >
                     <StickyNote className="h-3.5 w-3.5" />
                   </button>
+                  {onCopyDirectLink && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onCopyDirectLink(question);
+                      }}
+                      aria-label={`Copy direct link for ${displayNum}`}
+                      title="Copy Direct Link"
+                      className="inline-flex h-[30px] min-w-[30px] items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-canvas)] px-1.5 text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-strong)] cursor-pointer"
+                    >
+                      <LinkIcon className="h-3.5 w-3.5" />
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -277,34 +310,51 @@ export function WrittenFlashcard({
               )}
             </div>
 
-            {/* Optional Context Box */}
-            {question.context && (
-              <div className="mb-3.5 rounded-[10px] border border-[var(--border)] border-l-[3px] border-l-[var(--blue)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
-                <div
-                  className={`mb-1 flex items-center gap-1.5 font-bold text-[var(--blue)] ${
-                    question.subsection
-                      ? 'text-[12px] tracking-[0.1px]'
-                      : 'text-[11px] uppercase tracking-[0.5px]'
-                  }`}
-                >
-                  <FileText className="h-3.5 w-3.5 shrink-0" />
-                  <span>{question.subsection || 'Case Scenario / Shared Options'}</span>
-                </div>
-                <p dir="auto" className="whitespace-pre-line text-[13px] leading-relaxed text-[var(--ink-heading)]">
-                  {question.context}
-                </p>
-              </div>
+            {/* Optional Context Box (hidden when embedded inside GroupedCaseCard) */}
+            {!embeddedInCase && question.context && (
+              <CaseContextBox
+                title={question.subsection || 'Case Scenario / Shared Context'}
+                partBadge={
+                  question.subQuestionLabel
+                    ? question.subQuestionTotal
+                      ? `Part ${question.subQuestionLabel} · ${(question.subQuestionIndex ?? 0) + 1} of ${question.subQuestionTotal}`
+                      : `Part ${question.subQuestionLabel}`
+                    : null
+                }
+                context={question.context}
+                contextImage={question.contextImage}
+                contextTable={question.contextTable}
+                className="mb-3.5"
+              />
             )}
 
             {/* Question Stem */}
             <h3
               dir="auto"
               className={`q-stem-text whitespace-pre-line font-semibold text-[var(--ink-strong)] ${
-                deckMode ? 'my-3' : 'mb-4'
+                deckMode ? 'my-3' : 'mb-3.5'
               }`}
             >
               {question.stem}
             </h3>
+
+            {/* Legacy string sub-questions fallback display */}
+            {question.legacySubQuestions && question.legacySubQuestions.length > 0 && (
+              <ol className="mb-4 space-y-2 rounded-[12px] border border-[var(--border)] bg-[var(--bg-canvas)] p-3.5">
+                {question.legacySubQuestions.map((subText, i) => (
+                  <li
+                    key={i}
+                    dir="auto"
+                    className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[var(--ink-heading)]"
+                  >
+                    <span className="mt-0.5 flex h-5 min-w-[20px] shrink-0 items-center justify-center rounded-[5px] bg-[var(--blue-soft)] px-1 text-[11px] font-bold text-[var(--blue)]">
+                      {indexToSubLabel(i)}
+                    </span>
+                    <span className="flex-1 whitespace-pre-line">{subText}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
 
             {/* Clinical Image & Data Table */}
             <QuestionMedia

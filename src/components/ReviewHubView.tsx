@@ -22,7 +22,7 @@ import type {
   SubjectIndexEntry,
   WrongSortOption,
 } from '../types/qbank.ts';
-import { sortWrongQuestions } from '../utils/qbankLogic.ts';
+import { formatQuestionNum, sortWrongQuestions } from '../utils/qbankLogic.ts';
 import type { ReviewTab } from '../utils/routing.ts';
 import { buildReviewHubQueues, type DueReviewReason } from '../utils/smartReview.ts';
 import { getSubjectTheme } from '../utils/subjectTheme.ts';
@@ -490,6 +490,12 @@ export function ReviewHubView({
                         >
                           {q.subjectCode} · {q.lectureCode || ''}
                         </span>
+                        {q.parentCaseId && (
+                          <span className="rounded-full bg-[var(--navy)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ink-strong)] dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                            Case {formatQuestionNum(q.parentCaseNum)}
+                            {q.subQuestionLabel ? ` · ${q.subQuestionLabel}` : ''}
+                          </span>
+                        )}
                         {isPinned ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emerald-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--emerald)]">
                             <Check className="h-3 w-3" />
@@ -507,6 +513,11 @@ export function ReviewHubView({
                           </span>
                         )}
                       </div>
+                      {q.parentCaseId && q.context && (
+                        <div dir="auto" className="mb-0.5 truncate text-[11.5px] font-medium text-[var(--ink-muted)]">
+                          {q.context}
+                        </div>
+                      )}
                       <div dir="auto" className="line-clamp-2 text-[14px] font-bold leading-snug text-[var(--ink-strong)]">
                         {q.stem}
                       </div>
@@ -560,6 +571,12 @@ export function ReviewHubView({
                         >
                           {q.subjectCode} · {q.lectureCode || ''}
                         </span>
+                        {q.parentCaseId && (
+                          <span className="rounded-full bg-[var(--navy)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ink-strong)] dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                            Case {formatQuestionNum(q.parentCaseNum)}
+                            {q.subQuestionLabel ? ` · ${q.subQuestionLabel}` : ''}
+                          </span>
+                        )}
                         {isPinned ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--emerald-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--emerald)]">
                             <Check className="h-3 w-3" />
@@ -577,6 +594,11 @@ export function ReviewHubView({
                           </span>
                         )}
                       </div>
+                      {q.parentCaseId && q.context && (
+                        <div dir="auto" className="mb-0.5 truncate text-[11.5px] font-medium text-[var(--ink-muted)]">
+                          {q.context}
+                        </div>
+                      )}
                       <div dir="auto" className="line-clamp-2 text-[14px] font-bold leading-snug text-[var(--ink-strong)]">
                         {q.stem}
                       </div>
@@ -627,11 +649,22 @@ export function ReviewHubView({
                         >
                           {q.subjectCode} · {q.lectureCode || ''}
                         </span>
+                        {q.parentCaseId && (
+                          <span className="rounded-full bg-[var(--navy)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ink-strong)] dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                            Case {formatQuestionNum(q.parentCaseNum)}
+                            {q.subQuestionLabel ? ` · ${q.subQuestionLabel}` : ''}
+                          </span>
+                        )}
                         <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
                           <Star className="h-3 w-3 fill-current" />
                           Saved
                         </span>
                       </div>
+                      {q.parentCaseId && q.context && (
+                        <div dir="auto" className="mb-0.5 truncate text-[11.5px] font-medium text-[var(--ink-muted)]">
+                          {q.context}
+                        </div>
+                      )}
                       <div dir="auto" className="line-clamp-2 text-[14px] font-bold leading-snug text-[var(--ink-strong)]">
                         {q.stem}
                       </div>
@@ -665,6 +698,12 @@ export function ReviewHubView({
                         >
                           {q.subjectCode} · {q.lectureCode || ''}
                         </span>
+                        {q.parentCaseId && (
+                          <span className="rounded-full bg-[var(--navy)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--ink-strong)] dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                            Case {formatQuestionNum(q.parentCaseNum)}
+                            {q.subQuestionLabel ? ` · ${q.subQuestionLabel}` : ''}
+                          </span>
+                        )}
                         {grade === 'got_it' ? (
                           <span className="rounded-full bg-[var(--emerald-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--emerald)]">
                             أتقنته ✓
@@ -679,6 +718,11 @@ export function ReviewHubView({
                           </span>
                         )}
                       </div>
+                      {q.parentCaseId && q.context && (
+                        <div dir="auto" className="mb-0.5 truncate text-[11.5px] font-medium text-[var(--ink-muted)]">
+                          {q.context}
+                        </div>
+                      )}
                       <div dir="auto" className="line-clamp-2 text-[14px] font-bold leading-snug text-[var(--ink-strong)]">
                         {q.stem}
                       </div>

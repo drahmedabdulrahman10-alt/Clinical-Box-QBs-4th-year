@@ -9,6 +9,11 @@ import type {
   SubjectIndexEntry,
 } from '../types/qbank.ts';
 import { toLocalDateKey } from './analytics.ts';
+import {
+  expandQuestionsToLeaves,
+  getSubjectQuestionCounts,
+  orderExamQuestionsKeepingCasesGrouped,
+} from './caseUtils.ts';
 import { evaluateMcqAnswer, formatDivisionLabel, isQuestionSolved } from './qbankLogic.ts';
 
 export const WEAKNESS_EXAM_ID = 'weakness_exam';
@@ -249,7 +254,7 @@ export function buildReviewHubQueues(
     if (!data) continue;
     const lecMap = new Map(data.lectures.map((l) => [l.id, l]));
 
-    for (const q of data.questions) {
+    for (const q of expandQuestionsToLeaves(data.questions)) {
       const enriched = enrichQuestion(q, subjEntry, lecMap.get(q.lectureId));
       const inWrong = Boolean(persisted.wrongBank[q.id]);
       const inSaved = Boolean(persisted.saved[q.id]);
@@ -449,7 +454,7 @@ export function computeWeakestTopics(
     if (!data) continue;
     const lecStats = new Map<string, { attempted: number; correct: number; wrong: number }>();
 
-    for (const q of data.questions) {
+    for (const q of expandQuestionsToLeaves(data.questions)) {
       let isCorrect: boolean | null = null;
       if (q.type === 'written') {
         const g = persisted.writtenGrades[q.id];
@@ -510,7 +515,10 @@ export function computeStudentProgressSummary(
   analytics?: AnalyticsStore | null,
   now: number = Date.now()
 ): StudentProgressSummary {
-  const totalQuestions = subjectsIndex.reduce((sum, s) => sum + s.totalQuestions, 0);
+  const totalQuestions = subjectsIndex.reduce(
+    (sum, s) => sum + getSubjectQuestionCounts(s, loadedSubjects[s.id]).totalQuestions,
+    0
+  );
 
   let overallGraded = 0;
   let overallCorrect = 0;
@@ -519,7 +527,7 @@ export function computeStudentProgressSummary(
   for (const subjEntry of subjectsIndex) {
     const data = loadedSubjects[subjEntry.id];
     if (!data) continue;
-    for (const q of data.questions) {
+    for (const q of expandQuestionsToLeaves(data.questions)) {
       if (isQuestionSolved(q, persisted)) solvedIds.add(q.id);
       if (q.type === 'written') {
         const g = persisted.writtenGrades[q.id];
@@ -639,7 +647,7 @@ export function buildWeaknessExamQuestions(
     if (!data) continue;
     const lecMap = new Map(data.lectures.map((l) => [l.id, l]));
 
-    for (const q of data.questions) {
+    for (const q of expandQuestionsToLeaves(data.questions)) {
       // Exam pool skips optionless incomplete MCQs
       if (q.incomplete && q.type !== 'written' && q.options.length === 0) continue;
       if (q.type !== 'written' && q.options.length === 0) continue;
@@ -675,10 +683,12 @@ export function buildWeaknessExamQuestions(
     }
   }
 
-  return [
+  const selected = [
     ...bucketWrongWeak,
     ...bucketGuessWeak,
     ...bucketWrongOther,
     ...bucketUnansweredWeak,
   ].slice(0, limit);
+
+  return orderExamQuestionsKeepingCasesGrouped(selected, false);
 }

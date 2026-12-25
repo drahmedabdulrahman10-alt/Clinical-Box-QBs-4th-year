@@ -33,6 +33,7 @@ export type ParsedRoute =
       subjectId: string;
       lectureId: string;
       questionId: string;
+      subQuestionId?: string;
       mode?: 'focus' | 'list';
       section?: string;
       status?: StatusFilter;
@@ -41,6 +42,7 @@ export type ParsedRoute =
 
 const VALID_STATUSES = new Set<StatusFilter>([
   'all',
+  'cases',
   'mcq',
   'written',
   'repeated',
@@ -106,12 +108,14 @@ export function parseHashRoute(hash: string): ParsedRoute {
       const lectureId = safeDecode(segments[3]);
       if (segments[4] === 'q' && segments[5]) {
         const questionId = safeDecode(segments[5]);
+        const subQuestionId = params.get('sub') || undefined;
         const modeParam = params.get('mode');
         return {
           view: 'question',
           subjectId,
           lectureId,
           questionId,
+          ...(subQuestionId ? { subQuestionId } : {}),
           mode: modeParam === 'list' ? 'list' : 'focus',
           section,
           status,
@@ -192,6 +196,7 @@ export function buildHashRoute(route: ParsedRoute): string {
     }
     case 'question': {
       if (route.mode === 'list') params.set('mode', 'list');
+      if (route.subQuestionId) params.set('sub', route.subQuestionId);
       appendFilterQuery(params, route);
       const qs = params.toString();
       const base = `#/s/${encodeURIComponent(route.subjectId)}/l/${encodeURIComponent(route.lectureId)}/q/${encodeURIComponent(route.questionId)}`;

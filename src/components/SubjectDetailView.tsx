@@ -24,6 +24,8 @@ import type {
 } from '../types/qbank.ts';
 import {
   computeSubjectStats,
+  countAtomicQuestions,
+  expandQuestionsToLeaves,
   filterQuestions,
   getLectureDivisions,
   isQuestionSolved,
@@ -89,7 +91,7 @@ export function SubjectDetailView({
 
   const lectureStats = useMemo(() => {
     const map = new Map<string, { total: number; solved: number }>();
-    for (const q of questions) {
+    for (const q of expandQuestionsToLeaves(questions)) {
       const cur = map.get(q.lectureId) || { total: 0, solved: 0 };
       cur.total += 1;
       if (isQuestionSolved(q, persisted)) cur.solved += 1;
@@ -103,9 +105,14 @@ export function SubjectDetailView({
     [questions, filter, persisted, lectures]
   );
 
+  const matchingLeafCount = useMemo(
+    () => countAtomicQuestions(matchingQuestions),
+    [matchingQuestions]
+  );
+
   const matchingCountsByLec = useMemo(() => {
     const map = new Map<string, number>();
-    for (const q of matchingQuestions) {
+    for (const q of expandQuestionsToLeaves(matchingQuestions)) {
       map.set(q.lectureId, (map.get(q.lectureId) || 0) + 1);
     }
     return map;
@@ -470,7 +477,7 @@ export function SubjectDetailView({
         isOpen={filtersOpen}
         filter={filter}
         questionsForSources={questions}
-        matchingCount={matchingQuestions.length}
+        matchingCount={matchingLeafCount}
         onClose={() => setFiltersOpen(false)}
         onChangeFilter={onChangeFilter}
         onShuffle={() =>

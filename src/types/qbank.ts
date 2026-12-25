@@ -1,6 +1,6 @@
 export type LectureGroup = string;
 
-export type QuestionType = 'mcq' | 'tf' | 'written';
+export type QuestionType = 'mcq' | 'tf' | 'written' | 'case';
 
 export interface SubjectIndexEntry {
   id: string;
@@ -37,6 +37,22 @@ export interface QuestionOption {
   text: string;
 }
 
+export interface SubQuestion {
+  id: string;
+  label: string;
+  type: 'mcq' | 'tf' | 'written';
+  question: string;
+  options: QuestionOption[];
+  answerKey: string | null;
+  modelAnswer: string | null;
+  explanation: string | null;
+  displaySource?: string | null;
+  repeated: boolean;
+  repeatCount: number;
+  image?: string | null;
+  table?: string[][] | null;
+}
+
 export interface Question {
   id: string;
   num: string | number;
@@ -57,6 +73,22 @@ export interface Question {
   explanation: string | null;
   image?: string | null;
   table?: string[][] | null;
+  /** Structured sub-questions for grouped clinical cases (type: 'case') */
+  subQuestions?: SubQuestion[];
+  /** Legacy string sub-questions for unmigrated type: 'case' records */
+  legacySubQuestions?: string[];
+  sourceTags?: string[];
+  displaySource?: string | null;
+  legacyId?: string | null;
+  /** Projected leaf metadata when a sub-question or legacy case is expanded */
+  contextImage?: string | null;
+  contextTable?: string[][] | null;
+  parentCaseId?: string;
+  parentCaseNum?: string | number;
+  subQuestionLabel?: string;
+  subQuestionIndex?: number;
+  subQuestionTotal?: number;
+  originType?: QuestionType;
 }
 
 export interface SubjectMeta {
@@ -186,10 +218,13 @@ export interface PersistedState {
   reviewSchedule?: Record<string, ReviewScheduleEntry>;
   /** YYYY-MM-DD (local date) -> real recorded daily activity stats */
   dailyActivity?: Record<string, DailyStudyStat>;
+  /** parent case id (or legacyId) -> true once legacy parent progress was migrated to sub-questions */
+  migratedCaseParents?: Record<string, boolean>;
 }
 
 export type StatusFilter =
   | 'all'
+  | 'cases'
   | 'mcq'
   | 'written'
   | 'repeated'

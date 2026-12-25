@@ -34,7 +34,10 @@ import {
 import {
   computeSubjectStats,
   computeSubjectStatsByPrefix,
+  countAtomicQuestions,
   countLectureProgress,
+  expandQuestionsToLeaves,
+  getSubjectQuestionCounts,
   GLOBAL_WRONG_EXAM_ID,
   resolveValidLastSession,
 } from '../utils/qbankLogic.ts';
@@ -102,13 +105,20 @@ export function HomeView({
     return () => window.clearInterval(id);
   }, []);
 
-  const totalQuestionsAll = subjects.reduce((sum, s) => sum + s.totalQuestions, 0);
-  const totalWrittenAll = subjects.reduce((sum, s) => sum + s.writtenCount, 0);
+  const totalQuestionsAll = subjects.reduce(
+    (sum, s) => sum + getSubjectQuestionCounts(s, loadedSubjects[s.id]).totalQuestions,
+    0
+  );
+  const totalWrittenAll = subjects.reduce(
+    (sum, s) => sum + getSubjectQuestionCounts(s, loadedSubjects[s.id]).writtenCount,
+    0
+  );
   const totalSolvedAll = subjects.reduce((sum, s) => {
     const data = loadedSubjects[s.id];
+    const counts = getSubjectQuestionCounts(s, data);
     const st = data
       ? computeSubjectStats(data.questions, persisted)
-      : computeSubjectStatsByPrefix(s.id, s.totalQuestions, persisted);
+      : computeSubjectStatsByPrefix(s.id, counts.totalQuestions, persisted);
     return sum + st.solved;
   }, 0);
   const totalWrongGlobal = Object.values(persisted.wrongBank).filter(Boolean).length;
@@ -126,24 +136,31 @@ export function HomeView({
   const resumeCounts = (() => {
     if (!resumeSubject) return { solved: 0, total: 0, pct: 0 };
     if (resumeData && resumeLecture) {
-      const total = resumeData.questions.filter((q) => q.lectureId === resumeLecture.id).length;
+      const total = countAtomicQuestions(
+        resumeData.questions.filter((q) => q.lectureId === resumeLecture.id)
+      );
       const solved = countLectureProgress(resumeData.questions, resumeLecture.id, persisted);
       return { solved, total, pct: total > 0 ? Math.round((solved / total) * 100) : 0 };
     }
+    const counts = getSubjectQuestionCounts(resumeSubject, resumeData);
     const st = resumeData
       ? computeSubjectStats(resumeData.questions, persisted)
-      : computeSubjectStatsByPrefix(resumeSubject.id, resumeSubject.totalQuestions, persisted);
+      : computeSubjectStatsByPrefix(resumeSubject.id, counts.totalQuestions, persisted);
     return { solved: st.solved, total: st.total, pct: st.pct };
   })();
 
   const resumeHintParts: string[] = [];
   if (resumeSession?.questionId && resumeData) {
-    const qIdx = resumeLecture
-      ? resumeData.questions
-          .filter((q) => q.lectureId === resumeLecture.id)
-          .findIndex((q) => q.id === resumeSession.questionId)
-      : -1;
-    if (qIdx >= 0) resumeHintParts.push(`Q${qIdx + 1}`);
+    const lecQs = resumeLecture
+      ? expandQuestionsToLeaves(resumeData.questions.filter((q) => q.lectureId === resumeLecture.id))
+      : [];
+    const matchedLeaf = lecQs.find((q) => q.id === resumeSession.questionId);
+    if (matchedLeaf?.parentCaseId && matchedLeaf.subQuestionLabel) {
+      resumeHintParts.push(`Case · ${matchedLeaf.subQuestionLabel}`);
+    } else if (lecQs.length > 0) {
+      const qIdx = lecQs.findIndex((q) => q.id === resumeSession.questionId);
+      if (qIdx >= 0) resumeHintParts.push(`Q${qIdx + 1}`);
+    }
   }
   if (resumeSession?.filters?.section && resumeSession.filters.section !== 'all') {
     resumeHintParts.push(resumeSession.filters.section);

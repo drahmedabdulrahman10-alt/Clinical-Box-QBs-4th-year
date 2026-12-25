@@ -1,4 +1,5 @@
 import type { Question } from '../types/qbank.ts';
+import { getQuestionLeafCount } from './caseUtils.ts';
 
 /**
  * Display-only unification of raw `section` strings from public/data/*.json.
@@ -22,6 +23,8 @@ const SECTION_DISPLAY_MAP: Record<string, string> = {
   'question banks': 'Question Bank',
   'extra qs': 'Question Bank',
   gd: 'Clinical Cases & GD',
+  case: 'Clinical Cases & GD',
+  cases: 'Clinical Cases & GD',
   'clinical cases': 'Clinical Cases & GD',
   'kaplan questions on gd1': 'Clinical Cases & GD',
   'added questions (gd1)': 'Clinical Cases & GD',
@@ -59,12 +62,13 @@ export function normalizeSourceName(rawSection: string | null | undefined): stri
 }
 
 export function getUniqueUnifiedSources(
-  questions: Pick<Question, 'section'>[]
+  questions: (Pick<Question, 'section'> & Partial<Pick<Question, 'type' | 'subQuestions'>>)[]
 ): { name: string; count: number }[] {
   const counts = new Map<string, number>();
   for (const q of questions) {
     const name = normalizeSourceName(q.section);
-    counts.set(name, (counts.get(name) || 0) + 1);
+    const weight = q.type ? getQuestionLeafCount(q as Pick<Question, 'type' | 'subQuestions'>) : 1;
+    counts.set(name, (counts.get(name) || 0) + weight);
   }
   return Array.from(counts.entries())
     .map(([name, count]) => ({ name, count }))
@@ -95,7 +99,7 @@ const REDUNDANT_TAG_BY_SOURCE: Record<string, Set<string>> = {
     'formative + quiz',
   ]),
   'Written Questions': new Set(['written', 'written file', 'written questions']),
-  'Clinical Cases & GD': new Set(['gd', 'clinical cases']),
+  'Clinical Cases & GD': new Set(['gd', 'case', 'cases', 'clinical cases']),
   'Question Bank': new Set(['question bank']),
 };
 
@@ -128,16 +132,20 @@ export function formatValidPage(page: number | null | undefined): string | null 
 }
 
 /**
- * Compact badge label for question rows inside Lecture Detail (e.g. `F59`, `Mid 59 · ×3`, `Written`, `Quiz`).
+ * Compact badge label for question rows inside Lecture Detail (e.g. `F59`, `Mid 59 · ×3`, `Written`, `Quiz`, `Case`).
  */
 export function getCompactLectureRowTag(
-  q: Pick<Question, 'type' | 'section' | 'examTag' | 'repeated' | 'repeatCount'>
+  q: Pick<Question, 'type' | 'section' | 'examTag' | 'repeated' | 'repeatCount'> &
+    Partial<Pick<Question, 'displaySource'>>
 ): string {
   const unified = normalizeSourceName(q.section);
-  const tag = normalizeExamTag(q.examTag, unified);
+  const rawTag = q.examTag ?? q.displaySource ?? null;
+  const tag = normalizeExamTag(rawTag, unified);
   let base: string;
   if (q.type === 'written') {
     base = tag && tag.length <= 16 ? tag : 'Written';
+  } else if (q.type === 'case') {
+    base = tag && tag.length <= 16 ? tag : q.displaySource && q.displaySource.length <= 16 ? q.displaySource : 'Case';
   } else if (tag && tag.length <= 18) {
     base = tag;
   } else {

@@ -5,6 +5,7 @@ import { getUniqueUnifiedSources } from '../utils/sourceNormalization.ts';
 
 const STATUS_OPTIONS: { id: StatusFilter; label: string }[] = [
   { id: 'all', label: 'All Types' },
+  { id: 'cases', label: 'Cases' },
   { id: 'unanswered', label: 'Unanswered' },
   { id: 'wrong', label: 'Wrong ✗' },
   { id: 'saved', label: 'Saved ★' },

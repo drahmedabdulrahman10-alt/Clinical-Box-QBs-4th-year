@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { ExamSession, Question, WrittenGrade } from '../types/qbank.ts';
 import { formatQuestionNum, formatTimer, normalizeKey } from '../utils/qbankLogic.ts';
+import { CaseContextBox } from './CaseContextBox.tsx';
 import { ConfirmDialog } from './ConfirmDialog.tsx';
 import { QuestionMedia } from './QuestionMedia.tsx';
 import { WrittenFlashcard } from './WrittenFlashcard.tsx';
@@ -41,6 +42,7 @@ export function ActiveExamView({
   const [exitOpen, setExitOpen] = useState(false);
   const [submitConfirmOpen, setSubmitConfirmOpen] = useState(false);
   const [flippedMap, setFlippedMap] = useState<Record<string, boolean>>({});
+  const [caseCollapsedMap, setCaseCollapsedMap] = useState<Record<string, boolean>>({});
   const stripRef = useRef<HTMLDivElement | null>(null);
 
   const safeIndex = Math.max(0, Math.min(index, Math.max(0, questions.length - 1)));
@@ -105,6 +107,32 @@ export function ActiveExamView({
   const pickedKey = normalizeKey(session.examAnswers[current.id]);
   const isFlagged = Boolean(flaggedMap[current.id]);
 
+  // Compute contiguous same-case position in this exam
+  const caseSpanInfo = (() => {
+    if (!current.parentCaseId) return null;
+    const matches = questions
+      .map((q, i) => ({ q, i }))
+      .filter(({ q }) => q.parentCaseId === current.parentCaseId);
+    const pos = matches.findIndex(({ i }) => i === safeIndex);
+    return {
+      caseId: current.parentCaseId,
+      caseNum: formatQuestionNum(current.parentCaseNum ?? current.num),
+      pos: pos >= 0 ? pos + 1 : 1,
+      totalInExam: matches.length,
+    };
+  })();
+
+  const isCurrentCaseCollapsed = caseSpanInfo
+    ? Boolean(caseCollapsedMap[caseSpanInfo.caseId])
+    : false;
+  const toggleCurrentCaseCollapse = () => {
+    if (!caseSpanInfo) return;
+    setCaseCollapsedMap((prev) => ({
+      ...prev,
+      [caseSpanInfo.caseId]: !prev[caseSpanInfo.caseId],
+    }));
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
       {/* Header matching 07_Active_Exam (no duplicate flag icon!) */}
@@ -147,22 +175,33 @@ export function ActiveExamView({
               const answered = Boolean(session.examAnswers[q.id]) || Boolean(session.examWrittenGrades[q.id]);
               const curr = idx === safeIndex;
               const flg = Boolean(flaggedMap[q.id]);
+              const sameCaseAsCurr = Boolean(
+                current.parentCaseId && q.parentCaseId === current.parentCaseId
+              );
               return (
                 <button
                   key={q.id}
                   data-exam-pill={idx}
                   type="button"
                   onClick={() => goTo(idx)}
-                  aria-label={`Question ${idx + 1}${flg ? ' (flagged)' : ''}`}
-                  className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] text-[12.5px] font-bold tabular-nums transition-colors cursor-pointer ${
+                  aria-label={`Question ${idx + 1}${q.subQuestionLabel ? ` (Case part ${q.subQuestionLabel})` : ''}${flg ? ' (flagged)' : ''}`}
+                  title={q.parentCaseId ? `Case ${formatQuestionNum(q.parentCaseNum)} · ${q.subQuestionLabel || ''}` : undefined}
+                  className={`relative flex h-9 min-w-[36px] shrink-0 flex-col items-center justify-center rounded-full border-[1.5px] px-1 text-[12px] font-bold leading-none tabular-nums transition-colors cursor-pointer ${
                     curr
                       ? 'border-[var(--blue)] bg-[var(--bg-surface)] text-[var(--blue)] ring-2 ring-[var(--blue)]/25'
                       : answered
                         ? 'border-transparent bg-[var(--blue-soft)] text-[var(--blue)]'
-                        : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)]'
+                        : sameCaseAsCurr
+                          ? 'border-[var(--blue)]/40 bg-[var(--bg-canvas)] text-[var(--blue)]'
+                          : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)]'
                   }`}
                 >
-                  {idx + 1}
+                  <span>{idx + 1}</span>
+                  {q.subQuestionLabel && (
+                    <span className="text-[8.5px] font-bold uppercase leading-none opacity-80">
+                      {q.subQuestionLabel}
+                    </span>
+                  )}
                   {flg && (
                     <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[var(--amber)] ring-2 ring-[var(--bg-surface)]" />
                   )}
@@ -187,50 +226,88 @@ export function ActiveExamView({
 
       {/* Main Question Body */}
       <main className="mx-auto w-full max-w-[780px] flex-1 px-4 pb-28 pt-5 sm:px-6">
-        <div className="mb-3 flex items-center justify-between text-[13px] font-semibold text-[var(--ink-muted)]">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[13px] font-semibold text-[var(--ink-muted)]">
           <span className="truncate">
             {session.subjectName} · <strong className="text-[var(--ink-strong)]">Q {safeIndex + 1} of {total}</strong>
           </span>
-          {isFlagged && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
-              <Flag className="h-3 w-3 fill-current" />
-              Flagged
-            </span>
-          )}
+          <div className="flex items-center gap-1.5">
+            {caseSpanInfo && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--blue-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--blue)] tabular-nums">
+                Case {caseSpanInfo.caseNum}
+                {current.subQuestionLabel ? ` · ${current.subQuestionLabel}` : ''} ({caseSpanInfo.pos} of {caseSpanInfo.totalInExam})
+              </span>
+            )}
+            {isFlagged && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[var(--amber-soft)] px-2.5 py-0.5 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
+                <Flag className="h-3 w-3 fill-current" />
+                Flagged
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="rounded-[22px] border border-[var(--border)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)] sm:p-6">
           {current.type === 'written' ? (
-            <WrittenFlashcard
-              question={current}
-              isFocused={true}
-              onFocus={() => {}}
-              isFlipped={Boolean(flippedMap[current.id])}
-              onToggleFlip={(id) => setFlippedMap((p) => ({ ...p, [id]: !p[id] }))}
-              isExamMode={true}
-              grade={session.examWrittenGrades[current.id] || null}
-              userModelAnswer=""
-              isSaved={false}
-              isInWrongBank={false}
-              note=""
-              onGrade={onGradeWritten}
-              onChangeModelAnswer={() => {}}
-              onToggleSave={() => {}}
-              onMarkMastered={() => {}}
-              onChangeNote={() => {}}
-              onCopySingle={() => {}}
-            />
+            <div className="space-y-4">
+              {current.context && (
+                <CaseContextBox
+                  title={
+                    caseSpanInfo
+                      ? `Clinical Case ${caseSpanInfo.caseNum}`
+                      : current.subsection || 'Clinical Case / Shared Context'
+                  }
+                  partBadge={
+                    caseSpanInfo && current.subQuestionLabel
+                      ? `Part ${current.subQuestionLabel} · ${caseSpanInfo.pos} of ${caseSpanInfo.totalInExam} in exam`
+                      : null
+                  }
+                  context={current.context}
+                  contextImage={current.contextImage}
+                  contextTable={current.contextTable}
+                  collapsed={caseSpanInfo ? isCurrentCaseCollapsed : undefined}
+                  onToggleCollapse={caseSpanInfo ? toggleCurrentCaseCollapse : undefined}
+                />
+              )}
+              <WrittenFlashcard
+                question={{ ...current, context: null, contextImage: null, contextTable: null }}
+                isFocused={true}
+                onFocus={() => {}}
+                isFlipped={Boolean(flippedMap[current.id])}
+                onToggleFlip={(id) => setFlippedMap((p) => ({ ...p, [id]: !p[id] }))}
+                isExamMode={true}
+                grade={session.examWrittenGrades[current.id] || null}
+                userModelAnswer=""
+                isSaved={false}
+                isInWrongBank={false}
+                note=""
+                onGrade={onGradeWritten}
+                onChangeModelAnswer={() => {}}
+                onToggleSave={() => {}}
+                onMarkMastered={() => {}}
+                onChangeNote={() => {}}
+                onCopySingle={() => {}}
+              />
+            </div>
           ) : (
             <div className="space-y-4">
               {current.context && (
-                <div className="rounded-xl border border-[var(--border)] border-l-4 border-l-[var(--blue)] bg-[var(--bg-canvas)] p-3.5">
-                  <div className="mb-1 text-[11.5px] font-bold text-[var(--blue)]">
-                    {current.subsection || 'Clinical Case / Shared Context'}
-                  </div>
-                  <p dir="auto" className="q-option-text whitespace-pre-line text-[var(--ink-heading)]">
-                    {current.context}
-                  </p>
-                </div>
+                <CaseContextBox
+                  title={
+                    caseSpanInfo
+                      ? `Clinical Case ${caseSpanInfo.caseNum}`
+                      : current.subsection || 'Clinical Case / Shared Context'
+                  }
+                  partBadge={
+                    caseSpanInfo && current.subQuestionLabel
+                      ? `Part ${current.subQuestionLabel} · ${caseSpanInfo.pos} of ${caseSpanInfo.totalInExam} in exam`
+                      : null
+                  }
+                  context={current.context}
+                  contextImage={current.contextImage}
+                  contextTable={current.contextTable}
+                  collapsed={caseSpanInfo ? isCurrentCaseCollapsed : undefined}
+                  onToggleCollapse={caseSpanInfo ? toggleCurrentCaseCollapse : undefined}
+                />
               )}
 
               <h1 dir="auto" className="q-stem-text whitespace-pre-line font-bold text-[var(--ink-strong)]">
@@ -371,7 +448,8 @@ export function ActiveExamView({
                     key={q.id}
                     type="button"
                     onClick={() => goTo(idx)}
-                    className={`relative flex h-10 items-center justify-center rounded-xl border text-xs font-bold tabular-nums cursor-pointer ${
+                    title={q.parentCaseId ? `Case ${formatQuestionNum(q.parentCaseNum)} · ${q.subQuestionLabel || ''}` : undefined}
+                    className={`relative flex h-10 flex-col items-center justify-center rounded-xl border text-xs font-bold leading-tight tabular-nums cursor-pointer ${
                       curr
                         ? 'border-[var(--blue)] bg-[var(--blue)] text-white'
                         : answered
@@ -379,7 +457,12 @@ export function ActiveExamView({
                           : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-body)]'
                     }`}
                   >
-                    {idx + 1}
+                    <span>{idx + 1}</span>
+                    {q.subQuestionLabel && (
+                      <span className="text-[9px] font-bold uppercase opacity-80">
+                        {q.subQuestionLabel}
+                      </span>
+                    )}
                     {flg && (
                       <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-[var(--amber)]" />
                     )}

@@ -18,6 +18,11 @@ import type {
   SubjectIndexEntry,
 } from '../types/qbank.ts';
 import {
+  expandQuestionsToLeaves,
+  getSubjectQuestionCounts,
+  isGroupedCase,
+} from './caseUtils.ts';
+import {
   evaluateMcqAnswer,
   formatQuestionNum,
   getLectureDivisions,
@@ -467,7 +472,7 @@ export function buildQuestionAttemptStats(
   // Augment with existing localStorage answers for questions without telemetry history
   const questionLookup = new Map<string, Question>();
   for (const data of Object.values(loadedSubjects)) {
-    for (const q of data.questions) {
+    for (const q of expandQuestionsToLeaves(data.questions)) {
       questionLookup.set(q.id, q);
     }
   }
@@ -521,12 +526,19 @@ export function computeAdminOverview(
     const data = loadedSubjects[entry.id];
     if (data) {
       totalLectures += data.lectures.length;
-      totalQuestions += data.questions.length;
-      for (const q of data.questions) {
+      const leaves = expandQuestionsToLeaves(data.questions);
+      totalQuestions += leaves.length;
+      for (const q of leaves) {
         if (q.type === 'written') writtenCount += 1;
         else mcqCount += 1;
         if (q.repeated) repeatedCount += 1;
         if (q.image && q.image.trim().length > 0) embeddedImagesCount += 1;
+      }
+      // Count each grouped case parent image once (not once per sub-question)
+      for (const q of data.questions) {
+        if (isGroupedCase(q) && q.image && q.image.trim().length > 0) {
+          embeddedImagesCount += 1;
+        }
       }
     } else {
       totalLectures += entry.totalLectures;
@@ -609,6 +621,7 @@ export function computeSubjectAndDivisionBreakdown(
       };
     }
 
+    const leaves = expandQuestionsToLeaves(data.questions);
     let mcqCount = 0;
     let writtenCount = 0;
     let repeatedCount = 0;
@@ -616,7 +629,7 @@ export function computeSubjectAndDivisionBreakdown(
     let attempts = 0;
     let correct = 0;
 
-    for (const q of data.questions) {
+    for (const q of leaves) {
       if (q.type === 'written') writtenCount += 1;
       else mcqCount += 1;
       if (q.repeated) repeatedCount += 1;
@@ -625,6 +638,11 @@ export function computeSubjectAndDivisionBreakdown(
       if (st) {
         attempts += st.attempts;
         correct += st.correct;
+      }
+    }
+    for (const q of data.questions) {
+      if (isGroupedCase(q) && q.image && q.image.trim()) {
+        imagesCount += 1;
       }
     }
 
@@ -646,7 +664,7 @@ export function computeSubjectAndDivisionBreakdown(
             let dAttempts = 0;
             let dCorrect = 0;
 
-            for (const q of data.questions) {
+            for (const q of leaves) {
               if (!lecIdSet.has(q.lectureId)) continue;
               dTotal += 1;
               if (q.type === 'written') dWritten += 1;
@@ -657,6 +675,11 @@ export function computeSubjectAndDivisionBreakdown(
               if (st) {
                 dAttempts += st.attempts;
                 dCorrect += st.correct;
+              }
+            }
+            for (const q of data.questions) {
+              if (lecIdSet.has(q.lectureId) && isGroupedCase(q) && q.image && q.image.trim()) {
+                dImages += 1;
               }
             }
 
@@ -681,7 +704,7 @@ export function computeSubjectAndDivisionBreakdown(
       code: entry.code,
       name: entry.name,
       lectureCount: data.lectures.length,
-      totalQuestions: data.questions.length,
+      totalQuestions: leaves.length,
       mcqCount,
       writtenCount,
       repeatedCount,
@@ -709,7 +732,7 @@ export function computeTopMissedQuestions(
     if (!data) continue;
     const lecMap = new Map(data.lectures.map((l) => [l.id, l]));
 
-    for (const q of data.questions) {
+    for (const q of expandQuestionsToLeaves(data.questions)) {
       const st = attemptStats.get(q.id);
       if (!st || st.wrong <= 0 || st.attempts <= 0) continue;
       const lec = lecMap.get(q.lectureId);
@@ -766,7 +789,7 @@ export function computeMostStudiedRanking(
 
     if (data) {
       const lecAgg = new Map<string, { attempts: number; correct: number }>();
-      for (const q of data.questions) {
+      for (const q of expandQuestionsToLeaves(data.questions)) {
         const st = attemptStats.get(q.id);
         if (!st) continue;
         subjAttempts += st.attempts;
@@ -797,7 +820,7 @@ export function computeMostStudiedRanking(
       id: entry.id,
       code: entry.code,
       label: entry.name,
-      sublabel: `${entry.totalQuestions.toLocaleString()} Qs`,
+      sublabel: `${getSubjectQuestionCounts(entry, data).totalQuestions.toLocaleString()} Qs`,
       subjectId: entry.id,
       studyCount: subjAttempts > 0 ? subjAttempts : totalStudyWeight,
       accuracy: subjAttempts > 0 ? Math.round((subjCorrect / subjAttempts) * 100) : null,

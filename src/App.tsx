@@ -38,17 +38,27 @@ import {
   clearWrongBank,
   countLectureProgress,
   evaluateMcqAnswer,
+  expandQuestionsToLeaves,
   filterQuestions,
+  findStudyItemForQuestionId,
   formatQuestionForCopy,
   formatQuestionNum,
   formatTopicForCopy,
+  getNormalizedSubQuestions,
+  getSubjectQuestionCounts,
   GLOBAL_WRONG_EXAM_ID,
   gradeExamSession,
+  isGroupedCase,
+  isQuestionSolved,
+  isWrittenLikeQuestion,
   markQuestionMastered,
   mergePersistedStates,
+  migrateLegacyCaseProgress,
   normalizeKey,
+  orderExamQuestionsKeepingCasesGrouped,
   resetLectureProgress,
   shuffleArray,
+  subQuestionToLeaf,
   summarizeBackupCounts,
   validateImportedBackup,
 } from './utils/qbankLogic.ts';
@@ -409,6 +419,13 @@ export default function App() {
     }
   }, [examSession, subjectsIndex, loadedSubjects, ensureSubjectLoaded, ensureAllSubjectsLoaded]);
 
+  // One-time, idempotent migration of legacy parent case progress to sub-questions
+  useEffect(() => {
+    const allLoadedQs = Object.values(loadedSubjects).flatMap((d) => d.questions);
+    if (allLoadedQs.length === 0) return;
+    setPersisted((prev) => migrateLegacyCaseProgress(prev, allLoadedQs));
+  }, [loadedSubjects]);
+
   // Hidden Admin trigger: 5 clicks on logo within 3 seconds
   const handleLogoClick = useCallback(() => {
     const now = Date.now();
@@ -424,8 +441,19 @@ export default function App() {
   const findQuestionContext = useCallback(
     (questionId: string): { question: Question; subjectId: string } | null => {
       for (const [subjId, data] of Object.entries(loadedSubjects)) {
-        const q = data.questions.find((item) => item.id === questionId);
-        if (q) return { question: q, subjectId: subjId };
+        for (const item of data.questions) {
+          if (item.id === questionId) return { question: item, subjectId: subjId };
+          if (isGroupedCase(item)) {
+            const subs = getNormalizedSubQuestions(item);
+            const subIdx = subs.findIndex((s) => s.id === questionId);
+            if (subIdx >= 0) {
+              return {
+                question: subQuestionToLeaf(item, subs[subIdx], subIdx, subs.length),
+                subjectId: subjId,
+              };
+            }
+          }
+        }
       }
       return null;
     },
@@ -909,7 +937,8 @@ export default function App() {
         view: 'question',
         subjectId: m.subjectId,
         lectureId: m.lectureId,
-        questionId: q.id,
+        questionId: q.parentCaseId || q.id,
+        ...(q.parentCaseId ? { subQuestionId: q.id } : {}),
       });
       void copyText(buildDirectUrl(hash), 'تم نسخ الرابط المباشر ✓');
     },
@@ -959,7 +988,7 @@ export default function App() {
   const handleStartMistakesQuiz = useCallback(
     (config: MistakesQuizConfig) => {
       if (!mistakesQuizDraft || mistakesQuizDraft.questions.length === 0) return;
-      const ordered = config.shuffle ? shuffleArray(mistakesQuizDraft.questions) : [...mistakesQuizDraft.questions];
+      const ordered = orderExamQuestionsKeepingCasesGrouped(mistakesQuizDraft.questions, config.shuffle);
       const count = config.questionCount === 'all' ? ordered.length : Math.min(config.questionCount, ordered.length);
       const selected = ordered.slice(0, count);
       const durationSec = config.durationMinutes * 60;
@@ -1018,11 +1047,11 @@ export default function App() {
       examSession.subjectId === GLOBAL_WRONG_EXAM_ID || examSession.subjectId === WEAKNESS_EXAM_ID;
     if (isMulti) {
       for (const d of Object.values(loadedSubjects)) {
-        for (const q of d.questions) lookup.set(q.id, q);
+        for (const q of expandQuestionsToLeaves(d.questions)) lookup.set(q.id, q);
       }
     } else {
       const d = loadedSubjects[examSession.subjectId];
-      if (d) for (const q of d.questions) lookup.set(q.id, q);
+      if (d) for (const q of expandQuestionsToLeaves(d.questions)) lookup.set(q.id, q);
     }
     return examSession.questionIds.map((id) => lookup.get(id)).filter((q): q is Question => Boolean(q));
   }, [examSession, loadedSubjects]);
@@ -1050,7 +1079,7 @@ export default function App() {
 
     const subjectByQ = new Map<string, string>();
     for (const [sid, d] of Object.entries(loadedSubjects)) {
-      for (const q of d.questions) subjectByQ.set(q.id, sid);
+      for (const q of expandQuestionsToLeaves(d.questions)) subjectByQ.set(q.id, sid);
     }
 
     let dailyUpdates = persisted.dailyActivity;
@@ -1061,7 +1090,7 @@ export default function App() {
       const sid = isMulti ? subjectByQ.get(q.id) || examSession.subjectId : examSession.subjectId;
       let ev: boolean | null = null;
       let answered = false;
-      if (q.type === 'written') {
+      if (isWrittenLikeQuestion(q)) {
         const g = examSession.examWrittenGrades[q.id];
         if (g) {
           answered = true;
@@ -1174,16 +1203,24 @@ export default function App() {
   const handleApplyImport = useCallback(
     (mode: 'merge' | 'replace') => {
       if (!pendingImport) return;
+      const allLoadedQs = Object.values(loadedSubjects).flatMap((d) => d.questions);
       if (mode === 'merge') {
-        setPersisted((prev) => mergePersistedStates(prev, pendingImport.state));
+        setPersisted((prev) => {
+          const merged = mergePersistedStates(prev, pendingImport.state);
+          return allLoadedQs.length > 0 ? migrateLegacyCaseProgress(merged, allLoadedQs) : merged;
+        });
         showToast('Merged backup with your current progress!');
       } else {
-        setPersisted(pendingImport.state);
+        setPersisted(
+          allLoadedQs.length > 0
+            ? migrateLegacyCaseProgress(pendingImport.state, allLoadedQs)
+            : pendingImport.state
+        );
         showToast('Restored backup (replaced local progress)');
       }
       setPendingImport(null);
     },
-    [pendingImport, showToast]
+    [pendingImport, loadedSubjects, showToast]
   );
 
   const handleConfirmReset = useCallback(() => {
@@ -1191,7 +1228,9 @@ export default function App() {
     if (resetDialog.kind === 'subject') {
       const d = loadedSubjects[resetDialog.subjectId];
       if (d) {
-        const ids = new Set(d.questions.map((q) => q.id));
+        const ids = new Set<string>();
+        for (const q of d.questions) ids.add(q.id);
+        for (const leaf of expandQuestionsToLeaves(d.questions)) ids.add(leaf.id);
         setPersisted((prev) => {
           const prune = <T,>(rec: Record<string, T> | undefined): Record<string, T> => {
             const out: Record<string, T> = {};
@@ -1248,7 +1287,7 @@ export default function App() {
         const d = loadedSubjects[sEntry.id];
         if (!d) continue;
         const lecMap = new Map(d.lectures.map((l) => [l.id, l]));
-        for (const q of d.questions) {
+        for (const q of expandQuestionsToLeaves(d.questions)) {
           if (idSet.has(q.id)) list.push(enrichQuestion(q, sEntry, lecMap.get(q.lectureId)));
         }
       }
@@ -1315,7 +1354,14 @@ export default function App() {
   }, [persisted.lastSession, navigateTo, ensureSubjectLoaded]);
 
   const subjectsList = subjectsIndex?.subjects || [];
-  const totalQuestionsAll = subjectsList.reduce((sum, s) => sum + s.totalQuestions, 0);
+  const totalQuestionsAll = useMemo(
+    () =>
+      subjectsList.reduce(
+        (sum, s) => sum + getSubjectQuestionCounts(s, loadedSubjects[s.id]).totalQuestions,
+        0
+      ),
+    [subjectsList, loadedSubjects]
+  );
   const dueTodayCount = useMemo(() => countDueTodayLightweight(persisted), [persisted]);
   const backupCounts = summarizeBackupCounts(persisted);
   const pendingImportStats = pendingImport ? summarizeBackupCounts(pendingImport.state) : null;
@@ -1559,12 +1605,27 @@ export default function App() {
     }
 
     if (route.view === 'question' && activeSubjectData && activeLectureData) {
-      const list = activeLectureFilteredQuestions.length > 0 ? activeLectureFilteredQuestions : activeLectureQuestions;
-      const startIdx = Math.max(0, list.findIndex((q) => q.id === route.questionId));
+      const targetLookupId = route.subQuestionId || route.questionId;
+      let list = activeLectureFilteredQuestions.length > 0 ? activeLectureFilteredQuestions : activeLectureQuestions;
+      let found = findStudyItemForQuestionId(list, targetLookupId);
+      if (found.itemIndex < 0 && route.subQuestionId) {
+        found = findStudyItemForQuestionId(list, route.questionId);
+      }
+      if (found.itemIndex < 0 && list !== activeLectureQuestions) {
+        list = activeLectureQuestions;
+        found = findStudyItemForQuestionId(list, targetLookupId);
+        if (found.itemIndex < 0 && route.subQuestionId) {
+          found = findStudyItemForQuestionId(list, route.questionId);
+        }
+      }
+      const startIdx = Math.max(0, found.itemIndex);
+      const initialSubQuestionId = found.subQuestionId || route.subQuestionId || null;
+      const currentStudyItem = list[startIdx];
       return (
         <FocusSessionView
           questions={list}
           initialIndex={startIdx}
+          initialSubQuestionId={initialSubQuestionId}
           sessionTitle={`${activeSubjectData.subject.code} · ${activeLectureData.code} ${activeLectureData.shortTitle}`}
           lectureCode={activeLectureData.code}
           persisted={persisted}
@@ -1590,6 +1651,23 @@ export default function App() {
               ...p,
               ...buildSessionPatch(p, activeSubjectData.subject.id, activeLectureData.id, q.id, 'focus', filter),
             }));
+          }}
+          onChangeActiveSubQuestion={(subId) => {
+            if (!currentStudyItem) return;
+            const nextRoute: ParsedRoute = {
+              view: 'question',
+              subjectId: activeSubjectData.subject.id,
+              lectureId: activeLectureData.id,
+              questionId: currentStudyItem.id,
+              ...(subId ? { subQuestionId: subId } : {}),
+              section: filter.section !== 'all' ? filter.section : undefined,
+              status: filter.status !== 'all' ? filter.status : undefined,
+              search: filter.search.trim() || undefined,
+            };
+            const hash = buildHashRoute(nextRoute);
+            if (typeof window !== 'undefined' && window.location.hash !== hash) {
+              window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
+            }
           }}
           onChangeFontSize={(sz) => setPersisted((p) => ({ ...p, fontSize: sz }))}
           onBack={() =>
@@ -1638,7 +1716,9 @@ export default function App() {
 
     if (route.view === 'lecture' && activeSubjectData && activeLectureData) {
       if (route.mode === 'deck') {
-        const writtenQs = activeLectureFilteredQuestions.filter((q) => q.type === 'written');
+        const writtenQs = expandQuestionsToLeaves(activeLectureFilteredQuestions).filter(
+          (q) => q.type === 'written'
+        );
         return (
           <main className="mx-auto w-full max-w-[820px] px-4 pb-24 pt-5 sm:px-6">
             <FlashcardDeckView
@@ -1656,7 +1736,12 @@ export default function App() {
               onCopySingle={handleCopySingle}
               onReportIssue={handleCopyReportSnippet}
               onShuffle={() =>
-                setFilter((p) => ({ ...p, shuffledIds: shuffleArray(writtenQs.map((q) => q.id)) }))
+                setFilter((p) => ({
+                  ...p,
+                  shuffledIds: shuffleArray(
+                    Array.from(new Set(writtenQs.map((q) => q.parentCaseId || q.id)))
+                  ),
+                }))
               }
               onExitDeckView={() =>
                 navigateTo({ view: 'lecture', subjectId: activeSubjectData.subject.id, lectureId: activeLectureData.id, mode: 'overview' })
@@ -1712,7 +1797,7 @@ export default function App() {
             const target =
               qId ||
               (persisted.lastSession?.lectureId === activeLectureData.id && persisted.lastSession.questionId) ||
-              activeLectureFilteredQuestions.find((q) => !persisted.answers[q.id] && !persisted.writtenGrades[q.id])?.id ||
+              activeLectureFilteredQuestions.find((q) => !isQuestionSolved(q, persisted))?.id ||
               activeLectureFilteredQuestions[0]?.id;
             if (!target) return;
             setPersisted((p) => ({
@@ -1760,6 +1845,7 @@ export default function App() {
           onPrint={() => window.print()}
           onSelectStudyOption={handleSelectStudyOption}
           onClearStudyOption={handleClearStudyOption}
+          onSelectConfidence={handleSelectConfidence}
           onGradeWritten={handleGradeWritten}
           onChangeWrittenAnswer={handleChangeWrittenAnswer}
           onToggleSave={handleToggleSave}

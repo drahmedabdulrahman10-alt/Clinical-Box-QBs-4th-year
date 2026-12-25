@@ -7,7 +7,7 @@ import type {
   SubjectData,
   SubjectIndexEntry,
 } from '../types/qbank.ts';
-import { filterQuestions, formatQuestionNum } from '../utils/qbankLogic.ts';
+import { expandQuestionsToLeaves, filterQuestions, formatQuestionNum } from '../utils/qbankLogic.ts';
 import { enrichQuestion } from '../utils/smartReview.ts';
 import { formatValidPage, normalizeSourceName } from '../utils/sourceNormalization.ts';
 import { getSubjectTheme } from '../utils/subjectTheme.ts';
@@ -99,7 +99,7 @@ export function GlobalSearchView({
       if (!data) continue;
       if (subjectId !== 'all' && entry.id !== subjectId) continue;
       const lecMap = new Map(data.lectures.map((l) => [l.id, l]));
-      for (const q of data.questions) {
+      for (const q of expandQuestionsToLeaves(data.questions)) {
         out.push(enrichQuestion(q, entry, lecMap.get(q.lectureId)));
       }
     }
@@ -277,6 +277,12 @@ export function GlobalSearchView({
                       <SubjectIcon subjectIdOrCode={q.subjectId} className="h-3 w-3" />
                       {q.subjectCode} · {q.lectureCode || ''}
                     </span>
+                    {q.parentCaseId && (
+                      <span className="rounded-md bg-[var(--navy)]/10 px-2 py-0.5 text-[11px] font-bold text-[var(--ink-strong)] dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                        Case {formatQuestionNum(q.parentCaseNum)}
+                        {q.subQuestionLabel ? ` · ${q.subQuestionLabel}` : ''}
+                      </span>
+                    )}
                     <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--ink-heading)]">
                       {unified}
                     </span>
@@ -290,6 +296,12 @@ export function GlobalSearchView({
                     {formatQuestionNum(q.num)} →
                   </span>
                 </div>
+
+                {q.parentCaseId && q.context && (
+                  <div dir="auto" className="truncate text-[11.5px] font-medium text-[var(--ink-muted)]">
+                    <HighlightText text={q.context} query={deferredQuery} />
+                  </div>
+                )}
 
                 <div dir="auto" className="line-clamp-3 text-[13.5px] font-medium leading-relaxed text-[var(--ink-strong)]">
                   <HighlightText text={q.stem} query={deferredQuery} />
