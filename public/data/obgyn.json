@@ -9,9 +9,9 @@
       "Gynecology"
     ],
     "totalLectures": 28,
-    "totalQuestions": 1437,
-    "mcqCount": 1125,
-    "writtenCount": 312
+    "totalQuestions": 1483,
+    "mcqCount": 1140,
+    "writtenCount": 343
   },
   "lectures": [
     {
@@ -4477,57 +4477,16 @@
       "table": null
     },
     {
+      "id": "obg_q_67",
       "num": "Q1",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Cardiac output (CO) during pregnancy:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Changes in the CO may lead to faint grade I diastolic murmurs"
-        },
-        {
-          "key": "b",
-          "text": "Is the product of heart rate (HR) and systemic vascular resistance (SVR)"
-        },
-        {
-          "key": "c",
-          "text": "Increases up to 50%, with the major increase by 28 weeks."
-        },
-        {
-          "key": "d",
-          "text": "CO increases progressively through the three stages of labor."
-        },
-        {
-          "key": "e",
-          "text": "Is fixed regardless of maternal position."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_66"
-    },
-    {
-      "num": "Q2",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 15,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Mid 59 + Quiz",
       "incomplete": false,
       "context": null,
       "stem": "During pregnancy, the following changes are considered physiological:",
@@ -4538,38 +4497,1506 @@
         },
         {
           "key": "b",
-          "text": "Alkaline phosphatase is decreased"
-        },
-        {
-          "key": "c",
           "text": "Plasma volume decreases"
         },
         {
+          "key": "c",
+          "text": "Diastolic soft murmurs develop"
+        },
+        {
           "key": "d",
-          "text": "The white cell count decreases"
+          "text": "Alkaline phosphatase is decreased"
         },
         {
           "key": "e",
-          "text": "Diastolic soft murmurs develop"
+          "text": "The white cell count decreases"
         }
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Blood pressure falls early in the first trimester to a nadir at 24–28 weeks; plasma volume and white cell count rise, and diastolic murmurs are never normal.",
       "image": null,
-      "table": null,
-      "id": "obg_q_67"
+      "table": null
     },
     {
-      "num": "Q3",
+      "id": "obg_q_66",
+      "num": "Q2",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Previous Exams",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
+      "repeatCount": 2,
+      "examTag": "Mid 59 + Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Cardiac output (CO) during pregnancy:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increases up to 50%, with the major increase by 28 weeks"
+        },
+        {
+          "key": "b",
+          "text": "Is the product of heart rate (HR) and systemic vascular resistance (SVR)"
+        },
+        {
+          "key": "c",
+          "text": "Is fixed regardless of maternal position"
+        },
+        {
+          "key": "d",
+          "text": "Changes in the CO may lead to faint grade I diastolic murmurs"
+        },
+        {
+          "key": "e",
+          "text": "CO increases progressively through the three stages of labor"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": "Cardiac output rises up to 50% (major increase by 20 weeks), is the product of heart rate and stroke volume, varies with maternal position, and rises progressively through labor.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_98",
+      "num": "Q3",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 61",
+      "incomplete": false,
+      "context": null,
+      "stem": "Low hemoglobin and hematocrit during pregnancy are caused by:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decreased RBC production"
+        },
+        {
+          "key": "b",
+          "text": "Increased RBC destruction"
+        },
+        {
+          "key": "c",
+          "text": "Increased plasma volume"
+        },
+        {
+          "key": "d",
+          "text": "Inadequate iron intake"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Plasma volume rises 50% while red cell mass rises only 30%, so hemoglobin and hematocrit fall by about 15% — physiologic dilution.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_99",
+      "num": "Q4",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 61",
+      "incomplete": false,
+      "context": null,
+      "stem": "Estrogens are steroid hormones that occur in three forms. Which of the following is wrong regarding estradiol?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The predominant form during the non-pregnant reproductive years"
+        },
+        {
+          "key": "b",
+          "text": "It is converted from androgens"
+        },
+        {
+          "key": "c",
+          "text": "Produced in the follicular granulosa cells containing the aromatase enzyme that completes the transformation into estradiol"
+        },
+        {
+          "key": "d",
+          "text": "Is the main estrogen during pregnancy"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Estriol, not estradiol, is the main estrogen of pregnancy; estradiol predominates in the non-pregnant reproductive years.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_103",
+      "num": "Q5",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "The placenta plays an important role during pregnancy. One of its roles is the production of hormones. Which of the following placental hormones is produced by the placental syncytiotrophoblast and first appears in maternal blood 10 days after fertilization?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Human chorionic gonadotropin (hCG)"
+        },
+        {
+          "key": "b",
+          "text": "Human placental lactogen (hPL)"
+        },
+        {
+          "key": "c",
+          "text": "Luteinizing hormone"
+        },
+        {
+          "key": "d",
+          "text": "Follicle stimulating hormone"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "hCG from the syncytiotrophoblast first appears in maternal blood 10 days after fertilization and peaks at 9–10 weeks.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_104",
+      "num": "Q6",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following coagulation factors increase in pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "II, III, V"
+        },
+        {
+          "key": "b",
+          "text": "II, V, IX"
+        },
+        {
+          "key": "c",
+          "text": "V, VIII, X"
+        },
+        {
+          "key": "d",
+          "text": "V, VIII, IX"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Factors V, VII, VIII, IX, XII and von Willebrand factor increase progressively, producing a hypercoagulable state.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_105",
+      "num": "Q7",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Renal changes during pregnancy include:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Creatinine clearance increases by 50%"
+        },
+        {
+          "key": "b",
+          "text": "Creatinine clearance decreases by 25%"
+        },
+        {
+          "key": "c",
+          "text": "Urinary proteins increase by 25%"
+        },
+        {
+          "key": "d",
+          "text": "Serum blood urea nitrogen increases by 25%"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "GFR, renal plasma flow and creatinine clearance rise by 50%, so BUN, creatinine and uric acid fall by 25%; urine protein is unchanged.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_107",
+      "num": "Q8",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 30-year-old primigravida at 9 weeks presents with persistent nausea and a β-hCG level of 150,000 mIU/mL. A repeat level after 48 hours is 180,000 mIU/mL. Which of the following best describes the expected hCG behavior as pregnancy advances towards the second trimester?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Continue rising exponentially until term"
+        },
+        {
+          "key": "b",
+          "text": "Peak around 9–12 weeks then gradually decline or plateau"
+        },
+        {
+          "key": "c",
+          "text": "Decrease steadily from 10 weeks onward"
+        },
+        {
+          "key": "d",
+          "text": "Drop to undetectable levels by 20 weeks"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "hCG peaks at 9–10 weeks, then gradually falls to a plateau at 20–22 weeks.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_108",
+      "num": "Q9",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 21,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 62",
+      "incomplete": false,
+      "context": null,
+      "stem": "At approximately which gestational age does the nadir (lowest point) of maternal hemoglobin concentration typically occur due to hemodilution?",
+      "options": [
+        {
+          "key": "a",
+          "text": "16–18 weeks"
+        },
+        {
+          "key": "b",
+          "text": "20–24 weeks"
+        },
+        {
+          "key": "c",
+          "text": "28–30 weeks"
+        },
+        {
+          "key": "d",
+          "text": "34–36 weeks"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "The hemoglobin nadir from plasma-volume expansion is at 28–30 weeks.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_109",
+      "num": "Q10",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 62",
+      "incomplete": false,
+      "context": null,
+      "stem": "During a routine prenatal education session, a resident explains how progesterone influences multiple organ systems during pregnancy. Which of the following most accurately summarizes its combined effects on gastrointestinal and respiratory systems?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Promotes gastric emptying and reduces respiratory rate"
+        },
+        {
+          "key": "b",
+          "text": "Relaxes smooth muscle and increases central respiratory drive"
+        },
+        {
+          "key": "c",
+          "text": "Increases colonic motility and enhances tidal volume"
+        },
+        {
+          "key": "d",
+          "text": "Stimulates peristalsis and suppresses alveolar ventilation"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Progesterone relaxes smooth muscle — gastric and colonic motility fall — while tidal volume and minute ventilation rise.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_110",
+      "num": "Q11",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 28-year-old woman at 34 weeks' gestation presents for routine follow-up. Her heart rate is 98 bpm, up from her pre-pregnancy baseline of 75 bpm. Echocardiography shows increased stroke volume. What is the most likely explanation for these findings, and what hemodynamic parameter is expected to decrease concurrently?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cardiac output increases; systemic vascular resistance decreases"
+        },
+        {
+          "key": "b",
+          "text": "Heart rate increases; blood pressure increases proportionally"
+        },
+        {
+          "key": "c",
+          "text": "Stroke volume increases; plasma volume decreases"
+        },
+        {
+          "key": "d",
+          "text": "Cardiac output decreases; pulmonary vascular resistance increases"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Heart rate and stroke volume both rise, increasing cardiac output up to 50%, while systemic vascular resistance falls by 30%.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q12_5fa33ab9",
+      "num": "Q12",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 62",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following changes in thyroid physiology is expected during pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decreased thyroid-binding globulin (TBG)"
+        },
+        {
+          "key": "b",
+          "text": "Increased free T3 and T4 levels"
+        },
+        {
+          "key": "c",
+          "text": "Increased TBG with stable free hormone levels"
+        },
+        {
+          "key": "d",
+          "text": "Decreased estrogen leads to low T4"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Thyroid size is unchanged; TBG rises so total T3/T4 increase while free T3/T4 remain unchanged.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q13_0613131d",
+      "num": "Q13",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 36-week pregnant patient has a routine CBC drawn. Her WBC count is 13,500/mm³. She has no fever, dysuria, cough, or other signs of infection. What is the most appropriate action?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Admit for intravenous antibiotics"
+        },
+        {
+          "key": "b",
+          "text": "Order blood cultures and a chest X-ray"
+        },
+        {
+          "key": "c",
+          "text": "Reassure her"
+        },
+        {
+          "key": "d",
+          "text": "Repeat CBC after 1 week"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "White cell count rises progressively in pregnancy, with a mean up to 16,000/mm³ in the third trimester.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q14_8c6bd903",
+      "num": "Q14",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 63",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following findings in pregnancy suggests organic heart disease rather than normal physiological cardiovascular changes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A soft systolic ejection murmur without a thrill"
+        },
+        {
+          "key": "b",
+          "text": "Mild peripheral edema in the third trimester"
+        },
+        {
+          "key": "c",
+          "text": "A diastolic murmur on auscultation"
+        },
+        {
+          "key": "d",
+          "text": "Sinus tachycardia with a resting heart rate of 95 bpm"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "A systolic ejection murmur is normal in pregnancy; diastolic murmurs are never normal and must be investigated.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_100",
+      "num": "Q15",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which hematologic parameter increase is considered physiologic during pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hemoglobin level"
+        },
+        {
+          "key": "b",
+          "text": "Platelet count"
+        },
+        {
+          "key": "c",
+          "text": "White blood cell count"
+        },
+        {
+          "key": "d",
+          "text": "Hematocrit value"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "White cell count rises in pregnancy; hemoglobin and hematocrit fall by dilution and platelet range is unchanged.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q16_d62333da",
+      "num": "Q16",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "A pregnant woman at 12 weeks felt nervous and irritable. She did a thyroid assay: serum TSH is within normal, total T3 and T4 were high, but free T3 and T4 were normal. What is your interpretation of the test?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Normal findings in pregnancy"
+        },
+        {
+          "key": "b",
+          "text": "Repeat the tests in 4 weeks"
+        },
+        {
+          "key": "c",
+          "text": "Mild hyperthyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Thyroid scan is indicated"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Increased TBG raises total T3/T4 in pregnancy while free hormones and TSH stay normal.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_101",
+      "num": "Q17",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "Multiple physiological changes occur during pregnancy. Which of the following pulmonary changes does not occur during pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Tidal volume decreases"
+        },
+        {
+          "key": "b",
+          "text": "Minute ventilation increases"
+        },
+        {
+          "key": "c",
+          "text": "Residual volume decreases"
+        },
+        {
+          "key": "d",
+          "text": "Blood gases show respiratory alkalosis"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Tidal volume increases by 40% — it is the only lung volume that does not decrease; residual volume falls and a respiratory alkalosis develops.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_102",
+      "num": "Q18",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 20,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 30-year-old multigravida with a childhood history of rheumatic fever has echocardiography-diagnosed mitral stenosis. She is now at 20 weeks' gestation and has no symptoms at rest but has mild shortness of breath and dyspnea with activity. Which of the following physiological changes can be risky for this pregnant woman?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increased heart rate"
+        },
+        {
+          "key": "b",
+          "text": "Increased systemic vascular resistance"
+        },
+        {
+          "key": "c",
+          "text": "Hemodilution"
+        },
+        {
+          "key": "d",
+          "text": "Decreased venous return"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Heart rate rises by about 20 beats/min in pregnancy, shortening diastolic filling across a stenotic mitral valve.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q19_35ae3985",
+      "num": "Q19",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 34-year-old primigravida at 27 weeks' gestation is seen with complaint of shortness of breath for the past 6 weeks. She is comfortable at rest and has no orthopnea, chest pain, cough, fever, or chills. Her pulse is 92 beats per minute, respiratory rate 16 breaths per minute, chest clear on auscultation, and arterial blood shows normal pH, pCO2 and pO2. The most likely diagnosis is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Bronchial asthma"
+        },
+        {
+          "key": "b",
+          "text": "Pneumonia"
+        },
+        {
+          "key": "c",
+          "text": "Pulmonary embolism"
+        },
+        {
+          "key": "d",
+          "text": "Physiologic dyspnea"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Tidal volume and minute ventilation rise by 40% in pregnancy, so breathlessness with a clear chest and normal gases is commonly physiologic.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_111",
+      "num": "Q20",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F62 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 29-year-old woman has spider angiomas and palmar erythema noted during her 28-week prenatal visit. What is the possible underlying mechanism of these changes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Estrogen-mediated increased skin vascularity"
+        },
+        {
+          "key": "b",
+          "text": "Vitamin deficiency"
+        },
+        {
+          "key": "c",
+          "text": "Progesterone-mediated smooth muscle relaxation"
+        },
+        {
+          "key": "d",
+          "text": "Decreased adrenal cortisol production"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Spider angiomata and palmar erythema are caused by increased skin vascularity in pregnancy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_112",
+      "num": "Q21",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F62 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 25-year-old woman is pregnant at 7 weeks. β-hCG is detected in her serum. Which of the following is the main role of this hormone at this stage?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Stimulates pancreatic beta-cells to increase insulin secretion"
+        },
+        {
+          "key": "b",
+          "text": "Maintains progesterone production by the corpus luteum"
+        },
+        {
+          "key": "c",
+          "text": "Increases maternal cortisol secretion"
+        },
+        {
+          "key": "d",
+          "text": "Promotes estrogen synthesis in the fetal ovary"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "hCG maintains corpus luteum progesterone production until the placenta takes over.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_113",
+      "num": "Q22",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 22,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F62 Obs",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which cardiovascular change is NOT expected in normal pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fall in systemic vascular resistance"
+        },
+        {
+          "key": "b",
+          "text": "Increase in cardiac output"
+        },
+        {
+          "key": "c",
+          "text": "Rise in diastolic BP during 2nd trimester"
+        },
+        {
+          "key": "d",
+          "text": "Plasma volume expansion"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Diastolic pressure falls more than systolic, reaching a nadir at 24–28 weeks; blood pressure is never normally elevated in pregnancy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q23_0f180753",
+      "num": "Q23",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is decreased in normal pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Glomerular filtration rate"
+        },
+        {
+          "key": "b",
+          "text": "Cardiac output"
+        },
+        {
+          "key": "c",
+          "text": "Peripheral resistance"
+        },
+        {
+          "key": "d",
+          "text": "Creatinine clearance"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Systemic vascular resistance declines by 30%, reaching its nadir by 20 weeks.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q24_a5ae9ad5",
+      "num": "Q24",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "In normal pregnancy, which of the following physiological changes is true?",
+      "options": [
+        {
+          "key": "a",
+          "text": "RBC volume increases"
+        },
+        {
+          "key": "b",
+          "text": "Montgomery tubercles appear in the face"
+        },
+        {
+          "key": "c",
+          "text": "Increased iron and calcium requirements but decreased iodide requirements"
+        },
+        {
+          "key": "d",
+          "text": "Thyroid decreases in size and activity"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Red blood cell mass increases by 30% in pregnancy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q25_7ff5a922",
+      "num": "Q25",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "The maternal cardiac output in normal pregnancy:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increases up to 45% in the period 32–34 weeks"
+        },
+        {
+          "key": "b",
+          "text": "Increases up to 20% in the period 34–36 weeks"
+        },
+        {
+          "key": "c",
+          "text": "Does not change all over pregnancy"
+        },
+        {
+          "key": "d",
+          "text": "Decreases by 10% in the period from 28–32 weeks"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Cardiac output increases up to 50% in pregnancy, with the major increase by 20 weeks.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q26_9f5da5cd",
+      "num": "Q26",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "In the second trimester of pregnancy, which of the following replaces the ovary as the main source of progesterone production?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Amnion"
+        },
+        {
+          "key": "b",
+          "text": "Chorion"
+        },
+        {
+          "key": "c",
+          "text": "Trophoblast"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "After 9 weeks the corpus luteum declines and progesterone is produced exclusively by the placenta.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q27_4859f69a",
+      "num": "Q27",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "The increase in blood volume in normal pregnancy is due to:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Erythrocytes"
+        },
+        {
+          "key": "b",
+          "text": "More erythrocytes than plasma"
+        },
+        {
+          "key": "c",
+          "text": "More plasma than erythrocytes"
+        },
+        {
+          "key": "d",
+          "text": "Plasma only"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Plasma volume rises 50% against a 30% rise in red cell mass.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q28_a6131ed5",
+      "num": "Q28",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following factors contribute to the increase in cardiac output during pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decrease blood volume"
+        },
+        {
+          "key": "b",
+          "text": "Increase ejection fraction"
+        },
+        {
+          "key": "c",
+          "text": "Increase heart rate"
+        },
+        {
+          "key": "d",
+          "text": "Increase peripheral resistance"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Cardiac output is heart rate × stroke volume, and both increase in pregnancy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q29_91767b5f",
+      "num": "Q29",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "In pregnancy, the midline of the abdominal skin becomes pigmented and is called:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Linea alba"
+        },
+        {
+          "key": "b",
+          "text": "Linea nigra"
+        },
+        {
+          "key": "c",
+          "text": "Chloasma"
+        },
+        {
+          "key": "d",
+          "text": "Striae gravidarum"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Linea nigra is increased pigmentation of the lower abdominal midline from pubis to umbilicus.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q30_6cbf4af8",
+      "num": "Q30",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "During late pregnancy, which of the following implies urinary tract disease?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decreased serum creatinine"
+        },
+        {
+          "key": "b",
+          "text": "Glucosuria"
+        },
+        {
+          "key": "c",
+          "text": "Dilation of the ureters"
+        },
+        {
+          "key": "d",
+          "text": "Decreased creatinine clearance"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Creatinine clearance rises by 50% in pregnancy; a decrease implies renal disease, while glycosuria and ureteral dilation are physiologic.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q31_e1c2ea15",
+      "num": "Q31",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is NOT a normal cardiovascular system change during pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increased resting pulse by 10–15 beats per minute"
+        },
+        {
+          "key": "b",
+          "text": "Increased stroke volume"
+        },
+        {
+          "key": "c",
+          "text": "Auscultation of third heart sound"
+        },
+        {
+          "key": "d",
+          "text": "Auscultation of mid-diastolic murmur"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Diastolic murmurs are never normal in pregnancy and must be investigated.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q32_c83f29da",
+      "num": "Q32",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "During pregnancy, blood tests for diabetes are more likely to be abnormal than in the nonpregnant state. Also, nondiabetic women may develop gestational diabetes during the last half of pregnancy. This is due in part to which of the following?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decreased insulin production"
+        },
+        {
+          "key": "b",
+          "text": "Increased food absorption from GI tract"
+        },
+        {
+          "key": "c",
+          "text": "Increased placental lactogen"
+        },
+        {
+          "key": "d",
+          "text": "Decreased hepatic secretion of insulin-binding globulin"
+        },
+        {
+          "key": "e",
+          "text": "Hemoconcentration"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Human placental lactogen antagonizes insulin, predisposing pregnancy to glucose intolerance and diabetes.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q33_49d725b3",
+      "num": "Q33",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "During pregnancy, blood tests for diabetes are more abnormal than in the nonpregnant state. This is due to:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decreased insulin"
+        },
+        {
+          "key": "b",
+          "text": "Increased absorption from the GI tract"
+        },
+        {
+          "key": "c",
+          "text": "Increased placental lactogen"
+        },
+        {
+          "key": "d",
+          "text": "Estrogen decreases and progesterone increases"
+        },
+        {
+          "key": "e",
+          "text": "Hemoconcentration"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Human placental lactogen antagonizes the cellular action of insulin and decreases insulin utilization.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q34_2e2eb3ff",
+      "num": "Q34",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "In normal pregnancy, which of the following physiological changes is NOT TRUE?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Human placental lactogen hormone affects glucose homeostasis"
+        },
+        {
+          "key": "b",
+          "text": "Montgomery tubercles appear in the face"
+        },
+        {
+          "key": "c",
+          "text": "Increased iron and calcium requirements"
+        },
+        {
+          "key": "d",
+          "text": "The recommended weight gain in average BMI is 25–35 pounds"
+        },
+        {
+          "key": "e",
+          "text": "The placental barrier is thickest in the first trimester of pregnancy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Montgomery tubercles are a breast change of pregnancy, not a facial one.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q35_60d5b290",
+      "num": "Q35",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "All of the following hormones are produced by the placenta EXCEPT:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Human chorionic gonadotropin (hCG)"
+        },
+        {
+          "key": "b",
+          "text": "Human placental lactogen (hPL)"
+        },
+        {
+          "key": "c",
+          "text": "Prolactin"
+        },
+        {
+          "key": "d",
+          "text": "Progesterone"
+        },
+        {
+          "key": "e",
+          "text": "Estriol"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "The placenta produces hCG, hPL, progesterone and estrogens; prolactin comes from the anterior pituitary.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q36_0b0c7573",
+      "num": "Q36",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which physiological change in the cardiovascular system occurs during a normal pregnancy?",
+      "options": [
+        {
+          "key": "a",
+          "text": "No change in stroke volume"
+        },
+        {
+          "key": "b",
+          "text": "No change in heart rate"
+        },
+        {
+          "key": "c",
+          "text": "Elevated blood pressure in the 2nd trimester"
+        },
+        {
+          "key": "d",
+          "text": "Increase in cardiac output only in the 2nd trimester"
+        },
+        {
+          "key": "e",
+          "text": "A 40% increase in plasma volume"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": "Plasma volume increases up to 50% in pregnancy, with maximum increase by 30 weeks.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q37_4b72115a",
+      "num": "Q37",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "Normal pregnancy is associated with the following EXCEPT:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increase in leucocytic count"
+        },
+        {
+          "key": "b",
+          "text": "Increase in cardiac output"
+        },
+        {
+          "key": "c",
+          "text": "Decrease in plasma volume"
+        },
+        {
+          "key": "d",
+          "text": "Increase in renal blood flow"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Plasma volume increases up to 50%, cardiac output rises, white cell count rises and renal blood flow increases.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q38_5415cc31",
+      "num": "Q38",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "Physiological anemia (haemodilution of pregnancy) is due to:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Increased iron requirements"
+        },
+        {
+          "key": "b",
+          "text": "Increased folic acid requirements"
+        },
+        {
+          "key": "c",
+          "text": "Disproportionate increase in plasma volume compared with red blood cell mass"
+        },
+        {
+          "key": "d",
+          "text": "Repeated blood loss"
+        },
+        {
+          "key": "e",
+          "text": "Nausea and vomiting"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Plasma volume rises 50% while red cell mass rises 30%, diluting hemoglobin and hematocrit.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q39_f6254eee",
+      "num": "Q39",
+      "lectureId": "obg_obs_2",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "OBG Compilation",
+      "incomplete": false,
+      "context": null,
+      "stem": "The estrogen type produced mainly by the placenta is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Estriol"
+        },
+        {
+          "key": "b",
+          "text": "Estetrol"
+        },
+        {
+          "key": "c",
+          "text": "Estradiol"
+        },
+        {
+          "key": "d",
+          "text": "Estrone"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Estriol is the main estrogen during pregnancy, made from fetal adrenal DHEAS by placental sulfatase.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_q_68",
+      "num": "Q40",
+      "lectureId": "obg_obs_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 15,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "The most important function of progesterone is:",
@@ -4597,21 +6024,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Progesterone induces endometrial secretory changes favorable for blastocyst implantation.",
       "image": null,
-      "table": null,
-      "id": "obg_q_68"
+      "table": null
     },
     {
-      "num": "Q4",
+      "id": "obg_q_69",
+      "num": "Q41",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "The renal physiological changes in pregnancy are:",
@@ -4639,21 +6066,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "GFR rises by 50% and the kidneys enlarge; urea and creatinine fall, and glycosuria can be physiologic.",
       "image": null,
-      "table": null,
-      "id": "obg_q_69"
+      "table": null
     },
     {
-      "num": "Q5",
+      "id": "obg_q_70",
+      "num": "Q42",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 15,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Using your knowledge of normal maternal physiology, which of the following would you employ if a patient at 38 weeks became faint while lying supine on your examination table?",
@@ -4681,21 +6108,21 @@
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Cardiac output is lowest supine because the gravid uterus compresses the inferior vena cava; it is highest in the left lateral position.",
       "image": null,
-      "table": null,
-      "id": "obg_q_70"
+      "table": null
     },
     {
-      "num": "Q6",
+      "id": "obg_q_71",
+      "num": "Q43",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "Which of the following renal changes is attributed to pregnancy?",
@@ -4719,21 +6146,21 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Urine glucose normally increases as the tubular reabsorption threshold falls from 195 to 155 mg/dL; urine protein is unchanged.",
       "image": null,
-      "table": null,
-      "id": "obg_q_71"
+      "table": null
     },
     {
-      "num": "Q7",
+      "id": "obg_q_72",
+      "num": "Q44",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "One of the following cardiovascular changes cannot be attributed to pregnancy:",
@@ -4757,21 +6184,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Plasma volume increases up to 50%; central venous pressure is unchanged while femoral venous pressure rises.",
       "image": null,
-      "table": null,
-      "id": "obg_q_72"
+      "table": null
     },
     {
-      "num": "Q8",
+      "id": "obg_q_73",
+      "num": "Q45",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "One of the following hormones is NOT secreted by the placenta:",
@@ -4786,7 +6213,7 @@
         },
         {
           "key": "c",
-          "text": "HCG"
+          "text": "hCG"
         },
         {
           "key": "d",
@@ -4799,21 +6226,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "The placenta secretes hCG, hPL, progesterone and estrogens; growth hormone is pituitary, and hPL is only chemically similar to it.",
       "image": null,
-      "table": null,
-      "id": "obg_q_73"
+      "table": null
     },
     {
-      "num": "Q9",
+      "id": "obg_q_74",
+      "num": "Q46",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Ureteral dilation in pregnancy is more common in the left ureter.",
@@ -4829,63 +6256,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "The right ureter dilates more than the left in 90% of patients.",
       "image": null,
-      "table": null,
-      "id": "obg_q_74"
+      "table": null
     },
     {
-      "num": "Q10",
+      "id": "obg_q_76",
+      "num": "Q47",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 16-year-old G1P0 patient is brought for an examination due to a probable pregnancy. She became sexually active approximately 5 months ago. To estimate her gestational age, you palpate the abdomen. At approximately 16 weeks estimated gestational age, which of the following best describes the uterus in a normal pregnancy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Palpable at the level of the xiphoid"
-        },
-        {
-          "key": "b",
-          "text": "Not palpable abdominally"
-        },
-        {
-          "key": "c",
-          "text": "Palpable just over the symphysis pubis"
-        },
-        {
-          "key": "d",
-          "text": "Palpable midway between the umbilicus and the symphysis pubis"
-        },
-        {
-          "key": "e",
-          "text": "Palpable at the level of the umbilicus"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_75"
-    },
-    {
-      "num": "Q11",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "repeated": true,
+      "repeatCount": 2,
+      "examTag": "Quiz + Formative",
       "incomplete": false,
       "context": null,
       "stem": "One of the functions of progesterone during pregnancy is:",
@@ -4909,59 +6294,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "In later pregnancy progesterone induces immune tolerance and prevents myometrial contractions.",
       "image": null,
-      "table": null,
-      "id": "obg_q_76"
+      "table": null
     },
     {
-      "num": "Q12",
+      "id": "obg_q_78",
+      "num": "Q48",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 16,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "During pregnancy, no breast milk production occurs despite the high prolactin because of the effect of:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Dopamine"
-        },
-        {
-          "key": "b",
-          "text": "Progesterone"
-        },
-        {
-          "key": "c",
-          "text": "Estrogen"
-        },
-        {
-          "key": "d",
-          "text": "Oxytocin"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_77"
-    },
-    {
-      "num": "Q13",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 16,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which statement is correct regarding blood pressure changes during pregnancy?",
@@ -4985,181 +6332,59 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Diastolic pressure falls more than systolic, by as much as 15 mm Hg, with a nadir at 24–28 weeks.",
       "image": null,
-      "table": null,
-      "id": "obg_q_78"
+      "table": null
     },
     {
-      "num": "Q14",
+      "id": "obg_q_82",
+      "num": "Q49",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Regarding fertilization:",
-      "options": [
-        {
-          "key": "a",
-          "text": "The fertilized ovum reaches the uterine cavity about 20 days after ovulation."
-        },
-        {
-          "key": "b",
-          "text": "It normally occurs at the ampulla of the fallopian tube."
-        },
-        {
-          "key": "c",
-          "text": "Polyspermy gives rise to a zygote with a diploid number of chromosomes."
-        },
-        {
-          "key": "d",
-          "text": "The corpus luteum forms after fertilization is completed."
-        },
-        {
-          "key": "e",
-          "text": "Human Chorionic Gonadotropin (hCG) is produced by the inner cell mass."
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_79"
-    },
-    {
-      "num": "Q15",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 3,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 40-year-old woman (G3 P1 Ab1) at 9 weeks' gestation comes to the office complaining of a sudden loss of pregnancy symptoms. Ultrasound revealed an intrauterine pregnancy with absent cardiac pulsations. What is the most common etiology for this condition?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Smoking"
-        },
-        {
-          "key": "b",
-          "text": "Cervical incompetence"
-        },
-        {
-          "key": "c",
-          "text": "Chromosomal abnormalities of the embryo"
-        },
-        {
-          "key": "d",
-          "text": "Maternal diabetes mellitus"
-        },
-        {
-          "key": "e",
-          "text": "Maternal HTN"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_80"
-    },
-    {
-      "num": "Q16",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The chromosomal pattern of Turner syndrome is:",
-      "options": [
-        {
-          "key": "a",
-          "text": "64XY"
-        },
-        {
-          "key": "b",
-          "text": "47 XXX"
-        },
-        {
-          "key": "c",
-          "text": "46 XX"
-        },
-        {
-          "key": "d",
-          "text": "45 X0"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_81"
-    },
-    {
-      "num": "Q17",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 17,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "What is the normal functional life of the corpus luteum during intrauterine life?",
       "options": [
         {
           "key": "a",
-          "text": "1-2 weeks"
+          "text": "1–2 weeks"
         },
         {
           "key": "b",
-          "text": "3-5 weeks"
+          "text": "3–5 weeks"
         },
         {
           "key": "c",
-          "text": "8-10 weeks"
+          "text": "8–10 weeks"
         },
         {
           "key": "d",
-          "text": "6-7 weeks"
+          "text": "6–7 weeks"
         }
       ],
-      "answerKey": "c",
+      "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "The corpus luteum alone produces progesterone up to 6–7 menstrual weeks; placenta shares production at 7–9 weeks and takes over after 9 weeks.",
       "image": null,
-      "table": null,
-      "id": "obg_q_82"
+      "table": null
     },
     {
-      "num": "Q18",
+      "id": "obg_q_83",
+      "num": "Q50",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 17,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Which hormone is necessary to sustain the life of the corpus luteum beyond 14 days?",
@@ -5183,105 +6408,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "hCG maintains corpus luteum progesterone production until the placenta can maintain the pregnancy.",
       "image": null,
-      "table": null,
-      "id": "obg_q_83"
+      "table": null
     },
     {
-      "num": "Q19",
+      "id": "obg_q_86",
+      "num": "Q51",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 17,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "What is the best test for estimating hCG?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Radioimmunoassay"
-        },
-        {
-          "key": "b",
-          "text": "Bioassay"
-        },
-        {
-          "key": "c",
-          "text": "Radio receptor assay"
-        },
-        {
-          "key": "d",
-          "text": "Biological tests"
-        },
-        {
-          "key": "e",
-          "text": "ELISA"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_84"
-    },
-    {
-      "num": "Q20",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "During pregnancy, which of the following changes are considered physiological?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The white cell count decreases"
-        },
-        {
-          "key": "b",
-          "text": "The diastolic BP falls in the second trimester"
-        },
-        {
-          "key": "c",
-          "text": "Plasma volume decreases"
-        },
-        {
-          "key": "d",
-          "text": "Diastolic soft murmurs develop"
-        },
-        {
-          "key": "e",
-          "text": "Alkaline phosphatase is decreased"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_85"
-    },
-    {
-      "num": "Q21",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 17,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Pregnancy is a hypercoagulable state.",
@@ -5297,21 +6438,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Factors V, VII, VIII, IX, XII and von Willebrand factor increase progressively in pregnancy.",
       "image": null,
-      "table": null,
-      "id": "obg_q_86"
+      "table": null
     },
     {
-      "num": "Q22",
+      "id": "obg_q_87",
+      "num": "Q52",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Residual volume (RV), the volume of air trapped in the lungs after deepest expiration, increases up to 20% by the third trimester.",
@@ -5327,24 +6468,24 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Residual volume decreases up to 20% by the third trimester as the gravid uterus displaces the diaphragm upward.",
       "image": null,
-      "table": null,
-      "id": "obg_q_87"
+      "table": null
     },
     {
-      "num": "Q23",
+      "id": "obg_q_88",
+      "num": "Q53",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "Systemic Vascular Resistance (SVR) increases by 30%, reaching its maximum by 20 weeks.",
+      "stem": "Systemic vascular resistance (SVR) increases by 30%, reaching its maximum by 20 weeks.",
       "options": [
         {
           "key": "a",
@@ -5357,63 +6498,63 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "SVR declines by 30%, reaching its nadir by 20 weeks, enhancing uteroplacental perfusion.",
       "image": null,
-      "table": null,
-      "id": "obg_q_88"
+      "table": null
     },
     {
-      "num": "Q24",
+      "id": "obg_q_89",
+      "num": "Q54",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "The normal white blood cell count in pregnancy is up to:",
       "options": [
         {
           "key": "a",
-          "text": "10,000/mm3"
+          "text": "10,000/mm³"
         },
         {
           "key": "b",
-          "text": "16,000/mm3"
+          "text": "16,000/mm³"
         },
         {
           "key": "c",
-          "text": "12,000/mm3"
+          "text": "12,000/mm³"
         },
         {
           "key": "d",
-          "text": "9,000/mm3"
+          "text": "9,000/mm³"
         },
         {
           "key": "e",
-          "text": "20,000/mm3"
+          "text": "20,000/mm³"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "White cell count increases progressively, with a mean up to 16,000/mm³ in the third trimester.",
       "image": null,
-      "table": null,
-      "id": "obg_q_89"
+      "table": null
     },
     {
-      "num": "Q25",
+      "id": "obg_q_90",
+      "num": "Q55",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Adrenal gland size is unchanged, but the production of cortisol increases two- to threefold.",
@@ -5429,21 +6570,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Adrenal size does not change in pregnancy, but cortisol production increases two- to threefold.",
       "image": null,
-      "table": null,
-      "id": "obg_q_90"
+      "table": null
     },
     {
-      "num": "Q26",
+      "id": "obg_q_91",
+      "num": "Q56",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Arterial blood pressure is never normally elevated in pregnancy.",
@@ -5459,21 +6600,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Systolic and diastolic pressure decline in pregnancy; elevation is never a normal finding.",
       "image": null,
-      "table": null,
-      "id": "obg_q_91"
+      "table": null
     },
     {
-      "num": "Q27",
+      "id": "obg_q_92",
+      "num": "Q57",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Chloasma means increased pigmentation of the lower abdominal midline from the pubis to the umbilicus.",
@@ -5489,21 +6630,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "That description is linea nigra; chloasma is blotchy pigmentation of the nose and face.",
       "image": null,
-      "table": null,
-      "id": "obg_q_92"
+      "table": null
     },
     {
-      "num": "Q28",
+      "id": "obg_q_93",
+      "num": "Q58",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Diastolic murmurs may be normal in pregnancy.",
@@ -5519,21 +6660,21 @@
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "A systolic ejection murmur can be normal; diastolic murmurs are never normal and must be investigated.",
       "image": null,
-      "table": null,
-      "id": "obg_q_93"
+      "table": null
     },
     {
-      "num": "Q29",
+      "id": "obg_q_94",
+      "num": "Q59",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 18,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Plasma volume increases up to 50% during pregnancy with a significant increase by the first trimester.",
@@ -5549,63 +6690,21 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Plasma volume rises up to 50%, significantly by the first trimester and maximally by 30 weeks.",
       "image": null,
-      "table": null,
-      "id": "obg_q_94"
+      "table": null
     },
     {
-      "num": "Q33",
+      "id": "obg_q_96",
+      "num": "Q60",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
-      "subsection": null,
-      "page": 19,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The renal physiological changes in pregnancy include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "An increase in urea and creatinine."
-        },
-        {
-          "key": "b",
-          "text": "Ureters and urinary bladder have no anatomical changes."
-        },
-        {
-          "key": "c",
-          "text": "The kidneys decrease in size."
-        },
-        {
-          "key": "d",
-          "text": "An increase in the glomerular filtration rate."
-        },
-        {
-          "key": "e",
-          "text": "Glycosuria is always pathological."
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_95"
-    },
-    {
-      "num": "Q34",
-      "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 19,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "Human placental lactogen is chemically similar to:",
@@ -5633,21 +6732,21 @@
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "hPL is chemically similar to anterior pituitary growth hormone and prolactin.",
       "image": null,
-      "table": null,
-      "id": "obg_q_96"
+      "table": null
     },
     {
-      "num": "Q35",
+      "id": "obg_q_97",
+      "num": "Q61",
       "lectureId": "obg_obs_2",
-      "section": "Quizzes & Formatives",
+      "section": "Quizzes",
       "subsection": null,
       "page": 19,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
       "stem": "The platelet count normal reference range is unchanged in pregnancy.",
@@ -5663,1332 +6762,1430 @@
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Platelet count reference range does not change in pregnancy, unlike white cell count and ESR.",
       "image": null,
-      "table": null,
-      "id": "obg_q_97"
+      "table": null
     },
     {
-      "num": "Q5",
+      "id": "obg_obg_obs_2_q62_f6a79aec",
+      "num": "Q62",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 20,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "Low hemoglobin and hematocrit during pregnancy are caused by:",
+      "stem": "A hematologist is evaluating a blood picture and count for a pregnant lady. He should be familiar with which of the following changes that occur during a normal pregnancy?",
       "options": [
         {
           "key": "a",
-          "text": "Decreased RBC production"
+          "text": "Platelet count increases during pregnancy"
         },
         {
           "key": "b",
-          "text": "Increased RBC destruction"
+          "text": "ESR decreases during normal pregnancy"
         },
         {
           "key": "c",
-          "text": "Increased plasma volume"
+          "text": "Hemoglobin level increases during normal pregnancy"
         },
         {
           "key": "d",
-          "text": "Inadequate iron intake"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_98"
-    },
-    {
-      "num": "Q6",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Estrogens are steroid hormones that occur in three forms. Which of the following is wrong regarding Estradiol?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The predominant form during the non-pregnant reproductive years."
-        },
-        {
-          "key": "b",
-          "text": "It is converted from androgens."
-        },
-        {
-          "key": "c",
-          "text": "Produced in the follicular granulosa cells containing the aromatase enzyme that complete the transformation into estradiol."
-        },
-        {
-          "key": "d",
-          "text": "Is the main estrogen during pregnancy."
+          "text": "WBC count is higher during the second trimester than during the third trimester"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "In pregnancy the platelet range is unchanged, ESR increases, hemoglobin falls by dilution, and white cell count rises progressively toward the third trimester.",
       "image": null,
-      "table": null,
-      "id": "obg_q_99"
+      "table": null
     },
     {
-      "num": "Q7",
+      "id": "obg_obg_obs_2_q63_27b1dd1f",
+      "num": "Q63",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 20,
+      "page": 0,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "Which hematologic parameter increase is considered physiologic during pregnancy?",
+      "stem": "Regarding human placental lactogen (hPL):",
       "options": [
         {
           "key": "a",
-          "text": "Hemoglobin level"
+          "text": "Increases mainly during the first trimester"
         },
         {
           "key": "b",
-          "text": "Platelet count"
+          "text": "It is secreted by the corpus luteum of pregnancy"
         },
         {
           "key": "c",
-          "text": "White blood cell count"
-        },
-        {
-          "key": "d",
-          "text": "Hematocrit value"
+          "text": "It is a metabolic hormone"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "hPL level parallels placental growth and rises throughout pregnancy, antagonizing insulin.",
       "image": null,
-      "table": null,
-      "id": "obg_q_100"
+      "table": null
     },
     {
-      "num": "Q8",
+      "id": "obg_obg_obs_2_q64_27b1dd1f",
+      "num": "Q64",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 20,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "Multiple physiological changes occur during pregnancy. Which of the following pulmonary changes does not occur during pregnancy?",
+      "stem": "Regarding human placental lactogen (hPL):",
       "options": [
         {
           "key": "a",
-          "text": "Tidal volume decreases"
+          "text": "It antagonizes the action of insulin"
         },
         {
           "key": "b",
-          "text": "Minute ventilation increases"
+          "text": "It is secreted by the corpus luteum of pregnancy"
         },
         {
           "key": "c",
-          "text": "Residual volume decreases"
-        },
-        {
-          "key": "d",
-          "text": "Blood gases show respiratory alkalosis"
+          "text": "Increases mainly during the first trimester"
         }
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "hPL antagonizes the cellular action of insulin, decreasing insulin utilization.",
       "image": null,
-      "table": null,
-      "id": "obg_q_101"
+      "table": null
     },
     {
-      "num": "Q9",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 30-year-old multigravida with a childhood history of rheumatic fever has echocardiography-diagnosed mitral stenosis. She is now at 20 weeks' gestation and has no symptoms at rest but has mild shortness of breath and dyspnea with activity. Which of the following physiological changes can be risky for this pregnant woman?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Increased heart rate"
-        },
-        {
-          "key": "b",
-          "text": "Increased systemic vascular resistance"
-        },
-        {
-          "key": "c",
-          "text": "Hemodilution"
-        },
-        {
-          "key": "d",
-          "text": "Decreased venous return"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_102"
-    },
-    {
-      "num": "Q10",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "The placenta plays an important role during pregnancy. One of its roles is the production of hormones. Which of the following placental hormones is produced by the placental syncytiotrophoblast and first appears in maternal blood 10 days after fertilization?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Human chorionic gonadotropin (hCG)"
-        },
-        {
-          "key": "b",
-          "text": "Human placental lactogen (hPL)"
-        },
-        {
-          "key": "c",
-          "text": "Luteinizing hormone"
-        },
-        {
-          "key": "d",
-          "text": "Follicle stimulating hormone"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_103"
-    },
-    {
-      "num": "Q11",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which of the following coagulation factors increase in pregnancy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "II, III, V"
-        },
-        {
-          "key": "b",
-          "text": "II, V, IX"
-        },
-        {
-          "key": "c",
-          "text": "V, VIII, X"
-        },
-        {
-          "key": "d",
-          "text": "V, VIII, IX"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_104"
-    },
-    {
-      "num": "Q12",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Renal changes during pregnancy include:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Creatinine clearance increases by 50%"
-        },
-        {
-          "key": "b",
-          "text": "Creatinine clearance decreases by 25%"
-        },
-        {
-          "key": "c",
-          "text": "Urinary proteins increase by 25%"
-        },
-        {
-          "key": "d",
-          "text": "Serum blood urea nitrogen increases by 25%"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_105"
-    },
-    {
-      "num": "Q13",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A woman pregnant in her 20th week of pregnancy complains of backache with no neurological manifestations. Your advice will be:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Encourage correct postures"
-        },
-        {
-          "key": "b",
-          "text": "Simple analgesics"
-        },
-        {
-          "key": "c",
-          "text": "Physiotherapy"
-        },
-        {
-          "key": "d",
-          "text": "Orthopedic consultation"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_106"
-    },
-    {
-      "num": "Q15",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 30-year-old primigravida at 9 weeks presents with persistent nausea and a β-hCG level of 150,000 mIU/mL. A repeat level after 48 hours is 180,000 mIU/mL. Which of the following best describes the expected hCG behavior as pregnancy advances towards the second trimester?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Continue rising exponentially until term"
-        },
-        {
-          "key": "b",
-          "text": "Peak around 9–12 weeks then gradually decline or plateau"
-        },
-        {
-          "key": "c",
-          "text": "Decrease steadily from 10 weeks onward"
-        },
-        {
-          "key": "d",
-          "text": "Drop to undetectable levels by 20 weeks"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_107"
-    },
-    {
-      "num": "Q16",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "At approximately which gestational age does the nadir (lowest point) of maternal hemoglobin concentration typically occur due to hemodilution?",
-      "options": [
-        {
-          "key": "a",
-          "text": "16–18 weeks"
-        },
-        {
-          "key": "b",
-          "text": "20–24 weeks"
-        },
-        {
-          "key": "c",
-          "text": "28–30 weeks"
-        },
-        {
-          "key": "d",
-          "text": "34–36 weeks"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_108"
-    },
-    {
-      "num": "Q17",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "During a routine prenatal education session, a resident explains how progesterone influences multiple organ systems during pregnancy. Which of the following most accurately summarizes its combined effects on gastrointestinal and respiratory systems?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Promotes gastric emptying and reduces respiratory rate"
-        },
-        {
-          "key": "b",
-          "text": "Relaxes smooth muscle and increases central respiratory drive"
-        },
-        {
-          "key": "c",
-          "text": "Increases colonic motility and enhances tidal volume"
-        },
-        {
-          "key": "d",
-          "text": "Stimulates peristalsis and suppresses alveolar ventilation"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_109"
-    },
-    {
-      "num": "Q18",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 28-year-old woman at 34 weeks' gestation presents for routine follow-up. Her heart rate is 98 bpm, up from her pre-pregnancy baseline of 75 bpm. Echocardiography shows increased stroke volume. What is the most likely explanation for these findings, and what hemodynamic parameter is expected to decrease concurrently?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Cardiac output increases; systemic vascular resistance decreases"
-        },
-        {
-          "key": "b",
-          "text": "Heart rate increases; blood pressure increases proportionally"
-        },
-        {
-          "key": "c",
-          "text": "Stroke volume increases; plasma volume decreases"
-        },
-        {
-          "key": "d",
-          "text": "Cardiac output decreases; pulmonary vascular resistance increases"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_110"
-    },
-    {
-      "num": "Q19",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 29-year-old woman has spider angiomas and palmar erythema noted during her 28-week prenatal visit. What is the possible underlying mechanism of these changes?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Estrogen-mediated increased skin vascularity"
-        },
-        {
-          "key": "b",
-          "text": "Vitamin deficiency"
-        },
-        {
-          "key": "c",
-          "text": "Progesterone-mediated smooth muscle relaxation"
-        },
-        {
-          "key": "d",
-          "text": "Decreased adrenal cortisol production"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_111"
-    },
-    {
-      "num": "Q20",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 25-year-old woman is pregnant at 7 weeks. β-hCG is detected in her serum. Which of the following is the main role of this hormone at this stage?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Stimulates pancreatic beta-cells to increase insulin secretion"
-        },
-        {
-          "key": "b",
-          "text": "Maintains progesterone production by the corpus luteum"
-        },
-        {
-          "key": "c",
-          "text": "Increases maternal cortisol secretion"
-        },
-        {
-          "key": "d",
-          "text": "Promotes estrogen synthesis in the fetal ovary"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_112"
-    },
-    {
-      "num": "Q21",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Which cardiovascular change is NOT expected in normal pregnancy?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fall in systemic vascular resistance"
-        },
-        {
-          "key": "b",
-          "text": "Increase in cardiac output"
-        },
-        {
-          "key": "c",
-          "text": "Rise in diastolic BP during 2nd trimester"
-        },
-        {
-          "key": "d",
-          "text": "Plasma volume expansion"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_113"
-    },
-    {
+      "id": "obg_obg_obs_2_q65_3495ef6e",
       "num": "Q65",
       "lectureId": "obg_obs_2",
-      "section": "Question Bank",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 25,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 23-year-old primigravid woman at 14 weeks' gestation comes to the emergency department because of nausea and vomiting. The patient has had hyperemesis gravidarum since 7 weeks' gestation that has been managed with several antiemetic medications. Despite her medications, the patient has been unable to tolerate food for 36 hours and liquids for 12 hours. Blood pressure is 110/58 mm Hg, pulse is 108/min. Capillary refill is delayed. Laboratory studies show: Hematocrit 30%, Hemoglobin 11.0 g/dL, Mean corpuscular volume 87 fL, and Platelets 154,000/mm3. Which of the following is the most likely etiology for this patient's hematologic condition?",
+      "stem": "Which of the following organs increases in size during pregnancy?",
       "options": [
         {
           "key": "a",
-          "text": "Folate deficiency"
+          "text": "Adrenal gland"
         },
         {
           "key": "b",
-          "text": "Inherited hemoglobinopathy"
+          "text": "Pituitary gland"
         },
         {
           "key": "c",
-          "text": "Iron deficiency"
+          "text": "Lungs"
         },
         {
           "key": "d",
-          "text": "Plasma volume expansion"
+          "text": "Heart"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Pituitary size increases up to threefold from lactotroph hyperplasia and hypertrophy; adrenal and thyroid size are unchanged.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q66_1076be61",
+      "num": "Q66",
+      "lectureId": "obg_obs_2",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "All are true as regard human chorionic gonadotropin (hCG) except:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Similar to FSH, LH and TSH"
+        },
+        {
+          "key": "b",
+          "text": "Appears in serum 10 days after fertilization"
+        },
+        {
+          "key": "c",
+          "text": "Maintain corpus luteum"
+        },
+        {
+          "key": "d",
+          "text": "Produced by cytotrophoblast"
         },
         {
           "key": "e",
-          "text": "Vitamin B12 deficiency"
+          "text": "Its peak level at 10 weeks of gestation"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "hCG is produced by the syncytiotrophoblast, not the cytotrophoblast; its alpha subunit resembles LH, FSH and TSH.",
       "image": null,
-      "table": null,
-      "id": "obg_q_114"
+      "table": null
     },
     {
-      "num": "Q78",
+      "id": "obg_obg_obs_2_q67_5d273d40",
+      "num": "Q67",
       "lectureId": "obg_obs_2",
-      "section": "Question Bank",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 25,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 39-year-old woman, gravida 1, para 0, at 29 weeks' gestation comes to the physician for a routine prenatal care visit. She has had no pain or bleeding and fetal movement has been normal. The patient has a blotchy rash on her cheeks which developed a few weeks ago after she spent time on a friend's boat. The rash is painless and does not itch. The patient has a history of chronic hypertension for which she has taken nifedipine during the pregnancy in addition to a daily prenatal vitamin. Blood pressure is 142/78 mm Hg. The fetal heart rate is 150/min. A symphysis-fundal height is 29 cm. Examination of the rest of the patient's skin is normal. Which of the following is the most likely diagnosis?",
+      "stem": "As regard human placental lactogen, all are true except:",
       "options": [
         {
           "key": "a",
-          "text": "Atopic eruption of pregnancy"
+          "text": "Secreted by syncytiotrophoblast"
         },
         {
           "key": "b",
-          "text": "Dermatomyositis"
+          "text": "Similar to hCG"
         },
         {
           "key": "c",
-          "text": "Discoid lupus erythematosus"
+          "text": "Decrease myometrial resistance"
         },
         {
           "key": "d",
-          "text": "Melasma"
-        },
-        {
-          "key": "e",
-          "text": "Rosacea"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_115"
-    },
-    {
-      "num": "Q83",
-      "lectureId": "obg_obs_2",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 26,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 27-year-old woman, gravida 1, para 0, at 8 weeks' gestation comes to the emergency department because of nausea and vomiting. The patient first became nauseous 3 weeks ago, started vomiting a week ago, and for the past 36 hours, has been unable to tolerate food or drink. She has noted a 1.8-kg (4-lb) weight loss over this period. Her blood pressure is 90/50 mm Hg, pulse is 105/min, respirations are 12/min, and temperature is 98.6ºF (37ºC). Physical examination shows dry mucous membranes, poor capillary refill, and mild epigastric tenderness to deep palpation. A urinalysis is positive for ketones. A complete blood count shows: Leukocyte count 9,000/mm3, Hemoglobin 15 g/dL, and Platelets 400,000/mm 3. A bedside ultrasound shows an 8-week intrauterine pregnancy with a normal fetal heartbeat. Which of the following arterial blood gas findings (pH / PaCO2 / PaO2 / HCO3) is most likely to be present in this patient?",
-      "options": [
-        {
-          "key": "a",
-          "text": "7.30 / 52 / 78 / 29"
-        },
-        {
-          "key": "b",
-          "text": "7.32 / 34 / 96 / 18"
-        },
-        {
-          "key": "c",
-          "text": "7.46 / 25 / 96 / 17"
-        },
-        {
-          "key": "d",
-          "text": "7.50 / 50 / 98 / 30"
-        },
-        {
-          "key": "e",
-          "text": "7.55 / 34 / 97 / 28"
-        }
-      ],
-      "answerKey": "d",
-      "modelAnswer": null,
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_116"
-    },
-    {
-      "num": "Q104",
-      "lectureId": "obg_obs_2",
-      "section": "Question Bank",
-      "subsection": null,
-      "page": 26,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "A 36-year-old woman, gravida 1, para 0, at 33 weeks' gestation comes to the physician for a routine prenatal care visit. The patient has had gradually worsening shortness of breath with exertion and now is unable to walk up the stairs without resting halfway. She has no chronic medical problems and takes a daily prenatal vitamin. Her blood pressure is 120/74 mm Hg, pulse is 98/min. The fetal heart rate is 150/min. Her lungs are clear to auscultation bilaterally and her heart is regular in rhythm. There is a 2/6 systolic ejection murmur heard at the left sternal border. A urinalysis is negative for protein and glucose. Which of the following is the best next step in management?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Chest radiograph"
-        },
-        {
-          "key": "b",
-          "text": "CT pulmonary angiography"
-        },
-        {
-          "key": "c",
-          "text": "Routine prenatal care only"
-        },
-        {
-          "key": "d",
-          "text": "Transesophageal echocardiogram"
-        },
-        {
-          "key": "e",
-          "text": "Transthoracic echocardiogram"
+          "text": "Decrease insulin sensitivity"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "hPL decreases insulin sensitivity by antagonizing insulin; it is chemically similar to growth hormone and prolactin.",
       "image": null,
-      "table": null,
-      "id": "obg_q_117"
+      "table": null
     },
     {
-      "num": "Q114",
+      "id": "obg_obg_obs_2_q68_cd858be5",
+      "num": "Q68",
       "lectureId": "obg_obs_2",
-      "section": "Question Bank",
+      "section": "Quizzes",
       "subsection": null,
-      "page": 26,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Quiz",
       "incomplete": false,
       "context": null,
-      "stem": "A 37-year-old woman comes to the emergency department because of nausea and vomiting. The patient has been unable to tolerate food for 2 days and liquid for the past 12 hours. Her last menstrual period was 7 weeks ago. The patient has a history of type 2 diabetes mellitus for which she takes insulin. Blood pressure is 120/76 mm Hg, pulse is 104/min. Abdominal examination is normal. Laboratory studies show: Sodium 135 mEq/L, Potassium 3.2 mEq/L, Chloride 105 mEq/L, Bicarbonate 25 mEq/L, Glucose 87 mg/dL, Creatinine 1.0 mg/dL, Thyroid-stimulating hormone 0.1 mU/L, Ketones 3.6 mmol/L, Hemoglobin 13.5 mg/dL, Leukocyte count 5,000/mm3, Platelet count 160,000/mm3, ALT 42 U/L, Total bilirubin 0.8 mg/dL, and Serum hCG 16,467 mIU/mL. Which of the following is the most likely diagnosis?",
+      "stem": "As regard progesterone during pregnancy, all are true except:",
       "options": [
         {
           "key": "a",
-          "text": "Acute fatty liver of pregnancy"
+          "text": "Induce immune tolerance"
         },
         {
           "key": "b",
-          "text": "Gastroparesis"
+          "text": "Produced exclusively by the placenta after 9 weeks of gestation"
         },
         {
           "key": "c",
-          "text": "Graves' disease"
+          "text": "Increase myometrial contractility"
         },
         {
           "key": "d",
-          "text": "Hydatidiform mole"
+          "text": "Produced by corpus luteum"
         },
         {
           "key": "e",
-          "text": "Hyperemesis gravidarum"
+          "text": "Induce secretory changes in the endometrium"
         }
       ],
-      "answerKey": "e",
+      "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null,
+      "explanation": "Progesterone prevents myometrial contractions and induces immune tolerance and endometrial secretory changes.",
       "image": null,
-      "table": null,
-      "id": "obg_q_118"
+      "table": null
     },
     {
-      "num": "Q1",
+      "id": "obg_q_119",
+      "num": "Q69",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "High hCG levels are associated with ..................., ................, .......................... , or .................",
+      "stem": "High hCG levels are associated with ..................., ................, .........................., or .................",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Multiple gestation (twin pregnancy), hydatidiform mole, choriocarcinoma, or embryonal carcinoma (also fetal Down syndrome).",
+      "modelAnswer": "Twin pregnancy, hydatidiform mole, choriocarcinoma, or embryonal carcinoma.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_119"
+      "table": null
     },
     {
-      "num": "Q2",
+      "id": "obg_q_120",
+      "num": "Q70",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
       "stem": "Human placental lactogen is chemically similar to ........................... and ....................",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Growth hormone (GH) and Prolactin.",
+      "modelAnswer": "Anterior pituitary growth hormone and prolactin.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_120"
+      "table": null
     },
     {
-      "num": "Q3",
+      "id": "obg_q_121",
+      "num": "Q71",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "Progesterone is initially produced exclusively by the corpus luteum for up to ........ menstrual weeks. Between week...........and week...... ........ , both the corpus luteum and the placenta produce progesterone. After ....... ..... week, the corpus luteum declines, and progesterone is exclusively produced by the placenta.",
+      "stem": "Progesterone is initially produced exclusively by the corpus luteum for up to ........ menstrual weeks. Between week ........... and week .............., both the corpus luteum and the placenta produce progesterone. After .............. week, the corpus luteum declines, and progesterone is exclusively produced by the placenta.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "6-7 / 7-9 weeks/ 9 weeks\nEstriol/ dehydroepiandrosteronesulfate DEHAS / adrenal gland/ sulfate enzyme",
+      "modelAnswer": "6–7 menstrual weeks; between week 7 and week 9; after week 9.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_121"
+      "table": null
     },
     {
-      "num": "Q4",
+      "id": "obg_q_122",
+      "num": "Q72",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
       "stem": "............. is the main estrogen during pregnancy. It is derived by conversion of ................. from the fetal ................. by the action of ................ enzyme in the placenta.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Estriol (E3); derived by conversion of DHEA-S (dehydroepiandrosterone sulfate) from the fetal adrenal gland via placental sulfatase and aromatase enzymes.",
+      "modelAnswer": "Estriol; dehydroepiandrosterone sulfate (DHEAS); fetal adrenal gland; sulfatase enzyme.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_122"
+      "table": null
     },
     {
-      "num": "Q5",
+      "id": "obg_q_123",
+      "num": "Q73",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
       "stem": "................. is bluish or purplish discoloration of the vagina and cervix.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Chadwick's sign (Jacquemier's sign).",
+      "modelAnswer": "Chadwick sign.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_123"
+      "table": null
     },
     {
-      "num": "Q6",
+      "id": "obg_q_124",
+      "num": "Q74",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "During pregnancy, plasma volume increases up to......... ..... with a significant increase by the first trimester. Maximum increase is by ...... ...... weeks.",
+      "stem": "During pregnancy, plasma volume increases up to ................. with a significant increase by the first trimester. Maximum increase is by ................. weeks.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "40–50% above pre-pregnancy levels, with maximum increase reached by 32–34 weeks of gestation.",
+      "modelAnswer": "50%; maximum increase by 30 weeks.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_124"
+      "table": null
     },
     {
-      "num": "Q7",
+      "id": "obg_q_125",
+      "num": "Q75",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "Systemic vascular resistance (SVR) .......... by 30%, reaching its nadir by .......... weeks.",
+      "stem": "Systemic vascular resistance (SVR) ................. by 30%, reaching its nadir by ................. weeks.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Decreases by ~30%, reaching its nadir by 20–24 weeks of gestation.",
+      "modelAnswer": "Declines; nadir by 20 weeks.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_125"
+      "table": null
     },
     {
-      "num": "Q8",
+      "id": "obg_q_126",
+      "num": "Q76",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "Central venous pressure becomes ............ during pregnancy.",
+      "stem": "Central venous pressure becomes ................. during pregnancy.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Unchanged (remains within normal non-pregnant range) during pregnancy.",
+      "modelAnswer": "Unchanged.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_126"
+      "table": null
     },
     {
-      "num": "Q9",
+      "id": "obg_q_127",
+      "num": "Q77",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "Erythrocyte sedimentation rate (ESR) .............. in pregnancy.",
+      "stem": "Erythrocyte sedimentation rate (ESR) ................. in pregnancy.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Increases significantly during pregnancy (due to elevated fibrinogen and globulins).",
+      "modelAnswer": "Increases.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_127"
+      "table": null
     },
     {
-      "num": "Q10",
+      "id": "obg_q_128",
+      "num": "Q78",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 23,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "The pH of the urine during pregnancy .............due to increased renal loss of bicarbonate.",
+      "stem": "The pH of the urine during pregnancy ................. due to increased renal loss of bicarbonate.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Increases (becomes more alkaline) due to increased renal excretion/loss of bicarbonate compensating for respiratory alkalosis.",
+      "modelAnswer": "Increases (alkalotic urine).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_128"
+      "table": null
     },
     {
-      "num": "Q11",
+      "id": "obg_q_129",
+      "num": "Q79",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
       "stem": "............... is the only lung volume that does not decrease during pregnancy.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Tidal volume (increases by 30–40%; vital capacity remains unchanged, while FRC, RV, and ERV decrease).",
+      "modelAnswer": "Tidal volume.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_129"
+      "table": null
     },
     {
-      "num": "Q12",
+      "id": "obg_q_130",
+      "num": "Q80",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "Normal serum uric acid level ............ by 25% during pregnancy.",
+      "stem": "Normal serum uric acid level ................. by 25% during pregnancy.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Decreases by ~25% during early-to-mid pregnancy (due to increased GFR and decreased tubular reabsorption).",
+      "modelAnswer": "Decreases.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_130"
+      "table": null
     },
     {
-      "num": "Q13",
+      "id": "obg_q_132",
+      "num": "Q81",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 61",
       "incomplete": false,
       "context": null,
-      "stem": "Ductus venosus carries blood from ............. to the ................",
+      "stem": "Regarding cardiovascular changes during pregnancy, cardiac output is .............. in supine position and .............. in left lateral position.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Umbilical vein to the inferior vena cava (IVC), bypassing the fetal liver.",
+      "modelAnswer": "Lowest in supine position; highest in left lateral position.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_131"
+      "table": null
     },
     {
-      "num": "Q14",
+      "id": "obg_q_133",
+      "num": "Q82",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "OBS Collective",
       "incomplete": false,
       "context": null,
-      "stem": "Regarding cardiovascular changes during pregnancy, cardiac output is ....... in supine position and ....... in left lateral position.",
+      "stem": "Skin changes during pregnancy include ................., ................. and .................",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Lowest/. Highest\nStria gravidarum,spider angiomata, palmer erythema, chadwick sign, linea nigra & chloasma",
+      "modelAnswer": "Striae gravidarum, spider angiomata, palmar erythema, Chadwick sign, linea nigra and chloasma (any three).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_132"
+      "table": null
     },
     {
-      "num": "Q15",
+      "id": "obg_q_134",
+      "num": "Q83",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 61 Summer",
       "incomplete": false,
       "context": null,
-      "stem": "Skin changes during pregnancy include…….. , ……… and ……….",
+      "stem": ".............. antagonizes the cellular action of insulin, decreasing insulin utilization and thereby contributing to the predisposition of pregnancy to glucose intolerance and diabetes.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Striae gravidarum, spider angiomata, palmar erythema, linea nigra, and chloasma (melasma).",
+      "modelAnswer": "Human placental lactogen (hPL).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_133"
+      "table": null
     },
     {
-      "num": "Q16",
+      "id": "obg_q_135",
+      "num": "Q84",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 61",
       "incomplete": false,
       "context": null,
-      "stem": ".............. antagonize the cellular action of insulin, decreasing insulin utilization and thereby contributing to the predisposition of pregnancy to glucose intolerance and diabetes.",
+      "stem": "............. hormone decreases insulin utilization and predisposes to gestational DM in pregnant woman.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Human placental lactogen (hPL / hCS) — along with cortisol, progesterone, and prolactin.",
+      "modelAnswer": "Human placental lactogen (hPL).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_134"
+      "table": null
     },
     {
-      "num": "Q17",
+      "id": "obg_q_136",
+      "num": "Q85",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 62",
       "incomplete": false,
       "context": null,
-      "stem": "............. hormone decrease insulin utilization and predispose to gestational DM in pregnant woman.",
+      "stem": "The first hormone detectable in maternal serum after successful implantation, secreted by the syncytiotrophoblast, is .........",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Human placental lactogen",
+      "modelAnswer": "hCG (human chorionic gonadotropin).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_135"
+      "table": null
     },
     {
-      "num": "Q18",
+      "id": "obg_q_137",
+      "num": "Q86",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 62",
       "incomplete": false,
       "context": null,
-      "stem": "The first hormone detectable in maternal serum after successful implantation, secreted by the syncytiotrophoblast, is.........",
+      "stem": "In postmenopausal women ........... is the predominant source of estrone, the main circulating estrogen.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Human chorionic gonadotropin (hCG), detectable ~8–10 days after fertilization.",
+      "modelAnswer": "Adipose tissue (peripheral conversion of adrenal androstenedione).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_136"
+      "table": null
     },
     {
-      "num": "Q19",
+      "id": "obg_q_138",
+      "num": "Q87",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 24,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 62",
       "incomplete": false,
       "context": null,
-      "stem": "In postmenopausal women...........is the predominant source of estrone, the main circulating estrogen.",
+      "stem": "Minute ventilation during pregnancy increases by up to ........... percent by the midpoint of gestation due to progesterone-induced respiratory drive.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Peripheral aromatization of adrenal androstenedione in adipose tissue is the predominant source of estrone (E1).",
+      "modelAnswer": "40 percent.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_137"
+      "table": null
     },
     {
-      "num": "Q20",
+      "id": "obg_q_139",
+      "num": "Q88",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": null,
-      "page": 24,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "examTag": null,
-      "incomplete": false,
-      "context": null,
-      "stem": "Minute ventilation during pregnancy increases by up to...........percent by the midpoint of gestation due to progesterone-induced respiratory drive.",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Increases by 30–50% (primarily due to increased tidal volume, while respiratory rate remains unchanged).",
-      "explanation": null,
-      "image": null,
-      "table": null,
-      "id": "obg_q_138"
-    },
-    {
-      "num": "Q21",
-      "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 25,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "OBS Collective",
       "incomplete": false,
       "context": null,
-      "stem": "As a result of increased GFR, serum creatinine, BUN, and uric acid levels all............",
+      "stem": "As a result of increased GFR, serum creatinine, BUN, and uric acid levels all ............",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Decrease (fall below non-pregnant reference ranges).",
+      "modelAnswer": "Decrease (by about 25%).",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_139"
+      "table": null
     },
     {
-      "num": "Q22",
+      "id": "obg_q_140",
+      "num": "Q89",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 25,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": null,
+      "examTag": "Mid 62",
       "incomplete": false,
       "context": null,
-      "stem": "Stretch marks, or.......... develop due to skin stretching and genetic predisposition, more commonly in primigravidas.",
+      "stem": "Stretch marks, or .........., develop due to skin stretching and genetic predisposition, more commonly in primigravidas.",
       "options": [],
       "answerKey": null,
       "modelAnswer": "Striae gravidarum.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_140"
+      "table": null
     },
     {
-      "num": "Q23",
+      "id": "obg_q_141",
+      "num": "Q90",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
+      "section": "Written Questions",
       "subsection": null,
       "page": 25,
       "type": "written",
-      "repeated": true,
-      "repeatCount": 2,
-      "examTag": null,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 62",
       "incomplete": false,
       "context": null,
-      "stem": "The physiologic anemia of pregnancy results from disproportionate increases in plasma volume relative to……….. mass.",
+      "stem": "The physiologic anemia of pregnancy results from disproportionate increases in plasma volume relative to .............. mass.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Red blood cell (RBC) mass (plasma volume increases by ~45–50% vs. RBC mass by ~20–30%, causing hemodilution).",
+      "modelAnswer": "Red blood cell mass.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_141"
+      "table": null
     },
     {
-      "num": "Q18",
+      "id": "obg_q_142",
+      "num": "Q91",
       "lectureId": "obg_obs_2",
-      "section": "Previous Exams",
-      "subsection": "Written",
+      "section": "Written Questions",
+      "subsection": null,
       "page": 180,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
-      "examTag": "Midterm 59",
+      "examTag": "Mid 59",
       "incomplete": false,
       "context": null,
-      "stem": "Human chorionic gonadotropin (hCG) is produced by the placenta at ________ and first appears in maternal blood ________ days after fertilization. It peaks at ________ weeks.",
+      "stem": "Human chorionic gonadotropin (hCG) is produced by the placental .............. and first appears in maternal blood .............. days after fertilization. It peaks at .............. weeks.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "Syncytiotrophoblast / 10 days (8–10 days) / 9–10 weeks.",
+      "modelAnswer": "Syncytiotrophoblast; 10 days; peaks at 9–10 weeks.",
       "explanation": null,
       "image": null,
-      "table": null,
-      "id": "obg_q_142"
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q92_f9186e9b",
+      "num": "Q92",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 60",
+      "incomplete": false,
+      "context": null,
+      "stem": "The minute ventilation volume of the lung is increased in pregnancy due to an increase in .............. while .............. remains unchanged.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Tidal volume; respiratory rate.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q93_c4bbbd2a",
+      "num": "Q93",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid 61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "Estrogens are steroid hormones that occur in 3 forms: .............. is the predominant moiety during the nonpregnant reproductive years, .............. is the main form during pregnancy, and .............. is the main form during menopause.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Estradiol; estriol; estrone.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q94_1a93d161",
+      "num": "Q94",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Human chorionic gonadotropin is produced by the placental __________ and first appears in maternal blood about __________ days after fertilization.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Syncytiotrophoblast; 10 days.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q95_bb861005",
+      "num": "Q95",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "hCG reaches its peak at __________ to __________ weeks of gestation, then falls to a plateau by __________ to __________ weeks.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "9 to 10 weeks; plateau by 20 to 22 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q96_92bb9fcb",
+      "num": "Q96",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "The __________ subunit of hCG is specific for pregnancy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Beta (β) subunit.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q97_fb8ca853",
+      "num": "Q97",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "One important function of hCG is to maintain corpus luteum production of __________ until the placenta can take over maintenance of pregnancy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Progesterone.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q98_656ec586",
+      "num": "Q98",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "High hCG levels may occur in twin pregnancy, hydatidiform mole, __________, or embryonal carcinoma.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Choriocarcinoma.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q99_d395ede5",
+      "num": "Q99",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Human placental lactogen is chemically similar to anterior pituitary growth hormone and __________.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Prolactin.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q100_1e16abfb",
+      "num": "Q100",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "The level of human placental lactogen parallels __________ growth and rises throughout pregnancy.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Placental growth.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q101_e19137ef",
+      "num": "Q101",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Human placental lactogen antagonizes the cellular action of __________, predisposing pregnancy to glucose intolerance and diabetes.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Insulin.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q102_fbe181a7",
+      "num": "Q102",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Low levels of human placental lactogen may be associated with threatened abortion or __________.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Intrauterine growth restriction (IUGR).",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q103_95d87f9d",
+      "num": "Q103",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Progesterone is produced exclusively by the corpus luteum for up to __________ to __________ menstrual weeks.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "6 to 7 menstrual weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q104_ceccb19b",
+      "num": "Q104",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Between __________ and __________ weeks, both the corpus luteum and placenta produce progesterone.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "7 and 9 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q105_d752f6af",
+      "num": "Q105",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "After __________ weeks, progesterone is produced exclusively by the placenta.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "9 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q106_38ce8385",
+      "num": "Q106",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "In later pregnancy, progesterone induces immune tolerance and prevents __________ contractions.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Myometrial contractions.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q107_56d798ab",
+      "num": "Q107",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "The main estrogen during pregnancy is __________.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Estriol.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q108_814e31ad",
+      "num": "Q108",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Dehydroepiandrosterone sulfate from the fetal __________ gland is the precursor for 90% of estriol.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Adrenal gland.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q109_4a9ec76b",
+      "num": "Q109",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "In postmenopausal women, the predominant circulating estrogen is __________.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Estrone.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q110_f0890679",
+      "num": "Q110",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Chadwick sign is a bluish or purplish discoloration of the __________ and __________ caused by increased vascularity.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Vagina and cervix.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q111_c848ba72",
+      "num": "Q111",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "During pregnancy, systolic and diastolic blood pressure reach their nadir by __________ to __________ weeks, then gradually rise toward term.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "24 to 28 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q112_476a903d",
+      "num": "Q112",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Central venous pressure remains __________ during pregnancy, while femoral venous pressure increases two- to threefold by __________ weeks.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Unchanged; by 30 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q113_3d7a7b25",
+      "num": "Q113",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Plasma volume increases by up to __________% in pregnancy, with the maximum increase reached by __________ weeks.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "50%; by 30 weeks.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q114_b7953bba",
+      "num": "Q114",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Cardiac output is lowest in the __________ position because of inferior vena cava compression, and highest in the __________ lateral position.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Supine; left lateral.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q115_0482a978",
+      "num": "Q115",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "A systolic ejection murmur may be normal in pregnancy, but __________ murmurs are never normal and must be investigated.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Diastolic murmurs.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q116_6802aa1c",
+      "num": "Q116",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Red blood cell mass increases by __________%, but because plasma volume increases more, hemoglobin and hematocrit decrease by about __________%.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "30%; decrease by about 15%.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q117_bf21fb01",
+      "num": "Q117",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Minute ventilation increases by up to __________% by the midpoint of gestation due to an increase in tidal volume, while respiratory rate remains __________.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "40%; respiratory rate remains unchanged.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q118_48441490",
+      "num": "Q118",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Glomerular filtration rate, renal plasma flow, and creatinine clearance all increase by about __________%, causing a __________% decrease in serum BUN, creatinine, and uric acid.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "50%; 25% decrease.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q119_ddc12645",
+      "num": "Q119",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Stretch marks of pregnancy are called __________ __________ and develop more commonly in genetically predisposed women.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Striae gravidarum.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q120_bd76d0aa",
+      "num": "Q120",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Progesterone decreases gastric motility and increases gastric emptying time, predisposing pregnant women to __________ pneumonia with general anesthesia at delivery.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Aspiration pneumonia.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q121_c0029544",
+      "num": "Q121",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "In pregnancy, residual lung volume decreases by up to __________% by the third trimester because of upward displacement of the diaphragm by the gravid uterus.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "20%.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q122_d89aad0a",
+      "num": "Q122",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "The kidneys increase in size by about __________ cm during pregnancy, and the right ureter dilates more than the left in __________% of patients.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "1.5 cm; 90% of patients.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "obg_obg_obs_2_q123_6202fc6f",
+      "num": "Q123",
+      "lectureId": "obg_obs_2",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Complete Bank",
+      "incomplete": false,
+      "context": null,
+      "stem": "Pituitary size increases up to __________fold during pregnancy because of lactotroph hyperplasia and hypertrophy, predisposing it to ischemic injury in postpartum hypotension known as __________ syndrome.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Threefold; Sheehan syndrome.",
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
       "num": "Q1",
