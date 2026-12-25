@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { EnrichedQuestion, Question, WrittenGrade } from '../types/qbank.ts';
 import { formatQuestionNum } from '../utils/qbankLogic.ts';
+import { formatValidPage, normalizeExamTag, normalizeSourceName } from '../utils/sourceNormalization.ts';
 import { QuestionMedia } from './QuestionMedia.tsx';
 
 interface WrittenFlashcardProps {
@@ -161,22 +162,33 @@ export function WrittenFlashcard({
                     Missed ×{missedCount}
                   </span>
                 )}
-                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
-                  {question.section}
-                </span>
-                {question.subsection && !question.context && (
-                  <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
-                    {question.subsection}
-                  </span>
-                )}
-                {question.examTag && (
-                  <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
-                    {question.examTag}
-                  </span>
-                )}
-                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
-                  p.{question.page}
-                </span>
+                {(() => {
+                  const unified = normalizeSourceName(question.section);
+                  const normTag = normalizeExamTag(question.examTag, unified);
+                  const validPage = formatValidPage(question.page);
+                  return (
+                    <>
+                      <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
+                        {unified}
+                      </span>
+                      {question.subsection && !question.context && (
+                        <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
+                          {question.subsection}
+                        </span>
+                      )}
+                      {normTag && (
+                        <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                          {normTag}
+                        </span>
+                      )}
+                      {validPage && (
+                        <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)] tabular-nums">
+                          {validPage}
+                        </span>
+                      )}
+                    </>
+                  );
+                })()}
                 {question.repeated && (
                   <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--amber-soft)] px-2 text-[11px] font-bold text-[#B45309] dark:text-[var(--amber)]">
                     {question.repeatCount > 1 ? `Repeated ×${question.repeatCount}` : 'Repeated'}
@@ -287,8 +299,8 @@ export function WrittenFlashcard({
             {/* Question Stem */}
             <h3
               dir="auto"
-              className={`whitespace-pre-line font-semibold leading-[1.6] text-[var(--ink-strong)] ${
-                deckMode ? 'text-[17px] my-3' : 'text-[15.5px] mb-4'
+              className={`q-stem-text whitespace-pre-line font-semibold text-[var(--ink-strong)] ${
+                deckMode ? 'my-3' : 'mb-4'
               }`}
             >
               {question.stem}
@@ -401,7 +413,7 @@ export function WrittenFlashcard({
                   <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.4px] text-[var(--emerald)]">
                     Official Model Answer
                   </div>
-                  <p dir="auto" className="whitespace-pre-line text-[13.5px] leading-[1.65] text-[var(--ink-strong)]">
+                  <p dir="auto" className="q-option-text whitespace-pre-line text-[var(--ink-strong)]">
                     {question.modelAnswer}
                   </p>
                 </div>

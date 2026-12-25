@@ -35,7 +35,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       VitePWA({
-        registerType: 'autoUpdate',
+        registerType: 'prompt',
         includeManifestIcons: false,
         manifest: {
           id: '/',
@@ -77,6 +77,12 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          importScripts: ['/sw-bridge.js'],
+          globIgnores: ['**/sw-bridge.js'],
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
+          navigateFallback: '/index.html',
+          navigateFallbackDenylist: [/^\/data\//],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           runtimeCaching: [

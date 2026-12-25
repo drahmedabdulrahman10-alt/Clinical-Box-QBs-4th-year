@@ -11,8 +11,8 @@ import type {
 import {
   computeExamPoolCounts,
   getLectureDivisions,
-  getUniqueSections,
 } from '../utils/qbankLogic.ts';
+import { getUniqueUnifiedSources } from '../utils/sourceNormalization.ts';
 
 interface ExamSetupModalProps {
   isOpen: boolean;
@@ -20,6 +20,7 @@ interface ExamSetupModalProps {
   subjectName: string;
   subjectDivisions?: string[];
   initialDivision?: string;
+  initialLectureIds?: string[];
   lectures: Lecture[];
   questions: Question[];
   persisted?: Pick<PersistedState, 'answers' | 'writtenGrades' | 'wrongBank' | 'saved'>;
@@ -57,6 +58,7 @@ export function ExamSetupModal({
   subjectName,
   subjectDivisions,
   initialDivision = 'all',
+  initialLectureIds,
   lectures,
   questions,
   persisted = EMPTY_POOL_STATE,
@@ -133,13 +135,15 @@ export function ExamSetupModal({
     setActiveDivision(matchedDiv);
     setSection('all');
     setQuestionPool('all');
-    if (matchedDiv === 'all') {
+    if (initialLectureIds && initialLectureIds.length > 0) {
+      setSelectedLectureIds(initialLectureIds);
+    } else if (matchedDiv === 'all') {
       setSelectedLectureIds(examLectures.map((l) => l.id));
     } else {
       const divObj = divisions.find((d) => d.group === matchedDiv);
       setSelectedLectureIds(divObj ? divObj.lectures.map((l) => l.id) : examLectures.map((l) => l.id));
     }
-  }, [isOpen, mode, poolSize, initialDivision, divisions, examLectures]);
+  }, [isOpen, mode, poolSize, initialDivision, initialLectureIds, divisions, examLectures]);
 
   const handleSelectDivision = (divGroup: string) => {
     setActiveDivision(divGroup);
@@ -171,11 +175,11 @@ export function ExamSetupModal({
     [visibleDivisions]
   );
 
-  // Dynamic sections based on currently selected lectures
+  // Dynamic unified sources based on currently selected lectures
   const sections = useMemo(() => {
-    if (validLectureIds.length === 0) return getUniqueSections(questions);
+    if (validLectureIds.length === 0) return getUniqueUnifiedSources(questions).map((s) => s.name);
     const lecSet = new Set(validLectureIds);
-    return getUniqueSections(questions.filter((q) => lecSet.has(q.lectureId)));
+    return getUniqueUnifiedSources(questions.filter((q) => lecSet.has(q.lectureId))).map((s) => s.name);
   }, [questions, validLectureIds]);
 
   const poolCounts = useMemo(

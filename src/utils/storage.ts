@@ -58,16 +58,31 @@ export function loadActiveExamSession(): ExamSession | null {
     const elapsed = Math.max(0, Math.floor((Date.now() - parsed.startedAt) / 1000));
     const remainingSeconds = timed ? Math.max(0, durationSeconds - elapsed) : durationSeconds;
 
+    const flaggedIds: Record<string, boolean> = {};
+    if (parsed.flaggedIds && typeof parsed.flaggedIds === 'object' && !Array.isArray(parsed.flaggedIds)) {
+      for (const [k, v] of Object.entries(parsed.flaggedIds)) {
+        if (v === true) flaggedIds[k] = true;
+      }
+    }
+    const filteredIds = parsed.questionIds.filter((id): id is string => typeof id === 'string');
+    const rawIdx =
+      typeof parsed.currentIndex === 'number' && Number.isFinite(parsed.currentIndex)
+        ? Math.floor(parsed.currentIndex)
+        : 0;
+    const currentIndex = Math.max(0, Math.min(rawIdx, Math.max(0, filteredIds.length - 1)));
+
     return {
       subjectId: parsed.subjectId,
       subjectName: typeof parsed.subjectName === 'string' ? parsed.subjectName : parsed.subjectId,
-      questionIds: parsed.questionIds.filter((id): id is string => typeof id === 'string'),
+      questionIds: filteredIds,
       examAnswers:
         parsed.examAnswers && typeof parsed.examAnswers === 'object' ? parsed.examAnswers : {},
       examWrittenGrades:
         parsed.examWrittenGrades && typeof parsed.examWrittenGrades === 'object'
           ? parsed.examWrittenGrades
           : {},
+      flaggedIds,
+      currentIndex,
       timed,
       durationSeconds,
       remainingSeconds,
@@ -286,6 +301,11 @@ export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
             return activeUrls.has(rel) ? Promise.resolve(false) : cache.delete(req);
           })
         );
+        window.dispatchEvent(
+          new CustomEvent('cb-offline-cache-warmed', {
+            detail: { cachedCount: index.subjects.length, totalCount: index.subjects.length },
+          })
+        );
       } catch {
         // Ignore Cache Storage cleanup errors
       }
@@ -299,6 +319,28 @@ export function prefetchAllSubjectsInBackground(index: SubjectsIndex): void {
     win.requestIdleCallback(() => void runWarmup(), { timeout: 4000 });
   } else {
     window.setTimeout(() => void runWarmup(), 2200);
+  }
+}
+
+export async function checkOfflineDataReadiness(
+  index: SubjectsIndex
+): Promise<{ ready: boolean; cachedCount: number; totalCount: number }> {
+  const totalCount = index.subjects.length;
+  if (typeof window === 'undefined' || !('caches' in window) || totalCount === 0) {
+    return { ready: false, cachedCount: 0, totalCount };
+  }
+  try {
+    const cache = await window.caches.open('qbank-data-cache');
+    const keys = await cache.keys();
+    const cachedPaths = new Set(keys.map((req) => new URL(req.url).pathname));
+    let cachedCount = 0;
+    for (const s of index.subjects) {
+      const cleanPath = `/${s.file.replace(/^\/+/, '').split('?')[0]}`;
+      if (cachedPaths.has(cleanPath)) cachedCount += 1;
+    }
+    return { ready: cachedCount >= totalCount, cachedCount, totalCount };
+  } catch {
+    return { ready: false, cachedCount: 0, totalCount };
   }
 }
 

@@ -69,6 +69,47 @@ body {
   min-height: 100vh;
 }
 
+/* Question Font Size scaling */
+:root,
+[data-font-size="md"] {
+  --q-stem-size: 16px;
+  --q-stem-lh: 1.58;
+  --q-opt-size: 14px;
+  --q-opt-lh: 1.48;
+}
+
+[data-font-size="sm"] {
+  --q-stem-size: 14px;
+  --q-stem-lh: 1.52;
+  --q-opt-size: 12.75px;
+  --q-opt-lh: 1.45;
+}
+
+[data-font-size="lg"] {
+  --q-stem-size: 18.5px;
+  --q-stem-lh: 1.62;
+  --q-opt-size: 16px;
+  --q-opt-lh: 1.55;
+}
+
+.q-stem-text {
+  font-size: var(--q-stem-size);
+  line-height: var(--q-stem-lh);
+}
+
+.q-option-text {
+  font-size: var(--q-opt-size);
+  line-height: var(--q-opt-lh);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,

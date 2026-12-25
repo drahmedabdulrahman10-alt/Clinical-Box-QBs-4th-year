@@ -117,11 +117,43 @@ export interface PinnedMasteredEntry {
 
 export type ThemeMode = 'light' | 'dark';
 
+export type FontSizeOption = 'sm' | 'md' | 'lg';
+
+export type AnswerConfidence = 'sure' | 'hesitant' | 'guessed';
+
+export type StudyViewMode = 'focus' | 'list' | 'deck' | 'lecture';
+
+export interface SavedSessionFilters {
+  division?: string;
+  section?: string;
+  status?: StatusFilter;
+  search?: string;
+}
+
+export interface ReviewScheduleEntry {
+  dueAt: number;
+  intervalDays: 1 | 3 | 7 | 30;
+  reason: 'wrong' | 'guessed' | 'hesitant' | 'saved' | 'review';
+  lastConfidence?: AnswerConfidence;
+  sureStreak: number;
+  updatedAt: number;
+  mastered?: boolean;
+}
+
+export interface DailyStudyStat {
+  solved: number;
+  correct: number;
+  graded: number;
+}
+
 export interface LastSession {
   subjectId: string;
   lectureId: string | null;
   mode: 'study' | 'exam';
   timestamp: number;
+  questionId?: string | null;
+  viewMode?: StudyViewMode;
+  filters?: SavedSessionFilters;
 }
 
 export interface PersistedState {
@@ -146,6 +178,14 @@ export interface PersistedState {
   notes: Record<string, string>;
   /** question.id -> custom answer key override (normalized lowercase option key) */
   customKeys: Record<string, string>;
+  /** Persisted question font size preference */
+  fontSize?: FontSizeOption;
+  /** question.id -> student's confidence selection */
+  confidence?: Record<string, AnswerConfidence>;
+  /** question.id -> local smart review SRS schedule entry */
+  reviewSchedule?: Record<string, ReviewScheduleEntry>;
+  /** YYYY-MM-DD (local date) -> real recorded daily activity stats */
+  dailyActivity?: Record<string, DailyStudyStat>;
 }
 
 export type StatusFilter =
@@ -163,7 +203,7 @@ export type PageSizeOption = 25 | 50 | 100 | 'all';
 export interface FilterState {
   division: string;  // 'all' or lecture.group
   lectureId: string; // 'all' or lecture.id
-  section: string;   // 'all' or section name
+  section: string;   // 'all' or section name (raw or unified source name)
   status: StatusFilter;
   search: string;
   shuffledIds: string[] | null;
@@ -175,12 +215,24 @@ export type WorkspaceScope =
   | { kind: 'global_wrong' }
   | { kind: 'global_saved' };
 
-export type AppScreen = 'hub' | 'workspace' | 'results' | 'admin';
+export type AppScreen =
+  | 'home'
+  | 'subjects'
+  | 'subject'
+  | 'lecture'
+  | 'focus'
+  | 'hub'
+  | 'workspace'
+  | 'review'
+  | 'progress'
+  | 'search'
+  | 'results'
+  | 'admin';
 
 export interface ExamConfig {
   lectureIds: string[];
   questionCount: number | 'all';
-  section: string; // 'all' or specific section
+  section: string; // 'all' or specific section/unified source
   includeWritten: boolean;
   timed: boolean;
   durationMinutes: number;
@@ -196,6 +248,10 @@ export interface ExamSession {
   examAnswers: Record<string, string>;
   /** Written self-grades during this exam session */
   examWrittenGrades: Record<string, WrittenGrade>;
+  /** Flagged question IDs during this exam session */
+  flaggedIds?: Record<string, boolean>;
+  /** Last active question index in this exam session */
+  currentIndex?: number;
   timed: boolean;
   durationSeconds: number;
   remainingSeconds: number;
@@ -206,6 +262,14 @@ export interface LectureBreakdown {
   lectureId: string;
   lectureCode: string;
   lectureTitle: string;
+  correct: number;
+  total: number;
+  accuracy: number;
+}
+
+export interface GroupAccuracyBreakdown {
+  key: string;
+  label: string;
   correct: number;
   total: number;
   accuracy: number;
@@ -224,6 +288,8 @@ export interface ExamResultSummary {
   accuracy: number;
   timeTakenSeconds: number;
   breakdown: LectureBreakdown[];
+  divisionBreakdown?: GroupAccuracyBreakdown[];
+  sourceBreakdown?: GroupAccuracyBreakdown[];
 }
 
 export type ReportCategory =

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import type { EnrichedQuestion, Question } from '../types/qbank.ts';
 import { formatQuestionNum, getEffectiveAnswerKey, normalizeKey } from '../utils/qbankLogic.ts';
+import { formatValidPage, normalizeExamTag, normalizeSourceName } from '../utils/sourceNormalization.ts';
 import { QuestionMedia } from './QuestionMedia.tsx';
 
 interface QuestionCardProps {
@@ -161,22 +162,33 @@ export function QuestionCard({
               Missed ×{missedCount}
             </span>
           )}
-          <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
-            {question.section}
-          </span>
-          {question.subsection && !question.context && (
-            <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
-              {question.subsection}
-            </span>
-          )}
-          {question.examTag && (
-            <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
-              {question.examTag}
-            </span>
-          )}
-          <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)]">
-            p.{question.page}
-          </span>
+          {(() => {
+            const unified = normalizeSourceName(question.section);
+            const normTag = normalizeExamTag(question.examTag, unified);
+            const validPage = formatValidPage(question.page);
+            return (
+              <>
+                <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--blue-soft)] px-2 text-[11px] font-bold text-[var(--blue)]">
+                  {unified}
+                </span>
+                {question.subsection && !question.context && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 text-[11px] font-semibold text-[var(--ink-heading)]">
+                    {question.subsection}
+                  </span>
+                )}
+                {normTag && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] border border-[var(--navy)]/20 bg-[var(--navy)]/10 px-2 text-[11px] font-bold text-[var(--ink-strong)] dark:border-[var(--blue)]/35 dark:bg-[var(--blue-soft)] dark:text-[var(--blue)]">
+                    {normTag}
+                  </span>
+                )}
+                {validPage && (
+                  <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-semibold text-[var(--ink-muted)] tabular-nums">
+                    {validPage}
+                  </span>
+                )}
+              </>
+            );
+          })()}
           {question.type === 'tf' && (
             <span className="inline-flex h-[22px] items-center rounded-[6px] bg-[var(--bg-subtle)] px-2 text-[11px] font-bold text-[var(--ink-heading)]">
               T / F
@@ -375,7 +387,7 @@ export function QuestionCard({
       )}
 
       {/* Stem */}
-      <h3 dir="auto" className="mb-4 whitespace-pre-line text-[15.5px] font-semibold leading-[1.55] text-[var(--ink-strong)]">
+      <h3 dir="auto" className="q-stem-text mb-4 whitespace-pre-line font-semibold text-[var(--ink-strong)]">
         {question.stem}
       </h3>
 
@@ -440,7 +452,7 @@ export function QuestionCard({
               >
                 {opt.key}
               </span>
-              <span dir="auto" className="flex-1 pt-0.5 text-[13.5px] leading-[1.45] text-[var(--ink-heading)]">
+              <span dir="auto" className="q-option-text flex-1 pt-0.5 text-[var(--ink-heading)]">
                 {opt.text}
               </span>
               {!isExamMode && showFeedback && isKeyOpt && (

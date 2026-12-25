@@ -1,9 +1,13 @@
 import type {
+  AnswerConfidence,
+  DailyStudyStat,
   EnrichedQuestion,
   ExamConfig,
   ExamQuestionPool,
   ExamResultSummary,
   FilterState,
+  FontSizeOption,
+  GroupAccuracyBreakdown,
   LastSession,
   Lecture,
   LectureBreakdown,
@@ -11,11 +15,16 @@ import type {
   PersistedState,
   Question,
   QuestionType,
+  ReviewScheduleEntry,
+  SavedSessionFilters,
+  StatusFilter,
+  StudyViewMode,
   SubjectIndexEntry,
   WrongQuestionMeta,
   WrongSortOption,
   WrittenGrade,
 } from '../types/qbank.ts';
+import { formatValidPage, normalizeSourceName } from './sourceNormalization.ts';
 
 export const GLOBAL_WRONG_EXAM_ID = 'global_wrong';
 
@@ -382,6 +391,32 @@ export function markQuestionMastered(
   const nextWrong = { ...state.wrongBank };
   delete nextWrong[questionId];
 
+  const prevSch = state.reviewSchedule?.[questionId];
+  const nextSchedule: Record<string, ReviewScheduleEntry> | undefined =
+    state.reviewSchedule || prevSch
+      ? {
+          ...(state.reviewSchedule || {}),
+          [questionId]: {
+            dueAt: prevSch?.dueAt ?? Date.now(),
+            intervalDays: prevSch?.intervalDays ?? 7,
+            reason: prevSch?.reason ?? 'review',
+            lastConfidence: prevSch?.lastConfidence,
+            sureStreak: prevSch?.sureStreak ?? 1,
+            updatedAt: Date.now(),
+            mastered: true,
+          },
+        }
+      : {
+          [questionId]: {
+            dueAt: Date.now(),
+            intervalDays: 7,
+            reason: 'review',
+            sureStreak: 1,
+            updatedAt: Date.now(),
+            mastered: true,
+          },
+        };
+
   const isWritten = questionType
     ? questionType === 'written'
     : Boolean(state.writtenGrades[questionId]) && !state.answers[questionId];
@@ -391,6 +426,7 @@ export function markQuestionMastered(
       ...state,
       writtenGrades: { ...state.writtenGrades, [questionId]: 'got_it' },
       wrongBank: nextWrong,
+      reviewSchedule: nextSchedule,
     };
   }
 
@@ -400,6 +436,7 @@ export function markQuestionMastered(
     ...state,
     answers: nextAnswers,
     wrongBank: nextWrong,
+    reviewSchedule: nextSchedule,
   };
 }
 
@@ -773,7 +810,13 @@ export function filterQuestions<T extends Question>(
   const matched = questions.filter((q) => {
     if (divisionLectureIds && !divisionLectureIds.has(q.lectureId)) return false;
     if (filter.lectureId !== 'all' && q.lectureId !== filter.lectureId) return false;
-    if (filter.section !== 'all' && q.section !== filter.section) return false;
+    if (
+      filter.section !== 'all' &&
+      q.section !== filter.section &&
+      normalizeSourceName(q.section) !== filter.section
+    ) {
+      return false;
+    }
 
     switch (filter.status) {
       case 'mcq':
@@ -929,7 +972,12 @@ export function formatQuestionForCopy(
   writtenAnswers: Record<string, string>
 ): string {
   const lines: string[] = [];
-  const headerParts = [formatQuestionNum(q.num), q.section, `p.${q.page}`];
+  const unifiedSource = normalizeSourceName(q.section);
+  const validPage = formatValidPage(q.page);
+  const headerParts = [formatQuestionNum(q.num), unifiedSource];
+  if (validPage) {
+    headerParts.push(validPage);
+  }
   if (q.subsection && !q.context) {
     headerParts.push(q.subsection);
   }
@@ -1054,7 +1102,13 @@ export function computeExamPoolCounts(
 
   for (const q of questions) {
     if (lecSet.size > 0 && !lecSet.has(q.lectureId)) continue;
-    if (criteria.section !== 'all' && q.section !== criteria.section) continue;
+    if (
+      criteria.section !== 'all' &&
+      q.section !== criteria.section &&
+      normalizeSourceName(q.section) !== criteria.section
+    ) {
+      continue;
+    }
     if (!criteria.includeWritten && q.type === 'written') continue;
     if (q.incomplete && q.type !== 'written' && q.options.length === 0) continue;
 
@@ -1085,7 +1139,13 @@ export function buildExamPool<T extends Question>(
 
   const eligible = questions.filter((q) => {
     if (lecSet.size > 0 && !lecSet.has(q.lectureId)) return false;
-    if (config.section !== 'all' && q.section !== config.section) return false;
+    if (
+      config.section !== 'all' &&
+      q.section !== config.section &&
+      normalizeSourceName(q.section) !== config.section
+    ) {
+      return false;
+    }
     if (!config.includeWritten && q.type === 'written') return false;
     if (q.incomplete && q.type !== 'written' && q.options.length === 0) return false;
     if (!matchesExamPool(q, pool, state)) return false;
@@ -1099,7 +1159,7 @@ export function buildExamPool<T extends Question>(
 }
 
 /**
- * Grades a completed exam session and computes per-lecture accuracy breakdown.
+ * Grades a completed exam session and computes per-lecture, per-division, and per-unified-source accuracy breakdowns.
  */
 export function gradeExamSession(
   subjectId: string,
@@ -1123,10 +1183,22 @@ export function gradeExamSession(
   }
 
   const lecStats = new Map<string, { correct: number; total: number }>();
+  const divStats = new Map<string, { label: string; correct: number; total: number }>();
+  const srcStats = new Map<string, { label: string; correct: number; total: number }>();
 
   for (const q of examQuestions) {
     const entry = lecStats.get(q.lectureId) || { correct: 0, total: 0 };
     entry.total += 1;
+
+    const lec = lectureMap.get(q.lectureId);
+    const divKey = ((lec?.group || 'lectures').trim() || 'lectures');
+    const divLabel = formatDivisionLabel(divKey);
+    const divEntry = divStats.get(divKey) || { label: divLabel, correct: 0, total: 0 };
+    divEntry.total += 1;
+
+    const srcLabel = normalizeSourceName(q.section);
+    const srcEntry = srcStats.get(srcLabel) || { label: srcLabel, correct: 0, total: 0 };
+    srcEntry.total += 1;
 
     if (q.type === 'written') {
       const grade = examWrittenGrades[q.id];
@@ -1136,6 +1208,8 @@ export function gradeExamSession(
       } else if (grade === 'got_it') {
         correct += 1;
         entry.correct += 1;
+        divEntry.correct += 1;
+        srcEntry.correct += 1;
       } else {
         wrong += 1;
         wrongQuestionIds.push(q.id);
@@ -1149,6 +1223,8 @@ export function gradeExamSession(
       } else if (effKey && picked === effKey) {
         correct += 1;
         entry.correct += 1;
+        divEntry.correct += 1;
+        srcEntry.correct += 1;
       } else if (effKey) {
         wrong += 1;
         wrongQuestionIds.push(q.id);
@@ -1156,10 +1232,14 @@ export function gradeExamSession(
         // Unkeyed MCQ that the student answered: count as answered/correct-neutral without penalizing
         correct += 1;
         entry.correct += 1;
+        divEntry.correct += 1;
+        srcEntry.correct += 1;
       }
     }
 
     lecStats.set(q.lectureId, entry);
+    divStats.set(divKey, divEntry);
+    srcStats.set(srcLabel, srcEntry);
   }
 
   const total = examQuestions.length;
@@ -1178,6 +1258,26 @@ export function gradeExamSession(
     });
   }
 
+  const divisionBreakdown: GroupAccuracyBreakdown[] = Array.from(divStats.entries()).map(
+    ([key, stat]) => ({
+      key,
+      label: stat.label,
+      correct: stat.correct,
+      total: stat.total,
+      accuracy: stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0,
+    })
+  );
+
+  const sourceBreakdown: GroupAccuracyBreakdown[] = Array.from(srcStats.entries()).map(
+    ([key, stat]) => ({
+      key,
+      label: stat.label,
+      correct: stat.correct,
+      total: stat.total,
+      accuracy: stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0,
+    })
+  );
+
   return {
     subjectId,
     subjectName,
@@ -1191,6 +1291,8 @@ export function gradeExamSession(
     accuracy,
     timeTakenSeconds: Math.max(0, Math.round(timeTakenSeconds)),
     breakdown,
+    divisionBreakdown,
+    sourceBreakdown,
   };
 }
 
@@ -1279,6 +1381,103 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     return out;
   };
 
+  const sanitizeFontSize = (val: unknown): FontSizeOption | undefined => {
+    if (val === 'sm' || val === 'md' || val === 'lg') return val;
+    return undefined;
+  };
+
+  const sanitizeConfidenceMap = (val: unknown): Record<string, AnswerConfidence> => {
+    const out: Record<string, AnswerConfidence> = {};
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+        if (v === 'sure' || v === 'hesitant' || v === 'guessed') {
+          out[k] = v;
+        }
+      }
+    }
+    return out;
+  };
+
+  const sanitizeReviewScheduleMap = (val: unknown): Record<string, ReviewScheduleEntry> => {
+    const out: Record<string, ReviewScheduleEntry> = {};
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+        if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+        const e = v as Record<string, unknown>;
+        if (typeof e.dueAt !== 'number' || !Number.isFinite(e.dueAt)) continue;
+        const intervalDays =
+          e.intervalDays === 1 || e.intervalDays === 3 || e.intervalDays === 7 || e.intervalDays === 30
+            ? e.intervalDays
+            : 1;
+        const reason =
+          e.reason === 'wrong' ||
+          e.reason === 'guessed' ||
+          e.reason === 'hesitant' ||
+          e.reason === 'saved' ||
+          e.reason === 'review'
+            ? e.reason
+            : 'review';
+        const entry: ReviewScheduleEntry = {
+          dueAt: e.dueAt,
+          intervalDays,
+          reason,
+          sureStreak:
+            typeof e.sureStreak === 'number' && Number.isFinite(e.sureStreak) && e.sureStreak >= 0
+              ? Math.floor(e.sureStreak)
+              : 0,
+          updatedAt:
+            typeof e.updatedAt === 'number' && Number.isFinite(e.updatedAt) ? e.updatedAt : 0,
+        };
+        if (e.lastConfidence === 'sure' || e.lastConfidence === 'hesitant' || e.lastConfidence === 'guessed') {
+          entry.lastConfidence = e.lastConfidence;
+        }
+        if (e.mastered === true) {
+          entry.mastered = true;
+        }
+        out[k] = entry;
+      }
+    }
+    return out;
+  };
+
+  const sanitizeDailyActivityMap = (val: unknown): Record<string, DailyStudyStat> => {
+    const out: Record<string, DailyStudyStat> = {};
+    if (val && typeof val === 'object' && !Array.isArray(val)) {
+      for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
+        if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+        const d = v as Record<string, unknown>;
+        const solved =
+          typeof d.solved === 'number' && Number.isFinite(d.solved) && d.solved >= 0
+            ? Math.floor(d.solved)
+            : 0;
+        const correct =
+          typeof d.correct === 'number' && Number.isFinite(d.correct) && d.correct >= 0
+            ? Math.floor(d.correct)
+            : 0;
+        const graded =
+          typeof d.graded === 'number' && Number.isFinite(d.graded) && d.graded >= 0
+            ? Math.floor(d.graded)
+            : 0;
+        if (solved > 0 || graded > 0) {
+          out[k] = { solved, correct, graded };
+        }
+      }
+    }
+    return out;
+  };
+
+  const VALID_STATUS_FILTERS = new Set<StatusFilter>([
+    'all',
+    'mcq',
+    'written',
+    'repeated',
+    'saved',
+    'wrong',
+    'unanswered',
+    'notes',
+  ]);
+
   const theme = obj.theme === 'dark' ? 'dark' : 'light';
   const legacySubjectId =
     typeof obj.lastSubjectId === 'string' && obj.lastSubjectId.trim().length > 0
@@ -1305,6 +1504,30 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
             ? ls.timestamp
             : Date.now(),
       };
+      if (typeof ls.questionId === 'string' && ls.questionId.trim().length > 0) {
+        lastSession.questionId = ls.questionId.trim();
+      }
+      if (
+        ls.viewMode === 'focus' ||
+        ls.viewMode === 'list' ||
+        ls.viewMode === 'deck' ||
+        ls.viewMode === 'lecture'
+      ) {
+        lastSession.viewMode = ls.viewMode as StudyViewMode;
+      }
+      if (ls.filters && typeof ls.filters === 'object' && !Array.isArray(ls.filters)) {
+        const f = ls.filters as Record<string, unknown>;
+        const cleanedFilters: SavedSessionFilters = {};
+        if (typeof f.division === 'string' && f.division.trim()) cleanedFilters.division = f.division.trim();
+        if (typeof f.section === 'string' && f.section.trim()) cleanedFilters.section = f.section.trim();
+        if (typeof f.status === 'string' && VALID_STATUS_FILTERS.has(f.status as StatusFilter)) {
+          cleanedFilters.status = f.status as StatusFilter;
+        }
+        if (typeof f.search === 'string') cleanedFilters.search = f.search;
+        if (Object.keys(cleanedFilters).length > 0) {
+          lastSession.filters = cleanedFilters;
+        }
+      }
     }
   } else if (legacySubjectId) {
     lastSession = {
@@ -1315,7 +1538,12 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     };
   }
 
-  return {
+  const fontSize = sanitizeFontSize(obj.fontSize);
+  const confidence = sanitizeConfidenceMap(obj.confidence);
+  const reviewSchedule = sanitizeReviewScheduleMap(obj.reviewSchedule);
+  const dailyActivity = sanitizeDailyActivityMap(obj.dailyActivity);
+
+  const sanitized: PersistedState = {
     version: 1,
     theme,
     lastSubjectId: lastSession?.subjectId ?? null,
@@ -1330,6 +1558,13 @@ export function sanitizePersistedState(raw: unknown): PersistedState | null {
     notes: sanitizeStringMap(obj.notes),
     customKeys: sanitizeStringMap(obj.customKeys),
   };
+
+  if (fontSize) sanitized.fontSize = fontSize;
+  if (Object.keys(confidence).length > 0) sanitized.confidence = confidence;
+  if (Object.keys(reviewSchedule).length > 0) sanitized.reviewSchedule = reviewSchedule;
+  if (Object.keys(dailyActivity).length > 0) sanitized.dailyActivity = dailyActivity;
+
+  return sanitized;
 }
 
 const BACKUP_MAP_KEYS = [
@@ -1341,6 +1576,9 @@ const BACKUP_MAP_KEYS = [
   'wrongMeta',
   'notes',
   'customKeys',
+  'confidence',
+  'reviewSchedule',
+  'dailyActivity',
 ] as const;
 
 /**
@@ -1418,6 +1656,41 @@ export function mergePersistedStates(
     }
   }
 
+  const mergedConfidence: Record<string, AnswerConfidence> = {
+    ...(current.confidence || {}),
+    ...(imported.confidence || {}),
+  };
+
+  const mergedSchedule: Record<string, ReviewScheduleEntry> = {};
+  const curSch = current.reviewSchedule || {};
+  const impSch = imported.reviewSchedule || {};
+  const allSchIds = new Set([...Object.keys(curSch), ...Object.keys(impSch)]);
+  for (const qId of allSchIds) {
+    const a = curSch[qId];
+    const b = impSch[qId];
+    if (a && !b) mergedSchedule[qId] = { ...a };
+    else if (!a && b) mergedSchedule[qId] = { ...b };
+    else if (a && b) mergedSchedule[qId] = b.updatedAt >= a.updatedAt ? { ...b } : { ...a };
+  }
+
+  const mergedDaily: Record<string, DailyStudyStat> = {};
+  const curDaily = current.dailyActivity || {};
+  const impDaily = imported.dailyActivity || {};
+  const allDayKeys = new Set([...Object.keys(curDaily), ...Object.keys(impDaily)]);
+  for (const key of allDayKeys) {
+    const a = curDaily[key];
+    const b = impDaily[key];
+    if (a && !b) mergedDaily[key] = { ...a };
+    else if (!a && b) mergedDaily[key] = { ...b };
+    else if (a && b) {
+      mergedDaily[key] = {
+        solved: Math.max(a.solved, b.solved),
+        correct: Math.max(a.correct, b.correct),
+        graded: Math.max(a.graded, b.graded),
+      };
+    }
+  }
+
   const pickSession = (() => {
     if (!current.lastSession) return imported.lastSession;
     if (!imported.lastSession) return current.lastSession;
@@ -1426,7 +1699,7 @@ export function mergePersistedStates(
       : current.lastSession;
   })();
 
-  return {
+  const result: PersistedState = {
     version: 1,
     theme: current.theme,
     lastSubjectId: pickSession?.subjectId ?? current.lastSubjectId ?? imported.lastSubjectId,
@@ -1441,6 +1714,15 @@ export function mergePersistedStates(
     notes: { ...current.notes, ...imported.notes },
     customKeys: { ...current.customKeys, ...imported.customKeys },
   };
+
+  if (current.fontSize || imported.fontSize) {
+    result.fontSize = current.fontSize || imported.fontSize;
+  }
+  if (Object.keys(mergedConfidence).length > 0) result.confidence = mergedConfidence;
+  if (Object.keys(mergedSchedule).length > 0) result.reviewSchedule = mergedSchedule;
+  if (Object.keys(mergedDaily).length > 0) result.dailyActivity = mergedDaily;
+
+  return result;
 }
 
 export function summarizeBackupCounts(state: PersistedState): {

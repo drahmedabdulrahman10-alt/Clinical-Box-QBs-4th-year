@@ -20,11 +20,17 @@
       (function () {
         try {
           var raw = localStorage.getItem('clinical_box_qbank_v1');
-          if (raw && JSON.parse(raw).theme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.documentElement.classList.add('dark');
-            var m = document.getElementById('cb-theme-color');
-            if (m) m.setAttribute('content', '#061325');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed.theme === 'dark') {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              document.documentElement.classList.add('dark');
+              var m = document.getElementById('cb-theme-color');
+              if (m) m.setAttribute('content', '#061325');
+            }
+            if (parsed.fontSize === 'sm' || parsed.fontSize === 'md' || parsed.fontSize === 'lg') {
+              document.documentElement.setAttribute('data-font-size', parsed.fontSize);
+            }
           }
         } catch (_) {}
       })();
