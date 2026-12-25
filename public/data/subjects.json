@@ -20,9 +20,9 @@
       "subtitle": "Psychiatry Collective QBank",
       "file": "data/psychiatry.json",
       "totalLectures": 37,
-      "totalQuestions": 1780,
-      "mcqCount": 1509,
-      "writtenCount": 271
+      "totalQuestions": 1907,
+      "mcqCount": 1605,
+      "writtenCount": 302
     },
     {
       "id": "internal_medicine",
