@@ -10,9 +10,9 @@
       "Tropical Medicine"
     ],
     "totalLectures": 55,
-    "totalQuestions": 1667,
-    "mcqCount": 1386,
-    "writtenCount": 281
+    "totalQuestions": 1682,
+    "mcqCount": 1399,
+    "writtenCount": 283
   },
   "lectures": [
     {
@@ -3178,19 +3178,179 @@
       "section": "Clinical Cases",
       "subsection": null,
       "page": 0,
-      "type": "written",
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
       "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "Mr. Farid, a 34-year-old man with type 1 diabetes, is brought to the ED by his family for confusion and lethargy for the last day; he is confused and breathing fast (respiratory rate 34/min, BP 106/68 mmHg, pulse 122/min, temperature 99.8°F). He has been a lifelong diabetic and stopped taking his insulin a few days ago. He is lethargic and disoriented, in respiratory distress, with a clear chest and a soft, nontender abdomen. Laboratory results: glucose 725 mg/dL, bicarbonate 12 mEq/L, chloride 100 mEq/L, K 6.4 mEq/L, sodium 126 mEq/L, ABG pH 7.12 with PCO2 28 mmHg and PO2 95 mmHg, urinalysis glucose 1000 mg/dL with ketones +++, acetone and beta-hydroxybutyrate markedly elevated, ECG sinus tachycardia with normal T wave.\n\nA. What is the single most important test in diabetic ketoacidosis (DKA)? (a. Glucose level, b. pH, c. Ketone and/or acetone levels, d. Serum osmolarity)\nB. What is the mechanism of the artificial decrease in sodium? (a. Laboratory artifact, b. Acid interferes with sodium measurement, c. Hyperglycemia pulls water out of cells, diluting out the sodium, d. Ketone bodies bind sodium)\nC. What is the mechanism of hyperkalemia? (a. Transcellular shift/exchange for acid (H+), b. Failure of renal excretion, c. Cell lysis, d. Potassium bound by ketone bodies)\nD. What is the difference between venous pH and arterial pH? (a. Venous < arterial, b. Arterial > venous, c. Equal)\nE. What is the mechanism of lethargy and confusion in DKA? (a. Acid inhibits neural transmission, b. Hyponatremia, c. Hyperosmolarity dehydrates brain cells, d. Hyperkalemia interferes with neural transmission)\nF. As potassium starts to drop into the normal range during treatment, what is the biggest change you must make in management? (a. Stop IV insulin and switch to subcutaneous, b. Switch to oral fluids, c. Add potassium to fluids, d. Move the patient out of ICU)",
+      "stem": "Mr. Farid, a 34-year-old man with type 1 diabetes, is brought to the ED by his family for confusion and lethargy for the last day; he is confused and breathing fast (respiratory rate 34/min, BP 106/68 mmHg, pulse 122/min, temperature 99.8°F). He has been a lifelong diabetic and stopped taking his insulin a few days ago. He is lethargic and disoriented, in respiratory distress, with a clear chest and a soft, nontender abdomen. Laboratory results: glucose 725 mg/dL, bicarbonate 12 mEq/L, chloride 100 mEq/L, K 6.4 mEq/L, sodium 126 mEq/L, ABG pH 7.12 with PCO2 28 mmHg and PO2 95 mmHg, urinalysis glucose 1000 mg/dL with ketones +++, acetone and beta-hydroxybutyrate markedly elevated, ECG sinus tachycardia with normal T wave.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. b. pH — knowing whether the patient is acidotic (pH/bicarbonate) matters more than the glucose or ketone level.\nB. c. Hyperglycemia pulls water out of cells, diluting out the sodium (sodium falls ~1.6 mEq/L for every 100 mg/dL glucose above normal).\nC. a. Transcellular shift: cells buffer H+ and release K+ in exchange; absent insulin also stops K+ uptake via Na+/K+-ATPase. Total body potassium is nevertheless depleted.\nD. c. Essentially equal if there is no respiratory disease — venous blood gas can monitor DKA response.\nE. c. Hyperosmolarity dehydrates brain cells.\nF. c. Add potassium to fluids as K falls (lecture: start replacement once K ≤5 mEq/L), because acidosis correction shifts K back into cells and total body K is massively depleted.",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
-      "table": null
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_2_q41_5990780f-a",
+          "label": "A",
+          "type": "mcq",
+          "question": "What is the single most important test in diabetic ketoacidosis (DKA)?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Glucose level"
+            },
+            {
+              "key": "b",
+              "text": "pH"
+            },
+            {
+              "key": "c",
+              "text": "Ketone and/or acetone levels"
+            },
+            {
+              "key": "d",
+              "text": "Serum osmolarity"
+            }
+          ],
+          "answerKey": "b",
+          "modelAnswer": null,
+          "explanation": "Knowing whether the patient is acidotic (pH/bicarbonate) matters more than the glucose or ketone level."
+        },
+        {
+          "id": "im_im_lec_2_q41_5990780f-b",
+          "label": "B",
+          "type": "mcq",
+          "question": "What is the mechanism of the artificial decrease in sodium?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Laboratory artifact"
+            },
+            {
+              "key": "b",
+              "text": "Acid interferes with sodium measurement"
+            },
+            {
+              "key": "c",
+              "text": "Hyperglycemia pulls water out of cells, diluting out the sodium"
+            },
+            {
+              "key": "d",
+              "text": "Ketone bodies bind sodium"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Hyperglycemia pulls water out of cells, diluting out the sodium (sodium falls ~1.6 mEq/L for every 100 mg/dL glucose above normal)."
+        },
+        {
+          "id": "im_im_lec_2_q41_5990780f-c",
+          "label": "C",
+          "type": "mcq",
+          "question": "What is the mechanism of hyperkalemia?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Transcellular shift/exchange for acid (H+)"
+            },
+            {
+              "key": "b",
+              "text": "Failure of renal excretion"
+            },
+            {
+              "key": "c",
+              "text": "Cell lysis"
+            },
+            {
+              "key": "d",
+              "text": "Potassium bound by ketone bodies"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "Transcellular shift: cells buffer H+ and release K+ in exchange; absent insulin also stops K+ uptake via Na+/K+-ATPase. Total body potassium is nevertheless depleted."
+        },
+        {
+          "id": "im_im_lec_2_q41_5990780f-d",
+          "label": "D",
+          "type": "mcq",
+          "question": "What is the difference between venous pH and arterial pH?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Venous < arterial"
+            },
+            {
+              "key": "b",
+              "text": "Arterial > venous"
+            },
+            {
+              "key": "c",
+              "text": "Equal"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Essentially equal if there is no respiratory disease — venous blood gas can monitor DKA response."
+        },
+        {
+          "id": "im_im_lec_2_q41_5990780f-e",
+          "label": "E",
+          "type": "mcq",
+          "question": "What is the mechanism of lethargy and confusion in DKA?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Acid inhibits neural transmission"
+            },
+            {
+              "key": "b",
+              "text": "Hyponatremia"
+            },
+            {
+              "key": "c",
+              "text": "Hyperosmolarity dehydrates brain cells"
+            },
+            {
+              "key": "d",
+              "text": "Hyperkalemia interferes with neural transmission"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Hyperosmolarity dehydrates brain cells."
+        },
+        {
+          "id": "im_im_lec_2_q41_5990780f-f",
+          "label": "F",
+          "type": "mcq",
+          "question": "As potassium starts to drop into the normal range during treatment, what is the biggest change you must make in management?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Stop IV insulin and switch to subcutaneous"
+            },
+            {
+              "key": "b",
+              "text": "Switch to oral fluids"
+            },
+            {
+              "key": "c",
+              "text": "Add potassium to fluids"
+            },
+            {
+              "key": "d",
+              "text": "Move the patient out of ICU"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Add potassium to fluids as K falls (start replacement once K ≤5 mEq/L), because acidosis correction shifts K back into cells and total body K is massively depleted."
+        }
+      ]
     },
     {
       "id": "im_im_lec_2_q42_698a99d6",
@@ -3199,19 +3359,51 @@
       "section": "Clinical Cases",
       "subsection": null,
       "page": 0,
-      "type": "written",
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
       "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "Patient X is a 15-year-old adolescent with a five-year history of type 1 diabetes on multiple daily injections of insulin glargine with a rapid-acting insulin analog for meal and correction boluses. He has a roller-coaster effect of glucose levels, difficulty in school from fatigue and headaches, poor sleep at night and wakes up exhausted; his morning glucose levels have ranged between 189 mg/dL and 215 mg/dL.\n\nA. What does the primary care physician suspect?\nB. Which signs and symptoms in this patient indicate it?\nC. How should it be identified/confirmed?",
+      "stem": "Patient X is a 15-year-old adolescent with a five-year history of type 1 diabetes on multiple daily injections of insulin glargine with a rapid-acting insulin analog for meal and correction boluses. He has a roller-coaster effect of glucose levels, difficulty in school from fatigue and headaches, poor sleep at night and wakes up exhausted; his morning glucose levels have ranged between 189 mg/dL and 215 mg/dL.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. Nocturnal hypoglycemia.\nB. Headaches and fatigue, high blood glucose levels in the morning (189–215 mg/dL), and waking up exhausted after poor sleep.\nC. Assess blood glucose at 3 a.m. to identify hypoglycemia; a continuous glucose sensor can assess glucose patterns and unnoticed hyperglycemia/hypoglycemia events.",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
-      "table": null
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_2_q42_698a99d6-a",
+          "label": "A",
+          "type": "written",
+          "question": "What does the primary care physician suspect?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Nocturnal hypoglycemia.",
+          "explanation": null
+        },
+        {
+          "id": "im_im_lec_2_q42_698a99d6-b",
+          "label": "B",
+          "type": "written",
+          "question": "Which signs and symptoms in this patient indicate it?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Headaches and fatigue, high blood glucose levels in the morning (189–215 mg/dL), and waking up exhausted after poor sleep.",
+          "explanation": null
+        },
+        {
+          "id": "im_im_lec_2_q42_698a99d6-c",
+          "label": "C",
+          "type": "written",
+          "question": "How should it be identified/confirmed?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Assess blood glucose at 3 a.m. to identify hypoglycemia; a continuous glucose sensor can assess glucose patterns and unnoticed hyperglycemia/hypoglycemia events.",
+          "explanation": null
+        }
+      ]
     },
     {
       "id": "im_q_70",
@@ -4630,19 +4822,51 @@
       "section": "Clinical Cases",
       "subsection": null,
       "page": 0,
-      "type": "written",
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
       "examTag": "GD",
       "incomplete": true,
       "context": null,
-      "stem": "Diabetic foot ulcer: A 55-year-old man with type 2 diabetes mellitus of 15 years' duration is hospitalized for control of his diabetes and management of a non-healing ulcer on the left heel, which developed following a thorn prick 2 months earlier. He also complains of numbness in his feet. His left first and second toes were amputated 2 years ago and he had laser therapy for diabetic retinopathy last year. He takes metformin and glibenclamide, as well as aspirin and enalapril. Examination: febrile and pale, xanthelasma palpebrarum, bilateral pitting oedema, pulse 100/min, BP 160/90 mmHg supine and 150/80 mmHg standing, popliteal/posterior tibial/dorsalis pedis pulsations present in both lower limbs, absent ankle jerks with decreased vibration sense and proprioception, swollen left foot with dry skin, a non-healing 3x3 cm ulcer on the left heel with foul-smelling pus discharge and surrounding erythema and swelling, flattening of the arch with Charcot deformity, and non-proliferative diabetic retinopathy with laser photocoagulation scars in both eyes. (The GD investigations table and Fig. 1 are absent from the text bank.)\n\nA. What would your differential diagnosis include before examining the patient?\nB. Have examination and initial investigations narrowed down your differential diagnosis? What complications does he have?\nC. How will you treat this patient?",
+      "stem": "Diabetic foot ulcer: A 55-year-old man with type 2 diabetes mellitus of 15 years' duration is hospitalized for control of his diabetes and management of a non-healing ulcer on the left heel, which developed following a thorn prick 2 months earlier. He also complains of numbness in his feet. His left first and second toes were amputated 2 years ago and he had laser therapy for diabetic retinopathy last year. He takes metformin and glibenclamide, as well as aspirin and enalapril. Examination: febrile and pale, xanthelasma palpebrarum, bilateral pitting oedema, pulse 100/min, BP 160/90 mmHg supine and 150/80 mmHg standing, popliteal/posterior tibial/dorsalis pedis pulsations present in both lower limbs, absent ankle jerks with decreased vibration sense and proprioception, swollen left foot with dry skin, a non-healing 3x3 cm ulcer on the left heel with foul-smelling pus discharge and surrounding erythema and swelling, flattening of the arch with Charcot deformity, and non-proliferative diabetic retinopathy with laser photocoagulation scars in both eyes.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. Neuropathic, ischaemic or neuro-ischaemic diabetic foot ulcer; other causes of persistent foot ulcer (Hansen's disease, thromboangiitis obliterans/Buerger's disease, vasculitis) are much less likely. Numbness/peripheral neuropathy favours a neuropathic ulcer.\nB. Yes: severe sensory-motor (and autonomic) neuropathy with a non-healing infected heel ulcer, surrounding cellulitis and Charcot deformity, on a background of retinopathy, nephropathy (oedema, hypertension) and coronary artery disease - a 'royal flush' of diabetic complications. Pulses are present, against a purely ischaemic ulcer.\nC. Strict glycaemic control (convert to insulin), broad-spectrum antibiotics guided by ulcer swab culture/sensitivity, aggressive debridement of necrotic tissue, regular dressings and pressure offloading with appropriate footwear/insoles, footcare education (daily inspection, never walk barefoot), smoking cessation, aggressive BP control (lecture target below 130/80 mmHg with ACE inhibitor/ARB; GD text said below 120/70), continue aspirin/ACE inhibitor and add a statin. Revascularise if ischaemic; assess for osteomyelitis (probe to bone, X-ray).",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
-      "table": null
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_3_q40_8a8e94de-a",
+          "label": "A",
+          "type": "written",
+          "question": "What would your differential diagnosis include before examining the patient?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Neuropathic, ischaemic or neuro-ischaemic diabetic foot ulcer; other causes of persistent foot ulcer (Hansen's disease, thromboangiitis obliterans/Buerger's disease, vasculitis) are much less likely. Numbness/peripheral neuropathy favours a neuropathic ulcer.",
+          "explanation": null
+        },
+        {
+          "id": "im_im_lec_3_q40_8a8e94de-b",
+          "label": "B",
+          "type": "written",
+          "question": "Have examination and initial investigations narrowed down your differential diagnosis? What complications does he have?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Yes: severe sensory-motor (and autonomic) neuropathy with a non-healing infected heel ulcer, surrounding cellulitis and Charcot deformity, on a background of retinopathy, nephropathy (oedema, hypertension) and coronary artery disease - a 'royal flush' of diabetic complications. Pulses are present, against a purely ischaemic ulcer.",
+          "explanation": null
+        },
+        {
+          "id": "im_im_lec_3_q40_8a8e94de-c",
+          "label": "C",
+          "type": "written",
+          "question": "How will you treat this patient?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Strict glycaemic control (convert to insulin), broad-spectrum antibiotics guided by ulcer swab culture/sensitivity, aggressive debridement of necrotic tissue, regular dressings and pressure offloading with appropriate footwear/insoles, footcare education (daily inspection, never walk barefoot), smoking cessation, aggressive BP control (target below 130/80 mmHg with ACE inhibitor/ARB), continue aspirin/ACE inhibitor and add a statin. Revascularise if ischaemic; assess for osteomyelitis (probe to bone, X-ray).",
+          "explanation": null
+        }
+      ]
     },
     {
       "id": "im_q_92",
@@ -7334,19 +7558,41 @@
       "section": "Clinical Cases",
       "subsection": null,
       "page": 0,
-      "type": "written",
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
       "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "Patient X is a white adolescent, 15 years of age, with a five-year history of type 1 diabetes. He is on multiple daily injections of insulin glargine for his background insulin and a rapid-acting insulin analog for meal and correction boluses. He has experienced a roller-coaster effect with his glucose levels, difficulty in school due to fatigue and headaches, poor sleep at night and waking up exhausted. His morning glucose levels have ranged between 189 mg/dL and 215 mg/dL.\n\nA. What problem does the primary care physician suspect?\nB. How can it be identified/confirmed?",
+      "stem": "Patient X is a white adolescent, 15 years of age, with a five-year history of type 1 diabetes. He is on multiple daily injections of insulin glargine for his background insulin and a rapid-acting insulin analog for meal and correction boluses. He has experienced a roller-coaster effect with his glucose levels, difficulty in school due to fatigue and headaches, poor sleep at night and waking up exhausted. His morning glucose levels have ranged between 189 mg/dL and 215 mg/dL.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. Nocturnal hypoglycemia (headaches, fatigue, waking exhausted and high morning glucose levels are its signs).\nB. Assess blood glucose at 3 a.m. to identify hypoglycemia; a continuous glucose sensor can assess glucose patterns and unnoticed hyperglycemia/hypoglycemia events.",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
-      "table": null
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_4_q74_d1bae0e6-a",
+          "label": "A",
+          "type": "written",
+          "question": "What problem does the primary care physician suspect?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Nocturnal hypoglycemia (headaches, fatigue, waking exhausted and high morning glucose levels are its signs).",
+          "explanation": null
+        },
+        {
+          "id": "im_im_lec_4_q74_d1bae0e6-b",
+          "label": "B",
+          "type": "written",
+          "question": "How can it be identified/confirmed?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Assess blood glucose at 3 a.m. to identify hypoglycemia; a continuous glucose sensor can assess glucose patterns and unnoticed hyperglycemia/hypoglycemia events.",
+          "explanation": null
+        }
+      ]
     },
     {
       "id": "im_im_lec_4_q75_19219d0a",
@@ -7355,19 +7601,48 @@
       "section": "Clinical Cases",
       "subsection": null,
       "page": 0,
-      "type": "written",
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
       "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "A 54-year-old man with progressive arthralgia of the lower extremities, tiredness and fatigue comes to the office because his wife says his skin is darkening. He also brought him for erectile dysfunction. Past history: type 2 diabetes. Medications: metformin, repaglinide.\n\nA. What is the mechanism of repaglinide? a) Increased insulin release from the pancreas b) Peripheral insulin sensitization c) Decreased gluconeogenesis d) Increased levels of incretins (GIP, GLP)",
+      "stem": "A 54-year-old man with progressive arthralgia of the lower extremities, tiredness and fatigue comes to the office because his wife says his skin is darkening. He also brought him for erectile dysfunction. Past history: type 2 diabetes. Medications: metformin, repaglinide.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. a) Increased insulin release from the pancreas. Repaglinide and nateglinide are insulin secretagogues that function in the same way as sulfonylureas; they can therefore cause hypoglycemia and weight gain.",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
-      "table": null
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_4_q75_19219d0a-a",
+          "label": "A",
+          "type": "mcq",
+          "question": "What is the mechanism of repaglinide?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Increased insulin release from the pancreas"
+            },
+            {
+              "key": "b",
+              "text": "Peripheral insulin sensitization"
+            },
+            {
+              "key": "c",
+              "text": "Decreased gluconeogenesis"
+            },
+            {
+              "key": "d",
+              "text": "Increased levels of incretins (GIP, GLP)"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "Repaglinide and nateglinide are insulin secretagogues that function in the same way as sulfonylureas; they can therefore cause hypoglycemia and weight gain."
+        }
+      ]
     },
     {
       "id": "im_q_177",
@@ -8212,19 +8487,175 @@
       "section": "Clinical Cases",
       "subsection": null,
       "page": 0,
-      "type": "written",
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
       "examTag": "GD",
       "incomplete": false,
       "context": null,
-      "stem": "A 48-year-old man with hypertension and diabetes comes to the office because he has daytime somnolence and his wife complains that he snores. Shoe, hat, and ring size started increasing over the last 1 to 2 years. He also has body odor and erectile dysfunction. Medications: lisinopril, metformin. Examination: soft, sweaty, mushy handshake; large nose, lips, and jaw; teeth widely spaced; cardiovascular 3/6 pansystolic murmur radiating to axilla. HbA1c 8%.\n\nA. What is the best initial test? a. Insulin-like growth factor (IGF) b. GH c. MRI head d. Glucose suppression test\nB. When is GH release maximal? a. On waking b. 30 minutes before waking c. Middle of the night d. Before sleep\nC. If GH is an anti-insulin that raises glucose and free fatty acid levels, why does it produce another hormone called insulin-like growth factor? What is insulin-like about it? a. Effect on hormone-sensitive lipase b. Effect on protein synthesis c. Effect on lipids\nD. What is the mechanism of the carpal tunnel syndrome? a. Abnormal protein growth in the canal b. Sodium alteration c. Potassium alteration\nE. What cancer should you test the patient for? a. Colon b. Lung c. Prostate d. Gastric\nF. Which of the following will most likely resolve after removing the pituitary gland? a. Hyperlipidemia b. Carpal tunnel c. Cardiomyopathy d. Joint abnormality",
+      "stem": "A 48-year-old man with hypertension and diabetes comes to the office because he has daytime somnolence and his wife complains that he snores. Shoe, hat, and ring size started increasing over the last 1 to 2 years. He also has body odor and erectile dysfunction. Medications: lisinopril, metformin. Examination: soft, sweaty, mushy handshake; large nose, lips, and jaw; teeth widely spaced; cardiovascular 3/6 pansystolic murmur radiating to axilla. HbA1c 8%.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "A. a. Insulin-like growth factor (IGF) — best initial test; MRI only after biochemical confirmation (lecture: best initial test is IGF-1, confirmatory test is glucose suppression of GH).\nB. c. Middle of the night — deep sleep stimulates normal GH release (GD key; diurnal timing is not detailed in the handout).\nC. b. Effect on protein synthesis — IGF is insulin-like, not GH; IGF increases protein synthesis and amino acid uptake, while GH is anti-insulin for glucose/lipids.\nD. a. Abnormal protein growth in the canal — protein expansion compresses the median nerve; carpal tunnel syndrome is the most common neuropathy in acromegaly.\nE. a. Colon — excess colonic polyp formation increases colon cancer risk (lecture lists colonic polyps as a complication).\nF. a. Hyperlipidemia — lipid abnormality from the anti-insulin effect of GH resolves as GH falls; carpal tunnel, cardiomyopathy and joint changes are permanent protein growth. Most common cause of death in acromegaly is cardiovascular disease/cardiomyopathy.",
+      "modelAnswer": null,
       "explanation": null,
       "image": null,
-      "table": null
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_5_q23_e2dd8b62-a",
+          "label": "A",
+          "type": "mcq",
+          "question": "What is the best initial test?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Insulin-like growth factor (IGF)"
+            },
+            {
+              "key": "b",
+              "text": "GH"
+            },
+            {
+              "key": "c",
+              "text": "MRI head"
+            },
+            {
+              "key": "d",
+              "text": "Glucose suppression test"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "Best initial test is IGF-1; MRI only after biochemical confirmation. The confirmatory test is glucose suppression of GH."
+        },
+        {
+          "id": "im_im_lec_5_q23_e2dd8b62-b",
+          "label": "B",
+          "type": "mcq",
+          "question": "When is GH release maximal?",
+          "options": [
+            {
+              "key": "a",
+              "text": "On waking"
+            },
+            {
+              "key": "b",
+              "text": "30 minutes before waking"
+            },
+            {
+              "key": "c",
+              "text": "Middle of the night"
+            },
+            {
+              "key": "d",
+              "text": "Before sleep"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Deep sleep stimulates normal GH release."
+        },
+        {
+          "id": "im_im_lec_5_q23_e2dd8b62-c",
+          "label": "C",
+          "type": "mcq",
+          "question": "If GH is an anti-insulin that raises glucose and free fatty acid levels, why does it produce another hormone called insulin-like growth factor? What is insulin-like about it?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Effect on hormone-sensitive lipase"
+            },
+            {
+              "key": "b",
+              "text": "Effect on protein synthesis"
+            },
+            {
+              "key": "c",
+              "text": "Effect on lipids"
+            }
+          ],
+          "answerKey": "b",
+          "modelAnswer": null,
+          "explanation": "IGF is insulin-like, not GH: IGF increases protein synthesis and amino acid uptake, while GH is anti-insulin for glucose/lipids."
+        },
+        {
+          "id": "im_im_lec_5_q23_e2dd8b62-d",
+          "label": "D",
+          "type": "mcq",
+          "question": "What is the mechanism of the carpal tunnel syndrome?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Abnormal protein growth in the canal"
+            },
+            {
+              "key": "b",
+              "text": "Sodium alteration"
+            },
+            {
+              "key": "c",
+              "text": "Potassium alteration"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "Protein expansion compresses the median nerve; carpal tunnel syndrome is the most common neuropathy in acromegaly."
+        },
+        {
+          "id": "im_im_lec_5_q23_e2dd8b62-e",
+          "label": "E",
+          "type": "mcq",
+          "question": "What cancer should you test the patient for?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Colon"
+            },
+            {
+              "key": "b",
+              "text": "Lung"
+            },
+            {
+              "key": "c",
+              "text": "Prostate"
+            },
+            {
+              "key": "d",
+              "text": "Gastric"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "Excess colonic polyp formation increases colon cancer risk."
+        },
+        {
+          "id": "im_im_lec_5_q23_e2dd8b62-f",
+          "label": "F",
+          "type": "mcq",
+          "question": "Which of the following will most likely resolve after removing the pituitary gland?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Hyperlipidemia"
+            },
+            {
+              "key": "b",
+              "text": "Carpal tunnel"
+            },
+            {
+              "key": "c",
+              "text": "Cardiomyopathy"
+            },
+            {
+              "key": "d",
+              "text": "Joint abnormality"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "The lipid abnormality from the anti-insulin effect of GH resolves as GH falls; carpal tunnel, cardiomyopathy and joint changes are permanent protein growth. Most common cause of death in acromegaly is cardiovascular disease/cardiomyopathy."
+        }
+      ]
     },
     {
       "id": "im_q_184",
