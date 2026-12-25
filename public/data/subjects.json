@@ -58,9 +58,9 @@
       "subtitle": "Obstetrics · Gynecology",
       "file": "data/obgyn.json",
       "totalLectures": 28,
-      "totalQuestions": 1353,
-      "mcqCount": 1120,
-      "writtenCount": 233,
+      "totalQuestions": 1437,
+      "mcqCount": 1125,
+      "writtenCount": 312,
       "divisions": [
         "Obstetrics",
         "Gynecology"
