@@ -78,6 +78,16 @@
       "notes": []
     },
     {
+      "id": "im_lec_6b",
+      "group": "Endocrine & Rheumatology",
+      "code": "L7",
+      "title": "Lecture 7: Hypothyroidism",
+      "shortTitle": "Hypothyroidism",
+      "startPage": 0,
+      "videoUrl": null,
+      "notes": []
+    },
+    {
       "id": "im_lec_7",
       "group": "Endocrine & Rheumatology",
       "code": "L7",
@@ -10729,6 +10739,1157 @@
           "answerKey": null,
           "modelAnswer": "TSH, free T3 and free T4 (elevated free T4 with suppressed TSH is diagnostic of hyperthyroidism); urine toxicology for CNS stimulants; CBC; polysomnography for obstructive sleep apnea; ECG.",
           "explanation": null
+        }
+      ]
+    },
+    {
+      "id": "im_im_lec_6b_q1_440bbfa8",
+      "num": "Q1",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 27-year-old woman presented to her GP with anxiety, palpitations, and increased sweating. She was 8 weeks postpartum and not on any medications. On examination, she had bilateral tremors and a pulse rate of 96 beats/minute, with no eye signs of Graves' disease. TFT results: free T4 22.5 pmol/L (11.5–22.7), TSH <0.18 mU/L (0.35–5.5), and TSH receptor antibodies were negative. Which one of the following is the most appropriate management approach in her case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "b",
+          "text": "Propranolol"
+        },
+        {
+          "key": "c",
+          "text": "RAIA"
+        },
+        {
+          "key": "d",
+          "text": "Subtotal thyroidectomy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Postpartum (silent/lymphocytic) thyroiditis: transient thyrotoxicosis from hormone release, low uptake and negative TSH-receptor antibodies; treat symptoms with a beta blocker, not antithyroid drugs.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q2_d27ed3a1",
+      "num": "Q2",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 32-year-old woman presented with a 4-week history of flu-like symptoms, difficulty in swallowing, and pain in the neck region. On examination, she was noticed to have bilateral tremors and tenderness in the neck on palpation. Her heart rate was 84 beats/minute and regular. Investigations: free T4 18.5 pmol/L (11.5–19.7), free T3 5.5 pmol/L (3.5–6.5), and TSH 0.12 mU/L (0.35–5.5). RAIU scan is zero. Which one of the following is the most appropriate management plan for her based on her clinical profile?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Anti-inflammatory agents"
+        },
+        {
+          "key": "b",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "c",
+          "text": "Elective thyroidectomy"
+        },
+        {
+          "key": "d",
+          "text": "Radioactive iodine"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Subacute (de Quervain) thyroiditis: painful tender thyroid after a viral illness with suppressed TSH and zero radioiodine uptake; treatment is symptomatic with anti-inflammatory agents (NSAIDs, prednisone if needed).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q3_3bc78d42",
+      "num": "Q3",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "Hashimoto's thyroiditis presents clinically more commonly as:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Hyperthyroidism"
+        },
+        {
+          "key": "c",
+          "text": "Hypothyroidism followed by hyperthyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Euthyroidism"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Hashimoto thyroiditis is a chronic autoimmune lymphocytic thyroiditis that presents more commonly as hypothyroidism.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q4_70976e16",
+      "num": "Q4",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 30-year-old woman who was 8 weeks pregnant presented with mild early morning nausea and tiredness. She was diagnosed with primary autoimmune hypothyroidism about 5 years ago and was taking thyroxine (100 μg od) therapy. On examination, she was clinically euthyroid and systemically well. TFT results: free T4 14.5 pmol/L (11.5–22.7), free T3 4.2 pmol/L (3.5–6.5), and TSH 10.5 mU/L (0.35–5.5). Which one of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Check anti-TPO antibodies"
+        },
+        {
+          "key": "b",
+          "text": "Check compliance"
+        },
+        {
+          "key": "c",
+          "text": "Increase thyroxine dose"
+        },
+        {
+          "key": "d",
+          "text": "Observe and repeat TFTs in 4–6 weeks"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Thyroid hormone demand rises in pregnancy; a TSH of 10.5 mU/L on replacement means under-replacement, so increase the levothyroxine dose and monitor TSH closely.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q5_5841df8f",
+      "num": "Q5",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 49-year-old woman recently presented with mental and physical inactivity, constipation, cold intolerance, and pericardial effusion. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Right-sided heart failure"
+        },
+        {
+          "key": "b",
+          "text": "Nephrotic syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Myxedema"
+        },
+        {
+          "key": "d",
+          "text": "Diabetes Mellitus"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Mental/physical slowing, constipation, cold intolerance and pericardial effusion are classic features of severe hypothyroidism (myxedema).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q6_609d402d",
+      "num": "Q6",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60 + Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 45-year-old woman presented to her GP with weight gain, lethargy, and cold intolerance. Which of the following is the most sensitive thyroid function test for the diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "RAIU scan"
+        },
+        {
+          "key": "b",
+          "text": "Free T4 level"
+        },
+        {
+          "key": "c",
+          "text": "Free T3 level"
+        },
+        {
+          "key": "d",
+          "text": "TSH level"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "TSH is the most sensitive test: small changes in free T4 have a logarithmic effect on TSH, so TSH rises early in primary hypothyroidism.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q7_7b80574b",
+      "num": "Q7",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F59 P2 + Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which one of the following increases the risk of progression of subclinical hypothyroidism to frank hypothyroidism?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decrease in the TSH levels"
+        },
+        {
+          "key": "b",
+          "text": "Absent thyroid peroxidase antibodies"
+        },
+        {
+          "key": "c",
+          "text": "Presence of other organ-specific autoimmunity"
+        },
+        {
+          "key": "d",
+          "text": "Absence of goiter"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Progression risk rises with higher TSH, positive thyroid peroxidase antibodies and other organ-specific autoimmunity (e.g. type 1 DM, pernicious anaemia, vitiligo).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q8_dce5ab31",
+      "num": "Q8",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60 + Mid61 + Quiz + Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 43-year-old woman was reviewed in the thyroid clinic at a follow-up appointment 4 months after she had undergone RAI therapy for recurrent Graves' disease. She complained of non-specific symptoms including lethargy and a lack of appetite. On examination, her heart rate was 60 beats/minute with no signs of thyroid eye disease. TFT results: free T4 8.5 pmol/L (11.5–19.7), TSH 12.5 mU/L (0.35–5.5). Which one of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Thyroxine"
+        },
+        {
+          "key": "b",
+          "text": "Prednisolone"
+        },
+        {
+          "key": "c",
+          "text": "Second dose of RAI treatment"
+        },
+        {
+          "key": "d",
+          "text": "Repeat TFTs in 8–12 weeks"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Post-radioiodine hypothyroidism: low free T4 with raised TSH needs levothyroxine replacement.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q9_82072aa1",
+      "num": "Q9",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 32-year-old woman presented with a 4-week history of flu-like symptoms, difficulty in swallowing, and pain in the neck region. On examination, there was tenderness in the neck on palpation. Her heart rate was 84 beats/minute and regular. Investigations: free T4 20.0 pmol/L (11.5–19.7), free T3 5.5 pmol/L (3.5–6.5), and TSH 0.22 mU/L (0.35–5.5). RAIU scan is zero. Which one of the following is the most appropriate management plan for her?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Anti-inflammatory agents"
+        },
+        {
+          "key": "b",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "c",
+          "text": "Elective thyroidectomy"
+        },
+        {
+          "key": "d",
+          "text": "Radioactive iodine ablation"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Painful tender thyroid, viral prodrome, suppressed TSH and zero uptake = subacute thyroiditis; anti-inflammatory treatment, not antithyroid drugs.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q10_5d785d82",
+      "num": "Q10",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
+      "context": null,
+      "stem": "Four weeks postpartum, a 32-year-old woman develops palpitations, heat intolerance, and nervousness. She is diagnosed with hyperthyroidism. Her thyroid is not enlarged or tender. The 24-h uptake of radioactive iodine is 1%. The most appropriate treatment for this woman is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Radioactive iodine ablation of her thyroid gland"
+        },
+        {
+          "key": "b",
+          "text": "Methimazole"
+        },
+        {
+          "key": "c",
+          "text": "Prednisone 60 mg a day followed by a rapid taper"
+        },
+        {
+          "key": "d",
+          "text": "Beta blocker"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Postpartum silent thyroiditis with very low uptake is a hormone-release thyrotoxicosis; a beta blocker controls symptoms while it settles.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q11_ac3db51d",
+      "num": "Q11",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 27-year-old woman presented to her GP with anxiety, palpitations, and increased sweating. She was 8 weeks postpartum and not on any medications. On examination, she had bilateral tremors and a pulse rate of 96 beats/minute, with no eye signs of Graves' disease or goitre. TFT results: free T4 22.5 pmol/L (11.5–22.7), TSH <0.18 mU/L (0.35–5.5), and TSH receptor antibodies were negative. Which one of the following is the most appropriate management approach for the case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "b",
+          "text": "Propranolol"
+        },
+        {
+          "key": "c",
+          "text": "RAIA"
+        },
+        {
+          "key": "d",
+          "text": "Subtotal thyroidectomy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Postpartum thyroiditis: symptomatic beta blockade; antithyroid drugs, radioiodine and surgery do not treat hormone release from an inflamed gland.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q12_97d5d3e6",
+      "num": "Q12",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 27-year-old woman presented to her GP with anxiety, palpitations, and increased sweating. She was 8 weeks postpartum and not on any medications. On examination, she had bilateral tremors and a pulse rate of 96 beats/minute, with no eye signs of Graves' disease or goitre. TFT results: free T4 22.5 pmol/L (11.5–22.7), TSH <0.38 mU/L (0.35–5.5), and TSH receptor antibodies were negative. Which one of the following is the most appropriate management approach in her case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "b",
+          "text": "Propranolol"
+        },
+        {
+          "key": "c",
+          "text": "Radioactive iodine ablation"
+        },
+        {
+          "key": "d",
+          "text": "Subtotal thyroidectomy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Postpartum silent thyroiditis: propranolol for symptoms; the thyrotoxicosis is transient and may be followed by a hypothyroid phase.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q13_7435be57",
+      "num": "Q13",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 32-year-old woman presented with a 4-week history of flu-like symptoms, difficulty in swallowing, and pain in the neck region. On examination, she was noticed to have bilateral tremors and tenderness in the neck on palpation. Her heart rate was 84 beats/minute and regular. Investigations: free T4 18.5 pmol/L (11.5–19.7), free T3 5.5 pmol/L (3.5–6.5), and TSH 0.12 mU/L (0.35–5.5). RAIU scan is zero. Which one of the following is the most appropriate management plan for her?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Anti-inflammatory agents"
+        },
+        {
+          "key": "b",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "c",
+          "text": "Elective thyroidectomy"
+        },
+        {
+          "key": "d",
+          "text": "Radioactive iodine"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Subacute thyroiditis is treated symptomatically with NSAIDs (prednisone and propranolol as needed); it eventually subsides with return to normal function.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q14_64f8783e",
+      "num": "Q14",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "Hashimoto thyroiditis presents more commonly as:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Hyperthyroidism"
+        },
+        {
+          "key": "c",
+          "text": "Hyperthyroidism followed by hypothyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Euthyroidism"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Hashimoto thyroiditis presents more commonly as hypothyroidism, with high titres of antimicrosomal/anti-TPO antibodies.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q15_e43bac42",
+      "num": "Q15",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 46-year-old woman presented with weight gain and tiredness. She was diagnosed with primary autoimmune hypothyroidism about 5 years ago and was taking thyroxine (100 μg od) therapy. On examination, she was clinically euthyroid and systemically well. TFT results: free T4 14.5 pmol/L (11.5–22.7), free T3 4.2 pmol/L (3.5–6.5), and TSH 8.7 mU/L (0.35–5.5). Which one of the following is the most appropriate management approach?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Check anti-TPO antibodies"
+        },
+        {
+          "key": "b",
+          "text": "Check compliance"
+        },
+        {
+          "key": "c",
+          "text": "Increase thyroxine dose"
+        },
+        {
+          "key": "d",
+          "text": "Observe and repeat TFTs in 4–6 weeks"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "On levothyroxine the aim is to normalise TSH without suppressing it; a persistently raised TSH with hypothyroid symptoms means the dose should be increased (and compliance/absorption reviewed).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q16_e622c544",
+      "num": "Q16",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 49-year-old woman recently presented with mental and physical inactivity, constipation, cold intolerance, and dryness of hair. What is the suspected diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Right-sided heart failure"
+        },
+        {
+          "key": "b",
+          "text": "Nephrotic syndrome"
+        },
+        {
+          "key": "c",
+          "text": "Myxedema"
+        },
+        {
+          "key": "d",
+          "text": "Acromegaly"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Slowing, constipation, cold intolerance and dry hair point to hypothyroidism/myxedema.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q17_2f431a6f",
+      "num": "Q17",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 57-year-old woman presented to her GP with fatigue, dyspnea, and weight gain. On examination, she had bilateral lower limb non-pitting oedema and a pulse rate of 55 beats/minute. TFT results: free T4 9.5 pmol/L (11.5–22.7), TSH 28 mU/L (0.35–5.5), and TSH receptor antibodies were negative. The most suitable diagnosis is:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Hyperthyroidism"
+        },
+        {
+          "key": "c",
+          "text": "Nephrotic syndrome"
+        },
+        {
+          "key": "d",
+          "text": "Heart failure"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Fatigue, weight gain, non-pitting oedema, bradycardia, low free T4 and high TSH = primary hypothyroidism.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q18_a5848d36",
+      "num": "Q18",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 47-year-old woman presented with a 1-month history of palpitations and insomnia. On examination, she was noticed to have bilateral tremors and a painful goitre. Her heart rate was 100 beats/minute and regular. Investigations: free T4 17 pmol/L (11.5–19.7), free T3 8.5 pmol/L (3.5–6.5), and TSH 0.1 mU/L (0.35–5.5). RAIU scan is normal. Which one of the following is the most appropriate treatment for her?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Anti-depressant"
+        },
+        {
+          "key": "b",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "c",
+          "text": "Propranolol"
+        },
+        {
+          "key": "d",
+          "text": "Anti-inflammatory"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Thyrotoxicosis with a normal (not suppressed) radioiodine uptake points away from thyroiditis hormone leakage and towards increased hormone synthesis, treated with an antithyroid drug such as carbimazole.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q19_e2e94422",
+      "num": "Q19",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 43-year-old woman was reviewed in the thyroid clinic at a follow-up appointment 6 months after she had undergone RAI therapy. She complained of non-specific symptoms including lethargy, weight gain, and a lack of appetite. On examination, her heart rate was 60 beats/minute with no signs of thyroid eye disease. TFT results: free T4 8.5 pmol/L (11.5–19.7), TSH 12.5 mU/L (0.35–5.5). Which one of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add thyroxine"
+        },
+        {
+          "key": "b",
+          "text": "Add prednisolone"
+        },
+        {
+          "key": "c",
+          "text": "Add carbimazole"
+        },
+        {
+          "key": "d",
+          "text": "Add beta blocker"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Hypothyroidism after radioiodine (low free T4, high TSH) is treated with levothyroxine replacement.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q20_2028644b",
+      "num": "Q20",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 49-year-old man presented to his GP with fatigue, dyspnea, and weight gain. On examination, he had bilateral lower limb non-pitting oedema and a pulse rate of 55 beats/minute. His thyroid function tests show: total T3 112 ng/dL (89–200), total T4 7.5 μg/dL (5.1–14.1), TSH 44.20 mU/L (0.55–4.78). What is the most likely diagnosis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Overt hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Subclinical hyperthyroidism"
+        },
+        {
+          "key": "c",
+          "text": "Nephrotic syndrome"
+        },
+        {
+          "key": "d",
+          "text": "Subclinical hypothyroidism"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Raised TSH with normal T4/T3 defines subclinical hypothyroidism; TSH ≥10 mU/L is an indication to treat.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q21_a353e8e9",
+      "num": "Q21",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 43-year-old woman was reviewed in the thyroid clinic at a follow-up appointment 6 months after she had undergone RAI therapy for recurrent Graves' disease. She complained of non-specific symptoms including weight gain and a lack of appetite. On examination, her heart rate was 60 beats/minute with no signs of thyroid eye disease. TFT results: free T4 8.5 pmol/L (11.5–19.7), TSH 12.5 mU/L (0.35–5.5). Which one of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add thyroxine"
+        },
+        {
+          "key": "b",
+          "text": "Add prednisolone"
+        },
+        {
+          "key": "c",
+          "text": "Add a second dose of RAI"
+        },
+        {
+          "key": "d",
+          "text": "Add calcium"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Post-radioiodine hypothyroidism needs levothyroxine, not a second radioiodine dose.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q22_022024a7",
+      "num": "Q22",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "If you see a case suspected to be myxedema coma, what is the risk your patient will develop if not treated?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Heart failure and tachyarrhythmias"
+        },
+        {
+          "key": "b",
+          "text": "Muscle cramps"
+        },
+        {
+          "key": "c",
+          "text": "Diarrhea"
+        },
+        {
+          "key": "d",
+          "text": "Hypothermia and arrhythmias"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Myxedema coma is the ultimate hypothyroid state: hypothermia, bradycardia, hyporeflexia, coma and arrhythmias; it is frequently fatal untreated.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q23_8233162d",
+      "num": "Q23",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61 Summer",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 49-year-old male presents with fatigue, palpitations, and progressive weight gain. His lab investigations show high TSH and low T4. What is the diagnosis of this man?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Primary hypothyroidism"
+        },
+        {
+          "key": "b",
+          "text": "Primary hyperthyroidism"
+        },
+        {
+          "key": "c",
+          "text": "Subclinical hypothyroidism"
+        },
+        {
+          "key": "d",
+          "text": "Secondary hypothyroidism"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "High TSH with low T4 is primary (overt) hypothyroidism; subclinical disease has normal T4, and secondary disease has low/normal TSH.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q24_24a1ba8e",
+      "num": "Q24",
+      "lectureId": "im_lec_6b",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid63",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 50-year-old woman was reviewed in the thyroid clinic at a follow-up appointment 3 months after she had undergone RAI therapy. She complained of lethargy, weight gain, dryness of hair and a lack of appetite. On examination, her heart rate was 60 beats/minute with no signs of thyroid eye disease. TFT results: free T4 8.5 pmol/L (11.5–19.7), TSH 9 mU/L (0.35–5.5). Which one of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add thyroxine"
+        },
+        {
+          "key": "b",
+          "text": "Add prednisolone"
+        },
+        {
+          "key": "c",
+          "text": "Add carbimazole"
+        },
+        {
+          "key": "d",
+          "text": "Add beta blocker"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Hypothyroidism after radioiodine (low free T4, raised TSH) is treated with levothyroxine replacement.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q25_4c46fbf7",
+      "num": "Q25",
+      "lectureId": "im_lec_6b",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is the chief cause of hypothyroidism worldwide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Iodine deficiency"
+        },
+        {
+          "key": "b",
+          "text": "Hashimoto's thyroiditis"
+        },
+        {
+          "key": "c",
+          "text": "Post-radioiodine"
+        },
+        {
+          "key": "d",
+          "text": "Post-thyroidectomy"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Worldwide the chief cause of hypothyroidism is iodine deficiency; autoimmune (Hashimoto/atrophic) disease predominates where iodine is sufficient.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q26_7e765252",
+      "num": "Q26",
+      "lectureId": "im_lec_6b",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 22-year-old man presented to his GP with weight gain, lethargy, and cold intolerance. He was on thyroxine (125 μg) tablets for primary autoimmune hypothyroidism. TFT results: free T4 22.5 pmol/L (11.5–22.7), TSH 8.2 mU/L (0.35–5.5). Which one of the following is the most appropriate management?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Counselling regarding compliance with therapy"
+        },
+        {
+          "key": "b",
+          "text": "Increase thyroxine dose"
+        },
+        {
+          "key": "c",
+          "text": "Reduce thyroxine dose"
+        },
+        {
+          "key": "d",
+          "text": "Repeat TFTs in 6–8 weeks"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "A high-normal free T4 with a still-raised TSH suggests tablets taken only just before the test after poor compliance (TSH takes weeks to equilibrate); counsel on compliance before changing the dose.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q27_81b8cb89",
+      "num": "Q27",
+      "lectureId": "im_lec_6b",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 70-year-old man presented with a 3-month history of anxiety, recurrent palpitations, and increased sweating. He had a past history of hypertension and atrial fibrillation. He was taking amiodarone, lisinopril, and bisoprolol therapy. TSH <0.01 mU/L (0.35–5.5), free T4 30.5 pmol/L (11.5–22.7), anti-TPO antibody positive, TSH receptor antibody negative. His radioactive iodine uptake scan is low. Which one of the following is the most appropriate therapeutic option?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Carbimazole"
+        },
+        {
+          "key": "b",
+          "text": "Prednisolone"
+        },
+        {
+          "key": "c",
+          "text": "Propranolol"
+        },
+        {
+          "key": "d",
+          "text": "Radioiodine therapy"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Amiodarone-induced thyrotoxicosis type 2 is a destructive subacute thyroiditis with low uptake and release of preformed hormone; treatment is glucocorticoids.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q28_5fa15f47",
+      "num": "Q28",
+      "lectureId": "im_lec_6b",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
+      "type": "written",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F60 P2",
+      "incomplete": false,
+      "context": null,
+      "stem": "List the causes of hypothyroidism and outline the treatment.",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": "Causes — Primary: autoimmune (atrophic thyroiditis, Hashimoto thyroiditis); iodine deficiency (chief cause worldwide); post-radioiodine and post-thyroidectomy; drugs (antithyroid drugs, amiodarone, lithium, iodine); thyroiditis (temporary hypothyroidism after the hyperthyroid phase); dyshormonogenesis (e.g. Pendred syndrome). Secondary: hypopituitarism (not enough TSH). Treatment: levothyroxine (T4) orally — healthy/young patients up to ~100 μg/day, adjusted 6-weekly by clinical state and TSH (normalise, do not suppress; keep TSH >0.5 mU/L); elderly/ischaemic heart disease start 25 μg/day and increase by 25 μg every 4 weeks cautiously (may precipitate angina/MI). Take on an empty stomach without other drugs/vitamins (calcium/iron reduce absorption). Once normal, check TSH yearly. In suprathyroid (pituitary/hypothalamic) hypothyroidism give hydrocortisone with thyroid hormone and guide treatment by T4, not TSH. In pregnancy demand rises: monitor TSH/T4 closely and keep TSH in the lower reference range.",
+      "explanation": null,
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "im_im_lec_6b_q29_bbeb30e9",
+      "num": "Q29",
+      "lectureId": "im_lec_6b",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "case",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "GD",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 48-year-old woman comes to your office with progressively worsening fatigue and tiredness over several months — “I just feel so weak and tired” — with weight gain, constipation and dry skin; she has depression treated with an SSRI and bupropion. Vital signs: respiratory rate 10/minute, BP 135/94 mmHg, pulse 56/minute, temperature 96.8°F. Examination: sad appearing, modestly obese, decreased bowel sounds, decreased relaxation phase of reflexes, coarse thick hair. Laboratory results one week later: haematocrit 34%, MCV 90 fL, sodium 132 mEq/L, free T4 low, TSH high, calcium and magnesium normal (low T4 + high TSH = hypothyroidism; normocytic anaemia is part of hypothyroidism).",
+      "options": [],
+      "answerKey": null,
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "im_im_lec_6b_q29_bbeb30e9-a",
+          "label": "A",
+          "type": "mcq",
+          "question": "The patient asks why she feels cold all the time, and why her temperature is low.",
+          "options": [
+            {
+              "key": "a",
+              "text": "Pituitary insufficiency"
+            },
+            {
+              "key": "b",
+              "text": "Concomitant adrenal insufficiency"
+            },
+            {
+              "key": "c",
+              "text": "Because T4 directly stimulates heat production in cells"
+            },
+            {
+              "key": "d",
+              "text": "From the hyponatremia and anemia"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Thyroid hormone controls the metabolic rate (Na+/K+-ATPase) of almost all tissues; lack of T4 lowers heat production and body temperature."
+        },
+        {
+          "id": "im_im_lec_6b_q29_bbeb30e9-b",
+          "label": "B",
+          "type": "mcq",
+          "question": "Which of the following acts as a steroid hormone?",
+          "options": [
+            {
+              "key": "a",
+              "text": "T4"
+            },
+            {
+              "key": "b",
+              "text": "TSH"
+            },
+            {
+              "key": "c",
+              "text": "Thyrotropin-releasing hormone (TRH)"
+            },
+            {
+              "key": "d",
+              "text": "Reverse triiodothyronine (T3)"
+            }
+          ],
+          "answerKey": "a",
+          "modelAnswer": null,
+          "explanation": "T4 is derived from tyrosine but acts like a steroid hormone through nuclear receptors and new mRNA/protein synthesis; TSH and TRH are peptide hormones."
+        },
+        {
+          "id": "im_im_lec_6b_q29_bbeb30e9-c",
+          "label": "C",
+          "type": "mcq",
+          "question": "What is the mechanism of bradycardia in hypothyroidism?",
+          "options": [
+            {
+              "key": "a",
+              "text": "T4 is needed for myocardial contractility"
+            },
+            {
+              "key": "b",
+              "text": "T3 speeds conduction at the atrioventricular (AV) node"
+            },
+            {
+              "key": "c",
+              "text": "T4 has a permissive effect on catecholamines"
+            },
+            {
+              "key": "d",
+              "text": "Hypothyroidism causes involution or loss of sinoatrial (SA) node tissue"
+            }
+          ],
+          "answerKey": "c",
+          "modelAnswer": null,
+          "explanation": "Without T4's permissive effect on catecholamines, SA/AV node response to noradrenaline/adrenaline falls and metabolic demand decreases, causing bradycardia."
         }
       ]
     },
