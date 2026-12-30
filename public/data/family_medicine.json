@@ -50,8 +50,8 @@
       "id": "fm_lec_5",
       "group": "lectures",
       "code": "L5",
-      "title": "Lec 5 — Child Growth",
-      "shortTitle": "Child Growth",
+      "title": "Lec 5 — Vaccination Program in Primary Health Care",
+      "shortTitle": "Vaccination Program in Primary Health Care",
       "startPage": 20,
       "videoUrl": null
     },
@@ -4626,771 +4626,1333 @@
       "table": null
     },
     {
-      "id": "fm_q_100",
+      "id": "fm_fm_lec_5_q1_f8e87c66",
       "num": "Q1",
       "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
-      "stem": "The infant triples his weight at:",
+      "stem": "……………… is an inactivated vaccine.",
       "options": [
         {
           "key": "a",
-          "text": "3 months"
+          "text": "Varicella"
         },
         {
           "key": "b",
-          "text": "1 year"
+          "text": "MMR"
         },
         {
           "key": "c",
-          "text": "2 years"
+          "text": "Oral rotavirus"
         },
         {
           "key": "d",
-          "text": "6 months"
+          "text": "BCG"
         },
         {
           "key": "e",
-          "text": "9 months"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_101",
-      "num": "Q2",
-      "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "Which one of the following is not a developmental disorder?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Learning disabilities"
-        },
-        {
-          "key": "b",
-          "text": "Hyperthyroidism"
-        },
-        {
-          "key": "c",
-          "text": "Autism spectrum disorder"
-        },
-        {
-          "key": "d",
-          "text": "Attention deficit/hyperactivity disorder"
-        },
-        {
-          "key": "e",
-          "text": "Cerebral palsy"
-        }
-      ],
-      "answerKey": "b",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_102",
-      "num": "Q3",
-      "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "The rooting reflex appears at:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Birth"
-        },
-        {
-          "key": "b",
-          "text": "1 year"
-        },
-        {
-          "key": "c",
-          "text": "1 month"
-        },
-        {
-          "key": "d",
-          "text": "9 months"
-        },
-        {
-          "key": "e",
-          "text": "4-6 months"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_103",
-      "num": "Q4",
-      "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "A young girl is able to Alternates feet going downstairs Dresses Completely Catches ball, knows colors and Recites songs from memory What is the most likely age of the child?",
-      "options": [
-        {
-          "key": "a",
-          "text": "2 years"
-        },
-        {
-          "key": "b",
-          "text": "1 year"
-        },
-        {
-          "key": "c",
-          "text": "3 years"
-        },
-        {
-          "key": "d",
-          "text": "5 years"
-        },
-        {
-          "key": "e",
-          "text": "4 years"
+          "text": "Rabies"
         }
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Varicella, MMR, oral rotavirus and BCG are live attenuated vaccines; rabies vaccine is inactivated.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_104",
-      "num": "Q5",
+      "id": "fm_fm_lec_5_q2_95b4345a",
+      "num": "Q2",
       "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
       "context": null,
-      "stem": "A young boy is able to walk and build a tower with 7 blocks. He plays well alongside other children and can say \"my toy\" or \"my turn\" with an inventory of about 50 words. What is the most likely age of the child?",
+      "stem": "A 23-year-old woman comes for a routine health visit to you. She will marry after one month. When you are discussing the recommended vaccination, which one of the following is recommended?",
       "options": [
         {
           "key": "a",
-          "text": "24 months"
+          "text": "BCG vaccine"
         },
         {
           "key": "b",
-          "text": "15 months"
+          "text": "Hepatitis B vaccine"
         },
         {
           "key": "c",
-          "text": "12 months"
+          "text": "Meningococcal vaccination"
         },
         {
           "key": "d",
-          "text": "36 month"
+          "text": "Salk vaccine"
         },
         {
           "key": "e",
-          "text": "18 months"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_105",
-      "num": "Q6",
-      "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "At 9 months the infant may not:",
-      "options": [
-        {
-          "key": "a",
-          "text": "Crawls well"
-        },
-        {
-          "key": "b",
-          "text": "Cooperates with dressing"
-        },
-        {
-          "key": "c",
-          "text": "Understands \"no\""
-        },
-        {
-          "key": "d",
-          "text": "Immature pincer grasp"
-        },
-        {
-          "key": "e",
-          "text": "Holds bottle"
+          "text": "Streptococcal pneumonia vaccine"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Hepatitis B vaccine is recommended for unimmunized adolescents and adults; it is a recombinant DNA vaccine given intramuscularly.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_106",
-      "num": "Q7",
+      "id": "fm_fm_lec_5_q3_16317a9b",
+      "num": "Q3",
       "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 20,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "The infant is start to sit without support at the age of:",
+      "stem": "You are managing an 8-month-old child who has cancer and is receiving rituximab as part of the chemotherapy. Regarding live attenuated vaccines, select the best answer:",
       "options": [
         {
           "key": "a",
-          "text": "7 months"
+          "text": "No live attenuated vaccine is allowed."
         },
         {
           "key": "b",
-          "text": "6 months"
+          "text": "Rotavirus, in a child with HIV, can be given if CD4% > 15%."
         },
         {
           "key": "c",
-          "text": "5 months"
+          "text": "Varicella can be given after 2 months after completion of therapy."
         },
         {
           "key": "d",
-          "text": "8 months"
+          "text": "We can give oral typhoid and BCG with phagocytic defects."
         },
         {
           "key": "e",
-          "text": "9 months"
+          "text": "We should wait for ≥6 months to give him MMR."
         }
       ],
-      "answerKey": "a",
+      "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "MMR and varicella can be given ≥3 months after chemotherapy, except after anti-B-cell drugs such as rituximab, where ≥6 months may be necessary. In HIV, live vaccines need CD4% >25%.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_107",
-      "num": "Q8",
+      "id": "fm_fm_lec_5_q4_5d69f540",
+      "num": "Q4",
       "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 21,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "The bone age is determined by x ray for:",
+      "stem": "A 1-year-old child comes for his routine vaccination in Egypt and his mother asks you about the added vaccines that her child can take at that age. Choose the correct answer regarding added vaccines for this child:",
       "options": [
         {
           "key": "a",
-          "text": "Pelvic bone"
+          "text": "MMR, Oral polio"
         },
         {
           "key": "b",
-          "text": "dominant hand and wrist"
+          "text": "Rotavirus, HPV"
         },
         {
           "key": "c",
-          "text": "Both legs"
+          "text": "Rotavirus, Inactivated influenza vaccine"
         },
         {
           "key": "d",
-          "text": "non-dominant hand and wrist"
+          "text": "Varicella, MMR"
         },
         {
           "key": "e",
-          "text": "Skull"
+          "text": "Varicella, Inactivated influenza vaccine"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": "At 1 year the added (non-obligatory) vaccines are varicella (first dose at 1 year) and inactivated influenza vaccine (from 6 months); MMR and oral polio are already in the obligatory Egyptian schedule.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q5_1d26f072",
+      "num": "Q5",
+      "lectureId": "fm_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are seeing an 8-year-old girl in your clinic for a routine visit regarding Human Papillomavirus (HPV) vaccine. Choose the best answer: It gives 85% protection against precancerous cervical, vaginal and vulval lesions and genital warts.",
+      "options": [
+        {
+          "key": "a",
+          "text": "It gives 85% protection against precancerous cervical, vaginal and vulval lesions and genital warts."
+        },
+        {
+          "key": "b",
+          "text": "It is given by subcutaneous route."
+        },
+        {
+          "key": "c",
+          "text": "No need to take it as it was taken as an obligatory vaccine before."
+        },
+        {
+          "key": "d",
+          "text": "The first dose of the vaccine for this girl can be given after 3 years."
+        },
+        {
+          "key": "e",
+          "text": "The second dose is administered 6 months after the first dose."
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "HPV vaccine is recommended for women aged 9–26 years regardless of sexual activity, in 3 doses at 0, 2 and 6 months, and should not be administered in pregnancy.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_108",
-      "num": "Q9",
+      "id": "fm_fm_lec_5_q6_554dec71",
+      "num": "Q6",
       "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 21,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid62",
+      "incomplete": false,
       "context": null,
-      "stem": "In the first week of life, a newborn typically loses up to ---of birth weight.",
+      "stem": "A hepatitis B positive mother just delivered a baby. Choose the best answer from the following regarding hepatitis B vaccination:",
       "options": [
         {
           "key": "a",
-          "text": "10%"
+          "text": "After exposure in non-immune patients, give hepatitis B alone."
         },
         {
           "key": "b",
-          "text": "50%"
+          "text": "Is a live attenuated vaccine."
         },
         {
           "key": "c",
-          "text": "40%"
+          "text": "Should be given within 24 hours of birth."
         },
         {
           "key": "d",
-          "text": "30%"
+          "text": "The injection is given subcutaneous in the anterolateral aspect of the right thigh."
         },
         {
           "key": "e",
-          "text": "5%"
+          "text": "The vaccine together with Hepatitis-B immune globulin immediately after birth at 2 different sites."
         }
       ],
-      "answerKey": "a",
+      "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "The newborn of an HBsAg-positive mother receives hepatitis B vaccine together with hepatitis B immune globulin immediately after birth at 2 different sites, within 12 hours; the vaccine is recombinant DNA and given intramuscularly.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_109",
-      "num": "Q10",
+      "id": "fm_fm_lec_5_q7_8090898d",
+      "num": "Q7",
       "lectureId": "fm_lec_5",
-      "section": "Quizzes",
-      "page": 21,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61",
+      "incomplete": false,
       "context": null,
-      "stem": "Moro reflex disappears at the age of:",
+      "stem": "A mother brings her 6-month-old girl for her scheduled vaccination visit. The child has a history of a local reaction (redness and swelling) to a previous dose of DTaP vaccine. Currently, the child has had flu-like symptoms for 2 days, her temperature is 38°C, and she is receiving amoxicillin and an antipyretic. Which of the following is a true contraindication to administering the DTaP vaccine in this situation?",
       "options": [
         {
           "key": "a",
-          "text": "1-2 months"
+          "text": "A reaction to a previous DTaP in the form of local redness and swelling"
         },
         {
           "key": "b",
-          "text": "2-4 years"
+          "text": "A mild, acute illness in an otherwise well child"
         },
         {
           "key": "c",
-          "text": "4-6 months"
+          "text": "Concurrent antimicrobial therapy"
         },
         {
           "key": "d",
-          "text": "1-2 years"
+          "text": "A family history of seizures"
         },
         {
           "key": "e",
-          "text": "10-12 months"
+          "text": "During polio epidemics"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": "Mild local reactions, mild acute illness, current antimicrobial therapy and family history of convulsions are not true contraindications; DTaP is contraindicated during polio epidemics and in severe febrile illness.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q8_ad6af040",
+      "num": "Q8",
+      "lectureId": "fm_lec_5",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61",
+      "incomplete": false,
+      "context": null,
+      "stem": "Regarding the human papillomavirus (HPV) vaccine, at which age should you order it, regardless of sexual activity?",
+      "options": [
+        {
+          "key": "a",
+          "text": "21 years, regardless of sexual activity (for a woman)"
+        },
+        {
+          "key": "b",
+          "text": "21 years, in a sexually active woman"
+        },
+        {
+          "key": "c",
+          "text": "9–26 years, regardless of sexual activity"
+        },
+        {
+          "key": "d",
+          "text": "18 years, in a sexually active woman"
+        },
+        {
+          "key": "e",
+          "text": "25 years, in a sexually active woman"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "HPV vaccine is recommended for women aged 9–26 years, regardless of sexual activity; types 16 and 18 account for 70% of cervical cancer cases.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_110",
-      "num": "Q1",
+      "id": "fm_fm_lec_5_q9_993ddc5d",
+      "num": "Q9",
       "lectureId": "fm_lec_5",
-      "section": "Formatives",
-      "page": 21,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "FM Midterm QBank",
+      "incomplete": false,
       "context": null,
-      "stem": "A 6-month-old male infant is brought to your office by his mother for a routine well-child visit. He has appropriate growth and development up to this age and is up to date on his routine immunizations. His physical examination is normal. Regarding the normal development a 6-month child cannot do one of the following:",
+      "stem": "You are seeing an 8-year-old girl in your clinic for a routine visit regarding the Human Papillomavirus (HPV) vaccine. Choose the best answer:",
       "options": [
         {
           "key": "a",
-          "text": "Crawling"
+          "text": "It gives 85% protection against precancerous cervical, vaginal, and vulvar lesions and genital warts."
         },
         {
           "key": "b",
-          "text": "Transfers object"
+          "text": "It is given by subcutaneous route."
         },
         {
           "key": "c",
-          "text": "Recognizes that someone is a stranger"
+          "text": "No need to take it as it was taken as an obligatory vaccine before."
         },
         {
           "key": "d",
-          "text": "Feet in mouth in supine"
+          "text": "The first dose of the vaccine for this girl can be given after 9 years."
         },
         {
           "key": "e",
-          "text": "Unilateral reach"
-        }
-      ],
-      "answerKey": "a",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_111",
-      "num": "Q2",
-      "lectureId": "fm_lec_5",
-      "section": "Formatives",
-      "page": 21,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Which of the following is not one of the normal growth indices?",
-      "options": [
-        {
-          "key": "a",
-          "text": "By 2 weeks, Body Weight should be regained."
-        },
-        {
-          "key": "b",
-          "text": "In the first month of life, a neonate should gain about 30 grams per Day"
-        },
-        {
-          "key": "c",
-          "text": "By 6 months, an infant typically doubles BW"
-        },
-        {
-          "key": "d",
-          "text": "The head circumference rate of growth increases somewhat (2-5 years)"
-        },
-        {
-          "key": "e",
-          "text": "By 1 year, triples BW."
+          "text": "The second dose is administered 6 months after the first dose."
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "HPV vaccine is recommended for women aged 9–26 years regardless of sexual activity, in 3 doses at 0, 2 and 6 months.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_112",
-      "num": "Q3",
-      "lectureId": "fm_lec_5",
-      "section": "Formatives",
-      "page": 21,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "Moro reflex disappears at the age of:",
-      "options": [
-        {
-          "key": "a",
-          "text": "1-2 years"
-        },
-        {
-          "key": "b",
-          "text": "10-12 months"
-        },
-        {
-          "key": "c",
-          "text": "1-2 months"
-        },
-        {
-          "key": "d",
-          "text": "2-4 years"
-        },
-        {
-          "key": "e",
-          "text": "4-6 months"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_113",
-      "num": "Q1",
+      "id": "fm_fm_lec_5_q10_554dec71",
+      "num": "Q10",
       "lectureId": "fm_lec_5",
       "section": "Previous Exams",
-      "page": 22,
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "FM Midterm QBank",
+      "incomplete": false,
       "context": null,
-      "stem": "One of these reflexes not appear at birth is……",
+      "stem": "A hepatitis B positive mother just delivered a baby. Choose the best answer from the following regarding hepatitis B vaccination:",
       "options": [
         {
           "key": "a",
-          "text": "Moro reflex"
+          "text": "After exposure in non-immune patients, give hepatitis B alone."
         },
         {
           "key": "b",
-          "text": "Grasp reflex"
+          "text": "It is a live attenuated vaccine."
         },
         {
           "key": "c",
-          "text": "Rooting reflex"
+          "text": "It should be given within 24 hours of birth."
         },
         {
           "key": "d",
-          "text": "Trunk incurvation reflex"
+          "text": "Should be given within 24 hours of birth."
         },
         {
           "key": "e",
-          "text": "Parachute reflex"
+          "text": "The injection is given subcutaneously in the anterolateral aspect of the right thigh."
+        },
+        {
+          "key": "f",
+          "text": "The vaccine together with Hepatitis B immune globulin immediately after birth at 2 different sites."
         }
       ],
-      "answerKey": "e",
+      "answerKey": "f",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "The newborn of an HBsAg-positive mother receives hepatitis B vaccine together with hepatitis B immune globulin immediately after birth at 2 different sites, within 12 hours.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_114",
-      "num": "Q2",
+      "id": "fm_fm_lec_5_q11_29394a35",
+      "num": "Q11",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "The weight of the infant double at the age of ……",
+      "stem": "A 12-month-old male child is brought to your office for a well-child examination and immunizations. You have been following the child since delivery and are aware that he has acquired immune deficiency syndrome (AIDS) and CD4% is 15%. Which of the following vaccinations should he not receive?",
       "options": [
         {
           "key": "a",
-          "text": "3 months"
+          "text": "Hepatitis B"
         },
         {
           "key": "b",
-          "text": "4 months"
+          "text": "Injectable polio vaccine (IPV)"
         },
         {
           "key": "c",
-          "text": "6 months"
+          "text": "Varicella"
         },
         {
           "key": "d",
-          "text": "7 months"
+          "text": "Diphtheria, tetanus, and acellular pertussis (DTaP)"
         },
         {
           "key": "e",
-          "text": "9 months"
+          "text": "Diphtheria tetanus (dT)"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "In HIV, rotavirus, MMR and varicella may be given only if the health status is good and CD4% >25%; otherwise live vaccines are delayed.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_115",
-      "num": "Q3",
+      "id": "fm_fm_lec_5_q12_9f4fb88d",
+      "num": "Q12",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "…………………… includes 5 main skill areas: visual-motor, language, motor, social, and adaptive.",
+      "stem": "Which one of the following is a contraindication of DTaP vaccination?",
       "options": [
         {
           "key": "a",
-          "text": "Growth"
+          "text": "Concurrent antimicrobial therapy"
         },
         {
           "key": "b",
-          "text": "Development"
+          "text": "A family history of sudden infant death syndrome"
         },
         {
           "key": "c",
-          "text": "Physical changes"
+          "text": "Feverish child with severe illness."
         },
         {
           "key": "d",
-          "text": "Mental changes"
+          "text": "A reaction to a previous DTaP of temperature (<40.5°C), redness, soreness, and swelling."
         },
         {
           "key": "e",
-          "text": "Social changes"
+          "text": "A family history of seizures"
         }
       ],
-      "answerKey": "b",
+      "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Severe febrile illness is a contraindication to DTaP; antimicrobial therapy, family history of sudden infant death or seizures, and mild local reactions are not true contraindications.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_116",
-      "num": "Q4",
+      "id": "fm_fm_lec_5_q13_328d9bcf",
+      "num": "Q13",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "Male patient 6 years old came to the primary care health center with his mother, the mother told you that her child is shorter than his friends, you ordered to him an x ray for the left hand and wrist which shown the bone age is equal to the chronological age, we couldn't consider …………. as one of the differential diagnoses:",
+      "stem": "Which one of the following is not true about Rotavirus vaccine?",
       "options": [
         {
           "key": "a",
-          "text": "Familial short stature"
+          "text": "Oral live attenuated vaccine"
         },
         {
           "key": "b",
-          "text": "Genetic"
+          "text": "Given at ages 2, 4, 6 months"
         },
         {
           "key": "c",
-          "text": "Chromosomal"
+          "text": "Safe for babies"
         },
         {
           "key": "d",
-          "text": "Ideal"
+          "text": "Highly effective"
         },
         {
           "key": "e",
-          "text": "Endocrine related"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_117",
-      "num": "Q5",
-      "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Regarding Constitutional delay, one characteristic of the following is not correct:",
-      "options": [
-        {
-          "key": "a",
-          "text": "It is the most common cause of short stature"
-        },
-        {
-          "key": "b",
-          "text": "Delayed onset of puberty"
-        },
-        {
-          "key": "c",
-          "text": "Late adolescent growth spurt"
-        },
-        {
-          "key": "d",
-          "text": "Delayed bone age"
-        },
-        {
-          "key": "e",
-          "text": "Normal final adult height cannot be reached"
+          "text": "Booster dose at age 18 months"
         }
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Rotavirus vaccine is an oral live attenuated vaccine given at 2, 4 and 6 months, with no dose after age 8 months and no 18-month booster.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_118",
-      "num": "Q6",
+      "id": "fm_fm_lec_5_q14_7197e669",
+      "num": "Q14",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "The child can draw a circle at:",
+      "stem": "A 30-year-old mother brings her 12-year-old son for a routine well-child visit. He has had four doses of diphtheria, tetanus, and pertussis (DTaP), four of Haemophilus influenzae type B (Hib), four of inactivated polio vaccine (IPV), and two of varicella vaccine. Which of the following immunizations is specially indicated at this time?",
       "options": [
         {
           "key": "a",
-          "text": "2 years"
+          "text": "Tdap"
         },
         {
           "key": "b",
-          "text": "3 years"
+          "text": "DTaP"
         },
         {
           "key": "c",
-          "text": "4 years"
+          "text": "Varicella"
         },
         {
           "key": "d",
-          "text": "5 years"
+          "text": "IPV"
         },
         {
           "key": "e",
-          "text": "6 years"
+          "text": "Hib"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "The pertussis booster (Tdap) is recommended during adolescence at age 11–12 years, regardless of immunization status.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q15_06fc8ed0",
+      "num": "Q15",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following immunizations should be given at birth?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hepatitis B (HepB), first dose"
+        },
+        {
+          "key": "b",
+          "text": "Haemophilus influenzae type B (Hib), first dose"
+        },
+        {
+          "key": "c",
+          "text": "Pneumococcal vaccine (PCV), first dose"
+        },
+        {
+          "key": "d",
+          "text": "Inactivated polio vaccine (IPV), first dose"
+        },
+        {
+          "key": "e",
+          "text": "Diphtheria, tetanus, pertussis (DTaP), first dose"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "In the Egyptian program hepatitis B vaccine is given in the first 24 hours of life, with oral polio (zero dose) and BCG at birth.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q16_38d135c2",
+      "num": "Q16",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 13-year-old boy is brought into the emergency room with a laceration of his right arm. According to his parents, he received the injury when he fell on the ground while playing at the family farm about 1 hour ago. After asking them, they report that he only received one of his baby doses and they are not sure which one that was. On examination, his right arm has a 5 cm linear laceration with visible soil particles in and about the wound. What immediate tetanus prophylaxis would be optimal in this case?",
+      "options": [
+        {
+          "key": "a",
+          "text": "IM injection of TIG only"
+        },
+        {
+          "key": "b",
+          "text": "IM injection of Tdap only"
+        },
+        {
+          "key": "c",
+          "text": "IM injection of Td vaccine only"
+        },
+        {
+          "key": "d",
+          "text": "IM injection of both Td vaccine and tetanus immune globulin (TIG)"
+        },
+        {
+          "key": "e",
+          "text": "No need for IM injection of both Td and TIG"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "With <3 or unknown tetanus toxoid doses and a wound other than clean and minor (dirt, soil), give both Td and tetanus immune globulin (TIG).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q17_b39bcb17",
+      "num": "Q17",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The infant born to a hepatitis B surface antigen (HBsAg)-positive mother should receive:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hepatitis B Ig only within 12h after birth"
+        },
+        {
+          "key": "b",
+          "text": "The first dose of hepatitis B vaccine only within 3 months after birth"
+        },
+        {
+          "key": "c",
+          "text": "The first dose of hepatitis B vaccine plus hepatitis B Ig within 12h after birth"
+        },
+        {
+          "key": "d",
+          "text": "The first dose of hepatitis B vaccine plus hepatitis B Ig within 3 months after birth"
+        },
+        {
+          "key": "e",
+          "text": "The first dose of hepatitis B vaccine only within 12h after birth"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Vaccine plus hepatitis B immune globulin are given immediately after birth at 2 different sites, within 12 hours of birth.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q18_f8e87c66",
+      "num": "Q18",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "……………… is an inactivated vaccine.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Oral rotavirus"
+        },
+        {
+          "key": "b",
+          "text": "Varicella"
+        },
+        {
+          "key": "c",
+          "text": "BCG"
+        },
+        {
+          "key": "d",
+          "text": "MMR"
+        },
+        {
+          "key": "e",
+          "text": "Hepatitis A"
+        }
+      ],
+      "answerKey": "e",
+      "modelAnswer": null,
+      "explanation": "Hepatitis A vaccine is inactivated; oral rotavirus, varicella, BCG and MMR are live attenuated.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q19_b35f97bc",
+      "num": "Q19",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "An 11-year-old girl is brought to the emergency department after falling off her bicycle. She has a minor clean wound; she could not remember the previous doses of tetanus toxoid. What treatment should she receive?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Td vaccine + tetanus immune globulin (TIG)"
+        },
+        {
+          "key": "b",
+          "text": "Diphtheria vaccine only"
+        },
+        {
+          "key": "c",
+          "text": "Tetanus and diphtheria (Td) vaccine only"
+        },
+        {
+          "key": "d",
+          "text": "Tetanus vaccine only"
+        },
+        {
+          "key": "e",
+          "text": "TIG only"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "For a clean, minor wound with <3 or unknown tetanus toxoid doses, give Td only; TIG is not needed.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q20_3c448d93",
+      "num": "Q20",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is not true about hepatitis A vaccine?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Recommended for patients with clotting-factor disorders."
+        },
+        {
+          "key": "b",
+          "text": "Recommended routinely for chronic liver disease patients."
+        },
+        {
+          "key": "c",
+          "text": "Can be given with other vaccines."
+        },
+        {
+          "key": "d",
+          "text": "Recommended for all children age <1 year."
+        },
+        {
+          "key": "e",
+          "text": "Two doses, 6 months apart."
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Hepatitis A vaccine is recommended for all children aged >1 year (12–23 months), in two doses 6 months apart.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q21_05dfeb49",
+      "num": "Q21",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is not true about MMR vaccine?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is a killed vaccine"
+        },
+        {
+          "key": "b",
+          "text": "Second dose given at preschool age, 4–6 years"
+        },
+        {
+          "key": "c",
+          "text": "Adults who were born after 1956 should get at least one dose of MMR vaccine."
+        },
+        {
+          "key": "d",
+          "text": "Catch-up can be done with 2 doses"
+        },
+        {
+          "key": "e",
+          "text": "First dose given at age 12–15 months"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "MMR is a live attenuated vaccine given subcutaneously; the first dose is at 12–15 months and the second at preschool age, 4–6 years.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q22_61f98bb0",
+      "num": "Q22",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which one of the following is not true about Hepatitis A vaccine?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Recommended for users of illegal drugs."
+        },
+        {
+          "key": "b",
+          "text": "Recommended for all children age >1 year (12–23 months)."
+        },
+        {
+          "key": "c",
+          "text": "Given as two doses, 2 months apart."
+        },
+        {
+          "key": "d",
+          "text": "Recommended routinely for chronic liver disease patients."
+        },
+        {
+          "key": "e",
+          "text": "Can be given with other vaccines."
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Hepatitis A vaccine is given as two doses 6 months apart, not 2 months apart.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q23_210e742f",
+      "num": "Q23",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "……………… is a live attenuated vaccine.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hepatitis B vaccine"
+        },
+        {
+          "key": "b",
+          "text": "Meningococcal conjugate vaccine"
+        },
+        {
+          "key": "c",
+          "text": "BCG"
+        },
+        {
+          "key": "d",
+          "text": "Hepatitis A vaccine"
+        },
+        {
+          "key": "e",
+          "text": "Pneumococcal vaccine"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "BCG is a live attenuated vaccine given intradermally in the first 3 months of life.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q24_ac20f757",
+      "num": "Q24",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are seeing a healthy 23-year-old woman in a routine health visit. She mentions that she is thinking to get pregnant, she has never been pregnant before. Which of the following vaccines do you recommend for this woman to take?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Polio vaccine"
+        },
+        {
+          "key": "b",
+          "text": "Rubella vaccine"
+        },
+        {
+          "key": "c",
+          "text": "Influenza vaccine"
+        },
+        {
+          "key": "d",
+          "text": "Not to take any vaccine"
+        },
+        {
+          "key": "e",
+          "text": "Measles vaccine"
         }
       ],
       "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Rubella vaccine is given before pregnancy because live attenuated vaccines such as MMR are contraindicated during pregnancy.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_119",
-      "num": "Q7",
+      "id": "fm_fm_lec_5_q25_5d6b20e6",
+      "num": "Q25",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "A 22-year-old woman comes for a routine health visit to you. She is willing to be pregnant. Which of the following vaccines do you recommend for this woman to take?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Measles vaccine"
+        },
+        {
+          "key": "b",
+          "text": "Influenza vaccine"
+        },
+        {
+          "key": "c",
+          "text": "Not to take any vaccine"
+        },
+        {
+          "key": "d",
+          "text": "Rubella vaccine"
+        },
+        {
+          "key": "e",
+          "text": "Polio vaccine"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Rubella vaccine is given before pregnancy because live attenuated vaccines such as MMR are contraindicated during pregnancy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q26_295283dd",
+      "num": "Q26",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The following are recommended safe vaccinations during pregnancy except?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Typhoid"
+        },
+        {
+          "key": "b",
+          "text": "Hepatitis B (pre- and post-exposure)"
+        },
+        {
+          "key": "c",
+          "text": "Hepatitis A (pre- and post-exposure)"
+        },
+        {
+          "key": "d",
+          "text": "Influenza vaccine"
+        },
+        {
+          "key": "e",
+          "text": "Tetanus, diphtheria, pertussis (Tdap)"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Pregnancy is not a contraindication to hepatitis B or inactivated influenza vaccine; live vaccines are avoided in pregnancy.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q27_be719869",
+      "num": "Q27",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Children born to mothers with HBsAg should receive hepatitis B immune globulin (HBIG) and the HBV vaccine within:",
+      "options": [
+        {
+          "key": "a",
+          "text": "First week"
+        },
+        {
+          "key": "b",
+          "text": "12 hours"
+        },
+        {
+          "key": "c",
+          "text": "72 hours"
+        },
+        {
+          "key": "d",
+          "text": "First month"
+        },
+        {
+          "key": "e",
+          "text": "48 hours"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "HBIG and hepatitis B vaccine are given immediately after birth at 2 different sites, within 12 hours.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q28_f4a8097d",
+      "num": "Q28",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "Influenza vaccine is recommended in:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Every year in old age"
+        },
+        {
+          "key": "b",
+          "text": "Every 6 months in adult regardless of age"
+        },
+        {
+          "key": "c",
+          "text": "Contraindicated in old age"
+        },
+        {
+          "key": "d",
+          "text": "Every year for all adults regardless of age."
+        },
+        {
+          "key": "e",
+          "text": "Every 3 months in asthmatics"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Inactivated influenza vaccine is given intramuscularly annually during flu season.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q29_67ebb752",
+      "num": "Q29",
+      "lectureId": "fm_lec_5",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz\nFormative",
+      "incomplete": false,
+      "context": null,
+      "stem": "The following is not a recommendation that the following populations be vaccinated by Hepatitis A vaccine:",
+      "options": [
+        {
+          "key": "a",
+          "text": "People whose sexual activity puts them at risk"
+        },
+        {
+          "key": "b",
+          "text": "People who are being treated with clotting factor concentrates"
+        },
+        {
+          "key": "c",
+          "text": "People who are living in communities where an outbreak is present"
+        },
+        {
+          "key": "d",
+          "text": "All children aged <1 year"
+        },
+        {
+          "key": "e",
+          "text": "People with chronic liver disease"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Hepatitis A vaccine is recommended from age >1 year (12–23 months) and for chronic liver disease, clotting-factor disorders and other at-risk groups, not below 1 year.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_5_q30_95b4345a",
+      "num": "Q30",
+      "lectureId": "fm_lec_5",
+      "section": "Written Questions",
+      "subsection": null,
+      "page": 0,
       "type": "written",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "FM Salama Collective",
+      "incomplete": false,
       "context": null,
-      "stem": "On evaluation of the infant growth, What is the normal body weight that the family physician will find?",
+      "stem": "A 23-year-old woman comes for a routine health visit to you. She will marry after one month. When you are discussing the recommended vaccination, which one of the following is recommended?",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "typically doubles body weight at 6 months and triples by 1 year",
-      "explanation": null
+      "modelAnswer": "Hepatitis B vaccine.",
+      "explanation": null,
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_120",
-      "num": "Q8",
+      "id": "fm_fm_lec_5_q31_d4cac190",
+      "num": "Q31",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
-      "type": "written",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "F61",
+      "incomplete": false,
       "context": null,
-      "stem": "At what age does the infant start to sit without support?",
+      "stem": "A 4-week-old child has a history of frequent attacks of acute gastroenteritis complicated by dehydration.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "7 Months",
-      "explanation": null
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "fm_fm_lec_5_q31_d4cac190-a",
+          "label": "A",
+          "type": "written",
+          "question": "Mention the suitable added vaccine for her, other than the obligatory. (0.5 mark)",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Rotavirus vaccine.",
+          "explanation": null
+        },
+        {
+          "id": "fm_fm_lec_5_q31_d4cac190-b",
+          "label": "B",
+          "type": "written",
+          "question": "At which age should it be given? (0.5 mark)",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "At ages 2, 4 and 6 months (oral live attenuated vaccine; no dose after age 8 months).",
+          "explanation": null
+        }
+      ]
     },
     {
-      "id": "fm_q_121",
-      "num": "Q9",
+      "id": "fm_fm_lec_5_q32_8405115e",
+      "num": "Q32",
       "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
-      "type": "written",
+      "section": "Clinical Cases",
+      "subsection": null,
+      "page": 0,
+      "type": "case",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "FM Salama Collective",
+      "incomplete": false,
       "context": null,
-      "stem": "What is the expected age for the infant to recognize parents?",
+      "stem": "A …-week-old child with history of frequent attacks of acute gastroenteritis that complicated with dehydration.",
       "options": [],
       "answerKey": null,
-      "modelAnswer": "2 Months",
-      "explanation": null
-    },
-    {
-      "id": "fm_q_122",
-      "num": "Q10",
-      "lectureId": "fm_lec_5",
-      "section": "Previous Exams",
-      "page": 22,
-      "type": "written",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "What is the expected age at which the child can tell \"tall tales\"?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "4 years",
-      "explanation": null
+      "modelAnswer": null,
+      "explanation": null,
+      "image": null,
+      "table": null,
+      "subQuestions": [
+        {
+          "id": "fm_fm_lec_5_q32_8405115e-a",
+          "label": "A",
+          "type": "written",
+          "question": "Mention the suitable added vaccine for her other than the obligatory. (1 mark)",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Rotavirus vaccine.",
+          "explanation": null
+        },
+        {
+          "id": "fm_fm_lec_5_q32_8405115e-b",
+          "label": "B",
+          "type": "written",
+          "question": "At which age should it be given?",
+          "options": [],
+          "answerKey": null,
+          "modelAnswer": "Given at ages 2, 4 and 6 months.",
+          "explanation": null
+        }
+      ]
     },
     {
       "id": "fm_q_123",
