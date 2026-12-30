@@ -41,8 +41,8 @@
       "id": "fm_lec_4",
       "group": "lectures",
       "code": "L4",
-      "title": "Lec 4 — Vaccination",
-      "shortTitle": "Vaccination",
+      "title": "Lec 4 — Child Growth and Development Assessment",
+      "shortTitle": "Child Growth and Development Assessment",
       "startPage": 16,
       "videoUrl": null
     },
@@ -3660,702 +3660,970 @@
       "table": null
     },
     {
-      "id": "fm_q_80",
+      "id": "fm_fm_lec_4_q1_a4266efa",
       "num": "Q1",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 16,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
-      "stem": "A 12-month-old male child is brought to your office for a well-child examination and immunizations. You have been following the child since delivery and are aware that he has acquired immune deficiency syndrome (AIDS) and CD4% is 15%. Which of the following vaccinations should he not receive?",
+      "stem": "The weight of the infant doubles at the age of ……",
       "options": [
         {
           "key": "a",
-          "text": "hepatitis B"
+          "text": "3 months"
         },
         {
           "key": "b",
-          "text": "injectable polio vaccine (IPV)"
+          "text": "4 months"
         },
         {
           "key": "c",
-          "text": "varicella"
+          "text": "6 months"
         },
         {
           "key": "d",
-          "text": "diphtheria, tetanus, and acellular pertussis (DTaP)"
+          "text": "7 months"
         },
         {
           "key": "e",
-          "text": "diphtheria tetanus (dT)"
+          "text": "9 months"
         }
       ],
       "answerKey": "c",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Birth weight typically doubles by 6 months and triples by 1 year.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_81",
+      "id": "fm_fm_lec_4_q2_f019669d",
       "num": "Q2",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 16,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
-      "stem": "Which one of the following is a contraindication of DTaP vaccination?",
+      "stem": "………………… includes 5 main skill areas: visual-motor, language, motor, social, and adaptive.",
       "options": [
         {
           "key": "a",
-          "text": "Concurrent antimicrobial therapy"
+          "text": "Growth"
         },
         {
           "key": "b",
-          "text": "A family history of sudden infant death syndrome"
+          "text": "Development"
         },
         {
           "key": "c",
-          "text": "Feverish child with severe illness."
+          "text": "Physical changes"
         },
         {
           "key": "d",
-          "text": "A reaction to a previous DTaP of temperature (<40.5C), redness, soreness, and swelling."
+          "text": "Mental changes"
         },
         {
           "key": "e",
-          "text": "A family history of seizures"
+          "text": "Social changes"
         }
       ],
-      "answerKey": "c",
+      "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Development covers visual-motor, language, motor, social and adaptive skill areas; growth is the measurable physical change.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_82",
+      "id": "fm_fm_lec_4_q3_55de5af9",
       "num": "Q3",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 16,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59",
+      "incomplete": false,
       "context": null,
-      "stem": "Which one of the following is not true about Rotavirus vaccine?",
+      "stem": "One of these reflexes does not appear at birth is……",
       "options": [
         {
           "key": "a",
-          "text": "Oral live attenuated vaccine"
+          "text": "Moro reflex"
         },
         {
           "key": "b",
-          "text": "Given at ages 2, 4, 6 months"
+          "text": "Grasp reflex"
         },
         {
           "key": "c",
-          "text": "Safe for babies"
+          "text": "Rooting reflex"
         },
         {
           "key": "d",
-          "text": "highly effective"
+          "text": "Trunk incurvation reflex"
         },
         {
           "key": "e",
-          "text": "Booster dose at age 18 months"
+          "text": "Parachute reflex"
         }
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "The parachute reflex appears at 6–8 months; Moro, grasp, rooting and trunk incurvation are present at birth.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_83",
+      "id": "fm_fm_lec_4_q4_109eb0bd",
       "num": "Q4",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 16,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid59 + Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "A 30-year-old mother brings her 12-year-old son for a routine well child visit. He has had four doses of diphtheria, tetanus, and pertussis (DTaP), four of Hemophilus influenzae type B (Hib), four of inactivated polio vaccine (IPV), and two of varicella vaccine. Which of the following immunizations is specially indicated at this time?",
+      "stem": "Which one of the following is not a developmental disorder?",
       "options": [
         {
           "key": "a",
-          "text": "Tdap"
+          "text": "Cerebral palsy"
         },
         {
           "key": "b",
-          "text": "DTaP"
+          "text": "Hyperthyroidism"
         },
         {
           "key": "c",
-          "text": "Varicella"
+          "text": "Attention deficit/hyperactivity disorder"
         },
         {
           "key": "d",
-          "text": "IPV"
+          "text": "Autism spectrum disorder"
         },
         {
           "key": "e",
-          "text": "Hib"
+          "text": "Learning disabilities"
         }
       ],
-      "answerKey": "a",
+      "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Major developmental disorders include intellectual disability, communication and learning disorders, cerebral palsy, ADHD and autism spectrum disorders — not hyperthyroidism.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_84",
+      "id": "fm_fm_lec_4_q5_05b9daed",
       "num": "Q5",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 16,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
-      "stem": "Which of the following immunizations should be given at birth?",
+      "stem": "Male patient 6 years old came to the primary care health center with his mother, the mother told you that her child is shorter than his friends, you ordered to him an x ray for the left hand and wrist which shown the bone age is equal to the chronological age, we couldn't consider ……………. as one of the differential diagnoses:",
       "options": [
         {
           "key": "a",
-          "text": "Hepatitis B (HepB), first dose"
+          "text": "Familial short stature"
         },
         {
           "key": "b",
-          "text": "Hemophilus influenzae type B (Hib), first dose"
+          "text": "Genetic"
         },
         {
           "key": "c",
-          "text": "Pneumococcal vaccine (PCV), first dose"
+          "text": "Chromosomal"
         },
         {
           "key": "d",
-          "text": "Inactivated polio vaccine (IPV), first dose"
+          "text": "Ideal"
         },
         {
           "key": "e",
-          "text": "Diphtheria, tetanus, pertussis (DTaP), first dose"
+          "text": "Endocrine related"
         }
       ],
-      "answerKey": "a",
+      "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "When bone age equals chronological age, consider ideal, familial/genetic and chromosomal causes; endocrine and chronic systemic causes give bone age below chronological age.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_85",
+      "id": "fm_fm_lec_4_q6_0be14cc7",
       "num": "Q6",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 17,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
-      "stem": "A 13-year-old boy is brought into the emergency room with a laceration of his right arm. According to his parents, he received the injury when he fell on the ground while playing at the family farm about 1 hour ago. After asking them, they report that he only received one of his baby doses and they are not sure which one that was. On examination, his right arm has a 5 cm linear laceration with visible soil particles in and about the wound. What immediate tetanus prophylaxis would be optimal in this case?",
+      "stem": "Regarding Constitutional delay, one characteristic of the following is not correct:",
       "options": [
         {
           "key": "a",
-          "text": "IM injection of TIG only"
+          "text": "It is the most common cause of short stature"
         },
         {
           "key": "b",
-          "text": "IM injection of Tdap only"
+          "text": "Delayed onset of puberty"
         },
         {
           "key": "c",
-          "text": "IM injection of Td vaccine only"
+          "text": "Late adolescent growth spurt"
         },
         {
           "key": "d",
-          "text": "IM injection of both Td vaccine and tetanus immune globulin (TIG)"
+          "text": "Delayed bone age"
         },
         {
           "key": "e",
-          "text": "No need for IM injection of both Td and TIG"
+          "text": "Normal final adult height cannot be reached"
         }
       ],
-      "answerKey": "d",
+      "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "In constitutional delay bone age is delayed and puberty is late, but normal final adult height is reached.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_86",
+      "id": "fm_fm_lec_4_q7_8ff2a2f8",
       "num": "Q7",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 17,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid60",
+      "incomplete": false,
       "context": null,
-      "stem": "The infant born to a hepatitis B surface antigen (HBsAg)-positive mother should receive:",
+      "stem": "The child can draw a circle at:",
       "options": [
         {
           "key": "a",
-          "text": "hepatitis B Ig only within 12h after birth"
+          "text": "2 years"
         },
         {
           "key": "b",
-          "text": "the first dose of hepatitis B vaccine only within 3 months after birth"
+          "text": "3 years"
         },
         {
           "key": "c",
-          "text": "the first dose of hepatitis B vaccine plus hepatitis B Ig within 12h after birth"
+          "text": "4 years"
         },
         {
           "key": "d",
-          "text": "the first dose of hepatitis B vaccine plus hepatitis B Ig within 3 months after birth"
+          "text": "5 years"
         },
         {
           "key": "e",
-          "text": "the first dose of hepatitis B vaccine only within 12h after birth"
+          "text": "6 years"
         }
       ],
-      "answerKey": "c",
+      "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "A child copies a circle at 3 years, a square at 4 years and a triangle at 5 years.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_87",
+      "id": "fm_fm_lec_4_q8_c8ff106a",
       "num": "Q8",
       "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 17,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "-------- is an inactivated vaccine.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Oral rotavirus"
-        },
-        {
-          "key": "b",
-          "text": "Varicella"
-        },
-        {
-          "key": "c",
-          "text": "BCG"
-        },
-        {
-          "key": "d",
-          "text": "MMR"
-        },
-        {
-          "key": "e",
-          "text": "Hepatitis A"
-        }
-      ],
-      "answerKey": "e",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_88",
-      "num": "Q9",
-      "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 17,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
       "context": null,
-      "stem": "An 11-year-old girl is brought to the emergency department after falling off her bicycle. She has a minor clean wound; she couldnot remember the previous doses of tetanus toxoid. What treatment should she receive?",
+      "stem": "On evaluation of the infant growth, what is the normal body weight that the family physician will find?",
       "options": [
         {
           "key": "a",
-          "text": "Td vaccine + tetanus immune globulin (TIG)"
+          "text": "Typically doubles body weight at 4 months and triples by 9 months"
         },
         {
           "key": "b",
-          "text": "Diphtheria vaccine only"
+          "text": "Typically doubles body weight at 5 months and triples by 10 months"
         },
         {
           "key": "c",
-          "text": "Tetanus and diphtheria (Td) vaccine only"
+          "text": "Typically doubles body weight at 6 months and triples by 11 months"
         },
         {
           "key": "d",
-          "text": "Tetanus vaccine only"
+          "text": "Typically doubles body weight at 6 months and triples by 1 year"
         },
         {
           "key": "e",
-          "text": "TIG only"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_89",
-      "num": "Q10",
-      "lectureId": "fm_lec_4",
-      "section": "Quizzes",
-      "page": 17,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "Which of the following is not true about hepatitis A vaccine?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Recommended for patients with clotting-factor disorders."
-        },
-        {
-          "key": "b",
-          "text": "Recommended routinely for chronic liver disease patients."
-        },
-        {
-          "key": "c",
-          "text": "Can be given with other vaccines."
-        },
-        {
-          "key": "d",
-          "text": "Recommended for all children age < 1 year"
-        },
-        {
-          "key": "e",
-          "text": "Two doses, 6 months apart"
+          "text": "Typically doubles body weight at 9 months and triples by 1 year"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Birth weight doubles by 6 months and triples by 1 year.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_90",
-      "num": "Q1",
+      "id": "fm_fm_lec_4_q9_964f9234",
+      "num": "Q9",
       "lectureId": "fm_lec_4",
-      "section": "Formatives",
-      "page": 18,
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
       "context": null,
-      "stem": "Which of the following is not true about MMR vaccine?",
+      "stem": "At what age does the infant start to sit without support?",
       "options": [
         {
           "key": "a",
-          "text": "It is a killed vaccine"
+          "text": "5 months"
         },
         {
           "key": "b",
-          "text": "Second dose given at preschool age, 4-6 years"
+          "text": "6 months"
         },
         {
           "key": "c",
-          "text": "Adults who were born after 1956 should get at least one dose of MMR vaccine."
+          "text": "7 months"
         },
         {
           "key": "d",
-          "text": "Catch-up can be done with 2 doses"
+          "text": "8 months"
         },
         {
           "key": "e",
-          "text": "First dose given at age 12-15 months"
+          "text": "9 months"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "Sitting without support starts at about 7 months (tripod sitting with support at 6 months).",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q10_fd15d6d3",
+      "num": "Q10",
+      "lectureId": "fm_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the expected age for the infant to recognize parents?",
+      "options": [
+        {
+          "key": "a",
+          "text": "1 month"
+        },
+        {
+          "key": "b",
+          "text": "2 months"
+        },
+        {
+          "key": "c",
+          "text": "3 months"
+        },
+        {
+          "key": "d",
+          "text": "4 months"
+        },
+        {
+          "key": "e",
+          "text": "5 months"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "At 2 months the infant recognizes parents and smiles in response to touch and voice.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q11_00c64c6c",
+      "num": "Q11",
+      "lectureId": "fm_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Mid61",
+      "incomplete": false,
+      "context": null,
+      "stem": "What is the expected age at which the child can tell “tall tales”?",
+      "options": [
+        {
+          "key": "a",
+          "text": "18 months"
+        },
+        {
+          "key": "b",
+          "text": "2 years"
+        },
+        {
+          "key": "c",
+          "text": "3 years"
+        },
+        {
+          "key": "d",
+          "text": "4 years"
+        },
+        {
+          "key": "e",
+          "text": "5 years"
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Telling “tall tales” is a 4-year social milestone, with cooperative play and knowing colors.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q12_64ed5999",
+      "num": "Q12",
+      "lectureId": "fm_lec_4",
+      "section": "Previous Exams",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "F61",
+      "incomplete": false,
+      "context": null,
+      "stem": "You are a family physician in the well-baby clinic seeing a 9 month child who comes for vaccination visit and you assess his development. Which of the following is a normal developmental milestone for that age?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sit with support"
+        },
+        {
+          "key": "b",
+          "text": "Follows 1-step command"
+        },
+        {
+          "key": "c",
+          "text": "Immature pincer grasp"
+        },
+        {
+          "key": "d",
+          "text": "Cooperates with dressing"
+        },
+        {
+          "key": "e",
+          "text": "Unilateral reach"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "At 9 months: immature pincer grasp, crawls well, pulls to stand, understands “no”. Cooperating with dressing and following commands come at 12 months.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q13_049f50a7",
+      "num": "Q13",
+      "lectureId": "fm_lec_4",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The infant triples his weight at:",
+      "options": [
+        {
+          "key": "a",
+          "text": "3 months"
+        },
+        {
+          "key": "b",
+          "text": "1 year"
+        },
+        {
+          "key": "c",
+          "text": "2 years"
+        },
+        {
+          "key": "d",
+          "text": "6 months"
+        },
+        {
+          "key": "e",
+          "text": "9 months"
+        }
+      ],
+      "answerKey": "b",
+      "modelAnswer": null,
+      "explanation": "Birth weight doubles by 6 months and triples by 1 year.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q14_05788a6d",
+      "num": "Q14",
+      "lectureId": "fm_lec_4",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The rooting reflex appears at:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Birth"
+        },
+        {
+          "key": "b",
+          "text": "1 year"
+        },
+        {
+          "key": "c",
+          "text": "1 month"
+        },
+        {
+          "key": "d",
+          "text": "9 months"
+        },
+        {
+          "key": "e",
+          "text": "4–6 months"
         }
       ],
       "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Rooting is present at birth and disappears at 4–6 months.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_91",
-      "num": "Q2",
+      "id": "fm_fm_lec_4_q15_a761adbf",
+      "num": "Q15",
       "lectureId": "fm_lec_4",
-      "section": "Formatives",
-      "page": 18,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "Which one of the following is not true about Hepatitis A vaccine?",
+      "stem": "A young girl is able to alternate feet going downstairs, dresses completely, catches a ball, knows colors and recites songs from memory. What is the most likely age of the child?",
       "options": [
         {
           "key": "a",
-          "text": "Recommended for users of illegal drugs."
+          "text": "2 years"
         },
         {
           "key": "b",
-          "text": "Recommended for all children age >1 year (12-23 months)"
+          "text": "1 year"
         },
         {
           "key": "c",
-          "text": "Given as two doses, 2 months apart."
+          "text": "3 years"
         },
         {
           "key": "d",
-          "text": "Recommended routinely for chronic liver disease patients."
+          "text": "5 years"
         },
         {
           "key": "e",
-          "text": "Can be given with other vaccines."
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_92",
-      "num": "Q3",
-      "lectureId": "fm_lec_4",
-      "section": "Formatives",
-      "page": 18,
-      "type": "mcq",
-      "repeated": false,
-      "repeatCount": 1,
-      "context": null,
-      "stem": "--------- is live attenuated vaccine.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Hepatitis B vaccine"
-        },
-        {
-          "key": "b",
-          "text": "Meningococcal conjugate vaccine"
-        },
-        {
-          "key": "c",
-          "text": "BCG"
-        },
-        {
-          "key": "d",
-          "text": "Hepatitis A vaccine"
-        },
-        {
-          "key": "e",
-          "text": "Pneumococcal vaccine"
-        }
-      ],
-      "answerKey": "c",
-      "modelAnswer": null,
-      "explanation": null
-    },
-    {
-      "id": "fm_q_93",
-      "num": "Q1",
-      "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 18,
-      "type": "mcq",
-      "repeated": true,
-      "repeatCount": 2,
-      "context": null,
-      "stem": "………….is an inactivated vaccine.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Varicella"
-        },
-        {
-          "key": "b",
-          "text": "MMR"
-        },
-        {
-          "key": "c",
-          "text": "Oral rotavirus"
-        },
-        {
-          "key": "d",
-          "text": "BCG"
-        },
-        {
-          "key": "e",
-          "text": "Rabies"
+          "text": "4 years"
         }
       ],
       "answerKey": "e",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Alternating feet downstairs, dressing completely, catching a ball, knowing colors and reciting songs are 4-year milestones.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_94",
-      "num": "Q2",
+      "id": "fm_fm_lec_4_q16_0d92eb61",
+      "num": "Q16",
       "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 18,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "You are managing an 8-month old child have a cancer and receiving a rituximab as a part of the chemotherapy. Regarding live attenuated vaccine select the best answer:",
+      "stem": "A young boy is able to walk and build a tower with 7 blocks. He plays well alongside other children and can say “my toy” or “my turn” with an inventory of about 50 words. What is the most likely age of the child?",
       "options": [
         {
           "key": "a",
-          "text": "No live attenuated vaccine is allowed."
+          "text": "24 months"
         },
         {
           "key": "b",
-          "text": "Rotavirus, in child with HIV can be given if CD4 % > 15%"
+          "text": "15 months"
         },
         {
           "key": "c",
-          "text": "Varicella can be given after 2 months after completion of therapy"
+          "text": "12 months"
         },
         {
           "key": "d",
-          "text": "We can give oral typhoid, BCG with phagocytic defects"
+          "text": "36 months"
         },
         {
           "key": "e",
-          "text": "We should wait for ≥6 months to give him MMR"
+          "text": "18 months"
         }
       ],
-      "answerKey": "e",
+      "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "At 24 months: tower of 7 blocks, about 50 words, 2-word sentences and parallel play.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_95",
-      "num": "Q3",
+      "id": "fm_fm_lec_4_q17_eafadd73",
+      "num": "Q17",
       "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 18,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "A 1-year-old child comes for his routine vaccination in Egypt and his mother ask you about the Added vaccine that her child can take at that age. Choose the correct answer regarding added vaccine for this child?",
+      "stem": "At 9 months the infant may not:",
       "options": [
         {
           "key": "a",
-          "text": "MMR, Oral polio"
+          "text": "Crawls well"
         },
         {
           "key": "b",
-          "text": "Rota virus, HPV"
+          "text": "Cooperates with dressing"
         },
         {
           "key": "c",
-          "text": "Rota virus, Inactivated influenza vaccine"
+          "text": "Understands “no”"
         },
         {
           "key": "d",
-          "text": "Varicella, MMR"
+          "text": "Immature pincer grasp"
         },
         {
           "key": "e",
-          "text": "Varicella, Inactivated influenza vaccine"
+          "text": "Holds bottle"
         }
       ],
-      "answerKey": "e",
+      "answerKey": "b",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Cooperating with dressing is a 12-month milestone; the others are expected at 9 months.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_96",
-      "num": "Q4",
+      "id": "fm_fm_lec_4_q18_102ca878",
+      "num": "Q18",
       "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 19,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "You are seeing an 8-year old girl in your clinic for a routine visit regarding Human Papillomavirus (HPV) vaccine. Choose the best answer? It gives 85% protection against precancerous cervical, vaginal and vulval lesions and genital",
+      "stem": "The infant starts to sit without support at the age of:",
       "options": [
         {
           "key": "a",
-          "text": "warts."
+          "text": "7 months"
         },
         {
           "key": "b",
-          "text": "It is given by subcutaneous route."
+          "text": "6 months"
         },
         {
           "key": "c",
-          "text": "No need to take it as it was taken as an obligatory vaccine before."
+          "text": "5 months"
         },
         {
           "key": "d",
-          "text": "The first dose of the vaccine for this girl can be given after 3 years."
+          "text": "8 months"
         },
         {
           "key": "e",
-          "text": "The second dose is administered 6 months after the first dose."
+          "text": "9 months"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "Sitting without support starts at about 7 months.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q19_f76dc100",
+      "num": "Q19",
+      "lectureId": "fm_lec_4",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
+      "context": null,
+      "stem": "The bone age is determined by x ray for:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Pelvic bone"
+        },
+        {
+          "key": "b",
+          "text": "Dominant hand and wrist"
+        },
+        {
+          "key": "c",
+          "text": "Both legs"
+        },
+        {
+          "key": "d",
+          "text": "Non-dominant hand and wrist"
+        },
+        {
+          "key": "e",
+          "text": "Skull"
         }
       ],
       "answerKey": "d",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "Bone age is assessed by X-ray of the left (non-dominant) hand and wrist.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_97",
-      "num": "Q5",
+      "id": "fm_fm_lec_4_q20_cbf65683",
+      "num": "Q20",
       "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 19,
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
       "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz",
+      "incomplete": false,
       "context": null,
-      "stem": "A hepatitis B positive mother just delivered a baby. Choose the best answer from the following regarding hepatitis B vaccination.",
+      "stem": "In the first week of life, a newborn typically loses up to …… of birth weight.",
       "options": [
         {
           "key": "a",
-          "text": "After exposure in non-immune patients, give hepatitis B alone."
+          "text": "10%"
         },
         {
           "key": "b",
-          "text": "Is a live attenuated vaccine."
+          "text": "50%"
         },
         {
           "key": "c",
-          "text": "Should be given within 24 hours of birth."
+          "text": "40%"
         },
         {
           "key": "d",
-          "text": "The injection is given subcutaneous in the anterolateral aspect of the right thigh"
+          "text": "30%"
         },
         {
           "key": "e",
-          "text": "The vaccine together with Hepatitis-B immune globulin immediately after birth at 2 different sites."
+          "text": "5%"
         }
       ],
-      "answerKey": "e",
+      "answerKey": "a",
       "modelAnswer": null,
-      "explanation": null
+      "explanation": "A newborn may lose up to 10% of birth weight in the first week and should regain it by 2 weeks.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_98",
-      "num": "Q6",
+      "id": "fm_fm_lec_4_q21_57147cc8",
+      "num": "Q21",
       "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 19,
-      "type": "written",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Quiz + Formative",
+      "incomplete": false,
       "context": null,
-      "stem": "A 23-year-old woman comes for a routine health visit to you. She will marry after one month. When you are discussing the recommended vaccination, which one of the following is recommended?",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Hepatitis B vaccine",
-      "explanation": null
+      "stem": "Moro reflex disappears at the age of:",
+      "options": [
+        {
+          "key": "a",
+          "text": "1–2 months"
+        },
+        {
+          "key": "b",
+          "text": "2–4 years"
+        },
+        {
+          "key": "c",
+          "text": "4–6 months"
+        },
+        {
+          "key": "d",
+          "text": "1–2 years"
+        },
+        {
+          "key": "e",
+          "text": "10–12 months"
+        }
+      ],
+      "answerKey": "c",
+      "modelAnswer": null,
+      "explanation": "The Moro reflex is present at birth and disappears at 4–6 months.",
+      "image": null,
+      "table": null
     },
     {
-      "id": "fm_q_99",
-      "num": "Q7",
+      "id": "fm_fm_lec_4_q22_bce16b26",
+      "num": "Q22",
       "lectureId": "fm_lec_4",
-      "section": "Previous Exams",
-      "page": 19,
-      "type": "written",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
       "repeated": false,
       "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
       "context": null,
-      "stem": "A …-week-old child with history of frequent attacks of Acute Gastroenteritis that complicated with dehydration. Mention the suitable Added vaccine for her other than the obligatory? (1 mark)",
-      "options": [],
-      "answerKey": null,
-      "modelAnswer": "Rota vaccine (0.5 mark)\nGiven at ages: 2, 4, 6 months (0.5 mark)",
-      "explanation": null
+      "stem": "A 6-month-old male infant is brought to your office by his mother for a routine well-child visit. He has appropriate growth and development up to this age and is up to date on his routine immunizations. His physical examination is normal. Regarding the normal development a 6-month child cannot do one of the following:",
+      "options": [
+        {
+          "key": "a",
+          "text": "Crawling"
+        },
+        {
+          "key": "b",
+          "text": "Transfers object"
+        },
+        {
+          "key": "c",
+          "text": "Recognizes that someone is a stranger"
+        },
+        {
+          "key": "d",
+          "text": "Feet in mouth in supine"
+        },
+        {
+          "key": "e",
+          "text": "Unilateral reach"
+        }
+      ],
+      "answerKey": "a",
+      "modelAnswer": null,
+      "explanation": "At 6 months the infant sits with support (tripod), transfers objects and recognizes strangers; crawling well comes at about 9 months.",
+      "image": null,
+      "table": null
+    },
+    {
+      "id": "fm_fm_lec_4_q23_539eed2a",
+      "num": "Q23",
+      "lectureId": "fm_lec_4",
+      "section": "Quizzes",
+      "subsection": null,
+      "page": 0,
+      "type": "mcq",
+      "repeated": false,
+      "repeatCount": 1,
+      "examTag": "Formative",
+      "incomplete": false,
+      "context": null,
+      "stem": "Which of the following is not one of the normal growth indices?",
+      "options": [
+        {
+          "key": "a",
+          "text": "By 2 weeks, body weight should be regained."
+        },
+        {
+          "key": "b",
+          "text": "In the first month of life, a neonate should gain about 30 grams per day."
+        },
+        {
+          "key": "c",
+          "text": "By 6 months, an infant typically doubles body weight."
+        },
+        {
+          "key": "d",
+          "text": "The head circumference rate of growth increases somewhat (2–5 years)."
+        },
+        {
+          "key": "e",
+          "text": "By 1 year, body weight triples."
+        }
+      ],
+      "answerKey": "d",
+      "modelAnswer": null,
+      "explanation": "Between 2–5 years height and weight increase steadily, but the head circumference growth rate decreases somewhat.",
+      "image": null,
+      "table": null
     },
     {
       "id": "fm_q_100",
